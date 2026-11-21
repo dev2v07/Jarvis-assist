@@ -41,9 +41,9 @@ Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
 
 - Git: `master`, commit **`c79c214`**
   (`chore(architecture): finalize JAR-ARCH-02 modularization`); push не выполнялся.
-- Full backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728` — 13 802 content-файла,
-  6.22 GB, content SHA-256
-  `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`.
+- Full backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728` — 13 866 content-файла,
+  6.24 GB, content SHA-256
+  `eaee6ef8387416124de2b1d8582245b9cd6b63b45ddc746fe6952f09850a9bb1`.
   Restore в отдельный каталог проверен: 0 ошибок, SQLite `integrity_check=ok`.
   В backup по требованию включены `.env`/secrets, QSettings, user data, SQLite и
   production installer.

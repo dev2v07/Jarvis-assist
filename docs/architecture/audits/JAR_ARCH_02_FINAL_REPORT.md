@@ -4,7 +4,7 @@
 Исходный HEAD: `c0e24e865a97b599c34ca1330469b96be737fca8`  
 Checkpoint commit: `c79c214` (`chore(architecture): finalize JAR-ARCH-02 modularization`)  
 Полная backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728`  
-Backup content SHA-256: `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`  
+Backup content SHA-256: `eaee6ef8387416124de2b1d8582245b9cd6b63b45ddc746fe6952f09850a9bb1`  
 Production installer: `dist/Jarvis-Assistant-Setup.exe`, 839 335 051 bytes, SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`
 
 ## Итог
@@ -106,7 +106,7 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 | GAME | Автоматически: UI/unit; визуально — **BLOCKED** |
 | SYSADMIN | Автоматически: backend tests — PASS |
 | FILE | Автоматически: backend tests — PASS |
-| BACKUP | Полная backup с user data/secrets: 13 802 файла, restore 0 ошибок, SQLite `ok` — **PASS**; старый pre-arch backup сохранён (BLOCKED удаление) |
+| BACKUP | Полная backup с user data/secrets: 13 866 файла, restore 0 ошибок, SQLite `ok` — **PASS**; старый pre-arch backup сохранён (BLOCKED удаление) |
 | System Tray | Hide-to-tray/second launch restore — **PASS**; Exit через tray — **BLOCKED** |
 | Account | Автоматически: storage/account tests + frozen smoke |
 | FreeLLMAPI | Final frozen provider test `ok=true`, 329 моделей — PASS |
@@ -118,12 +118,12 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 ## Checkpoint backup
 
 - Path: `backups/JARVIS_ARCH_02_FULL_20261121_150728`
-- 13 802 content files; 6 220 579 000 bytes (6.22 GB); includes `.env`,
+- 13 866 content files; 6 240 242 464 bytes (6.24 GB); includes `.env`,
   `backend/config/.env`, `backend/dev.env`, QSettings export, user data,
   SQLite stores and the production installer.
-- Content SHA-256: `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`
+- Content SHA-256: `eaee6ef8387416124de2b1d8582245b9cd6b63b45ddc746fe6952f09850a9bb1`
 - Restore test: full copy to
-  `backups/_tools/restore_JARVIS_ARCH_02_FULL_20261121_150728`; 13 802/13 802
+  `backups/_tools/restore_JARVIS_ARCH_02_FULL_20261121_150728`; 13 866/13 866
   SHA-256 checked, 0 errors; three SQLite stores `integrity_check=ok`.
 - Excluded: `.git`, venvs, caches, `dist*`, `build*`, external/models. This is a
   full project/user-data checkpoint, not a Git clone.

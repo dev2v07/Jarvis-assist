@@ -72,9 +72,9 @@ unreferenced modules noted below.
   in one process.
 - Production installer: 839 335 051 bytes, SHA-256
   `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`.
-- Full backup: 13 802 content files / 6 220 579 000 bytes; restore in a separate
-  directory checked 13 802 files, 0 errors; three SQLite stores `integrity_check=ok`;
-  `.env`, QSettings and user data present by explicit request.
+- Full backup: 13 866 content files / 6 240 242 464 bytes (6.24 GB); restore in
+  a separate directory checked 13 866 files, 0 errors; three SQLite stores
+  `integrity_check=ok`; `.env`, QSettings and user data present by explicit request.
 - Live acceptance (previous step): Chat end-to-end and restart, HUD/Desk, all 13
   Settings sections, Fish Audio synthesis, Voice start/stop lifecycle, tray hide
   and second-launch restore passed. Live voice commands, audible TTS, Game visual,

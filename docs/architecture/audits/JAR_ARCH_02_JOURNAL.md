@@ -7,8 +7,8 @@
 
 > **Post-checkpoint 2026-11-21:** архитектурная миграция зафиксирована в Git
 > `c79c214`; создана новая полная backup
-> `backups/JARVIS_ARCH_02_FULL_20261121_150728` (13 802 файла, 6.22 GB,
-> content SHA-256 `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`,
+> `backups/JARVIS_ARCH_02_FULL_20261121_150728` (13 866 файла, 6.24 GB,
+> content SHA-256 `eaee6ef8387416124de2b1d8582245b9cd6b63b45ddc746fe6952f09850a9bb1`,
 > restore 0 ошибок). Старый pre-arch backup сохранён. AR-DEV-01 открыт в режиме
 > readiness/roadmap; реализация не начиналась. Подробности — в
 > `docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`.
