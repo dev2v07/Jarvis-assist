@@ -130,8 +130,9 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 
 ## Git
 
-- Branch: `master`; commit: `c79c214`
+- Branch: `master`; architecture commit: `c79c214`
   (`chore(architecture): finalize JAR-ARCH-02 modularization`).
+- Follow-up documentation commits: `b86f2c8`, `663dc3d`; not pushed.
 - Staged/committed: 169 files, 23 457 insertions, 9 762 deletions.
 - Working tree: only pre-existing untracked `1` (not committed); build/staging
   directories are ignored. Push not performed.
