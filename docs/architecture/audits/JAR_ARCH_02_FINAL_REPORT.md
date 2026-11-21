@@ -2,15 +2,18 @@
 
 Дата: 2026-11-21  
 Исходный HEAD: `c0e24e865a97b599c34ca1330469b96be737fca8`  
-Резервная копия: `backups/JARVIS_PRE_ARCH_20261121_001108`  
-Коммиты: не выполнялись.
+Checkpoint commit: `c79c214` (`chore(architecture): finalize JAR-ARCH-02 modularization`)  
+Полная backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728`  
+Backup content SHA-256: `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`  
+Production installer: `dist/Jarvis-Assistant-Setup.exe`, 839 335 051 bytes, SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`
 
 ## Итог
 
 Стабилизация JAR-REG-06/JAR-ARCH-01 и модульная миграция JAR-ARCH-02 завершены
-настолько, насколько это проверяемо в текущем окружении. **JAR-ARCH-02 не
-объявляется полностью принятым по live-сценариям**: живой микрофон, слышимый
-Fish Audio и визуальная приёмка остаются ручными проверками.
+и зафиксированы в Git checkpoint `c79c214`. Новая полная backup проверена
+restore-тестом. **Live-сценарии, требующие живого диктора, слышимого TTS, Game UI
+и tray Exit, остаются BLOCKED**; AR-DEV-01 открыт только для readiness/roadmap,
+реализация функций не начиналась.
 
 ## Frontend
 
@@ -18,13 +21,13 @@ Fish Audio и визуальная приёмка остаются ручным�
   Отвечает за: инициализацию, theme/accent/hardware настройки, `_run_network_operation`
   orchestration, chat model selection, account/profile, tray attach, оставшиеся
   window-события.
-- `frontend/pages/`: `shell.py` (534), `assistant/page.py`, `devices/page.py`,
-  `settings/page.py` (261) и **12 секционных модулей**; history page — 13-я
-  секция.
-- `frontend/features/`: chat (controller 430, sessions 601, bridge, dialogs,
-  widgets, runtime_delta), voice (controller 576, dictation, status, widget),
-  weather (controller/dialogs/widgets), IRON, HUD (panels/buttons/controller),
-  GAME (window/controller 794), settings (provider dialog/switch/glass),
+- `frontend/pages/`: `shell.py` (563), `assistant/page.py` (107),
+  `devices/page.py` (162), `settings/page.py` (264) и **12 секционных модулей**;
+  history page — 13-я секция.
+- `frontend/features/`: chat (controller 429, sessions 616, bridge, dialogs,
+  widgets, runtime_delta), voice (controller 597, dictation, status, widget),
+  weather (controller/dialogs/widgets), IRON, HUD (panels/buttons/controller 415),
+  GAME (window/controller 817), settings (provider dialog/switch/glass),
   capabilities, assistant, window (eventFilter/lifecycle), navigation.
 - `frontend/app/`: paths, api, network, diagnostics, theme, navigation.
 - `frontend/platform` и `frontend/services` **не созданы как top-level пакеты**:
@@ -103,7 +106,7 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 | GAME | Автоматически: UI/unit; визуально — **BLOCKED** |
 | SYSADMIN | Автоматически: backend tests — PASS |
 | FILE | Автоматически: backend tests — PASS |
-| BACKUP | Тестовый датасет: zip/3 SHA-256/SQLite integrity/restore — **PASS**; реальные user data не копировались |
+| BACKUP | Полная backup с user data/secrets: 13 802 файла, restore 0 ошибок, SQLite `ok` — **PASS**; старый pre-arch backup сохранён (BLOCKED удаление) |
 | System Tray | Hide-to-tray/second launch restore — **PASS**; Exit через tray — **BLOCKED** |
 | Account | Автоматически: storage/account tests + frozen smoke |
 | FreeLLMAPI | Final frozen provider test `ok=true`, 329 моделей — PASS |
@@ -112,15 +115,42 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 | Fish Audio | Реальный синтез/файл/playback call — **PASS**; слышимость — **BLOCKED** |
 | Sleep/Wake | Backend voice sleep/wake tests — PASS |
 
+## Checkpoint backup
+
+- Path: `backups/JARVIS_ARCH_02_FULL_20261121_150728`
+- 13 802 content files; 6 220 579 000 bytes (6.22 GB); includes `.env`,
+  `backend/config/.env`, `backend/dev.env`, QSettings export, user data,
+  SQLite stores and the production installer.
+- Content SHA-256: `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`
+- Restore test: full copy to
+  `backups/_tools/restore_JARVIS_ARCH_02_FULL_20261121_150728`; 13 802/13 802
+  SHA-256 checked, 0 errors; three SQLite stores `integrity_check=ok`.
+- Excluded: `.git`, venvs, caches, `dist*`, `build*`, external/models. This is a
+  full project/user-data checkpoint, not a Git clone.
+
 ## Git
 
-- 33 modified, 58 untracked.
-- `git diff --shortstat`: 33 files, `+3924/−9762`.
-- Commit/push не выполнялись; исходная backup не перезаписывалась.
+- Branch: `master`; commit: `c79c214`
+  (`chore(architecture): finalize JAR-ARCH-02 modularization`).
+- Staged/committed: 169 files, 23 457 insertions, 9 762 deletions.
+- Working tree: only pre-existing untracked `1` (not committed); build/staging
+  directories are ignored. Push not performed.
+- Old backup `backups/JARVIS_PRE_ARCH_20261121_001108` retained; it contains
+  pre-arch `runtime/dist`, historical databases and registry state not equivalent
+  to the new source/user-data checkpoint. Deletion is **BLOCKED pending owner
+  confirmation**.
+
+## AR-DEV-01
+
+Stage is **open for Feature Development**, with implementation deliberately not
+started. Current module map, verified reuse, technical debt and the prioritized
+5-task roadmap are in
+`docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`.
 
 ## Документы
 
-- `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`
+- `docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`
+- `ARCHITECTURE.md`
 - `docs/architecture/audits/JAR_ARCH_02_JOURNAL.md`
 - `docs/architecture/audits/JAR_ARCH_02_STABILIZATION_REPORT.md`
 - `docs/architecture/audits/JAR_ARCH_02_PACKAGE_DECISION.md`

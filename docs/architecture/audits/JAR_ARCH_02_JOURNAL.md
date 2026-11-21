@@ -2,8 +2,16 @@
 
 **Начало:** 2026-11-21 00:59 MSK  
 **Исходный HEAD:** `c0e24e865a97b599c34ca1330469b96be737fca8`  
-**Резервная копия:** `backups/JARVIS_PRE_ARCH_20261121_001108` (58 748 content-файлов; SHA-256 58 748/58 748; 24 SQLite `ok`).  
+**Резервная копия (pre-arch):** `backups/JARVIS_PRE_ARCH_20261121_001108` (58 748 content-файлов; SHA-256 58 748/58 748; 24 SQLite `ok`).  
 **Правило:** без `git commit/push`; чужие незакоммиченные изменения не откатываются.
+
+> **Post-checkpoint 2026-11-21:** архитектурная миграция зафиксирована в Git
+> `c79c214`; создана новая полная backup
+> `backups/JARVIS_ARCH_02_FULL_20261121_150728` (13 802 файла, 6.22 GB,
+> content SHA-256 `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`,
+> restore 0 ошибок). Старый pre-arch backup сохранён. AR-DEV-01 открыт в режиме
+> readiness/roadmap; реализация не начиналась. Подробности — в
+> `docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`.
 
 ## Baseline (до изменений)
 
@@ -95,7 +103,7 @@
 - Account: legacy/canonical 40 960 B, 6 таблиц, `account_schema=1`, `device_identity=1`, `integrity=ok`.
 - Frozen GUI (staging и установленный EXE): healthy, account DB создана, 39 команд, voice/TTS без ошибки.
 - Installer установлен в отдельный каталог, запущен и удалён; в установленном каталоге нет `.env`/SQLite (исключены из installer).
-- Git: 33 modified, 58 untracked (включая новые модули/тесты/док), `git diff --shortstat` = 33 files, `+3924/−9762`; commit/push не выполнялись.
+- Git checkpoint: **`c79c214`** (`chore(architecture): finalize JAR-ARCH-02 modularization`), 169 files, +23 457/−9 762; push не выполнялся. После commit в рабочем дереве остаётся только pre-existing untracked `1`.
 
 ## Часть II — первый модульный срез
 
@@ -144,17 +152,17 @@
 - `backend/api/routers/app_server.py` — JSON-RPC + WebSocket.
 - `backend/api/routers/knowledge.py` — knowledge/mentor/music/DAW/mixing/coding (49 маршрутов).
 - `backend/api/routers/hardware.py` — `/hardware/settings`.
-- `main.py` подключает их через `include_router`; **92 из 93 API-маршрутов** вынесены, в `main.py` остался только core `/chat` (плюс startup/shutdown).
+- `main.py` подключает их через `include_router`; **93/93 API-маршрута** находятся в router-модулях (92 HTTP + WebSocket), `main.py` — только composition/startup/shutdown.
 - `frontend/features/chat/widgets.py` — `MessageBubble`, `ChatItemWidget`, `OpaqueWebSurface`.
 - `frontend/features/hud/buttons.py` — `RotatablePanelButton`, `TechActionButton`, `AnimatedPanelIconButton`.
 - `frontend/features/capabilities/card.py` — `CapabilityCard`.
 - `frontend/features/assistant/start_button.py` — `StartButton`.
-- `frontend/pages/settings/page.py` — Settings hub (261 строка): навигация, scroll host, `section_page`, композиция секций; зависимости внедряются параметрами, без цикла с `jarvis_ui`.
-- `frontend/pages/settings/sections/*.py` — **12 секционных модулей**: general, account, notifications, iron, weather, ai, voice, commands, personalization, privacy, data, chat. История чатов остаётся отдельной страницей, которую хаб добавляет в stack.
+- `frontend/pages/settings/page.py` — Settings hub (264 строки): навигация, scroll host, `section_page`, композиция секций; зависимости внедряются параметрами, без цикла с `jarvis_ui`.
+- `frontend/pages/settings/sections/*.py` — **12 секционных модулей**: general, account, notifications, iron, weather, ai, voice, commands, personalization, privacy, data, chat. История чатов остаётся отдельной страницей, которую хаб добавляет в stack (13-я секция).
 
 **Исправление lifecycle:** `NetworkOperationBridge` больше не parent-ится к диалогу-владельцу. Раньше уничтожение диалога во время in-flight запроса удаляло bridge, и queued-сигнал из Python-потока приводил к native access violation в полном frontend suite. После исправления suite стабилен.
 
-**Финальные метрики:** `jarvis_ui.py` — **1 805 строк, один класс `JarvisUI`** (было 10 627/31 в начале Части II); Settings hub — **261 строка**, **13 секций** (12 модулей + history page); chat controller — 430 строк; chat sessions — 601 строка; game controller — 794 строки; voice controller — 576 строк; shell — 534 строки; navigation — 91 строка; window lifecycle/eventFilter — отдельные модули; network/theme/weather/HUD/game/voice/chat вынесены. Frontend: **192 OK в общем прогоне**; native Qt teardown crash устранён (thread-safe queue + GUI QTimer вместо сигналов из requests-потока). Backend: **264 OK (2 skipped)**; **93/93 маршрута** в 11 router-модулях, `main.py` — **374 строки**. OpenAPI baseline/current: 88 paths / 92 HTTP operations / 18 schemas, missing/extra 0. Frozen GUI/backend и установленный EXE healthy; installer собран штатным скриптом, установка + повторная установка проверены.
+**Финальные метрики:** `jarvis_ui.py` — **1 805 строк, один класс `JarvisUI`** (было 10 627/31 в начале Части II); Settings hub — **264 строки**, **13 секций** (12 модулей + history page); chat controller — 429 строк; chat sessions — 616 строк; game controller — 817 строк; voice controller — 597 строк; shell — 563 строки; navigation — 103 строки; window lifecycle/eventFilter — отдельные модули; network/theme/weather/HUD/game/voice/chat вынесены. Frontend: **192 OK в общем прогоне**; native Qt teardown crash устранён (thread-safe queue + GUI QTimer вместо сигналов из requests-потока). Backend: **264 OK (2 skipped)**; **93/93 маршрута** в 11 router-модулях, `main.py` — **374 строки**. OpenAPI baseline/current: 88 paths / 92 HTTP operations / 18 schemas, missing/extra 0. Frozen GUI/backend и установленный EXE healthy; installer собран штатным скриптом, установка + повторная установка проверены.
 
 ## Live acceptance 2026-11-21
 

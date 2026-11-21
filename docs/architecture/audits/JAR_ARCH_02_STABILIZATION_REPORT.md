@@ -3,8 +3,9 @@
 **Дата:** 2026-11-21  
 **Исходный HEAD:** `c0e24e865a97b599c34ca1330469b96be737fca8`  
 **Подробный журнал:** `docs/architecture/audits/JAR_ARCH_02_JOURNAL.md`  
-**Резервная копия:** `backups/JARVIS_PRE_ARCH_20261121_001108`  
-**Коммиты:** не выполнялись.
+**Checkpoint commit:** `c79c214`  
+**Полная backup:** `backups/JARVIS_ARCH_02_FULL_20261121_150728`  
+**Коммиты:** локальный checkpoint создан; push не выполнялся.
 
 ## Итог пяти задач
 

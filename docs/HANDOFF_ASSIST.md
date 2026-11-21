@@ -37,6 +37,24 @@ Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
   собран штатным `packaging/build_windows.ps1`; установка, запуск, повторная
   установка поверх и удаление проверены, `.env`/SQLite в установленный каталог не
   попадают.
+### Checkpoint 2026-11-21
+
+- Git: `master`, commit **`c79c214`**
+  (`chore(architecture): finalize JAR-ARCH-02 modularization`); push не выполнялся.
+- Full backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728` — 13 802 content-файла,
+  6.22 GB, content SHA-256
+  `395d972cd11978d261044906da277fffa2ff03a57f3a10622f0d68c6938b086c`.
+  Restore в отдельный каталог проверен: 0 ошибок, SQLite `integrity_check=ok`.
+  В backup по требованию включены `.env`/secrets, QSettings, user data, SQLite и
+  production installer.
+- Старый `backups/JARVIS_PRE_ARCH_20261121_001108` **не удалён**: содержит
+  pre-arch runtime/dist, исторические БД и registry state, которых нет в новой
+  source/user-data копии; удаление — BLOCKED до подтверждения владельца.
+- **AR-DEV-01 открыт как readiness/roadmap; реализация не начата.** Актуальная
+  карта, технический долг и 5 приоритетных задач:
+  `docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`.
+- Текущая архитектурная карта: `ARCHITECTURE.md`.
+
 ### Live acceptance 2026-11-21
 
 - **Voice Runtime:** start/stop и три последовательных цикла — **PASS** (сессия
@@ -64,7 +82,9 @@ Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
   устранён переходом network worker на `queue.Queue` + GUI `QTimer`.
 - **Ограничения:** живой микрофон/слышимый Fish Audio, Game-визуал и Exit через
   tray не проверены. `/chat` теперь в отдельном router.
-- Git: commit/push не выполнялись; исходная резервная копия не перезаписывалась.
+- Git: checkpoint `c79c214` создан локально; push не выполнялся. Старая
+  pre-arch backup сохранена; актуальная точка восстановления — раздел
+  «Checkpoint 2026-11-21» выше.
 
 ## Контрольная точка 2026-11-19 — команды, конец речи и chat routing
 
