@@ -178,7 +178,7 @@
   install/upgrade data sentinel and chat history preserved; frozen chat/provider
   API, Settings/AI dialog, GAME-open, GAME close/reopen and detached weather
   widget PASS.
-- Changes remain uncommitted; no push.
+- Changes committed as **`b421d86`**; no push.
 
 ## Live acceptance 2026-11-21
 

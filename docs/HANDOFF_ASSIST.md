@@ -74,7 +74,7 @@ Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
 - Frozen test app uses isolated LocalAppData; its empty pinned/self-learning lists
   are not the owner's data. Real `:8000` still has `Самообучение` and pinned
   sessions; the test instance was stopped.
-- Changes are **uncommitted**; no push under current permission rule.
+- Changes are committed as **`b421d86`**; push не выполнялся.
 
 ### Live acceptance 2026-11-21
 

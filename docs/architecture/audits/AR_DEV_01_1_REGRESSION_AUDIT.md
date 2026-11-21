@@ -4,7 +4,7 @@
 Статус: **FUNCTIONAL FIXES IMPLEMENTED / SOURCE VERIFIED / FROZEN PARTIALLY VERIFIED**
 Production installer: `dist/Jarvis-Assistant-Setup.exe`, 839 334 607 bytes,
 SHA-256 `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`
-Git: changes are uncommitted; no commit/push was made under the current permission rule.
+Git: committed as `b421d86`; no push was made.
 
 ## 1. Confirmed regressions and root causes
 
@@ -195,4 +195,4 @@ LocalAppData; user installation not replaced.
 - Provider outage / timeout recovery in the chat UI is not fully exercised.
 - Live microphone commands, audible TTS, and real user-data backup remain
   outside this regression run.
-- Changes are uncommitted by instruction; no push.
+- Changes are committed as `b421d86`; no push.

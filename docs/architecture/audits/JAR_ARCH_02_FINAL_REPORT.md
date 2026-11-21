@@ -132,7 +132,9 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 
 - Branch: `master`; architecture commit: `c79c214`
   (`chore(architecture): finalize JAR-ARCH-02 modularization`).
-- Follow-up documentation commits: `b86f2c8`, `663dc3d`; not pushed.
+- Follow-up documentation commits: `b86f2c8`, `663dc3d`, `53b5e86`; not pushed.
+- Regression recovery commit: `b421d86`
+  (`fix: restore post-migration chat, providers, GAME and weather`); not pushed.
 - Staged/committed: 169 files, 23 457 insertions, 9 762 deletions.
 - Working tree: only pre-existing untracked `1` (not committed); build/staging
   directories are ignored. Push not performed.
@@ -151,7 +153,7 @@ new/send/response/stream/switch/restart проверены в source; frozen cha
 API, Settings/AI dialog, GAME window и detached weather widget проверены;
 frozen GAME close/reopen также PASS. Подробный отчёт и доказательства:
 `docs/architecture/audits/AR_DEV_01_1_REGRESSION_AUDIT.md`.
-Изменения **не закоммичены**; push не выполнялся.
+Изменения закоммичены как **`b421d86`**; push не выполнялся.
 
 ## AR-DEV-01
 

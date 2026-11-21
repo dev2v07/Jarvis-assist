@@ -97,7 +97,7 @@ extracted UI modules. Details, scenarios and source/frozen evidence:
 - Weather detached widget: source **PASS**; frozen weather card/window **PASS**.
 - FreeLLMAPI configured `gemini-3.7-flash` test fails with HTTP 400; `AUTO`
   succeeds. This is a remaining provider-specific issue, not a module import bug.
-- The fixes are uncommitted pending explicit permission; no push.
+- The fixes are committed as `b421d86`; no push.
 
 ## 5. Технический долг (продолжение)
 
