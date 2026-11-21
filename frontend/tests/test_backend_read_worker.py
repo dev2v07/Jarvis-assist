@@ -192,7 +192,7 @@ class BackendReadWorkerTests(unittest.TestCase):
             time.sleep(0.2)
             return _Response()
 
-        with patch("frontend.jarvis_ui.requests.get", side_effect=slow_get):
+        with patch("app.network.requests.get", side_effect=slow_get):
             QTimer.singleShot(0, lambda: events.append("gui-tick"))
             started = time.monotonic()
             probe._run_network_operation(
@@ -221,7 +221,7 @@ class BackendReadWorkerTests(unittest.TestCase):
             self.assertEqual(timeout, 60)
             return _SettingsResponse({"response": "готово", "message_id": "assistant-1"})
 
-        with patch("frontend.jarvis_ui.requests.post", side_effect=fake_post):
+        with patch("app.network.requests.post", side_effect=fake_post):
             probe._run_network_operation(
                 "chat-send",
                 events.append,
@@ -279,7 +279,11 @@ class BackendReadWorkerTests(unittest.TestCase):
         self.assertEqual(dialog.model.currentText(), "qwen3:8b")
         dialog.model.setCurrentText("qwen3:27b")
         self.assertEqual(dialog.model.currentText(), "qwen3:27b")
-        with patch("frontend.jarvis_ui.start_network_operation") as start_operation:
+        # A provider dialog may save only after a successful config load; this
+        # guard prevents a silent Ollama activation when loading failed.
+        dialog._config_loaded = True
+        dialog.save_button.setEnabled(True)
+        with patch("app.network.start_network_operation") as start_operation:
             dialog.save_provider()
 
         args, kwargs = start_operation.call_args
@@ -371,7 +375,7 @@ class BackendReadWorkerTests(unittest.TestCase):
             time.sleep(0.2)
             return _WeatherResponse()
 
-        with patch("frontend.jarvis_ui.requests.get", side_effect=slow_get):
+        with patch("app.network.requests.get", side_effect=slow_get):
             QTimer.singleShot(0, lambda: events.append("gui-tick"))
             probe._run_network_operation(
                 "weather", lambda data: events.append(data),
@@ -422,7 +426,7 @@ class BackendReadWorkerTests(unittest.TestCase):
                 return _SettingsResponse({"capabilities": []})
             raise AssertionError(url)
 
-        with patch("frontend.jarvis_ui.requests.get", side_effect=slow_get):
+        with patch("app.network.requests.get", side_effect=slow_get):
             QTimer.singleShot(0, lambda: events.append("gui-tick"))
             probe._run_network_operation("backup-status", lambda data: events.append(("backup", data)), events.append)
             probe._run_network_operation("capabilities", lambda data: events.append(("devices", data)), events.append)
@@ -443,7 +447,7 @@ class BackendReadWorkerTests(unittest.TestCase):
             calls.append((url, kwargs))
             return _SettingsResponse({"path": "test-output"})
 
-        with patch("frontend.jarvis_ui.requests.post", side_effect=fake_post):
+        with patch("app.network.requests.post", side_effect=fake_post):
             backup = NetworkOperationWorker("backup-run")
             camera = NetworkOperationWorker("camera-snapshot", params={"index": 2})
             results = []

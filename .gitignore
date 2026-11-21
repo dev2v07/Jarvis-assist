@@ -25,7 +25,11 @@ rocm-installer/
 tools/
 dist/
 build/
+dist_final/
+build_final/
+dist_install_final/
 *.spec
+!packaging/specs/*.spec
 *.egg-info/
 backend/device_env/
 backend/jarvis_env/

@@ -15,10 +15,11 @@ class Planner(Agent):
 
         goal = msg["payload"]["goal"]
         msg_id = msg["payload"].get("id") or msg["payload"].get("original_msg_id")
+        mode = str(msg["payload"].get("mode") or "social").strip().lower()
 
         self.publish_runtime_event("item.started", msg, {"item_type": "planner", "goal": goal})
 
-        steps = self._formalize_plan(goal, self.create_plan(goal))
+        steps = self._formalize_plan(goal, self.create_plan(goal, mode))
 
         self.publish_runtime_event(
             "plan.created",
@@ -42,7 +43,7 @@ class Planner(Agent):
                 "payload": {
                     "original_msg_id": msg_id,
                     "goal": goal,
-                    "mode": "social",
+                    "mode": mode,
                     "steps": steps,
                     "chat_id": msg["payload"].get("chat_id"),
                     "turn_id": msg["payload"].get("turn_id"),
@@ -76,10 +77,33 @@ class Planner(Agent):
     # основной планировщик
     # ---------------------------------------------------
 
-    def create_plan(self, goal):
+    def create_plan(self, goal, mode="social"):
+
+        if str(mode or "").lower() == "game":
+            # GAME sessions are routed straight to the existing game coach;
+            # the normal planner heuristics would otherwise steal game
+            # questions into the social route.
+            return [{
+                "title": str(goal or ""),
+                "route": "game",
+                "action": "game_coach",
+            }]
 
         g = goal.lower()
         steps = []
+
+        # FILE 1.0 owns workspace file/folder requests.  Known Windows shell
+        # folders stay with SYSADMIN's existing "open folder" path.
+        if self._is_file_request(g) and not self._is_system_folder_request(g):
+            return [{
+                "title": goal,
+                "route": "files",
+                "action": "file_operation",
+            }]
+
+        sysadmin_step = self._sysadmin_step(g, goal)
+        if sysadmin_step:
+            return [sysadmin_step]
 
         # Opening media or a browser is an action only when the user actually
         # asks Jarvis to perform it.  Topic words on their own are not tool
@@ -164,7 +188,7 @@ class Planner(Agent):
         # работа с файлами
         # ------------------------------------------------
 
-        if any(word in g for word in ["файл", "file"]):
+        if self._is_file_request(g):
 
             steps.append(
                 {
@@ -224,6 +248,102 @@ class Planner(Agent):
         )
 
         return steps
+
+    def _sysadmin_step(self, g: str, goal: str):
+        """Recognise conservative SYSADMIN intents without free-form commands."""
+
+        def step(action: str, params: dict | None = None):
+            return {
+                "title": goal,
+                "route": "system",
+                "action": "sysadmin",
+                "sysadmin_action": action,
+                "sysadmin_params": params or {},
+            }
+
+        if re.search(r"(перезагруз|перезапусти|ребут)", g) and re.search(r"(компьютер|пк|windows|виндовс)", g):
+            return step("reboot")
+        if re.search(r"выключи\s+(компьютер|пк|windows|виндовс)", g):
+            return step("shutdown")
+        if re.search(r"(выключи|отключи|убери)\s+звук", g):
+            return step("mute")
+        if re.search(r"(включи|верни)\s+звук", g):
+            return step("unmute")
+        volume_match = re.search(r"громкость\s*(\d{1,3})|(\d{1,3})\s*%\s*громкост", g)
+        if volume_match:
+            value = volume_match.group(1) or volume_match.group(2)
+            return step("volume", {"percent": int(value)})
+        if "диспетчер задач" in g:
+            return step("open_task_manager")
+        if "диспетчер устройств" in g:
+            return step("open_device_manager")
+        if "управление дисками" in g:
+            return step("open_disk_management")
+        if re.search(r"(настройки|параметры)\s+windows|открой\s+настройки", g):
+            return step("open_settings")
+        if re.search(r"свободн\w*\s+мест|сколько\s+мест|место\s+на\s+диск|занято\s+на\s+диск", g):
+            match = re.search(r"диск[а-я]*\s*([a-zA-Z])", g)
+            return step("disks", {"drive": match.group(1) if match else ""})
+        if re.search(r"оператив|озу|\bram\b", g) and re.search(r"сколько|занят|использ|свободн|загруж|что\s+происходит|покажи", g):
+            return step("memory")
+        if re.search(r"процессор|\bcpu\b", g) and re.search(r"загруж|нагруз|сколько", g):
+            return step("cpu")
+        if re.search(r"характеристик|что за компьютер|какой у меня компьютер|оборудован", g):
+            return step("hardware")
+        if re.search(r"что\s+.*нагружает|кто\s+.*нагружает|самый\s+.*нагруз|топ\s+процесс", g):
+            return step("top")
+        if re.search(r"как\s+себя\s+чувствует\s+компьютер|состояние\s+компьютера|как\s+дела\s+у\s+компьютера", g):
+            return step("status")
+        folder_prefixes = ("открой папку", "открой каталог", "перейди в папку", "покажи папку")
+        if g.startswith(folder_prefixes):
+            target = g
+            for prefix in folder_prefixes:
+                if target.startswith(prefix):
+                    target = target[len(prefix):].strip(" ,.!?")
+                    break
+            return step("open_folder", {"target": target})
+        match = re.search(r"открой\s+(?:локальный\s+)?диск\s*([a-zA-Z])", g)
+        if match:
+            return step("open_folder", {"target": f"{match.group(1).upper()}:\\"})
+        match = re.search(r"^закрой\s+(.+)", g)
+        if match:
+            target = match.group(1).strip(" ,.!?")
+            if target.startswith("приложение "):
+                target = target[len("приложение "):].strip()
+            if target and target not in {"окно", "браузер", "вкладку"}:
+                return step("close_app", {"target": target})
+
+        launch_match = re.match(
+            r"^\s*(?:джарвис[,.]?\s*)?(?:пожалуйста\s+)?(?:открой|запусти|включи)\s+(.+)",
+            g,
+        )
+        if launch_match:
+            target = launch_match.group(1).strip(" ,.!?")
+            blocked = ("youtube", "ютуб", "браузер", "browser", "музык", "файл", "документ", "сайт", "ссылк", "url", "http")
+            if target and not any(token in target for token in blocked):
+                return step("launch_app", {"target": target})
+        return None
+
+    def _is_system_folder_request(self, g: str) -> bool:
+        if not g.startswith(("открой папку", "открой каталог")):
+            return False
+        return any(token in g for token in (
+            "загрузк", "документ", "рабочий стол", "музык", "видео",
+            "изображен", "картинк", "компьютер", "this pc",
+        ))
+
+    def _is_file_request(self, g: str) -> bool:
+        verbs = r"(покажи|показать|открой|открыть|прочитай|прочитать|создай|создать|запиши|записать|сохрани|сохранить|добавь|допиши|замени|заменить|обнови|обновить|скопируй|скопировать|перемести|переместить|переименуй|переименовать|удали|удалить|найди|найти|сколько|информац|размер)"
+        objects = r"(файл|file|папк|каталог|директор|документ|readme|что занимает|место на диске)"
+        if re.search(verbs, g) and re.search(objects, g):
+            return True
+        if re.search(r"\.(md|txt|json|ya?ml|toml|ini|csv|pdf|docx?|xlsx?|pptx?|png|jpe?g|gif|zip|py|js|html|css)\b", g):
+            return True
+        if re.search(r"(найди|найти|поиск).*(pdf|docx?|xlsx?|pptx?|txt|md|json|csv|png|jpe?g|zip)", g):
+            return True
+        if re.search(r"(скопируй|перемести|переименуй|удали)\s+[a-zа-я0-9_.-]{2,}", g):
+            return True
+        return False
 
     # ---------------------------------------------------
     # извлечение url

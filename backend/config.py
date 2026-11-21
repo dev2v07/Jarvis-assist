@@ -1,4 +1,16 @@
 from pathlib import Path
+import logging
+import os
+import sys
+
+from dotenv import load_dotenv
+from services.storage_registry import (
+    StoragePaths,
+    migrate_runtime_data,
+    resolve_backend_root,
+    resolve_data_home,
+    resolve_storage_paths,
+)
 
 
 # =========================================================
@@ -6,11 +18,26 @@ from pathlib import Path
 # =========================================================
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / "dev.env")
 
-WORKSPACE_DIR = BASE_DIR / "workspace"
-LOG_DIR = BASE_DIR / "logs"
-DATA_DIR = BASE_DIR / "data"
-UPLOAD_DIR = BASE_DIR / "uploads"
+BACKEND_ROOT = resolve_backend_root()
+DATA_HOME = resolve_data_home(BACKEND_ROOT)
+FROZEN_RUNTIME = bool(getattr(sys, "frozen", False))
+
+if FROZEN_RUNTIME:
+    legacy_roots = [
+        BACKEND_ROOT / "data",
+        BACKEND_ROOT.parent / "data",
+        Path(sys.executable).resolve().parent / "backend" / "data",
+        Path(sys.executable).resolve().parent.parent / "backend" / "data",
+        Path(sys.executable).resolve().parent / "data",
+    ]
+    migrate_runtime_data(DATA_HOME, list(dict.fromkeys(legacy_roots)))
+
+WORKSPACE_DIR = DATA_HOME / "workspace" if FROZEN_RUNTIME else BASE_DIR / "workspace"
+LOG_DIR = DATA_HOME / "logs" if FROZEN_RUNTIME else BASE_DIR / "logs"
+DATA_DIR = DATA_HOME
+UPLOAD_DIR = DATA_HOME / "uploads" if FROZEN_RUNTIME else BASE_DIR / "uploads"
 
 FACTS_PATH = DATA_DIR / "facts"
 CHROMA_PATH = DATA_DIR / "chroma"
@@ -19,7 +46,7 @@ CHROMA_PATH = DATA_DIR / "chroma"
 # BACKUP SETTINGS
 # =========================================================
 
-BACKUP_ROOT = BASE_DIR / "backups"
+BACKUP_ROOT = DATA_HOME / "backups" if FROZEN_RUNTIME else BASE_DIR / "backups"
 
 # как часто делать backup (часы)
 BACKUP_SCHEDULE_HOURS = 6
@@ -86,12 +113,6 @@ for directory in REQUIRED_DIRS:
 # =========================================================
 # VOICE ASSISTANT SETTINGS
 # =========================================================
-
-from dotenv import load_dotenv
-import os
-from services.storage_registry import StoragePaths
-
-load_dotenv(BASE_DIR / "dev.env")
 
 # ---------------------------------------------
 # Основные параметры ассистента
@@ -202,18 +223,106 @@ LLM_MAX_RETRIES = int(os.getenv("HEL_LLM_MAX_RETRIES", "2"))
 # diagnosable opt-in for an environment where that native conflict is solved.
 STT_ENGINE = os.getenv("JARVIS_STT_ENGINE", "vosk-silero").strip().lower()
 
-CONFIG_HOME = BASE_DIR / "config"
+def resolve_config_home() -> Path:
+    """Return one predictable, user-writable runtime-config directory.
+
+    Source runs keep ``backend/config``.  Frozen runs must not write inside
+    ``_internal`` (a PyInstaller ``--clean`` rebuild replaces it), so they use
+    ``%LOCALAPPDATA%\\Jarvis Assistant\\config`` unless JARVIS_CONFIG_HOME is
+    explicitly provided.
+    """
+    override = str(os.getenv("JARVIS_CONFIG_HOME", "") or "").strip()
+    if override:
+        return Path(override).expanduser()
+    if getattr(sys, "frozen", False):
+        local_appdata = str(os.getenv("LOCALAPPDATA", "") or "").strip()
+        base = Path(local_appdata) if local_appdata else Path.home() / "AppData" / "Local"
+        return base / "Jarvis Assistant" / "config"
+    return BASE_DIR / "config"
+
+
+CONFIG_HOME = resolve_config_home()
 CONFIG_HOME.mkdir(parents=True, exist_ok=True)
 
 STATE_DB_PATH = Path(
     os.getenv("JARVIS_STATE_DB_PATH", str(DATA_DIR / "jarvis_state.sqlite3"))
 ).expanduser()
-STORAGE_PATHS = StoragePaths.from_backend_root(BASE_DIR)
+STORAGE_PATHS = resolve_storage_paths(BACKEND_ROOT)
 REQUEST_HISTORY_LIMIT = int(os.getenv("JARVIS_REQUEST_HISTORY_LIMIT", "100"))
 
 
 def _runtime_env_path() -> Path:
     return CONFIG_HOME / ".env"
+
+
+def _read_env_file(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for raw_line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip().strip('"').strip("'")
+    return values
+
+
+def _write_env_file(path: Path, values: dict[str, str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["# Jarvis runtime configuration"]
+    lines.extend(f"{key}={value}" for key, value in sorted(values.items()))
+    lines.append("")
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text("\n".join(lines), encoding="utf-8")
+    temporary.replace(path)
+
+
+def _legacy_config_candidates() -> list[Path]:
+    candidates = [BASE_DIR / "config" / ".env", BASE_DIR.parent / "backend" / "config" / ".env"]
+    if getattr(sys, "frozen", False):
+        executable = Path(sys.executable).resolve()
+        # Development/acceptance runs from a checkout keep the source config
+        # two levels above dist/JarvisAssistant.  Installed builds simply skip
+        # this candidate when it does not exist.
+        for parent in executable.parents:
+            candidates.append(parent / "backend" / "config" / ".env")
+    unique: list[Path] = []
+    for candidate in candidates:
+        if candidate not in unique:
+            unique.append(candidate)
+    return unique
+
+
+def _migrate_legacy_runtime_config() -> None:
+    """Merge legacy configs into the stable location without overwriting values."""
+    target = _runtime_env_path()
+    existing = _read_env_file(target)
+    merged = dict(existing)
+    changed = False
+    for candidate in _legacy_config_candidates():
+        if candidate == target or not candidate.is_file():
+            continue
+        for key, value in _read_env_file(candidate).items():
+            current = str(merged.get(key) or "")
+            # An explicit model from a newer source config wins over the stale
+            # frozen default "AUTO"; all other non-empty values remain intact.
+            if value and (
+                not current
+                or (key.endswith("_MODEL") and current.upper() == "AUTO" and value.upper() != "AUTO")
+            ):
+                merged[key] = value
+                changed = True
+    if merged and (changed or not target.is_file()):
+        try:
+            _write_env_file(target, merged)
+            logger = logging.getLogger("jarvis.config")
+            logger.info("runtime config migrated to %s (keys=%d)", target, len(merged))
+        except OSError:
+            logging.getLogger("jarvis.config").exception("runtime config migration failed")
+
+
+_migrate_legacy_runtime_config()
 
 
 def read_runtime_config(mask_secrets: bool = True) -> dict[str, str]:

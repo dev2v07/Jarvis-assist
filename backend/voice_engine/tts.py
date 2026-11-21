@@ -12,7 +12,7 @@ except ImportError:  # legacy scripts import this module from voice_engine direc
 try:
     from TTS.api import TTS
     TTS_IMPORT_ERROR = None
-except ImportError as error:
+except Exception as error:  # optional native package may fail on missing data
     TTS = None
     TTS_IMPORT_ERROR = error
 

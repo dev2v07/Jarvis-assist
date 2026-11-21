@@ -1,0 +1,22 @@
+[
+  "appendMessage",
+  "applyThemeSettings",
+  "captureChatScrollState",
+  "chatAccentColor",
+  "chatPreferences",
+  "chatUserAvatarPath",
+  "clearReply",
+  "completeProcessingMessage",
+  "loadMessages",
+  "nextSearchResult",
+  "prevSearchResult",
+  "pywebchannel",
+  "removeMessage",
+  "replyToMessage",
+  "searchInChat",
+  "setBackendBaseUrl",
+  "setCurrentChatId",
+  "startPolling",
+  "stopPolling",
+  "updateMessage"
+]

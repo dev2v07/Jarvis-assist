@@ -7,6 +7,7 @@ changing the current MessageBus or chat transport.
 
 from __future__ import annotations
 
+import time
 from collections import deque
 from threading import Lock
 from typing import Any, Mapping
@@ -28,6 +29,7 @@ from core.contracts import (
     RuntimeEvent,
     new_request_context,
 )
+from services.provider_adapters import build_provider_adapter
 
 
 class ProviderStatusService:
@@ -166,15 +168,80 @@ class ProviderStatusService:
                 metadata={"configured": configured, "implemented": False},
             )
 
-        api_key = config.get("HEL_FREELLMAPI_KEY") or config.get("FREELLMAPI_KEY") or ""
-        model = config.get("HEL_FREELLMAPI_MODEL") or "default"
-        configured = bool(api_key)
+        return self._freellmapi_status(config, probe=probe)
+
+    def _freellmapi_status(
+        self,
+        config: Mapping[str, str],
+        *,
+        probe: bool,
+    ) -> ProviderStatus:
+        """Report the real FreeLLMAPI adapter state instead of a fixed stub.
+
+        The saved key lives under ``HEL_FREELLMAPI_API_KEY``; the older
+        ``HEL_FREELLMAPI_KEY``/``FREELLMAPI_KEY`` names are still accepted so
+        existing installations keep working.
+        """
+
+        api_key = str(
+            config.get("HEL_FREELLMAPI_API_KEY")
+            or config.get("HEL_FREELLMAPI_KEY")
+            or config.get("FREELLMAPI_KEY")
+            or ""
+        ).strip()
+        adapter_config = {**dict(config), "HEL_FREELLMAPI_API_KEY": api_key}
+        adapter = build_provider_adapter("freellmapi", adapter_config)
+        status = adapter.configuration_status()
+        configured = bool(status.get("configured"))
+        base_url = str(config.get("HEL_FREELLMAPI_BASE_URL") or "").strip()
+        metadata = {
+            "configured": configured,
+            "implemented": bool(status.get("implemented")),
+            "missing": list(status.get("missing") or []),
+            "base_url": base_url,
+        }
+
+        if not configured or not probe:
+            return ProviderStatus(
+                provider="freellmapi",
+                available=configured,
+                model=status.get("model"),
+                error=None if configured else "not_configured",
+                metadata=metadata,
+            )
+
+        started = time.monotonic()
+        try:
+            response = requests.get(
+                f"{base_url.rstrip('/')}/models",
+                headers={"Authorization": f"Bearer {api_key}"},
+                timeout=1.5,
+            )
+        except requests.RequestException as exc:
+            return ProviderStatus(
+                provider="freellmapi",
+                available=False,
+                model=status.get("model"),
+                error="connection_error",
+                metadata={**metadata, "error_type": type(exc).__name__},
+            )
+
+        latency_ms = int((time.monotonic() - started) * 1000)
+        if response.status_code != 200:
+            return ProviderStatus(
+                provider="freellmapi",
+                available=False,
+                model=status.get("model"),
+                latency_ms=latency_ms,
+                error=f"http_{response.status_code}",
+                metadata=metadata,
+            )
         return ProviderStatus(
             provider="freellmapi",
-            available=False,
-            model=model,
-            error="adapter_not_connected",
-            metadata={"configured": configured, "implemented": False},
+            available=True,
+            model=status.get("model"),
+            latency_ms=latency_ms,
+            metadata=metadata,
         )
 
 

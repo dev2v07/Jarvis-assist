@@ -6,13 +6,16 @@ from pathlib import Path
 
 
 class AssistantToggleContractTests(unittest.TestCase):
-    SOURCE = (
-        Path(__file__).resolve().parents[1] / "jarvis_ui.py"
-    ).read_text(encoding="utf-8")
+    FRONTEND_DIR = Path(__file__).resolve().parents[1]
+    SOURCE = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in sorted(FRONTEND_DIR.rglob("*.py"))
+        if "tests" not in path.parts and "__pycache__" not in path.parts
+    )
 
     def test_sidebar_assistant_toggle_is_not_a_visual_stub(self) -> None:
         self.assertNotIn("_assistant_toggle_stub", self.SOURCE)
-        self.assertIn("toggle1.toggled.connect(self._assistant_toggle)", self.SOURCE)
+        self.assertIn("toggle1.toggled.connect(owner._assistant_toggle)", self.SOURCE)
         self.assertIn('self._toggle_voice_runtime()', self.SOURCE)
 
     def test_assistant_switch_reflects_actual_runtime_state(self) -> None:
@@ -36,12 +39,15 @@ class AssistantToggleContractTests(unittest.TestCase):
         self.assertTrue(any(isinstance(node, ast.Return) for node in ast.walk(method)))
 
     def test_ui_uses_one_configurable_api_root(self) -> None:
+        api_source = (
+            Path(__file__).resolve().parents[1] / "app" / "api.py"
+        ).read_text(encoding="utf-8")
         endpoint_literals = [
             line for line in self.SOURCE.splitlines()
             if 'http://127.0.0.1:8000/' in line
         ]
         self.assertEqual(endpoint_literals, [])
-        self.assertIn('API_ROOT = os.getenv("JARVIS_API_BASE_URL"', self.SOURCE)
+        self.assertIn('API_ROOT = os.getenv("JARVIS_API_BASE_URL"', api_source)
 
     def test_active_chat_uses_accent_visual_state(self) -> None:
         self.assertIn("def set_active(self, active: bool, accent: str)", self.SOURCE)
@@ -62,7 +68,7 @@ class AssistantToggleContractTests(unittest.TestCase):
 
     def test_switching_chat_stops_local_voice_session_without_gui_network_wait(self) -> None:
         method_start = self.SOURCE.index("def _stop_voice_chat_before_switch")
-        method_end = self.SOURCE.index("    def handle_composer_tool", method_start)
+        method_end = self.SOURCE.index("    def toggle_voice_from_composer", method_start)
         method = self.SOURCE[method_start:method_end]
         self.assertIn('_stop_voice_mode_for_navigation("смене диалога")', method)
         self.assertNotIn("requests.get(", method)

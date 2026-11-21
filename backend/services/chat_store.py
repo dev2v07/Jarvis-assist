@@ -20,6 +20,24 @@ from typing import Any
 from config import BASE_DIR, STATE_DB_PATH, UPLOAD_DIR
 
 
+# Session modes understood by the chat pipeline.  A mode changes behaviour only
+# where the backend implements it explicitly; the value is stored per session so
+# messages and restarts cannot silently change it.
+SUPPORTED_SESSION_MODES = ("SELF_LEARNING", "GAME")
+
+
+def normalize_session_mode(mode: str | None) -> str | None:
+    """Return the canonical mode name, or raise for an unknown one."""
+
+    normalized = str(mode or "").strip().upper() or None
+    if normalized is None:
+        return None
+    if normalized not in SUPPORTED_SESSION_MODES:
+        supported = ", ".join(SUPPORTED_SESSION_MODES)
+        raise ValueError(f"Unsupported chat mode: {mode}. Supported: {supported}.")
+    return normalized
+
+
 class ChatStore:
     def __init__(self, db_path: str | Path = STATE_DB_PATH):
         self.db_path = Path(db_path)
@@ -178,7 +196,7 @@ class ChatStore:
 
     def set_session_mode(self, chat_id: str, mode: str | None) -> dict[str, Any] | None:
         session_id = str(chat_id)
-        normalized = str(mode or "").strip().upper() or None
+        normalized = normalize_session_mode(mode)
         with self._lock, self._connect() as conn:
             if not conn.execute("SELECT 1 FROM chat_sessions WHERE id=?", (session_id,)).fetchone():
                 return None
@@ -212,11 +230,12 @@ class ChatStore:
             # Bind the already existing, most recently used exact-title chat.
             # The mode is stored by ID and survives future renames.
             chat_id = str(rows[0]["id"])
+            # Legacy migration only: never overwrite a mode the user already
+            # chose, so a restart cannot reset the selection.
             conn.execute(
                 """INSERT INTO chat_session_modes(chat_id, mode, updated_at)
                    VALUES(?,?,CURRENT_TIMESTAMP)
-                   ON CONFLICT(chat_id) DO UPDATE SET mode=excluded.mode,
-                   updated_at=CURRENT_TIMESTAMP""",
+                   ON CONFLICT(chat_id) DO NOTHING""",
                 (chat_id, str(mode).strip().upper()),
             )
         return self.get_session(chat_id)

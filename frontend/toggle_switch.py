@@ -20,14 +20,15 @@ class ToggleSwitch(QCheckBox):
         self.stateChanged.connect(self.start_animation)
 
     def start_animation(self):
-
-        if self.isChecked():
-            self.anim.setStartValue(3)
-            self.anim.setEndValue(21)
-        else:
-            self.anim.setStartValue(21)
-            self.anim.setEndValue(3)
-
+        target = 21 if self.isChecked() else 3
+        if self._circle_pos == target:
+            # Programmatic setChecked() calls this even when the knob already
+            # sits in the right place; restarting from the opposite edge made
+            # the microphone switch visibly slide on every assistant update.
+            return
+        self.anim.stop()
+        self.anim.setStartValue(self._circle_pos)
+        self.anim.setEndValue(target)
         self.anim.start()
 
     def paintEvent(self, event):

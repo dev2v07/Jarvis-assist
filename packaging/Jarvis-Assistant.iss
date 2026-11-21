@@ -1,5 +1,8 @@
 #define MyAppName "Jarvis Assistant"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.2.0"
+#ifndef MySourceDir
+#define MySourceDir "..\dist\JarvisAssistant"
+#endif
 #define MyAppPublisher "Jarvis Assist contributors"
 #define MyAppPublisherURL "https://tandemarketing.ru"
 #define MyAppExeName "JarvisAssistant.exe"
@@ -19,6 +22,8 @@ OutputBaseFilename=Jarvis-Assistant-Setup
 OutputDir=..\dist
 ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=lowest
+CloseApplications=yes
+RestartApplications=no
 WizardStyle=modern
 WizardImageFile=jarvis-preview.bmp
 WizardSmallImageFile=jarvis-preview-small.bmp
@@ -28,7 +33,7 @@ Uninstallable=yes
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [Files]
-Source: "..\dist\JarvisAssistant\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+Source: "{#MySourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Excludes: "backend_runtime\_internal\config\*,backend_runtime\_internal\data\*,backend_runtime\_internal\logs\*,backend_runtime\data\*,backend\data\*,*.env,*.sqlite3,*.sqlite,*.db"
 Source: "..\frontend\assets\jarvis.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]

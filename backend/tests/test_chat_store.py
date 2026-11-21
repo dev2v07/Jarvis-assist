@@ -36,5 +36,36 @@ class ChatStoreTests(unittest.TestCase):
         self.assertEqual(value, "до\ufffcпосле")
 
 
+    def test_deleted_session_stays_deleted_after_store_reopen(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp_dir:
+            path = Path(temp_dir) / "state.db"
+            store = ChatStore(path)
+            created = store.create_session("delete probe")
+            chat_id = created["id"]
+            store.add_message(chat_id=chat_id, role="user", content="hello")
+            store.add_message(chat_id=chat_id, role="assistant", content="hi")
+
+            self.assertTrue(store.delete_session(chat_id))
+            self.assertEqual(store.list_messages(chat_id), [])
+            self.assertNotIn(chat_id, [item["id"] for item in store.list_sessions()])
+
+            # A fresh ChatStore is the restart path: the row must not return.
+            reopened = ChatStore(path)
+            self.assertNotIn(chat_id, [item["id"] for item in reopened.list_sessions()])
+            self.assertEqual(reopened.list_messages(chat_id), [])
+
+    def test_pinned_session_can_be_deleted(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp_dir:
+            store = ChatStore(Path(temp_dir) / "state.db")
+            created = store.create_session("pinned probe")
+            chat_id = created["id"]
+            store.add_message(chat_id=chat_id, role="user", content="hello")
+            pinned = store.toggle_session_pin(chat_id)
+            self.assertTrue(pinned and pinned.get("pinned"))
+
+            self.assertTrue(store.delete_session(chat_id))
+            self.assertNotIn(chat_id, [item["id"] for item in store.list_sessions()])
+
+
 if __name__ == "__main__":
     unittest.main()

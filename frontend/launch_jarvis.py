@@ -156,6 +156,17 @@ def main() -> int:
     instance_lock = QLockFile(str(lock_path))
     instance_lock.setStaleLockTime(0)
     if not instance_lock.tryLock(100):
+        # Another Jarvis is already running.  Ask that instance to restore its
+        # window instead of starting a second backend/UI/tray process.
+        try:
+            from instance_activation import request_existing_instance_activation
+
+            for _attempt in range(4):
+                if request_existing_instance_activation(timeout_ms=1200):
+                    break
+                time.sleep(0.15)
+        except Exception:
+            pass
         return 0
 
     env = os.environ.copy()

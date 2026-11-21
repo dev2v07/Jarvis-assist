@@ -1,0 +1,342 @@
+"""Core chat endpoint."""
+
+from __future__ import annotations
+
+import asyncio
+import uuid
+
+from fastapi import APIRouter
+from pydantic import BaseModel, Field
+
+
+class ChatRequest(BaseModel):
+    message: str
+    attachments: list[dict] = Field(default_factory=list)
+    chat_id: str = "default"
+    reply_to: str | None = None
+    turn_id: str | None = None
+    custom_instructions: str = ""
+    preferred_address: str = ""
+    chat_system_prompt: str = ""
+
+
+def create_chat_router(
+    *,
+    chat_store,
+    runtime_registry,
+    active_chat_tasks,
+    bus,
+    main_agent,
+    self_learning_service,
+    FILE_OPERATIONS,
+    SYSADMIN,
+    SelfLearningService,
+):
+    router = APIRouter()
+
+    @router.post("/chat")
+    async def chat(req: ChatRequest):
+
+        msg_id = str(uuid.uuid4())
+        turn_id = str(req.turn_id or uuid.uuid4())
+        current_task = asyncio.current_task()
+        if current_task is not None:
+            active_chat_tasks[turn_id] = current_task
+        existing_thread = chat_store.get_session(req.chat_id) is not None
+        runtime_registry.publish_event(
+            event_type="thread.resumed" if existing_thread else "thread.started",
+            source="chat",
+            request_id=msg_id,
+            payload={"chat_id": req.chat_id, "turn_id": turn_id},
+        )
+        runtime_registry.publish_event(
+            event_type="turn.started",
+            source="chat",
+            request_id=msg_id,
+            payload={"chat_id": req.chat_id, "turn_id": turn_id},
+        )
+
+        first_title = str(req.message or "").strip().replace("\n", " ")[:60]
+        chat_store.touch_session(req.chat_id, title=first_title or "Вложение")
+        user_message = chat_store.add_message(
+            chat_id=req.chat_id,
+            role="user",
+            content=req.message,
+            attachments=req.attachments[:12],
+            reply_to=req.reply_to,
+            message_id=msg_id,
+            source="chat",
+        )
+        # Copying user-selected files can block on slow disks, network mounts or
+        # large media. Keep that work out of FastAPI's event loop.
+        cached_attachments = await asyncio.to_thread(
+            chat_store.register_attachments,
+            req.attachments[:12],
+            message_id=msg_id,
+        )
+        chat_store.replace_message_attachments(msg_id, cached_attachments)
+        user_message = chat_store.get_message(msg_id) or user_message
+
+        # Keep a small, ordered context window for conversational replies.  The
+        # current message is stored separately below, so only earlier turns are
+        # sent to the agents.
+        context_messages = chat_store.list_messages(
+            req.chat_id, limit=12, latest=True, source="chat"
+        )
+        context_messages = [
+            {"role": item.get("role", "user"), "content": item.get("content", "")}
+            for item in context_messages
+            if item.get("id") != msg_id and item.get("content")
+        ]
+
+        # SYSADMIN confirmations are scoped to one chat and one proposed action.
+        # A non-confirmation message cancels the proposal instead of leaving it
+        # available for an unrelated later "да".
+        if SYSADMIN.pending_for(req.chat_id) is not None:
+            sysadmin_result = SYSADMIN.resolve(req.chat_id, req.message)
+            if sysadmin_result is None:
+                SYSADMIN.cancel(req.chat_id, remember=True)
+        else:
+            sysadmin_result = SYSADMIN.consume_cancelled_confirmation(req.chat_id, req.message)
+        if sysadmin_result is not None:
+            assistant_message = chat_store.add_message(
+                chat_id=req.chat_id,
+                role="assistant",
+                content=sysadmin_result,
+                source="chat",
+            )
+            runtime_registry.publish_event(
+                event_type="item.completed",
+                source="chat",
+                request_id=msg_id,
+                payload={
+                    "chat_id": req.chat_id,
+                    "turn_id": turn_id,
+                    "item_type": "sysadmin_result",
+                    "message_id": assistant_message.get("id"),
+                    "content": sysadmin_result,
+                },
+            )
+            runtime_registry.publish_event(
+                event_type="turn.completed",
+                source="chat",
+                request_id=msg_id,
+                payload={"chat_id": req.chat_id, "turn_id": turn_id},
+            )
+            active_chat_tasks.pop(turn_id, None)
+            return {
+                "response": sysadmin_result,
+                "turn_id": turn_id,
+                "message_id": assistant_message.get("id"),
+                "user_message_id": user_message.get("id"),
+                "attachments": user_message.get("attachments", []),
+                "mode": "SYSADMIN",
+            }
+
+        # FILE confirmations use the same per-chat TTL/binding model.  They are
+        # checked separately because PolicyManager has no UI permission channel.
+        if FILE_OPERATIONS.pending_for(req.chat_id) is not None:
+            file_result = FILE_OPERATIONS.resolve(req.chat_id, req.message)
+            if file_result is None:
+                FILE_OPERATIONS.cancel(req.chat_id, remember=True)
+        else:
+            file_result = FILE_OPERATIONS.consume_cancelled_confirmation(req.chat_id, req.message)
+        if file_result is not None:
+            assistant_message = chat_store.add_message(
+                chat_id=req.chat_id,
+                role="assistant",
+                content=file_result,
+                source="chat",
+            )
+            runtime_registry.publish_event(
+                event_type="item.completed",
+                source="chat",
+                request_id=msg_id,
+                payload={
+                    "chat_id": req.chat_id,
+                    "turn_id": turn_id,
+                    "item_type": "file_result",
+                    "message_id": assistant_message.get("id"),
+                    "content": file_result,
+                },
+            )
+            runtime_registry.publish_event(
+                event_type="turn.completed",
+                source="chat",
+                request_id=msg_id,
+                payload={"chat_id": req.chat_id, "turn_id": turn_id},
+            )
+            active_chat_tasks.pop(turn_id, None)
+            return {
+                "response": file_result,
+                "turn_id": turn_id,
+                "message_id": assistant_message.get("id"),
+                "user_message_id": user_message.get("id"),
+                "attachments": user_message.get("attachments", []),
+                "mode": "FILE",
+            }
+
+        if chat_store.get_session_mode(req.chat_id) == SelfLearningService.mode:
+            try:
+                learning_result = await self_learning_service.process(req.message, cached_attachments)
+                result = self_learning_service.format_report(learning_result)
+            except Exception as exc:
+                result = (
+                    "SELF-LEARNING: обучение не завершено. Материал не подтверждён и не сохранён. "
+                    f"Причина: {type(exc).__name__}."
+                )
+            assistant_message = chat_store.add_message(
+                chat_id=req.chat_id,
+                role="assistant",
+                content=result,
+                source="chat",
+            )
+            runtime_registry.publish_event(
+                event_type="item.completed",
+                source="chat",
+                request_id=msg_id,
+                payload={
+                    "chat_id": req.chat_id,
+                    "turn_id": turn_id,
+                    "item_type": "self_learning_result",
+                    "message_id": assistant_message.get("id"),
+                    "content": result,
+                },
+            )
+            runtime_registry.publish_event(
+                event_type="turn.completed",
+                source="chat",
+                request_id=msg_id,
+                payload={"chat_id": req.chat_id, "turn_id": turn_id},
+            )
+            active_chat_tasks.pop(turn_id, None)
+            return {
+                "response": result,
+                "turn_id": turn_id,
+                "message_id": assistant_message.get("id"),
+                "user_message_id": user_message.get("id"),
+                "attachments": user_message.get("attachments", []),
+                "mode": SelfLearningService.mode,
+            }
+
+        loop = asyncio.get_event_loop()
+
+        future = loop.create_future()
+
+        main_agent.pending[msg_id] = future
+
+        original_goal = req.message.strip()
+        goal = original_goal
+        safe_attachments = []
+        semantic_attachments = []
+        for attachment in cached_attachments:
+            if not isinstance(attachment, dict):
+                continue
+            name = str(attachment.get("name") or "Вложение").strip()[:180]
+            kind = str(attachment.get("kind") or "file").strip()[:40]
+            if kind in {"mult", "sticker"} or attachment.get("emote"):
+                # Semantic picker items are already part of the message payload;
+                # never let the planner interpret a filename as a URL/tool input.
+                semantic_attachments.append(name)
+            else:
+                safe_attachments.append(f"{name} ({kind})")
+        if safe_attachments:
+            goal += "\n\nПрикреплённые материалы: " + ", ".join(safe_attachments)
+        if semantic_attachments:
+            goal += (
+                "\n\nСемантические мульты/стикеры: "
+                + ", ".join(semantic_attachments)
+                + ". Это локальные визуальные вложения, а не URL и не имена хостов. "
+                  "Не выполняй по ним сетевые запросы, загрузку или открытие инструментом; "
+                  "считай их уже прикреплёнными материалами пользователя."
+            )
+
+        # Uploading a document/media item is a chat event, not a file-agent
+        # command.  Previously an empty message (or "Отправляю файл") plus an
+        # attachment was routed to FileAgent, whose only safe fallback is
+        # "не понял действие".  Preserve explicit read/write/delete requests,
+        # but acknowledge a plain upload through the conversational path.
+        operation_words = (
+            "прочитай", "открой", "покажи содержимое", "сохрани", "запиши",
+            "создай", "удали", "удалить", "перемести", "скопируй",
+        )
+        upload_words = ("отправ", "прикреп", "загруз", "вложени")
+        if safe_attachments and (
+            not original_goal or any(word in original_goal.lower() for word in upload_words)
+        ) and not any(word in original_goal.lower() for word in operation_words):
+            goal = (
+                "Пользователь передал вложение. "
+                "Подтверди получение в одном коротком живом ответе; "
+                "не запускай операции с диском без отдельной команды."
+            )
+
+        # The text chat is intentionally limited to commands and the selected AI
+        # model. Knowledge 3.0 remains available to Voice Mode, but its indexed
+        # cards must not hijack ordinary requests such as content planning.
+
+        await bus.send(
+            "planner",
+            {
+                "type": "create_plan",
+                "payload": {
+                    "goal": goal,
+                    "id": msg_id,
+                    "chat_id": req.chat_id,
+                    "turn_id": turn_id,
+                    "history": context_messages,
+                    "custom_instructions": req.custom_instructions.strip(),
+                    "preferred_address": req.preferred_address.strip(),
+                    "chat_system_prompt": req.chat_system_prompt.strip(),
+                    "mode": str(chat_store.get_session_mode(req.chat_id) or "").lower(),
+                },
+            },
+        )
+
+        try:
+            result = await future
+        except asyncio.CancelledError:
+            main_agent.pending.pop(msg_id, None)
+            runtime_registry.publish_event(
+                event_type="turn.aborted",
+                source="chat",
+                request_id=msg_id,
+                payload={"chat_id": req.chat_id, "turn_id": turn_id},
+            )
+            raise
+        finally:
+            active_chat_tasks.pop(turn_id, None)
+
+        assistant_message = chat_store.add_message(
+            chat_id=req.chat_id,
+            role="assistant",
+            content=str(result),
+            source="chat",
+        )
+        runtime_registry.publish_event(
+            event_type="item.completed",
+            source="chat",
+            request_id=msg_id,
+            payload={
+                "chat_id": req.chat_id,
+                "turn_id": turn_id,
+                "item_type": "assistant_message",
+                "message_id": assistant_message.get("id"),
+                "content": str(result),
+            },
+        )
+        runtime_registry.publish_event(
+            event_type="turn.completed",
+            source="chat",
+            request_id=msg_id,
+            payload={"chat_id": req.chat_id, "turn_id": turn_id},
+        )
+
+        return {
+            "response": result,
+            "turn_id": turn_id,
+            "message_id": assistant_message.get("id"),
+            "user_message_id": user_message.get("id"),
+            "attachments": user_message.get("attachments", []),
+        }
+
+    return router, chat

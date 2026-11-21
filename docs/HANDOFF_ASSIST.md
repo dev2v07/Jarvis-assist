@@ -3,6 +3,69 @@
 Этот файл относится только к аудиту и стабилизации голосового Assist. Основной
 `docs/HANDOFF.md` не изменяется в рамках Assist-задач.
 
+## Контрольная точка 2026-11-21 — JAR-ARCH-02, стабилизация и модульная миграция
+
+Подробный журнал по срезам: `docs/architecture/audits/JAR_ARCH_02_JOURNAL.md`.
+Итоговый отчёт стабилизации: `docs/architecture/audits/JAR_ARCH_02_STABILIZATION_REPORT.md`.
+Итоговый отчёт JAR-ARCH-02: `docs/architecture/audits/JAR_ARCH_02_FINAL_REPORT.md`.
+Решение по пакетам: `docs/architecture/audits/JAR_ARCH_02_PACKAGE_DECISION.md`.
+Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
+
+- Выполнены пять стабилизационных задач: контрактные снимки, Voice Runtime /
+  `commands.yaml`, `CONFIG_HOME` / FreeLLMAPI, единый Account/Data root,
+  production packaging. Резервная копия:
+  `backups/JARVIS_PRE_ARCH_20261121_001108` (SHA-256 и SQLite integrity
+  проверены).
+- Frontend: `jarvis_ui.py` сокращён с 10 627 строк / 31 класса до
+  **1 805 строк / один класс `JarvisUI`**. Вынесены `app/{paths,api,network,
+  diagnostics,theme,navigation}`, `features/{chat,voice,weather,iron,hud,game,
+  settings,capabilities,assistant}`, `pages/settings` и 13 секций (12 модулей +
+  отдельная history page).
+- Settings hub — 261 строка; chat controller — `ChatControllerMixin`;
+  `AIProviderDialog`, `ProviderSwitch`, network worker/bridge и плавающие
+  виджеты больше не живут в `jarvis_ui.py`.
+- Backend: **93 из 93 API-маршрутов** вынесены в 11 APIRouter-модулей
+  (`backend/api/routers/`); `main.py` — 374 строки, в нём остались FastAPI,
+  регистрация routers, startup/shutdown и композиция. Все 93 маршрута сохранены.
+  OpenAPI до/после: 88 paths / 92 HTTP operation / 18 schemas, расхождений 0.
+- Проверки: backend **264 OK (2 skipped)**; frontend **192 OK** в общем прогоне
+  (native Qt teardown crash устранён переходом на thread-safe очередь + QTimer);
+  frozen GUI staging и установленный EXE healthy (39 команд, LocalAppData
+  config, account DB, `voice_last_error=""`, TTS доступен).
+- Production installer: `dist/Jarvis-Assistant-Setup.exe`, **839 335 051 байт**,
+  SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`;
+  собран штатным `packaging/build_windows.ps1`; установка, запуск, повторная
+  установка поверх и удаление проверены, `.env`/SQLite в установленный каталог не
+  попадают.
+### Live acceptance 2026-11-21
+
+- **Voice Runtime:** start/stop и три последовательных цикла — **PASS** (сессия
+  каждый раз закрывается, `last_error=""`). Голосовые команды 1/2/3, завершение
+  turn и recovery после речевой ошибки — **BLOCKED**: физический вход
+  `Mic/Line/Inst 1-2` присутствует, но живого диктора/фактической речи в тесте нет.
+- **Fish Audio:** реальный запрос синтеза — **PASS** (WAV 167 980 байт, 1.9 с,
+  RMS 0.09081); вызов playback — **PASS**; фактическая слышимость — **BLOCKED**
+  (нет аудиоконтроля).
+- **Chat:** create/send/response/history/switch/delete/restart — **PASS**;
+  runtime streaming events `message.delta`/`turn.completed` — **PASS**; визуальная
+  проверка чата — **PASS**. Пустая сессия не появляется в списке до первого
+  сообщения — это существующая семантика ChatStore, не дефект.
+- **HUD/Settings:** главный экран, HUD, Desk/fullscreen, 13 секций Settings —
+  **PASS** (визуальные скриншоты); Game mode, анимация/позиционирование и
+  save/restore настроек — **BLOCKED** (не выполнялись/не меняли пользовательские
+  настройки).
+- **BACKUP:** тестовый датасет — **PASS** (zip, 3/3 SHA-256, SQLite
+  `integrity_check=ok`, restore в отдельный каталог). Backup реального
+  пользовательского state не запускался, чтобы не копировать/не менять данные.
+- **System Tray:** hide-to-tray — **PASS** (окно скрыто, процесс жив),
+  повторный запуск восстанавливает окно — **PASS**; Exit через tray —
+  **BLOCKED** (нет надёжной автоматизации меню трея).
+- **Общий frontend suite:** **192 OK** в одном процессе; native Qt teardown crash
+  устранён переходом network worker на `queue.Queue` + GUI `QTimer`.
+- **Ограничения:** живой микрофон/слышимый Fish Audio, Game-визуал и Exit через
+  tray не проверены. `/chat` теперь в отдельном router.
+- Git: commit/push не выполнялись; исходная резервная копия не перезаписывалась.
+
 ## Контрольная точка 2026-11-19 — команды, конец речи и chat routing
 
 - исправлен ложный маршрут текстового запроса «составь мне контент план по теме

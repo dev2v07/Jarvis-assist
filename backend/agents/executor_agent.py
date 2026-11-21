@@ -330,6 +330,8 @@ class ExecutorAgent(Agent):
                     "goal": session.get("goal", ""),
                     "mode": session.get("mode", "general"),
                     "target": target,
+                    "chat_id": session.get("chat_id"),
+                    "turn_id": session.get("turn_id"),
                     "history": session.get("history", []),
                     "custom_instructions": session.get("custom_instructions", ""),
                     "preferred_address": session.get("preferred_address", ""),

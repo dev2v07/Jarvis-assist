@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import queue
 import random
 import re
+import sys
+import uuid
 from collections import deque
 import threading
 import time
@@ -21,6 +24,9 @@ from services.local_response_service import LocalResponseService
 from services.knowledge_search_service import KnowledgeSearchService
 from voice_engine.model_acknowledgements import model_acknowledgement_dir
 from voice_engine.tts_queue import TTSQueue
+
+
+logger = logging.getLogger("jarvis.voice")
 
 
 class VoiceRuntime:
@@ -54,6 +60,9 @@ class VoiceRuntime:
         "jarvis", "джарвис", "жарвис", "дарвис", "зарвис", "джар из",
         "зарбис", "нарвес", "диарвис", "завис", "зарес", "червис",
         "джервис", "джармис", "дервис", "джарлис", "джаррис", "джарбис",
+        # Vosk frequently turns the short name into these phrases; accept them
+        # only at the beginning of an utterance, never as a global replacement.
+        "дары рысь", "дарырис", "дары рыс", "джарвес", "джарвиз",
     )
     # Vosk has repeatedly returned this ordinary word for a separately spoken
     # "Jarvis".  Accept it only as a complete wake utterance; never strip it
@@ -98,7 +107,21 @@ class VoiceRuntime:
     def __init__(self, base_dir: Path, chat_store=None, voice_sessions=None, knowledge_search_service=None):
         self.base_dir = Path(base_dir)
         self.voice_dir = self.base_dir / "voice_engine" / "sound"
-        self.vosk_model_dir = self.base_dir / "voice_engine" / "model_small"
+        # Source runs keep the model beside backend/voice_engine.  A frozen
+        # one-dir build may resolve __file__ to either _internal or
+        # _internal/backend, so resolve the actual bundled model instead of
+        # assuming one layout.
+        model_candidates = [
+            self.base_dir / "voice_engine" / "model_small",
+            self.base_dir / "backend" / "voice_engine" / "model_small",
+            self.base_dir.parent / "backend" / "voice_engine" / "model_small",
+            Path(getattr(sys, "_MEIPASS", self.base_dir)) / "voice_engine" / "model_small",
+            Path(getattr(sys, "_MEIPASS", self.base_dir)) / "backend" / "voice_engine" / "model_small",
+        ]
+        self.vosk_model_dir = next(
+            (candidate for candidate in model_candidates if candidate.is_dir()),
+            model_candidates[0],
+        )
         self._device_index = -1
         self._enabled = False
         self._microphone_enabled = True
@@ -106,6 +129,11 @@ class VoiceRuntime:
         self._stop = threading.Event()
         self._state_lock = threading.Lock()
         self._last_transcript = ""
+        self._last_normalized_transcript = ""
+        self._last_wake_detected = False
+        self._last_wake_confidence = None
+        self._dictation_state = "IDLE"
+        self._dictation_service = None
         self._audio_level = 0.04
         self._last_response = ""
         self._last_error = ""
@@ -140,6 +168,7 @@ class VoiceRuntime:
         self._voice_sessions = voice_sessions
         self._last_persisted_transcript: tuple[str, str] | None = None
         self._last_model_ack: str | None = None
+        self._current_turn_id = ""
         # Bounded, non-sensitive timing/source data for live acceptance.  Do
         # not store audio or the full user utterance here.
         self._last_turn_metrics: dict[str, object] = {}
@@ -174,6 +203,29 @@ class VoiceRuntime:
     def _voice_chat_id(self) -> str | None:
         active = self._voice_sessions.active if self._voice_sessions else None
         return str(active.get("chat_id")) if active and active.get("chat_id") else None
+
+    def _voice_session_id(self) -> str:
+        active = self._voice_sessions.active if self._voice_sessions else None
+        return str(active.get("session_id")) if active and active.get("session_id") else ""
+
+    def _dispatch_transcript(self, text: str) -> None:
+        """Run one repair-safe transcript without killing the microphone thread."""
+        try:
+            self._handle_transcript(text)
+        except Exception as error:
+            self._last_error = f"voice transcript: {type(error).__name__}: {str(error)[:160]}"
+            self._phase = "ошибка обработки"
+            logger.exception("voice.transcript.failed")
+
+    def _fail_runtime(self, stage: str, error: BaseException) -> None:
+        first_line = (str(error).splitlines() or [type(error).__name__])[0][:200]
+        self._last_error = f"{stage}: {type(error).__name__}: {first_line}"
+        self._phase = "ошибка"
+        self._speaking.clear()
+        logger.exception("voice.runtime.failed stage=%s", stage)
+        active = self._voice_sessions.active if self._voice_sessions else None
+        if active:
+            self._voice_sessions.stop(session_id=str(active.get("session_id") or ""))
 
     def _load_conversation_context(self, chat_id: str | None) -> None:
         """Bind the in-memory voice context to one persisted chat.
@@ -349,9 +401,27 @@ class VoiceRuntime:
         return {
             "enabled": bool(self._enabled),
             "listening": bool(self._enabled and thread and thread.is_alive()),
+            "backend_state": "ready",
+            "voice_state": (
+                "unavailable" if self._last_error
+                else "ready" if self._enabled and thread and thread.is_alive()
+                else "idle"
+            ),
+            "voice_model_path": (
+                str(getattr(self, "vosk_model_dir", ""))
+                if getattr(self, "vosk_model_dir", None) is not None else ""
+            ),
+            "voice_model_available": bool(
+                getattr(self, "vosk_model_dir", None)
+                and self.vosk_model_dir.is_dir()
+            ),
             "microphone_enabled": bool(self._microphone_enabled),
             "microphone_index": self._device_index,
             "last_transcript": self._last_transcript,
+            "last_normalized_transcript": getattr(self, "_last_normalized_transcript", ""),
+            "last_wake_detected": bool(getattr(self, "_last_wake_detected", False)),
+            "last_wake_confidence": getattr(self, "_last_wake_confidence", None),
+            "dictation_state": getattr(self, "_dictation_state", "IDLE"),
             "audio_level": float(getattr(self, "_audio_level", 0.04)),
             "last_response": self._last_response,
             "last_error": self._last_error,
@@ -448,10 +518,9 @@ class VoiceRuntime:
                         result = json.loads(recognizer.Result() or "{}")
                         text = str(result.get("text") or "").strip().lower()
                         if text:
-                            self._handle_transcript(text)
+                            self._dispatch_transcript(text)
         except Exception as error:
-            self._last_error = f"voice runtime: {error}"
-            self._phase = "ошибка"
+            self._fail_runtime("voice runtime", error)
         finally:
             self._enabled = False
 
@@ -501,7 +570,7 @@ class VoiceRuntime:
             result = json.loads(recognizer.FinalResult() or "{}")
             text = str(result.get("text") or "").strip().lower()
             if text:
-                self._handle_transcript(text)
+                self._dispatch_transcript(text)
 
         device = None if self._device_index < 0 else self._device_index
         with sd.RawInputStream(
@@ -617,7 +686,7 @@ class VoiceRuntime:
                                 output.writeframes(audio)
                             text = recognizer.transcribe(path)
                             if text:
-                                self._handle_transcript(text.lower())
+                                self._dispatch_transcript(text.lower())
                         finally:
                             path.unlink(missing_ok=True)
                         self._phase = "слушаю (Silero VAD)"
@@ -644,23 +713,23 @@ class VoiceRuntime:
         # "Jarvis" utterance into an unrelated word (observed as "обвес"),
         # which previously discarded the whole command before routing.
         if active and active.get("source") in {"chat", "widget"}:
-            # Keep the established instant acknowledgement when the user
-            # says only the wake-word.  The active-session bypass applies to
-            # a substantive phrase, not to the greeting itself.
             for wake_word in sorted(self.WAKE_WORDS, key=len, reverse=True):
                 if normalized == wake_word:
                     return ""
-                if wake_word in normalized:
-                    remainder = normalized.replace(wake_word, " ", 1).strip(" ,.!?")
+                if normalized.startswith(wake_word + " "):
+                    remainder = normalized[len(wake_word):].strip(" ,.!?")
                     if remainder in {"", "привет", "здравствуй", "слушай", "эй"}:
                         return ""
+                    return remainder
             return normalized
+        # Outside an active session, the wake word must be an address prefix.
+        # Never search/replace a phonetically similar word in the middle of a
+        # dictated or conversational sentence.
         for wake_word in sorted(self.WAKE_WORDS, key=len, reverse=True):
-            if wake_word in normalized:
-                command = normalized.replace(wake_word, " ", 1).strip(" ,.!?")
-                # Vosk often keeps a greeting/filler attached to a bare wake
-                # word ("джарвис привет").  It is still an activation, not a
-                # conversation turn; keep the established instant `Да сэр`.
+            if normalized == wake_word:
+                return ""
+            if normalized.startswith(wake_word + " "):
+                command = normalized[len(wake_word):].strip(" ,.!?")
                 if command in {"", "привет", "здравствуй", "слушай", "эй"}:
                     return ""
                 return command
@@ -754,20 +823,183 @@ class VoiceRuntime:
                 pass
         self._enter_sleep("farewell")
 
+    def _dictation_phrases(self) -> tuple[set[str], set[str]]:
+        starts = {
+            "включи диктовку", "начни печатать", "диктуй", "режим диктовки",
+            "start dictation", "begin dictation",
+        }
+        stops = {
+            "закончи диктовку", "останови диктовку", "выйди из режима диктовки",
+            "выключи диктовку", "хватит печатать", "stop dictation", "стоп",
+        }
+        return starts, stops
+
+    def _handle_dictation(self, command: str) -> bool:
+        normalized = " ".join(str(command or "").lower().replace("ё", "е").split()).strip(" ,.!?;:")
+        starts, stops = self._dictation_phrases()
+        state = getattr(self, "_dictation_state", "IDLE")
+        if state == "ACTIVE":
+            if normalized in stops:
+                self._dictation_state = "STOPPING"
+                self._dictation_state = "IDLE"
+                self._phase = "слушаю"
+                self._speak_feedback("Диктовка остановлена.")
+                return True
+            # While dictating, never send the phrase to Planner or system
+            # commands.  The text goes only to the active text field.
+            if not normalized:
+                return True
+            from services.text_input_service import TEXT_INPUT
+
+            result = TEXT_INPUT.insert(command)
+            self._last_response = result.message
+            self._phase = "диктую"
+            if result.status == "SUCCESS":
+                self._speak_feedback("Текст вставлен. Не отправляю.")
+            else:
+                self._speak_feedback(result.message)
+            return True
+        if normalized in starts:
+            from services.text_input_service import TEXT_INPUT
+
+            if TEXT_INPUT.active_target() is None:
+                self._speak_feedback(
+                    "Нет активного текстового окна. Откройте Telegram или поле ввода и повторите."
+                )
+                return True
+            self._dictation_state = "ACTIVE"
+            self._phase = "диктую"
+            self._speak_feedback("Диктовка включена. Говорите текст; отправка не выполняется.")
+            return True
+        return False
+
+    def _handle_telegram_contact(self, command: str) -> bool:
+        normalized = " ".join(str(command or "").lower().replace("ё", "е").split()).strip(" ,.!?;:")
+        prefixes = ("открой чат с ", "перейди в переписку с ", "открой переписку с ", "напиши ")
+        if not normalized.startswith(prefixes):
+            return False
+        contact = normalized
+        for prefix in prefixes:
+            if contact.startswith(prefix):
+                contact = contact[len(prefix):].strip()
+                break
+        if not contact:
+            self._speak_feedback("Уточните имя контакта в Telegram.")
+            return True
+        from services.telegram_service import TELEGRAM
+
+        result = TELEGRAM.open_chat(contact)
+        self._last_response = result.message
+        self._phase = "ожидаю выбор контакта" if result.status == "NEEDS_CONFIRMATION" else "слушаю"
+        self._speak_feedback(result.message)
+        return True
+
+    def _handle_windows_tool(self, command: str) -> bool:
+        normalized = " ".join(str(command or "").lower().replace("ё", "е").split()).strip(" ,.!?;:")
+        if "настройки звука" in normalized:
+            from computer_control import get_last_command_feedback, open_sound_settings
+
+            open_sound_settings()
+            self._speak_feedback(get_last_command_feedback())
+            return True
+        tools = {
+            "диспетчер задач": "task_manager",
+            "диспетчер устройств": "device_manager",
+            "управление дисками": "disk_management",
+        }
+        for phrase, kind in tools.items():
+            if phrase in normalized:
+                from services.app_control_service import APP_CONTROL
+
+                result = APP_CONTROL.open_tool(kind)
+                self._speak_feedback(result.message)
+                return True
+        return False
+
+    def _handle_open_application(self, command: str) -> bool:
+        normalized = " ".join(str(command or "").lower().replace("ё", "е").split()).strip(" ,.!?;:")
+        if not normalized.startswith(("открой ", "запусти ", "включи ")):
+            return False
+        target = re.sub(r"^(открой|запусти|включи)\s+", "", normalized).strip()
+        if not target or any(
+            token in target
+            for token in (
+                "папк", "каталог", "диск", "файл", "сайт", "ссылк", "браузер",
+                "музык", "ютуб", "youtube", "настрой", "параметр", "диспетчер",
+                "управление дисками", "телеграм", "telegram", "чай", "переписк",
+                "проводник", "explorer", "компьютер", "этот компьютер",
+            )
+        ):
+            return False
+        from services.app_control_service import APP_CONTROL
+
+        result = APP_CONTROL.open(target)
+        self._last_response = result.message
+        self._phase = "слушаю" if result.status in {"SUCCESS", "PARTIAL"} else "ошибка"
+        self._speak_feedback(result.message)
+        return True
+
+    def _handle_close_application(self, command: str) -> bool:
+        normalized = " ".join(str(command or "").lower().replace("ё", "е").split()).strip(" ,.!?;:")
+        if not normalized.startswith(("закрой ", "закрыть ", "выключи ", "останови ")):
+            return False
+        if normalized in {
+            "закрой окно", "закрой браузер", "закрой музыку", "выключи звук",
+            "закрой explorer", "закрой проводник",
+        }:
+            return False
+        from computer_control import close_application_from_command, get_last_command_feedback
+
+        if not close_application_from_command(normalized):
+            feedback = get_last_command_feedback()
+            if feedback:
+                self._speak_feedback(feedback)
+            return True
+        self._last_response = get_last_command_feedback()
+        self._speak_feedback(self._last_response)
+        return True
+
     def _handle_transcript(self, text: str) -> None:
+        raw_text = str(text or "")
         text = self._normalize_recognized_text(text)
+        self._last_transcript = raw_text
+        self._last_normalized_transcript = text
+        self._last_wake_detected = False
+        turn_id = uuid.uuid4().hex[:12]
+        self._current_turn_id = turn_id
+        logger.info(
+            "voice.turn.start turn_id=%s session=%s mode=%s chars=%d",
+            turn_id,
+            self._voice_session_id(),
+            str(getattr(self, "_mode", "ACTIVE")),
+            len(text),
+        )
         if getattr(self, "_mode", "ACTIVE") == "SLEEP":
             if self._is_wake_phrase(text):
+                self._last_wake_detected = True
                 self._wake_from_sleep()
             return
         command = self._extract_command(text)
         if command is None:
+            return
+        if command != text:
+            self._last_wake_detected = True
+        if self._handle_dictation(command):
+            return
+        if self._handle_telegram_contact(command):
+            return
+        if self._handle_close_application(command):
+            return
+        if self._handle_windows_tool(command):
+            return
+        if self._handle_open_application(command):
             return
         turn_started = time.perf_counter()
         self._last_turn_metrics = {
             "source": "voice",
             "route": "pending",
             "received_ms": 0.0,
+            "turn_id": turn_id,
         }
         self._last_transcript = text
         # Do not leave the previous turn's answer in the HUD while this turn
@@ -789,15 +1021,25 @@ class VoiceRuntime:
         try:
             from computer_control import get_last_command_feedback, has_pending_confirmation, run_command
 
-            if has_pending_confirmation():
+            pending_confirmation = has_pending_confirmation()
+        except Exception as error:
+            # A broken/missing command module must never abort a conversation
+            # turn.  Keep the precise diagnostic and continue to routing.
+            self._last_error = f"command module: {type(error).__name__}: {str(error)[:160]}"
+            logger.exception("voice.command_module.unavailable")
+            pending_confirmation = False
+            get_last_command_feedback = None
+            run_command = None
+        if pending_confirmation and run_command is not None:
+            try:
                 run_command(command)
-                feedback = get_last_command_feedback()
+                feedback = get_last_command_feedback() if get_last_command_feedback else ""
                 if feedback:
                     self._speak_feedback(feedback)
-                return
-        except Exception as error:
-            self._last_error = f"confirmation: {error}"
-            self._phase = "ошибка"
+            except Exception as error:
+                self._last_error = f"confirmation: {type(error).__name__}: {str(error)[:160]}"
+                self._phase = "ошибка подтверждения"
+                logger.exception("voice.confirmation.failed")
             return
         cached_smalltalk = self._smalltalk_wav_for(command)
         if cached_smalltalk is not None:
@@ -824,26 +1066,34 @@ class VoiceRuntime:
         route = self._response_router.route(command)
         self._last_turn_metrics["route_decision_ms"] = round((time.perf_counter() - route_started) * 1000, 1)
 
-        try:
-            from computer_control import get_last_command_feedback, run_command
+        intent = route.intent if route.kind == "command" else None
+        self._phase = "проверяю команду"
+        if intent == "thanks":
+            # Gratitude is conversational content, handled by the one
+            # knowledge resolver below rather than a fixed command WAV.
+            intent = None
+        if intent == "off":
+            self._say_wav(self.ACK_FILES["off"])
+            self._enter_sleep("command_off")
+            return
+        if intent == "sound_off":
+            self._phase = "выполняю команду"
+            self._say_wav(self.COMMAND_WAVS["sound_off"])
+            try:
+                from computer_control import run_command
 
-            intent = route.intent if route.kind == "command" else None
-            self._phase = "проверяю команду"
-            if intent == "thanks":
-                # Gratitude is conversational content, handled by the one
-                # knowledge resolver below rather than a fixed command WAV.
-                intent = None
-            if intent == "off":
-                self._say_wav(self.ACK_FILES["off"])
-                self._enter_sleep("command_off")
-                return
-            if intent == "sound_off":
-                self._phase = "выполняю команду"
-                self._say_wav(self.COMMAND_WAVS["sound_off"])
                 if not run_command(command):
                     self._last_error = "Не удалось выключить звук"
-                return
-            if intent:
+            except Exception as error:
+                self._last_error = f"command: {type(error).__name__}: {str(error)[:160]}"
+                logger.exception("voice.command.sound_off.failed")
+            return
+        if intent:
+            # Import the command catalog only for an actual command.  A
+            # conversation turn must never depend on computer_control import.
+            try:
+                from computer_control import get_last_command_feedback, run_command
+
                 self._phase = "выполняю команду"
                 action_started = time.perf_counter()
                 handled = bool(run_command(command))
@@ -856,15 +1106,13 @@ class VoiceRuntime:
                     else:
                         self._say_wav(self.COMMAND_WAVS.get(intent, "Да сэр.wav"))
                     self._last_turn_metrics["response_ready_ms"] = round((time.perf_counter() - turn_started) * 1000, 1)
-                    if intent == "off":
-                        self._enter_sleep("command_off")
                     return
                 self._last_error = f"command_action_missing:{intent}"
                 self._say_wav("Я провел симуляции со всеми известными элементами.wav")
-                return
-        except Exception as error:
-            self._last_error = f"command: {error}"
-            self._say_wav("Сэр, для реальной попытки полета не просчитаны еще террабайты данных.wav")
+            except Exception as error:
+                self._last_error = f"command: {type(error).__name__}: {str(error)[:160]}"
+                logger.exception("voice.command.failed")
+                self._say_wav("Сэр, для реальной попытки полета не просчитаны еще террабайты данных.wav")
             return
 
         try:

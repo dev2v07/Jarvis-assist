@@ -86,6 +86,25 @@ def _quick_connection_status(provider: str, config: dict[str, Any]) -> dict[str,
     }
 
 
+def _ensure_provider_activatable(provider: str, config: dict[str, Any]) -> None:
+    """Reject activation of a provider that cannot serve a chat request.
+
+    ``implemented`` alone is not proof of usability: the provider must also have
+    its required configuration.  Availability is deliberately not probed here so
+    a temporarily stopped server can still be selected.
+    """
+
+    adapter = build_provider_adapter(provider, _adapter_config(config))
+    status = adapter.configuration_status()
+    if not status.get("implemented"):
+        raise ValueError(
+            f"Провайдер {provider} не реализован в этой сборке и не может быть активным."
+        )
+    if not status.get("configured"):
+        missing = ", ".join(status.get("missing") or []) or "обязательные параметры"
+        raise ValueError(f"Провайдер {provider} не настроен: {missing}.")
+
+
 def _adapter_config(config: dict[str, Any]) -> dict[str, Any]:
     """Merge persisted runtime values with safe provider defaults."""
 
@@ -111,6 +130,20 @@ def _mask_secret(value: str) -> str:
     if len(value) > 8:
         return value[:4] + "..." + value[-4:]
     return "***" if value else ""
+
+
+def _secret_value(payload: dict[str, Any], payload_key: str, env_key: str) -> str:
+    """Prefer an explicitly supplied key, otherwise reuse the saved one.
+
+    Settings dialogs submit an empty string when the user does not retype a
+    stored key.  An empty value must not shadow the key from the runtime
+    config, otherwise "check connection" reports a false configuration error.
+    """
+
+    supplied = str(payload.get(payload_key) or "").strip()
+    if supplied:
+        return supplied
+    return str(read_runtime_config(mask_secrets=False).get(env_key, "") or "").strip()
 
 
 # -----------------------------------------------------
@@ -262,10 +295,18 @@ def save_llm_settings(payload: dict[str, Any]) -> dict[str, Any]:
     provider = _normalize_provider(payload.get("provider", current_config.get("HEL_LLM_PROVIDER", LLM_PROVIDER)))
 
     def persisted_value(payload_key: str, env_key: str, default: str = "") -> str:
-        """Keep unrelated provider profiles intact when a dialog saves one provider."""
-        if payload_key in payload:
-            return str(payload.get(payload_key) or "").strip()
-        return str(current_config.get(env_key, default) or default).strip()
+        """Keep a saved non-empty value when a dialog submits an empty field.
+
+        The UI submits every profile field of the AI settings page.  An empty
+        default (notably FreeLLMAPI base_url) must not erase a configured URL.
+        """
+        supplied = str(payload.get(payload_key) or "").strip()
+        if supplied:
+            return supplied
+        saved = str(current_config.get(env_key, "") or "").strip()
+        if saved:
+            return saved
+        return str(default or "").strip()
 
     enabled_payload = payload.get("enabled_providers")
     enabled_providers = None
@@ -278,8 +319,13 @@ def save_llm_settings(payload: dict[str, Any]) -> dict[str, Any]:
         if not enabled_providers:
             raise ValueError("At least one provider must remain enabled")
         if provider not in enabled_providers:
-            provider = enabled_providers[-1]
-        enabled_providers = [provider]
+            raise ValueError(
+                "Активный провайдер должен входить в список включённых провайдеров."
+            )
+        # Saving one profile must not silently disable unrelated providers.
+        for current_provider in _enabled_providers(current_config):
+            if current_provider not in enabled_providers:
+                enabled_providers.append(current_provider)
 
     updates = {
 
@@ -360,6 +406,11 @@ def save_llm_settings(payload: dict[str, Any]) -> dict[str, Any]:
         if secret is not None and str(secret).strip():
             updates[env_key] = str(secret).strip()
 
+    # Validate against the configuration that would be persisted.  Nothing is
+    # written when the provider cannot actually serve a request.
+    candidate_config = {**current_config, **updates}
+    _ensure_provider_activatable(provider, candidate_config)
+
     update_runtime_config(updates)
 
     llm_service.reload_config()
@@ -394,7 +445,7 @@ async def test_llm_settings(payload: dict[str, Any]) -> dict[str, Any]:
             str(payload.get("deepseek_model", "deepseek-flash")).strip() or "deepseek-flash",
 
         "HEL_DEEPSEEK_API_KEY":
-            str(payload.get("deepseek_api_key") or "").strip(),
+            _secret_value(payload, "deepseek_api_key", "HEL_DEEPSEEK_API_KEY"),
 
         "HEL_OLLAMA_BASE_URL":
             str(payload.get("ollama_base_url", OLLAMA_BASE_URL)).strip() or OLLAMA_BASE_URL,
@@ -406,28 +457,29 @@ async def test_llm_settings(payload: dict[str, Any]) -> dict[str, Any]:
             str(payload.get("ollama_think", "false")).strip().lower() or "false",
 
         "HEL_CODEX_API_KEY":
-            str(payload.get("codex_api_key", "")).strip(),
+            _secret_value(payload, "codex_api_key", "HEL_CODEX_API_KEY"),
 
         "HEL_CODEX_MODEL":
             str(payload.get("codex_model", "")).strip(),
 
         "HEL_ANTHROPIC_API_KEY":
-            str(payload.get("claude_api_key", "")).strip(),
+            _secret_value(payload, "claude_api_key", "HEL_ANTHROPIC_API_KEY"),
 
         "HEL_ANTHROPIC_MODEL":
             str(payload.get("claude_model", "")).strip(),
 
         "HEL_FREELLMAPI_API_KEY":
-            str(payload.get("freellmapi_api_key", "")).strip(),
+            _secret_value(payload, "freellmapi_api_key", "HEL_FREELLMAPI_API_KEY"),
 
         "HEL_FREELLMAPI_BASE_URL":
-            str(payload.get("freellmapi_base_url", "")).strip(),
+            str(payload.get("freellmapi_base_url", "")).strip()
+            or str(read_runtime_config(mask_secrets=False).get("HEL_FREELLMAPI_BASE_URL", "")).strip(),
 
         "HEL_FREELLMAPI_MODEL":
             str(payload.get("freellmapi_model", "AUTO")).strip() or "AUTO",
 
         "HEL_OPENAI_API_KEY":
-            str(payload.get("openai_api_key", "")).strip() or OPENAI_API_KEY,
+            _secret_value(payload, "openai_api_key", "HEL_OPENAI_API_KEY") or OPENAI_API_KEY,
 
         "HEL_LLM_REQUEST_TIMEOUT":
             str(int(payload.get("llm_request_timeout", LLM_REQUEST_TIMEOUT) or LLM_REQUEST_TIMEOUT)),

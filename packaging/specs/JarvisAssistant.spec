@@ -1,0 +1,115 @@
+# -*- mode: python ; coding: utf-8 -*-
+"""Jarvis desktop one-dir spec (PySide6 + embedded chat renderer)."""
+
+from pathlib import Path
+
+ROOT = Path(SPECPATH).resolve().parents[1]
+frontend = ROOT / "frontend"
+backend = ROOT / "backend"
+
+a = Analysis(
+    [str(frontend / "launch_jarvis.py")],
+    pathex=[str(frontend), str(backend)],
+    binaries=[],
+    datas=[
+        (str(frontend / "assets"), "frontend/assets"),
+        (str(frontend / "assets" / "fonts"), "frontend/assets/fonts"),
+        (str(backend / "voice_engine" / "sound"), "backend/voice_engine/sound"),
+        (str(backend / "voice_engine" / "commands.yaml"), "backend/voice_engine"),
+    ],
+    hiddenimports=[
+        "jarvis_ui",
+        "tray_manager",
+        "instance_activation",
+        "PySide6.QtNetwork",
+        "app.diagnostics",
+        "features.chat.runtime_delta",
+        "features.voice.dictation",
+        "features.voice.status_client",
+        "features.voice.widget",
+        "features.voice.controller",
+        "features.weather.dialogs",
+        "features.weather.widgets",
+        "features.weather.controller",
+        "features.hud.controller",
+        "features.window.controller",
+        "features.window.lifecycle",
+        "features.navigation.controller",
+        "features.iron.dialog",
+        "features.hud.panels",
+        "features.game.window",
+        "features.game.controller",
+        "features.chat.dialogs",
+        "features.chat.bridge",
+        "features.chat.controller",
+        "features.chat.sessions",
+        "features.chat.widgets",
+        "features.capabilities.card",
+        "features.assistant.start_button",
+        "features.hud.buttons",
+        "app.navigation",
+        "app.network",
+        "app.theme",
+        "features.settings.glass",
+        "features.settings.provider_dialog",
+        "features.settings.switch",
+        "pages.assistant.page",
+        "pages.devices.page",
+        "pages.shell",
+        "pages.settings.page",
+        "pages.settings.sections.account",
+        "pages.settings.sections.ai",
+        "pages.settings.sections.chat",
+        "pages.settings.sections.commands",
+        "pages.settings.sections.data",
+        "pages.settings.sections.general",
+        "pages.settings.sections.iron",
+        "pages.settings.sections.notifications",
+        "pages.settings.sections.personalization",
+        "pages.settings.sections.privacy",
+        "pages.settings.sections.voice",
+        "pages.settings.sections.weather",
+    ],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[str(ROOT / "packaging" / "pyi_qt_runtime_hook.py")],
+    # The desktop shell only needs PySide6, requests and the account/SQLite
+    # modules; do not pull the voice/training/data-science stack into the GUI.
+    excludes=[
+        "TTS", "trainer", "torch", "torchaudio", "transformers", "spacy", "thinc",
+        "sklearn", "scipy", "pandas", "numba", "llvmlite", "librosa", "cv2",
+        "vosk", "ctranslate2", "sounddevice", "soundfile", "pycrfsuite",
+    ],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="JarvisAssistant",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=[str(frontend / "assets" / "jarvis.ico")],
+    contents_directory=".",
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name="JarvisAssistant",
+)

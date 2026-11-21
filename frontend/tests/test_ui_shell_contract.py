@@ -10,8 +10,13 @@ import sys
 import unittest
 
 
-SOURCE = (Path(__file__).parents[1] / "jarvis_ui.py").read_text(encoding="utf-8")
-CHAT_HTML = (Path(__file__).parents[1] / "assets" / "CHAT" / "chat.html").read_text(encoding="utf-8")
+FRONTEND_DIR = Path(__file__).parents[1]
+SOURCE = "\n".join(
+    path.read_text(encoding="utf-8")
+    for path in sorted(FRONTEND_DIR.rglob("*.py"))
+    if "tests" not in path.parts and "__pycache__" not in path.parts
+)
+CHAT_HTML = (FRONTEND_DIR / "assets" / "CHAT" / "chat.html").read_text(encoding="utf-8")
 
 
 class UIShellContractTests(unittest.TestCase):
@@ -22,7 +27,7 @@ class UIShellContractTests(unittest.TestCase):
 
     def test_top_level_pages_cannot_raise_shell_minimum(self):
         self.assertIn('container.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)', SOURCE)
-        self.assertIn('self.pages.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)', SOURCE)
+        self.assertIn('owner.pages.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)', SOURCE)
 
     def test_fullscreen_restore_uses_single_normal_geometry(self):
         self.assertIn('self._normal_geometry = QRect(self.geometry())', SOURCE)
@@ -75,15 +80,19 @@ class UIShellContractTests(unittest.TestCase):
     def test_finished_network_jobs_cannot_block_window_close(self):
         self.assertIn('QThread-owned Python QObject teardown repeatedly crashed in shiboken6', SOURCE)
         self.assertIn('jobs[:] = [job for job in jobs if len(job) < 4 or job[3] is not token]', SOURCE)
-        self.assertIn('completion_callback=self._network_operation_finished', SOURCE)
+        self.assertIn('self._network_operation_finished(token)', SOURCE)
+        self.assertIn('completion_callback=completion', SOURCE)
         self.assertIn('def _prune_network_jobs(self):', SOURCE)
         finished_block = SOURCE.split('def _network_operation_finished', 1)[1].split(
             'def _refresh_active_chat_visuals', 1
         )[0]
         self.assertNotIn('JarvisUI._prune_network_jobs(self)', finished_block.split('else:', 1)[1])
         self.assertIn('job[3] is not job_token', finished_block)
-        close_block = SOURCE.rsplit('    def closeEvent(self, event):', 1)[1].split(
-            '    def mousePressEvent(self, event):', 1
+        lifecycle = (
+            Path(__file__).parents[1] / "features" / "window" / "lifecycle.py"
+        ).read_text(encoding="utf-8")
+        close_block = lifecycle.split('def _shutdown_application', 1)[1].split(
+            'def _quit_from_tray', 1
         )[0]
         self.assertIn('if self._network_jobs:', close_block)
         self.assertNotIn('self._prune_network_jobs()', close_block)
@@ -142,7 +151,7 @@ class UIShellContractTests(unittest.TestCase):
         self.assertNotIn('QThread(', block)
 
     def test_general_settings_use_separate_glass_tint_and_stable_quick_links(self):
-        self.assertIn('self._set_glass_tint(value)', SOURCE)
+        self.assertIn('owner._set_glass_tint(value)', SOURCE)
         self.assertIn('self.visual_settings["glass_tint"]', SOURCE)
         self.assertIn('self.open_settings_section(row)', SOURCE)
         self.assertIn('container_background = "rgba(15,15,20,245)"', SOURCE)
@@ -179,9 +188,9 @@ class UIShellContractTests(unittest.TestCase):
     def test_chat_readiness_and_sidebar_outline_are_stable(self):
         self.assertIn('"#00aaff", "Модель готова к работе"', SOURCE)
         self.assertIn('model_status_row.setSpacing(15)', SOURCE)
-        self.assertIn('model_status_row.addWidget(self.chat_status_dot', SOURCE)
-        self.assertIn('self.chat_identity.setFixedWidth(430)', SOURCE)
-        self.assertIn('header_layout.addWidget(self.chat_identity)', SOURCE)
+        self.assertIn('model_status_row.addWidget(owner.chat_status_dot', SOURCE)
+        self.assertIn('owner.chat_identity.setFixedWidth(430)', SOURCE)
+        self.assertIn('header_layout.addWidget(owner.chat_identity)', SOURCE)
         self.assertIn('Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter', SOURCE)
         self.assertIn('title_row.addStretch(1)', SOURCE)
         self.assertIn('self.rect().adjusted(1, 1, -2, -2)', SOURCE)
@@ -222,8 +231,8 @@ class UIShellContractTests(unittest.TestCase):
         self.assertIn('border:1px solid #00aaff;', history_button_style)
 
     def test_history_chat_rows_use_spaced_glass_cards(self):
-        self.assertIn('self.history_list.setSpacing(6)', SOURCE)
-        self.assertIn('self.history_list.viewport().setObjectName("historyListViewport")', SOURCE)
+        self.assertIn('owner.history_list.setSpacing(6)', SOURCE)
+        self.assertIn('owner.history_list.viewport().setObjectName("historyListViewport")', SOURCE)
         self.assertNotIn('self.history_list.viewport().setStyleSheet', SOURCE)
         self.assertIn('QWidget#historyRow{', SOURCE)
         self.assertIn('background:rgba(8,12,14,185);', SOURCE)
@@ -255,19 +264,19 @@ class UIShellContractTests(unittest.TestCase):
         self.assertIn('command_view.setSpacing(5)', SOURCE)
         self.assertIn('actions.addWidget(edit_button)', SOURCE)
         self.assertIn('voice_layout.addStretch(1)', SOURCE)
-        self.assertIn('history_layout.addWidget(self.history_list, 1)', SOURCE)
+        self.assertIn('history_layout.addWidget(owner.history_list, 1)', SOURCE)
         self.assertIn('history_layout.addLayout(history_actions)', SOURCE)
 
     def test_chat_web_surface_has_opaque_dpi_seam_backing(self):
-        self.assertIn('self.chat_view.page().setBackgroundColor(QColor("#121212"))', SOURCE)
+        self.assertIn('owner.chat_view.page().setBackgroundColor(QColor("#121212"))', SOURCE)
         self.assertIn('class OpaqueWebSurface(QFrame):', SOURCE)
         self.assertIn('self.setObjectName("chatWebSurface")', SOURCE)
         self.assertIn('self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, True)', SOURCE)
         self.assertIn('QFrame#chatWebSurface{background:#121212; border:none;}', SOURCE)
         self.assertIn('self._view.setGeometry(0, 0, self.width() + bleed, self.height() + bleed)', SOURCE)
-        self.assertIn('self.chat_surface = OpaqueWebSurface(self.chat_view)', SOURCE)
+        self.assertIn('owner.chat_surface = OpaqueWebSurface(owner.chat_view)', SOURCE)
         self.assertIn('chat_layout.setSpacing(0)', SOURCE)
-        self.assertIn('self.chat_composer_guard.setFixedHeight(20)', SOURCE)
+        self.assertIn('owner.chat_composer_guard.setFixedHeight(20)', SOURCE)
         self.assertIn('QFrame#chatComposerGuard{background:#121212; border:none;}', SOURCE)
         self.assertIn('#chatWebSurface,', SOURCE)
         self.assertIn('html {', CHAT_HTML)

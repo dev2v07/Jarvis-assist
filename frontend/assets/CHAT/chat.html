@@ -266,12 +266,13 @@
         .message.agent { align-self: flex-start; }
         .message.system { align-self: center; opacity: 0.7; font-size: 12px; max-width: 100%; }
         .message.processing .message-content { opacity: 0.7; }
-        .typing-indicator { display: inline-flex; align-items: baseline; gap: 2px; min-width: 76px; color: var(--fg-main); font-style: normal; }
-        .typing-indicator .typing-dots { display: inline-flex; width: 20px; overflow: hidden; }
-        .typing-indicator .typing-dots span { opacity: 0.2; animation: typingDot 1.2s infinite ease-in-out; }
+        .typing-indicator { display: inline-flex; align-items: center; gap: 7px; min-width: 76px; color: var(--fg-main); font-style: normal; }
+        /* Three native round dots instead of a clipped "..." string. */
+        .typing-indicator .typing-dots { display: inline-flex; align-items: center; width: auto; gap: var(--typing-dot-gap, 5px); overflow: visible; }
+        .typing-indicator .typing-dots span { display: block; width: var(--typing-dot-size, 7px); height: var(--typing-dot-size, 7px); border-radius: 50%; background: var(--accent); color: transparent; font-size: 0; line-height: 0; opacity: 0.25; box-shadow: 0 0 var(--typing-dot-glow, 7px) color-mix(in srgb, var(--accent) 55%, transparent); animation: typingDot 1.2s infinite ease-in-out; }
         .typing-indicator .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
         .typing-indicator .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
-        @keyframes typingDot { 0%, 60%, 100% { opacity: 0.2; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-1px); } }
+        @keyframes typingDot { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-1px); } }
         .message.error .message-content { border: 1px solid var(--red); }
         .message.pinned .message-content { border-left: 3px solid var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 30%, transparent); }
         .pin-icon { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; filter: brightness(1.35); }
@@ -570,6 +571,7 @@
         let historyMessages = [];
         let historyHasOlder = false;
         let historyLoadingOlder = false;
+        let historyLoadErrorShown = false;
         const chatScrollStates = new Map();
         // Keep detached message nodes for visited chats so returning to an
         // unchanged history does not rebuild Markdown, media cards and emoji
@@ -1121,7 +1123,7 @@
                 video.addEventListener('loadedmetadata', () => {
                     showDuration();
                     applyVideoGeometry();
-                    try { video.currentTime = 0; } catch (error) {}
+                    try { video.currentTime = 0; } catch (error) { logChatError('videoReset', error); }
                 }, { once: true });
                 video.addEventListener('durationchange', showDuration);
                 video.addEventListener('loadeddata', () => {
@@ -1133,7 +1135,7 @@
                     if (fallback) fallback.style.display = 'none';
                     const shouldAutoplay = Boolean(window.chatPreferences?.media_autoplay);
                     if (shouldAutoplay) {
-                        video.play().then(() => card?.classList.add('inline-video-playing')).catch(() => {});
+                        video.play().then(() => card?.classList.add('inline-video-playing')).catch(error => logChatError('inlineVideoPlay', error));
                     }
                 }, { once: true });
                 video.addEventListener('seeked', makePoster, { once: true });
@@ -1228,7 +1230,7 @@
                 if (videoAction.dataset.videoAction === 'play' && id) {
                     const inline = card?.querySelector('.video-inline-player');
                     if (inline && !inline.dataset.inlineUnsupported) {
-                        if (inline.paused) inline.play().then(() => card?.classList.add('inline-video-playing')).catch(() => {});
+                        if (inline.paused) inline.play().then(() => card?.classList.add('inline-video-playing')).catch(error => logChatError('inlineVideoResume', error));
                         else inline.pause();
                     } else if (window.pywebchannel?.openVideoAttachment) {
                         window.pywebchannel.openVideoAttachment(id);
@@ -1497,7 +1499,7 @@
 
         function persistReactions() {
             if (!window.pywebchannel || !window.pywebchannel.saveMessageReactions) return;
-            try { window.pywebchannel.saveMessageReactions(JSON.stringify(persistentReactions)); } catch {}
+            try { window.pywebchannel.saveMessageReactions(JSON.stringify(persistentReactions)); } catch (error) { logChatError('saveMessageReactions', error); }
         }
 
         function refreshReactionView(id) {
@@ -1524,12 +1526,19 @@
                                 if (split > 0) localStorage.setItem(`crazy_tad_reaction_${key.slice(0, split)}_${key.slice(split + 1)}`, JSON.stringify(persistentReactions[key]));
                             });
                             historyMessages.forEach(message => refreshReactionView(message.id));
-                        } catch {}
+                        } catch (error) {
+                            logChatError('hydrateReactions.parse', error);
+                        }
                         reactionsHydrated = true;
                         resolve();
                     });
                 }))
-                .catch(() => { reactionsHydrated = true; });
+                .catch(error => {
+                    // Native bridge/localStorage remain compatible fallbacks;
+                    // record why the native hydration did not run.
+                    logChatError('hydrateReactions', error);
+                    reactionsHydrated = true;
+                });
             return reactionsHydrationPromise;
         }
 
@@ -1570,17 +1579,21 @@
             }
             const storageKey = `${currentChatId || 'chat'}:${id}`;
             persistentReactions[storageKey] = reactions;
-            try { localStorage.setItem(reactionStorageKey(id), JSON.stringify(reactions)); } catch {}
+            try { localStorage.setItem(reactionStorageKey(id), JSON.stringify(reactions)); } catch (error) { logChatError('reactionStorage', error); }
             persistReactions();
             const reactionUrl = `${backendBaseUrl}/chat/messages/${encodeURIComponent(String(id))}/reaction`;
             fetch(reactionUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ reaction, actor: 'user' })
-            }).catch(() => {
+            }).then(response => {
+                if (!response.ok) throw new Error(`reaction HTTP ${response.status}`);
+            }).catch(error => {
+                logChatError('setMessageReaction', error);
+                showNotification('Не удалось сохранить реакцию', 'error');
                 // Native bridge remains a safe fallback for older local hosts.
                 if (window.pywebchannel?.setMessageReaction) {
-                    try { window.pywebchannel.setMessageReaction(JSON.stringify({message_id: String(id), reaction})); } catch {}
+                    try { window.pywebchannel.setMessageReaction(JSON.stringify({message_id: String(id), reaction})); } catch (bridgeError) { logChatError('setMessageReaction bridge', bridgeError); }
                 }
             });
             const target = document.querySelector(`[data-id="${id}"]`);
@@ -1617,9 +1630,9 @@
         }
 
         function persistPickerUsage(usage) {
-            try { localStorage.setItem(pickerUsageStorageKey, JSON.stringify(usage)); } catch {}
+            try { localStorage.setItem(pickerUsageStorageKey, JSON.stringify(usage)); } catch (error) { logChatError('pickerUsageStorage', error); }
             if (window.pywebchannel && window.pywebchannel.savePickerUsage) {
-                try { window.pywebchannel.savePickerUsage(JSON.stringify(usage)); } catch {}
+                try { window.pywebchannel.savePickerUsage(JSON.stringify(usage)); } catch (error) { logChatError('savePickerUsage', error); }
             }
         }
 
@@ -1638,7 +1651,9 @@
                                 merged[key] = Math.max(Number(merged[key] || 0), Number(profile[key] || 0));
                             });
                             persistPickerUsage(merged);
-                        } catch {}
+                        } catch (error) {
+                            logChatError('pickerProfile.parse', error);
+                        }
                         pickerUsageProfileLoaded = true;
                         resolve();
                     });
@@ -1703,7 +1718,10 @@
                 node.dataset.mounted = '1';
                 const file = node.dataset.animation;
                 const cached = animationDataCache.get(file);
-                const dataPromise = cached || fetch(`emoji/retro/${file}.json`).then(response => response.json());
+                const dataPromise = cached || fetch(`emoji/retro/${file}.json`).then(response => {
+                    if (!response.ok) throw new Error(`emoji HTTP ${response.status}`);
+                    return response.json();
+                });
                 if (!cached) animationDataCache.set(file, dataPromise);
                 dataPromise.then(animationData => {
                     // renderInlineEmote starts empty; clear any previous fallback
@@ -1720,7 +1738,10 @@
                     });
                     animation.setSpeed(1.0);
                     node._lottieAnimation = animation;
-                }).catch(() => { node.textContent = node.dataset.fallback || ''; });
+                }).catch(error => {
+                    logChatError('emojiAnimation', error);
+                    node.textContent = node.dataset.fallback || '';
+                });
             };
             const nodes = [...root.querySelectorAll('[data-animation]:not([data-mounted])')];
             const picker = root.closest('#emoji-picker-overlay');
@@ -1842,7 +1863,9 @@
             picker.style.right = 'auto';
             picker.style.bottom = '8px';
             try {
-                const manifest = await fetch(localResourceUrl('stickers/mailru/manifest.json')).then(response => response.json());
+                const response = await fetch(localResourceUrl('stickers/mailru/manifest.json'));
+                if (!response.ok) throw new Error(`stickers HTTP ${response.status}`);
+                const manifest = await response.json();
                 const mailruPack = Array.isArray(manifest)
                     ? {
                         pack_id: 'mailru_agent',
@@ -1878,7 +1901,9 @@
                     registerPickerItem(usageKey, builder, 'emoji', 'Mail.Ru Agent');
                     builder(grid);
                 });
-            } catch (error) {}
+            } catch (error) {
+                logChatError('stickersManifest', error);
+            }
             addEmojiPackHeading(gifGrid, 'Crazy Tad GIF');
             smileFiles.forEach(file => {
                 const usageKey = `crazy_tad_gif:${file}`;
@@ -1991,7 +2016,10 @@
                 if (!response.ok) throw new Error('delete failed');
                 removeMessage(id);
                 showNotification('Сообщение удалено', 'info');
-            } catch (e) { showNotification('Не удалось удалить сообщение', 'error'); }
+            } catch (e) {
+                logChatError('deleteMessage', e);
+                showNotification('Не удалось удалить сообщение', 'error');
+            }
             closeMessageContextMenu();
         }
 
@@ -2150,7 +2178,8 @@
             const previousTop = messagesContainer.scrollTop;
             try {
                 const response = await fetch(`${backendBaseUrl}/api/messages?chat_id=${currentChatId}&limit=${historyPageSize}&before_id=${encodeURIComponent(oldest)}`);
-                const payload = await response.json();
+                const payload = await readChatJson(response, 'older messages');
+                historyLoadErrorShown = false;
                 const older = Array.isArray(payload.data) ? payload.data : [];
                 if (older.length) {
                     const fragment = document.createDocumentFragment();
@@ -2168,7 +2197,11 @@
                     historyHasOlder = false;
                 }
             } catch (error) {
-                console.warn('Older history load error:', error);
+                logChatError('loadOlderMessages', error);
+                if (!historyLoadErrorShown) {
+                    historyLoadErrorShown = true;
+                    showNotification('Не удалось загрузить историю', 'error');
+                }
             } finally {
                 historyLoadingOlder = false;
             }
@@ -2312,13 +2345,14 @@
             if (!target && currentChatId && backendBaseUrl) {
                 try {
                     const response = await fetch(`${backendBaseUrl}/api/messages?chat_id=${currentChatId}&limit=1000`);
-                    const payload = await response.json();
+                    const payload = await readChatJson(response, 'scrollToMessage');
                     if (Array.isArray(payload.data) && payload.data.length) {
                         loadMessages(payload.data);
                         target = document.querySelector(`[data-id="${id}"]`);
                     }
                 } catch (error) {
                     // Keep the current history intact when the optional reload fails.
+                    logChatError('scrollToMessage', error);
                 }
             }
             if (!target) {
@@ -2563,8 +2597,7 @@
         async function refreshMessageAfterPin(id) {
             if (!currentChatId) return;
             const response = await fetch(`${backendBaseUrl}/api/messages?chat_id=${currentChatId}&limit=100`);
-            if (!response.ok) throw new Error(`message refresh failed: ${response.status}`);
-            const payload = await response.json();
+            const payload = await readChatJson(response, 'refreshMessageAfterPin');
             const updated = (payload.data || []).find(message => Number(message.id) === Number(id));
             if (updated) updateMessage(updated);
         }
@@ -2579,6 +2612,7 @@
                     if (!response.ok) throw new Error(`pin failed: ${response.status}`);
                     payload = await response.json();
                 } catch (networkError) {
+                    logChatError('pinMessage.fetch', networkError);
                     const bridgePin = await waitForBridgeMethod('pinMessage');
                     bridgePin(String(id));
                 }
@@ -2586,6 +2620,7 @@
                 if (message) { message.pinned = payload?.pinned !== false; message.is_pinned = message.pinned; updateMessage(message); requestAnimationFrame(() => document.querySelector(`[data-id="${id}"]`)?.classList.add('pin-changed')); }
                 showNotification('✅ Сообщение закреплено', 'success');
             } catch (error) {
+                logChatError('pinMessage', error);
                 showNotification('Не удалось закрепить сообщение', 'error');
             } finally {
                 pinActionsInFlight.delete(id);
@@ -2602,6 +2637,7 @@
                     if (!response.ok) throw new Error(`unpin failed: ${response.status}`);
                     payload = await response.json();
                 } catch (networkError) {
+                    logChatError('unpinMessage.fetch', networkError);
                     const bridgeUnpin = await waitForBridgeMethod('unpinMessage');
                     bridgeUnpin(String(id));
                 }
@@ -2609,6 +2645,7 @@
                 if (message) { message.pinned = payload?.pinned === true; message.is_pinned = message.pinned; updateMessage(message); requestAnimationFrame(() => document.querySelector(`[data-id="${id}"]`)?.classList.add('pin-changed')); }
                 showNotification('Закрепление снято', 'info');
             } catch (error) {
+                logChatError('unpinMessage', error);
                 showNotification('Не удалось снять закрепление', 'error');
             } finally {
                 pinActionsInFlight.delete(id);
@@ -2750,7 +2787,7 @@
             }
             document.body.classList.toggle('outgoing-acrylic', window.chatPreferences.outgoing_bubble_acrylic === true);
             document.querySelectorAll('.message video').forEach(video => {
-                if (window.chatPreferences.media_autoplay) video.play().catch(() => {});
+                if (window.chatPreferences.media_autoplay) video.play().catch(error => logChatError('mediaAutoplay', error));
                 else video.pause();
             });
         }
@@ -2769,6 +2806,22 @@
         const ACTIVE_MESSAGE_POLL_INTERVAL = 300;
         // Backend base URL - will be set from Qt via applyThemeSettings or separate init
         let backendBaseUrl = 'http://127.0.0.1:8000';
+
+        // Technical detail stays in the browser console; the UI only receives
+        // short, readable messages.  Shared by every network operation below.
+        function logChatError(operation, error) {
+            const detail = error && error.message ? error.message : String(error || '');
+            console.warn(`[chat] ${operation}:`, detail);
+        }
+
+        async function readChatJson(response, operation) {
+            if (!response.ok) throw new Error(`${operation}: HTTP ${response.status}`);
+            try {
+                return await response.json();
+            } catch (error) {
+                throw new Error(`${operation}: invalid JSON`);
+            }
+        }
 
         function clearPollingTimers() {
             if (newPollTimer) clearTimeout(newPollTimer);
@@ -2833,7 +2886,7 @@
                 newPollDelay = NEW_MESSAGE_POLL_INTERVAL;
             } catch (error) {
                 newPollDelay = Math.min(8000, Math.max(NEW_MESSAGE_POLL_INTERVAL, newPollDelay * 2));
-                console.warn('New message polling error:', error);
+                logChatError('pollNewMessages', error);
             } finally {
                 if (pollAbortController === controller) {
                     pollAbortController = null;
@@ -2864,7 +2917,7 @@
                 processingPollDelay = ACTIVE_MESSAGE_POLL_INTERVAL;
             } catch (error) {
                 processingPollDelay = Math.min(2000, Math.max(ACTIVE_MESSAGE_POLL_INTERVAL, processingPollDelay * 2));
-                console.warn('Active message polling error:', error);
+                logChatError('pollActiveMessages', error);
             } finally {
                 if (pollAbortController === controller) {
                     pollAbortController = null;

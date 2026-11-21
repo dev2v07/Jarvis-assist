@@ -1,17 +1,16 @@
 from __future__ import annotations
 
+import logging
 import uuid
-import psutil
 
 from core.agent_base import Agent
+from services.sysadmin_service import SYSADMIN
 
-try:
-    import GPUtil
-except:
-    GPUtil = None
+logger = logging.getLogger("jarvis.performance")
 
 
 class PerformanceAgent(Agent):
+    """SYSADMIN entry point for monitoring and bounded Windows actions."""
 
     def __init__(self, bus):
         super().__init__("performance", bus)
@@ -23,60 +22,22 @@ class PerformanceAgent(Agent):
 
         payload = msg["payload"]
         request_id = payload["original_msg_id"]
+        step_meta = payload.get("step_meta") or {}
+        action = step_meta.get("sysadmin_action")
 
         try:
-
-            # -------------------------
-            # CPU
-            # -------------------------
-
-            cpu_load = psutil.cpu_percent(interval=0.5)
-
-            # -------------------------
-            # RAM
-            # -------------------------
-
-            ram = psutil.virtual_memory()
-            ram_used = ram.percent
-
-            # -------------------------
-            # DISK
-            # -------------------------
-
-            disk = psutil.disk_usage("/")
-            disk_used = disk.percent
-
-            # -------------------------
-            # GPU
-            # -------------------------
-
-            gpu_load = None
-
-            if GPUtil:
-
-                gpus = GPUtil.getGPUs()
-
-                if gpus:
-                    gpu_load = round(gpus[0].load * 100)
-
-            # -------------------------
-            # RESULT
-            # -------------------------
-
-            result = (
-                f"CPU: {cpu_load}%\n"
-                f"RAM: {ram_used}%\n"
-                f"DISK: {disk_used}%"
-            )
-
-            if gpu_load is not None:
-                result += f"\nGPU: {gpu_load}%"
+            if action:
+                outcome = SYSADMIN.execute(
+                    action,
+                    step_meta.get("sysadmin_params") or {},
+                    chat_id=str(payload.get("chat_id") or "default"),
+                )
+                result = outcome.text
             else:
-                result += "\nGPU: не обнаружен"
-
-        except Exception as e:
-
-            result = f"PerformanceAgent error: {str(e)}"
+                result = SYSADMIN.system_report()
+        except Exception:
+            logger.exception("sysadmin operation failed")
+            result = "Системная операция не выполнена. Проверьте права и повторите попытку."
 
         await self.bus.send(
             "executor",
@@ -87,7 +48,7 @@ class PerformanceAgent(Agent):
                 "type": "tool_result",
                 "payload": {
                     "original_msg_id": request_id,
-                    "result": result
+                    "result": result,
                 },
             },
         )

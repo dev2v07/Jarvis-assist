@@ -10,7 +10,7 @@ import GPUtil
 from PySide6.QtWidgets import QWidget
 from PySide6.QtGui import (
     QPainter, QPixmap, QFont, QFontDatabase,
-    QPen, QColor, QFontMetricsF
+    QPen, QColor, QFontMetricsF, QRadialGradient
 )
 from PySide6.QtCore import QTimer, Qt, QRectF, QPointF
 from tech_a_animation import TechAAnimation
@@ -43,6 +43,11 @@ class JarvisHUD(QWidget):
     ROTATOR_SIZE = 351
     GAUGE_RADIUS = 300
     GAUGE_BG_SIZE = 82
+    SCALE_LABEL_DEFAULTS = {
+        "0": {"x": 355, "y": 175, "size": 11, "scale": 100},
+        "50": {"x": 475, "y": 355, "size": 11, "scale": 100},
+        "100": {"x": 355, "y": 535, "size": 11, "scale": 100},
+    }
 
     def __init__(self, accent_color=None, interface_font=None, text_color=None,
                  calibration_mode=False):
@@ -61,6 +66,20 @@ class JarvisHUD(QWidget):
             "100": QPointF(center, center + 155),
         }
         self.calibration_radius = 150.0
+        # Scale labels live in the fixed 710x710 TECH-A coordinate system.
+        # They are deliberately independent of the Windows window position.
+        self.scale_label_settings = {
+            "0": {"x": center, "y": center - 180, "size": 11, "scale": 100},
+            "50": {"x": center + 120, "y": center, "size": 11, "scale": 100},
+            "100": {"x": center, "y": center + 180, "size": 11, "scale": 100},
+        }
+        self.scale_label_calibration = None
+        self.scale_label_drag = False
+        self.scale_label_callback = None
+        self.cpu_dots = {"x": center + 7.6, "y": center + 1.6, "size": 150.0, "scale": 100.0, "opacity": 100.0, "brightness": 100.0, "glow": 20.0}
+        self.cpu_dots_calibration = False
+        self.cpu_dots_drag = False
+        self.cpu_dots_callback = None
 
         self.setAttribute(Qt.WA_TransparentForMouseEvents, not calibration_mode)
         self.setAttribute(Qt.WA_TranslucentBackground)
@@ -105,6 +124,11 @@ class JarvisHUD(QWidget):
                     )
         except (OSError, ValueError, TypeError, json.JSONDecodeError, KeyError):
             pass
+        self.cpu_dots.update({
+            "x": self.cpu_source_center.x(),
+            "y": self.cpu_source_center.y(),
+            "size": self.calibration_radius,
+        })
 
         # A missing asset must not abort the whole desktop client. In a
         # frozen build assets live below _MEIPASS/frontend; use a neutral
@@ -187,7 +211,7 @@ class JarvisHUD(QWidget):
         # таймеры
         self.timer = QTimer()
         self.timer.timeout.connect(self.animate)
-        self.timer.start(16)
+        self.timer.start(50)
 
         self.stats_timer = QTimer()
         self.stats_timer.timeout.connect(self.update_stats)
@@ -266,7 +290,7 @@ class JarvisHUD(QWidget):
 
         # Match Rainmeter's separate timing: rotator Update=50ms and the
         # main skin's BigAnimation frame update=1000ms.
-        self.animation.step(16.0)
+        self.animation.step(50.0)
 
         # Показатели движутся по той же орбитальной оси, что и кольца TECH-A.
         # Значение a2 уже является частью существующей рабочей анимации.
@@ -346,9 +370,73 @@ class JarvisHUD(QWidget):
         self.layer_visibility.update(settings.get("layers", {}))
         self.metric_visibility.update(settings.get("metrics", {}))
         self.motion_settings.update(settings.get("motion", {}))
+        self.set_scale_label_settings(settings.get("scale_labels", {}))
+        self.set_cpu_dots_settings(settings.get("cpu_dots", {}))
         self.animation.set_motion_settings(self.motion_settings)
         self.animation.bg000_enabled = self.layer_visibility.get("BG2/BG000", True)
         self.static_bg = self.build_static_bg()
+        self.update()
+
+    def set_scale_label_settings(self, settings):
+        """Apply label coordinates in HUD space; never window coordinates."""
+        values = settings if isinstance(settings, dict) else {}
+        for label in ("0", "50", "100"):
+            fallback = self.SCALE_LABEL_DEFAULTS[label]
+            loaded = values.get(label, {}) if isinstance(values, dict) else {}
+            if not isinstance(loaded, dict):
+                loaded = {}
+            self.scale_label_settings[label] = {
+                "x": max(0.0, min(float(self.HUD_SIZE), float(loaded.get("x", fallback["x"])))),
+                "y": max(0.0, min(float(self.HUD_SIZE), float(loaded.get("y", fallback["y"])))),
+                "size": max(4.0, min(96.0, float(loaded.get("size", fallback["size"])))),
+                "scale": max(10.0, min(400.0, float(loaded.get("scale", fallback["scale"])))),
+            }
+        self.update()
+
+    def set_cpu_dots_settings(self, settings):
+        values = settings if isinstance(settings, dict) else {}
+        defaults = {"x": self.cpu_source_center.x(), "y": self.cpu_source_center.y(), "size": 150.0, "scale": 100.0, "opacity": 100.0, "brightness": 100.0, "glow": 20.0}
+        self.cpu_dots = {
+            "x": max(0.0, min(float(self.HUD_SIZE), float(values.get("x", defaults["x"])))),
+            "y": max(0.0, min(float(self.HUD_SIZE), float(values.get("y", defaults["y"])))),
+            "size": max(50.0, min(220.0, float(values.get("size", defaults["size"])))),
+            "scale": max(50.0, min(200.0, float(values.get("scale", defaults["scale"])))),
+            "opacity": max(10.0, min(100.0, float(values.get("opacity", defaults["opacity"])))),
+            "brightness": max(10.0, min(200.0, float(values.get("brightness", defaults["brightness"])))),
+            "glow": max(0.0, min(100.0, float(values.get("glow", defaults["glow"])))),
+        }
+        self.update()
+
+    def begin_cpu_dots_calibration(self, callback=None):
+        self.cpu_dots_calibration = True
+        self.cpu_dots_callback = callback
+        self.setAttribute(Qt.WA_TransparentForMouseEvents, False)
+        self.setMouseTracking(True)
+        self.update()
+
+    def end_cpu_dots_calibration(self):
+        self.cpu_dots_calibration = False
+        self.cpu_dots_drag = False
+        self.cpu_dots_callback = None
+        if self.scale_label_calibration is None and not self.calibration_mode:
+            self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        self.update()
+
+    def begin_scale_label_calibration(self, label, callback=None):
+        if label not in self.scale_label_settings:
+            return
+        self.scale_label_calibration = label
+        self.scale_label_callback = callback
+        self.setAttribute(Qt.WA_TransparentForMouseEvents, False)
+        self.setMouseTracking(True)
+        self.update()
+
+    def end_scale_label_calibration(self):
+        self.scale_label_calibration = None
+        self.scale_label_drag = False
+        self.scale_label_callback = None
+        if not self.calibration_mode:
+            self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.update()
 
     def ring_pos(self, cx, cy, angle):
@@ -426,6 +514,8 @@ class JarvisHUD(QWidget):
         self.draw_datetime(painter)
         if self.metric_visibility.get("CPU", True):
             self.draw_cpu_load_indicator(painter)
+        if not self.calibration_mode:
+            self.draw_scale_labels(painter)
 
         # индикаторы (НЕ вращаются)
         # Match the original TECH-A repeated cell layout.  The source skin
@@ -475,36 +565,88 @@ class JarvisHUD(QWidget):
         painter.setRenderHint(QPainter.Antialiasing, True)
 
         value = max(0.0, min(100.0, float(self.cpu_anim)))
-        center_x, center_y = self.cpu_source_center.x(), self.cpu_source_center.y()
+        center_x, center_y = self.cpu_dots["x"], self.cpu_dots["y"]
         if self.calibration_mode:
             center_x += self.calibration_offset.x()
             center_y += self.calibration_offset.y()
-        radius = self.calibration_radius
+        radius = self.cpu_dots["size"] * self.cpu_dots["scale"] / 100.0
+        opacity = self.cpu_dots["opacity"] / 100.0
+        brightness = self.cpu_dots["brightness"] / 100.0
+        dot_color = QColor(self.accent_color)
+        dot_color.setRed(min(255, round(dot_color.red() * brightness)))
+        dot_color.setGreen(min(255, round(dot_color.green() * brightness)))
+        dot_color.setBlue(min(255, round(dot_color.blue() * brightness)))
         # Source formula: MeasureCPU / 2.5, BitmapFrames=40.
         frame_index = min(39, max(0, int(value / 2.5)))
         frame_size = max(1, int(round(radius * 2.0)))
         left = center_x - radius
         top = center_y - radius
 
+        if self.cpu_dots["glow"] > 0:
+            glow_radius = radius * (1.0 + self.cpu_dots["glow"] / 100.0)
+            glow = QRadialGradient(QPointF(center_x, center_y), glow_radius)
+            glow_color = QColor(dot_color)
+            glow_color.setAlpha(round(80 * self.cpu_dots["glow"] / 100.0))
+            glow.setColorAt(0.72, glow_color)
+            glow.setColorAt(1.0, QColor(glow_color.red(), glow_color.green(), glow_color.blue(), 0))
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(glow)
+            painter.drawEllipse(QPointF(center_x, center_y), glow_radius, glow_radius)
+        painter.setOpacity(opacity)
+        painter.setRenderHint(QPainter.SmoothPixmapTransform, True)
         self.draw_tinted_source_frame(
             painter, self.cpu_big_animation, 40, frame_index,
-            left, top, frame_size, self.accent_color
+            left, top, frame_size, dot_color
         )
+        painter.setOpacity(1.0)
 
-        painter.setFont(self.font_net)
-        scale_color = QColor(self.text_color)
-        scale_color.setAlpha(235)
-        painter.setPen(scale_color)
-        for label, anchor in self.calibration_anchors.items():
-            painter.drawText(
-                QRectF(anchor.x() - 32, anchor.y() - 13, 64, 26),
-                Qt.AlignCenter,
-                label,
-            )
+        # 0 / 50 / 100 are calibration handles, not normal HUD scale labels.
+        # They are drawn by draw_cpu_calibration_overlay() in calibration mode;
+        # normal scale labels are rendered by draw_scale_labels().
+        if self.cpu_dots_calibration:
+            painter.setPen(QPen(QColor("#00ebf5"), 2))
+            painter.setBrush(Qt.NoBrush)
+            painter.drawEllipse(QPointF(center_x, center_y), 34, 34)
+            painter.drawText(QPointF(center_x + 42, center_y - 8), "ТОЧКИ")
         painter.restore()
 
         if self.calibration_mode:
             self.draw_cpu_calibration_overlay(painter)
+
+    def draw_scale_labels(self, painter):
+        """Draw the user-calibrated 0 / 50 / 100 labels in HUD space."""
+        painter.save()
+        painter.setRenderHint(QPainter.Antialiasing, True)
+        for label in ("0", "50", "100"):
+            values = self.scale_label_settings[label]
+            font = QFont(self.font_net)
+            font.setPixelSize(max(4, round(float(values["size"]) * float(values["scale"]) / 100.0)))
+            painter.setFont(font)
+            scale_color = QColor(self.text_color)
+            scale_color.setAlpha(235)
+            painter.setPen(scale_color)
+            metrics = QFontMetricsF(font)
+            text_width = metrics.horizontalAdvance(label)
+            text_height = metrics.height()
+            center = QPointF(values["x"], values["y"])
+            rect = QRectF(
+                center.x() - text_width / 2,
+                center.y() - text_height / 2,
+                text_width,
+                text_height,
+            )
+            painter.drawText(rect, Qt.AlignCenter, label)
+            if self.scale_label_calibration == label:
+                painter.setPen(QPen(QColor("#00ebf5"), 2))
+                painter.setBrush(QColor(0, 235, 245, 35))
+                painter.drawEllipse(center, 18, 18)
+                painter.setPen(QColor("#00ebf5"))
+                painter.drawText(
+                    QRectF(center.x() + 22, center.y() - 12, 90, 20),
+                    Qt.AlignLeft,
+                    f"{label}: {values['x']:.0f}, {values['y']:.0f}",
+                )
+        painter.restore()
 
     @staticmethod
     def draw_source_cpu_frame(painter, source, frame_count, frame_index,
@@ -573,6 +715,26 @@ class JarvisHUD(QWidget):
         painter.restore()
 
     def mousePressEvent(self, event):
+        if self.cpu_dots_calibration and event.button() == Qt.MouseButton.LeftButton:
+            point = event.position()
+            self.cpu_dots_drag = True
+            self.cpu_dots["x"] = max(0.0, min(float(self.HUD_SIZE), float(point.x())))
+            self.cpu_dots["y"] = max(0.0, min(float(self.HUD_SIZE), float(point.y())))
+            if self.cpu_dots_callback:
+                self.cpu_dots_callback(self.cpu_dots["x"], self.cpu_dots["y"])
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            self.update()
+            return
+        if self.scale_label_calibration is not None and event.button() == Qt.MouseButton.LeftButton:
+            label = self.scale_label_calibration
+            values = self.scale_label_settings[label]
+            point = event.position()
+            dx = point.x() - float(values["x"])
+            dy = point.y() - float(values["y"])
+            if dx * dx + dy * dy <= 34 ** 2:
+                self.scale_label_drag = True
+                self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            return
         if not self.calibration_mode or event.button() != Qt.MouseButton.LeftButton:
             return
         point = event.position()
@@ -594,6 +756,28 @@ class JarvisHUD(QWidget):
                 self.calibration_drag = None
 
     def mouseMoveEvent(self, event):
+        if self.cpu_dots_calibration:
+            if not self.cpu_dots_drag:
+                return
+            point = event.position()
+            self.cpu_dots["x"] = max(0.0, min(float(self.HUD_SIZE), float(point.x())))
+            self.cpu_dots["y"] = max(0.0, min(float(self.HUD_SIZE), float(point.y())))
+            if self.cpu_dots_callback:
+                self.cpu_dots_callback(self.cpu_dots["x"], self.cpu_dots["y"])
+            self.update()
+            return
+        if self.scale_label_calibration is not None:
+            if not self.scale_label_drag:
+                return
+            label = self.scale_label_calibration
+            point = event.position()
+            values = self.scale_label_settings[label]
+            values["x"] = max(0.0, min(float(self.HUD_SIZE), float(point.x())))
+            values["y"] = max(0.0, min(float(self.HUD_SIZE), float(point.y())))
+            if self.scale_label_callback:
+                self.scale_label_callback(label, values["x"], values["y"])
+            self.update()
+            return
         if not self.calibration_mode or not self.calibration_drag:
             return
         point = event.position()
@@ -611,6 +795,21 @@ class JarvisHUD(QWidget):
         self.update()
 
     def mouseReleaseEvent(self, event):
+        if self.cpu_dots_calibration and event.button() == Qt.MouseButton.LeftButton:
+            self.cpu_dots_drag = False
+            self.unsetCursor()
+            if self.cpu_dots_callback:
+                self.cpu_dots_callback(self.cpu_dots["x"], self.cpu_dots["y"])
+            return
+        if self.scale_label_calibration is not None and event.button() == Qt.MouseButton.LeftButton:
+            if self.scale_label_drag:
+                self.scale_label_drag = False
+                self.unsetCursor()
+                label = self.scale_label_calibration
+                values = self.scale_label_settings[label]
+                if self.scale_label_callback:
+                    self.scale_label_callback(label, values["x"], values["y"])
+            return
         if not self.calibration_mode or event.button() != Qt.MouseButton.LeftButton:
             return
         self.calibration_drag = None

@@ -1,4 +1,6 @@
 import os
+import sys
+import logging
 import webbrowser
 import pyautogui
 import datetime
@@ -13,9 +15,13 @@ from pathlib import Path
 import yaml
 
 from rapidfuzz import fuzz
+from config import STORAGE_PATHS, WORKSPACE_DIR
 from services.application_service import APP_ALIASES, ApplicationService
 from services.filesystem_service import AmbiguousPathError, FileSystemService
 from services.action_executor import WindowsActionExecutor
+from services.app_control_service import APP_CONTROL
+from services.window_control_service import WINDOW_CONTROL
+from services.telegram_service import TELEGRAM
 
 
 # ---------------------------------------------
@@ -23,16 +29,59 @@ from services.action_executor import WindowsActionExecutor
 # ---------------------------------------------
 
 BASE_DIR = os.path.dirname(__file__)
-COMMANDS_FILE = os.path.join(BASE_DIR, "voice_engine", "commands.yaml")
+logger = logging.getLogger("jarvis.commands")
 
 
-# ---------------------------------------------
-# загрузка YAML
-# ---------------------------------------------
+def _commands_candidates() -> tuple[Path, ...]:
+    """Resolve commands.yaml for source and PyInstaller one-dir layouts."""
+    base = Path(BASE_DIR).resolve()
+    meipass = Path(getattr(sys, "_MEIPASS", base))
+    candidates = (
+        base / "voice_engine" / "commands.yaml",
+        base / "backend" / "voice_engine" / "commands.yaml",
+        base.parent / "backend" / "voice_engine" / "commands.yaml",
+        meipass / "voice_engine" / "commands.yaml",
+        meipass / "backend" / "voice_engine" / "commands.yaml",
+        Path.cwd() / "backend" / "voice_engine" / "commands.yaml",
+    )
+    unique: list[Path] = []
+    for candidate in candidates:
+        if candidate not in unique:
+            unique.append(candidate)
+    return tuple(unique)
 
-with open(COMMANDS_FILE, "r", encoding="utf-8") as f:
-    COMMANDS = yaml.safe_load(f)
-FILESYSTEM = FileSystemService(Path(BASE_DIR))
+
+def _resolve_commands_file() -> Path:
+    for candidate in _commands_candidates():
+        if candidate.is_file():
+            return candidate
+    return _commands_candidates()[0]
+
+
+def _load_commands(path: str | Path) -> dict:
+    """Load the command catalog without making import-time failure fatal."""
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            data = yaml.safe_load(handle) or {}
+        if not isinstance(data, dict):
+            raise ValueError("commands.yaml must contain a mapping")
+        return data
+    except Exception as error:
+        logger.error(
+            "commands.yaml unavailable at %s (%s: %s)",
+            path,
+            type(error).__name__,
+            str(error)[:160],
+        )
+        return {}
+
+
+COMMANDS_FILE = str(_resolve_commands_file())
+COMMANDS_FILE_AVAILABLE = Path(COMMANDS_FILE).is_file()
+COMMANDS = _load_commands(COMMANDS_FILE)
+FILESYSTEM = FileSystemService(
+    Path(BASE_DIR), workspace_dir=WORKSPACE_DIR, db_path=STORAGE_PATHS.filesystem_index
+)
 APPLICATIONS = ApplicationService(Path(BASE_DIR))
 SYSTEM_ACTIONS = WindowsActionExecutor()
 COMMAND_FEEDBACK = ""
@@ -57,6 +106,8 @@ CONTEXT_TIMEOUT = 30
 LEARNING_MODE = False
 UNKNOWN_COMMAND = None
 PENDING_CONFIRMATION = None
+PENDING_CONFIRMATION_AT = 0.0
+CONFIRMATION_TIMEOUT = 60.0
 
 
 # ---------------------------------------------
@@ -64,12 +115,24 @@ PENDING_CONFIRMATION = None
 # ---------------------------------------------
 
 def open_browser():
-    # ``webbrowser.open`` may wait on the registered browser controller on
-    # Windows.  Voice commands must return control to the runtime immediately.
-    try:
-        os.startfile("https://google.com")
-    except (AttributeError, OSError):
-        webbrowser.open("https://google.com")
+    global COMMAND_FEEDBACK
+    result = APP_CONTROL.open("chrome")
+    if result.status not in {"SUCCESS", "PARTIAL"}:
+        try:
+            os.startfile("https://google.com")
+        except (AttributeError, OSError):
+            webbrowser.open("https://google.com")
+        window = WINDOW_CONTROL.wait_for_window(
+            process_names=("chrome.exe", "msedge.exe", "firefox.exe", "browser.exe", "opera.exe"),
+            timeout=6.0,
+        )
+        if window is None:
+            COMMAND_FEEDBACK = "Браузер не открылся."
+            return False
+        COMMAND_FEEDBACK = f"Браузер открыт: {window.title}."
+        return True
+    COMMAND_FEEDBACK = result.message
+    return True
 
 
 def open_google():
@@ -151,76 +214,63 @@ def open_dollar():
 
 
 def open_telegram():
-    candidates = [
-        Path(os.environ.get("APPDATA", "")) / "Telegram Desktop" / "Telegram.exe",
-        Path(os.environ.get("LOCALAPPDATA", "")) / "Telegram Desktop" / "Telegram.exe",
-    ]
-    for candidate in candidates:
-        if candidate.is_file():
-            subprocess.Popen([str(candidate)])
-            return
-    try:
-        os.startfile("tg://resolve")
-        return
-    except (OSError, AttributeError):
-        # Keep the voice command useful when only Telegram Web is available.
-        webbrowser.open("https://web.telegram.org/")
+    global COMMAND_FEEDBACK
+    result = TELEGRAM.open()
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def open_discord():
-    os.system("start discord")
+    global COMMAND_FEEDBACK
+    COMMAND_FEEDBACK = APP_CONTROL.open("discord").message
 
 
 def open_steam():
-    os.system("start steam")
+    global COMMAND_FEEDBACK
+    COMMAND_FEEDBACK = APP_CONTROL.open("steam").message
 
 
 def open_settings():
-    os.system("start ms-settings:")
+    global COMMAND_FEEDBACK
+    result = APP_CONTROL.open_settings()
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def open_system_settings():
     global COMMAND_FEEDBACK
-    COMMAND_FEEDBACK = "Открываю параметры Windows."
-    open_settings()
+    result = APP_CONTROL.open_settings()
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def open_computer():
-    """Open the Windows This PC view for explicit computer commands."""
+    """Open the Windows This PC view and verify an Explorer window."""
     global COMMAND_FEEDBACK
-    COMMAND_FEEDBACK = "Открываю Этот компьютер."
-    os.startfile("shell:MyComputerFolder")
-    return True
+    before = {window.hwnd for window in WINDOW_CONTROL.find_windows(("explorer.exe",))}
+    try:
+        os.startfile("shell:MyComputerFolder")
+    except OSError as error:
+        COMMAND_FEEDBACK = f"Не удалось открыть Этот компьютер: {error}"
+        return False
+    deadline = time.monotonic() + 5.0
+    while time.monotonic() < deadline:
+        after = WINDOW_CONTROL.find_windows(("explorer.exe",))
+        new_windows = [window for window in after if window.hwnd not in before]
+        if new_windows:
+            COMMAND_FEEDBACK = f"Этот компьютер открыт: {new_windows[0].title}."
+            return True
+        time.sleep(0.2)
+    COMMAND_FEEDBACK = "Окно Проводника не подтвердило открытие «Этот компьютер»."
+    return False
 
 
 def close_explorer():
     """Close Explorer folder windows without terminating the Windows shell."""
     global COMMAND_FEEDBACK
-    script = (
-        "$shell = New-Object -ComObject Shell.Application; "
-        "$windows = @($shell.Windows()) | Where-Object { "
-        "$_.FullName -and [IO.Path]::GetFileName($_.FullName) -ieq 'explorer.exe' }; "
-        "$count = @($windows).Count; "
-        "$windows | ForEach-Object { try { $_.Quit() } catch {} }; "
-        "Write-Output $count"
-    )
-    result = subprocess.run(
-        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
-        check=False,
-        capture_output=True,
-        text=True,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-    )
-    try:
-        closed_count = int((result.stdout or "0").strip().splitlines()[-1])
-    except (ValueError, IndexError):
-        closed_count = 0
-    COMMAND_FEEDBACK = (
-        "Окна Проводника закрыты."
-        if result.returncode == 0 and closed_count > 0
-        else "Открытые окна Проводника не найдены."
-    )
-    return True
+    result = APP_CONTROL.close_explorer()
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def computer_info():
@@ -239,15 +289,31 @@ def open_calculator():
 
 
 def open_task_manager():
-    os.system("start taskmgr.exe")
+    global COMMAND_FEEDBACK
+    result = APP_CONTROL.open_tool("task_manager")
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def open_device_manager():
-    os.system("start devmgmt.msc")
+    global COMMAND_FEEDBACK
+    result = APP_CONTROL.open_tool("device_manager")
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def open_disk_management():
-    os.system("start diskmgmt.msc")
+    global COMMAND_FEEDBACK
+    result = APP_CONTROL.open_tool("disk_management")
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
+
+
+def open_sound_settings():
+    global COMMAND_FEEDBACK
+    result = APP_CONTROL.open_settings("ms-settings:sound")
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def open_bible():
@@ -264,27 +330,59 @@ def _target_after_prefix(command: str, prefixes: tuple[str, ...]) -> str:
 
 def open_folder_from_command(command: str) -> bool:
     global COMMAND_FEEDBACK
-    target = _target_after_prefix(command, ("открой папку", "открой каталог", "найди папку", "покажи папку", "перейди в папку", "мне нужна папка"))
-    try:
-        path = FILESYSTEM.open_folder(target)
-        COMMAND_FEEDBACK = f"Открываю папку {path.name}."
-    except AmbiguousPathError as error:
-        options = "; ".join(str(item) for item in error.candidates[:2])
-        COMMAND_FEEDBACK = f"Нашёл несколько папок {error.query}. Уточните вариант: {options}."
-    except FileNotFoundError:
-        COMMAND_FEEDBACK = f"Папку {target} найти не удалось."
-    return True
+    target = _target_after_prefix(
+        command,
+        ("открой папку", "открой каталог", "найди папку", "покажи папку", "перейди в папку", "мне нужна папка", "открой"),
+    )
+    drive = re.match(
+        r"^(?:открой|открыть)\s+(?:локальный\s+)?диск\s*([a-zA-Z])\b(?:\s*,?\s*папк[а-я]*\s+(.+))?$",
+        command.lower().strip(),
+    )
+    path = None
+    if drive:
+        candidate = Path(f"{drive.group(1).upper()}:\\")
+        if drive.group(2):
+            candidate = candidate / drive.group(2).strip(" ,.!?")
+        if candidate.exists():
+            path = candidate
+        else:
+            COMMAND_FEEDBACK = f"Путь {candidate} не найден."
+            return False
+    if path is None:
+        try:
+            matches = FILESYSTEM.find_folder(target)
+        except Exception as error:
+            COMMAND_FEEDBACK = f"Не удалось найти папку {target}: {error}"
+            return False
+        if not matches:
+            COMMAND_FEEDBACK = f"Папку {target} найти не удалось."
+            return False
+        if len(matches) > 1:
+            options = "; ".join(str(item) for item in matches[:3])
+            COMMAND_FEEDBACK = f"Нашёл несколько папок {target}. Уточните вариант: {options}."
+            return False
+        path = matches[0]
+    result = APP_CONTROL.open_path(path)
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def launch_application_from_command(command: str) -> bool:
     global COMMAND_FEEDBACK
     target = _target_after_prefix(command, ("открой", "запусти", "включи"))
-    try:
-        item = APPLICATIONS.launch(target)
-        COMMAND_FEEDBACK = f"Запускаю {item['name']}."
-    except FileNotFoundError:
-        COMMAND_FEEDBACK = f"Приложение {target} не найдено на этом компьютере."
-    return True
+    result = APP_CONTROL.open(target)
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
+
+
+def close_application_from_command(command: str) -> bool:
+    global COMMAND_FEEDBACK
+    target = _target_after_prefix(command, ("закрой", "закрыть", "выключи", "останови"))
+    if target in {"телеграм", "telegram", "телеграмм"}:
+        target = "telegram"
+    result = APP_CONTROL.close(target)
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def show_desktop():
@@ -292,24 +390,29 @@ def show_desktop():
 
 
 def close_window():
-    pyautogui.hotkey("alt", "f4")
+    global COMMAND_FEEDBACK
+    active = WINDOW_CONTROL.active_window()
+    if active is None:
+        COMMAND_FEEDBACK = "Активное окно не найдено."
+        return False
+    result = WINDOW_CONTROL.close_window(active)
+    COMMAND_FEEDBACK = result.message
+    return result.status in {"SUCCESS", "PARTIAL"}
 
 
 def close_browser():
-    """Close running desktop browsers for an explicit user command."""
+    """Close browser windows with WM_CLOSE and verify the result."""
     global COMMAND_FEEDBACK
-    closed = False
-    for image_name in ("chrome.exe", "msedge.exe", "firefox.exe", "browser.exe", "opera.exe"):
-        result = subprocess.run(
-            ["taskkill", "/IM", image_name, "/T"],
-            check=False,
-            capture_output=True,
-            text=True,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        )
-        closed = closed or result.returncode == 0
-    COMMAND_FEEDBACK = "Браузер закрыт." if closed else "Запущенный браузер не найден."
-    return True
+    windows = WINDOW_CONTROL.find_windows(("chrome.exe", "msedge.exe", "firefox.exe", "browser.exe", "opera.exe"))
+    if not windows:
+        COMMAND_FEEDBACK = "Запущенный браузер не найден."
+        return False
+    statuses = [WINDOW_CONTROL.close_window(window) for window in windows]
+    if all(status.status == "SUCCESS" for status in statuses):
+        COMMAND_FEEDBACK = "Браузер закрыт."
+        return True
+    COMMAND_FEEDBACK = "Не все окна браузера закрылись; часть приложения может работать в фоне."
+    return False
 
 
 def make_screenshot():
@@ -333,14 +436,18 @@ def reboot_pc():
 
 def set_system_mute(muted):
     """Mute/unmute the current Windows output endpoint."""
-    from ctypes import POINTER, cast
-    from comtypes import CLSCTX_ALL
-    from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
+    from pycaw.pycaw import AudioUtilities
 
-    devices = AudioUtilities.GetSpeakers()
-    interface = devices.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
-    volume = cast(interface, POINTER(IAudioEndpointVolume))
-    volume.SetMute(1 if muted else 0, None)
+    device = AudioUtilities.GetSpeakers()
+    endpoint = getattr(device, "EndpointVolume", None)
+    if endpoint is None:
+        # Older pycaw releases expose Activate() on the device wrapper.
+        from ctypes import POINTER, cast
+        from comtypes import CLSCTX_ALL
+        from pycaw.pycaw import IAudioEndpointVolume
+        interface = device.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
+        endpoint = cast(interface, POINTER(IAudioEndpointVolume))
+    endpoint.SetMute(1 if muted else 0, None)
 
 
 def run_custom_command(script_name):
@@ -375,6 +482,7 @@ ACTIONS = {
     "open_steam": open_steam,
     "open_bible": open_bible,
     "open_system_settings": open_system_settings,
+    "open_sound_settings": open_sound_settings,
     "open_computer": open_computer,
     "close_explorer": close_explorer,
     "computer_info": computer_info,
@@ -515,14 +623,21 @@ def run_command(command):
     global UNKNOWN_COMMAND
     global COMMAND_FEEDBACK
     global PENDING_CONFIRMATION
+    global PENDING_CONFIRMATION_AT
 
     command = command.lower()
     COMMAND_FEEDBACK = ""
 
     if PENDING_CONFIRMATION:
+        if time.time() - PENDING_CONFIRMATION_AT > CONFIRMATION_TIMEOUT:
+            PENDING_CONFIRMATION = None
+            PENDING_CONFIRMATION_AT = 0.0
+            COMMAND_FEEDBACK = "Время подтверждения истекло. Команда не выполнена."
+            return True
         if command.strip() in {"да", "подтверждаю", "подтвердить", "выполняй"}:
             intent = PENDING_CONFIRMATION
             PENDING_CONFIRMATION = None
+            PENDING_CONFIRMATION_AT = 0.0
             action = ACTIONS.get(intent)
             if action:
                 action()
@@ -530,6 +645,7 @@ def run_command(command):
                 return True
         if command.strip() in {"нет", "отмена", "отменить", "не надо"}:
             PENDING_CONFIRMATION = None
+            PENDING_CONFIRMATION_AT = 0.0
             COMMAND_FEEDBACK = "Команда отменена."
             return True
         COMMAND_FEEDBACK = "Ожидаю подтверждение: скажите «да» или «нет»."
@@ -615,6 +731,7 @@ def run_command(command):
 
     if intent in {"shutdown", "reboot"}:
         PENDING_CONFIRMATION = intent
+        PENDING_CONFIRMATION_AT = time.time()
         COMMAND_FEEDBACK = "Это прерывающая системная команда. Подтвердите выполнение словами «да» или «нет»."
         return True
 
@@ -661,4 +778,11 @@ def get_last_command_feedback() -> str:
 
 
 def has_pending_confirmation() -> bool:
-    return bool(PENDING_CONFIRMATION)
+    global PENDING_CONFIRMATION, PENDING_CONFIRMATION_AT
+    if not PENDING_CONFIRMATION:
+        return False
+    if time.time() - PENDING_CONFIRMATION_AT > CONFIRMATION_TIMEOUT:
+        PENDING_CONFIRMATION = None
+        PENDING_CONFIRMATION_AT = 0.0
+        return False
+    return True

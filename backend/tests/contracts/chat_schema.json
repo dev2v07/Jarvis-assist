@@ -1,0 +1,45 @@
+{
+  "chat_attachments": [
+    "attachment_id",
+    "message_id",
+    "original_name",
+    "stored_path",
+    "media_type",
+    "size",
+    "created_at"
+  ],
+  "chat_messages": [
+    "id",
+    "chat_id",
+    "role",
+    "content",
+    "attachments_json",
+    "reply_to",
+    "source",
+    "created_at"
+  ],
+  "chat_pins": [
+    "message_id",
+    "actor",
+    "created_at"
+  ],
+  "chat_reactions": [
+    "message_id",
+    "reaction",
+    "actor",
+    "created_at"
+  ],
+  "chat_session_modes": [
+    "chat_id",
+    "mode",
+    "updated_at"
+  ],
+  "chat_sessions": [
+    "id",
+    "title",
+    "pinned",
+    "archived",
+    "created_at",
+    "updated_at"
+  ]
+}

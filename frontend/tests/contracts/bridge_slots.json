@@ -1,0 +1,20 @@
+[
+  "_begin_media_download",
+  "_media_download_failed",
+  "clearReply",
+  "downloadAttachment",
+  "insertEmoji",
+  "insertSticker",
+  "loadMessageReactions",
+  "loadPickerUsage",
+  "openAttachment",
+  "openVideoAttachment",
+  "pinMessage",
+  "queueAttachment",
+  "recordChatPerformance",
+  "replyToMessage",
+  "saveMessageReactions",
+  "savePickerUsage",
+  "setMessageReaction",
+  "unpinMessage"
+]

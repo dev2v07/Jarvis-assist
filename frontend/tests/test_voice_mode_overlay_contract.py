@@ -30,7 +30,11 @@ class VoiceModeOverlayContractTests(unittest.TestCase):
         self.assertIn("stop_requested = Signal()", self.SOURCE)
 
     def test_chat_starts_overlay_and_runtime_phase_drives_state(self) -> None:
-        ui = (self.ROOT / "jarvis_ui.py").read_text(encoding="utf-8")
+        ui = (
+            (self.ROOT / "jarvis_ui.py").read_text(encoding="utf-8")
+            + "\n"
+            + (self.ROOT / "features" / "voice" / "controller.py").read_text(encoding="utf-8")
+        )
         self.assertIn("self.voice_mode_overlay.show_mode()", ui)
         self.assertIn("overlay.hide_mode()", ui)
         self.assertIn("_sync_voice_mode_overlay", ui)
@@ -53,15 +57,21 @@ class VoiceModeOverlayContractTests(unittest.TestCase):
         self.assertIn("def save_calibration", self.SOURCE)
         self.assertIn("voice_orb_size", self.SOURCE)
         self.assertIn("_calibration_mouse_move", self.SOURCE)
-        ui = (self.ROOT / "jarvis_ui.py").read_text(encoding="utf-8")
+        ui = (
+            (self.ROOT / "jarvis_ui.py").read_text(encoding="utf-8")
+            + "\n"
+            + (self.ROOT / "pages" / "shell.py").read_text(encoding="utf-8")
+            + "\n"
+            + (self.ROOT / "features" / "voice" / "controller.py").read_text(encoding="utf-8")
+        )
         self.assertIn("self.voice_mode_overlay.set_orb_host(self, self.chat_frame)", ui)
         self.assertIn('"--calibrate-voice-orb" in sys.argv', ui)
-        self.assertIn("self.chat_status_dot", ui)
+        self.assertIn("owner.chat_status_dot", ui)
         self.assertIn("#00aaff", ui)
         self.assertIn("#ff3b4d", ui)
         self.assertIn("last_speaking_finished_at", ui)
         self.assertIn("_available_screen_geometry", ui)
-        self.assertIn("self.chat_title.setSizePolicy", ui)
+        self.assertIn("owner.chat_title.setSizePolicy", ui)
 
     def test_windowed_orb_is_bounded_and_fullscreen_scale_is_preserved(self) -> None:
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")

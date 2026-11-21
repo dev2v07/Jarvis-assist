@@ -16,8 +16,8 @@ class TechAAnimation:
         self._rotator_elapsed_ms = 0.0
         self._bg000_elapsed_ms = 0.0
         self._big_animation_elapsed_ms = 0.0
-        # Jarvis starts in GAME MODE: rotating layers are hidden until the
-        # existing GAME button toggles back to the normal desktop mode.
+        # Jarvis starts in Desk Mode: the rotating layers are hidden until the
+        # functional GAME sector enables the Game On animation.
         self.rotator_enabled = False
         self.rotator_visible = False
         self.bg000_enabled = True

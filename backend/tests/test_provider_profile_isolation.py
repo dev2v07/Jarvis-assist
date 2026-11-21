@@ -7,9 +7,9 @@ from services import config_service
 
 class ProviderProfileIsolationTests(unittest.TestCase):
     def test_api_preserves_omitted_provider_fields(self):
-        source = (Path(__file__).parents[1] / "main.py").read_text(encoding="utf-8")
-        save_route = source.split('@app.post("/settings/llm")', 1)[1].split(
-            '@app.get("/settings/llm/models")', 1
+        source = (Path(__file__).parents[1] / "api" / "routers" / "settings.py").read_text(encoding="utf-8")
+        save_route = source.split('@router.post("/settings/llm")', 1)[1].split(
+            '@router.get("/settings/llm/models")', 1
         )[0]
         self.assertIn("exclude_unset=True", save_route)
 
