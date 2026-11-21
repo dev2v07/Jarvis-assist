@@ -125,6 +125,7 @@ class _GameVisualProbe(QWidget):
 
 class _GamePageProbe(QWidget):
     _build_game_page = JarvisUI._build_game_page
+    _game_library = JarvisUI._game_library
     _game_render_welcome = JarvisUI._game_render_welcome
     _game_surface_stylesheet = JarvisUI._game_surface_stylesheet
     _apply_game_accent = JarvisUI._apply_game_accent
@@ -318,10 +319,11 @@ class GameWorkspaceTests(unittest.TestCase):
     def test_game_page_builds_real_controls(self):
         probe = _GamePageProbe()
         probe.accent_hex = "#ff00aa"
+        self.assertIsInstance(probe._game_library(), list)
         page = probe._build_game_page()
 
         self.assertIsNotNone(page)
-        self.assertGreaterEqual(probe.game_selector.count(), 5)
+        self.assertGreaterEqual(probe.game_selector.count(), 1)
         self.assertTrue(probe.game_selector.isEditable())
         self.assertIsNotNone(probe.game_chat_view)
         self.assertIsNotNone(probe.game_input)

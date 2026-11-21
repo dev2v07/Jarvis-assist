@@ -164,6 +164,22 @@
 
 **Финальные метрики:** `jarvis_ui.py` — **1 805 строк, один класс `JarvisUI`** (было 10 627/31 в начале Части II); Settings hub — **264 строки**, **13 секций** (12 модулей + history page); chat controller — 429 строк; chat sessions — 616 строк; game controller — 817 строк; voice controller — 597 строк; shell — 563 строки; navigation — 103 строки; window lifecycle/eventFilter — отдельные модули; network/theme/weather/HUD/game/voice/chat вынесены. Frontend: **192 OK в общем прогоне**; native Qt teardown crash устранён (thread-safe queue + GUI QTimer вместо сигналов из requests-потока). Backend: **264 OK (2 skipped)**; **93/93 маршрута** в 11 router-модулях, `main.py` — **374 строки**. OpenAPI baseline/current: 88 paths / 92 HTTP operations / 18 schemas, missing/extra 0. Frozen GUI/backend и установленный EXE healthy; installer собран штатным скриптом, установка + повторная установка проверены.
 
+## AR-DEV-01.1 regression recovery 2026-11-21
+
+- BUG-001: AI section used undefined `self` for `AIProviderDialog`; fixed to
+  `owner`, added `time`.
+- BUG-002: GAME controller lost `re`/`winreg`/`html`; fixed.
+- BUG-003/004/005/006: chat sessions lost `json`/`os`/`uuid`; chat controller lost
+  `time`/`threading`; voice controller lost `time`; fixed.
+- Weather: detached widget lost `FloatingWeatherWidget` import; fixed.
+- Source chat A–D PASS; frontend **197 OK**, backend **265 OK (2 skipped)**.
+- Frozen installer **839 334 607 B**, SHA-256
+  `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`;
+  install/upgrade data sentinel and chat history preserved; frozen chat/provider
+  API, Settings/AI dialog, GAME-open, GAME close/reopen and detached weather
+  widget PASS.
+- Changes remain uncommitted; no push.
+
 ## Live acceptance 2026-11-21
 
 - Voice: start/stop + три цикла — **PASS**, сессии закрываются, `last_error=""`.

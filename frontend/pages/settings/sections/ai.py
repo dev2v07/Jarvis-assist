@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 from PySide6.QtCore import *
@@ -266,7 +267,7 @@ def build_ai_section(
                 status.setText("Оставьте активный профиль включённым или включите другой.")
 
         def configure(provider_id):
-            dialog = AIProviderDialog(self, provider_id)
+            dialog = AIProviderDialog(owner, provider_id)
             dialog.setWindowTitle(f"НАСТРОЙКА — {labels[provider_id].upper()}")
             dialog.finished.connect(lambda _code: run_operation("load", callback=load_data))
             dialog.show()

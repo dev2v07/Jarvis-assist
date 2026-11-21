@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
+import re
 import uuid
 from pathlib import Path
+
+try:
+    import winreg
+except ImportError:  # non-Windows test environments
+    winreg = None
 
 from PySide6.QtCore import *
 from PySide6.QtGui import *

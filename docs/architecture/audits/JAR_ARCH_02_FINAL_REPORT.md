@@ -5,7 +5,7 @@
 Checkpoint commit: `c79c214` (`chore(architecture): finalize JAR-ARCH-02 modularization`)  
 Полная backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728`  
 Backup content SHA-256: `eaee6ef8387416124de2b1d8582245b9cd6b63b45ddc746fe6952f09850a9bb1`  
-Production installer: `dist/Jarvis-Assistant-Setup.exe`, 839 335 051 bytes, SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`
+Production installer: `dist/Jarvis-Assistant-Setup.exe`, 839 334 607 bytes, SHA-256 `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`
 
 ## Итог
 
@@ -83,8 +83,8 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
 - Отдельный FreeLLMAPI test: `/settings/llm/test` → `ok=true`, `/settings/llm/models`
   → **329 моделей**.
 - Frozen GUI: healthy, 39 команд, account DB, TTS доступен.
-- Installer: **839 335 051 байт**, SHA-256
-  `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`.
+- Installer: **839 334 607 байт**, SHA-256
+  `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`.
 - Установка в `dist_install_final3`, запуск, **повторная установка поверх** и
   удаление проверены. Sentinel в LocalAppData сохранился после upgrade; сессия и
   Account DB сохранились. `.env`/SQLite/пользовательские данные в установленном
@@ -140,6 +140,18 @@ Unicode) и два генератора `backend/knowledge3/generate_*` (Indenta
   pre-arch `runtime/dist`, historical databases and registry state not equivalent
   to the new source/user-data checkpoint. Deletion is **BLOCKED pending owner
   confirmation**.
+
+## AR-DEV-01.1 regression recovery
+
+После checkpoint обнаружены и исправлены incomplete-import регрессии в
+вынесенных UI-модулях: AI section (`owner`/`time`), GAME (`re`/`winreg`/`html`),
+chat sessions (`json`/`os`/`uuid`), chat controller (`time`/`threading`), voice
+status (`time`) и weather widget (`FloatingWeatherWidget`). Chat-сценарии
+new/send/response/stream/switch/restart проверены в source; frozen chat/provider
+API, Settings/AI dialog, GAME window и detached weather widget проверены;
+frozen GAME close/reopen также PASS. Подробный отчёт и доказательства:
+`docs/architecture/audits/AR_DEV_01_1_REGRESSION_AUDIT.md`.
+Изменения **не закоммичены**; push не выполнялся.
 
 ## AR-DEV-01
 

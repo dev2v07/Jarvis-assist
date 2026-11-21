@@ -32,8 +32,8 @@ Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
   (native Qt teardown crash устранён переходом на thread-safe очередь + QTimer);
   frozen GUI staging и установленный EXE healthy (39 команд, LocalAppData
   config, account DB, `voice_last_error=""`, TTS доступен).
-- Production installer: `dist/Jarvis-Assistant-Setup.exe`, **839 335 051 байт**,
-  SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`;
+- Production installer: `dist/Jarvis-Assistant-Setup.exe`, **839 334 607 байт**,
+  SHA-256 `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`;
   собран штатным `packaging/build_windows.ps1`; установка, запуск, повторная
   установка поверх и удаление проверены, `.env`/SQLite в установленный каталог не
   попадают.
@@ -54,6 +54,27 @@ Stage 0 аудит: `docs/architecture/audits/JAR_ARCH_02_STAGE0_20261121.md`.
   карта, технический долг и 5 приоритетных задач:
   `docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`.
 - Текущая архитектурная карта: `ARCHITECTURE.md`.
+
+### AR-DEV-01.1 regression recovery
+
+- BUG-001 Models & Providers: `ai.py` used undefined `self` for
+  `AIProviderDialog`; fixed to `owner`, added missing `time`.
+- BUG-002 GAME: extracted `game/controller.py` lost `re`/`winreg`/`html`
+  imports; fixed; frozen GAME window opens via UI Automation.
+- BUG-003/004/005/006 Chat: extracted `sessions.py` lost `json`/`os`/`uuid`;
+  extracted `chat/controller.py` lost `time`/`threading`; extracted
+  `voice/controller.py` lost `time`. Fixes restore new chat, switch, send,
+  model response and streaming.
+- Weather widget: `FloatingWeatherWidget` import restored.
+- Source chat scenarios A–D **PASS**; backend/frontend suites **265/197 OK**;
+  frozen chat/provider API **PASS**; frozen GAME open **PASS**; frozen
+  Settings, AI dialog, chat send/response and detached weather widget **PASS**;
+  frozen GAME close/reopen **PASS**.
+- Full details and evidence: `docs/architecture/audits/AR_DEV_01_1_REGRESSION_AUDIT.md`.
+- Frozen test app uses isolated LocalAppData; its empty pinned/self-learning lists
+  are not the owner's data. Real `:8000` still has `Самообучение` and pinned
+  sessions; the test instance was stopped.
+- Changes are **uncommitted**; no push under current permission rule.
 
 ### Live acceptance 2026-11-21
 

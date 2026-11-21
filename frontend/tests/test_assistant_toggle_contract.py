@@ -48,6 +48,7 @@ class AssistantToggleContractTests(unittest.TestCase):
         ]
         self.assertEqual(endpoint_literals, [])
         self.assertIn('API_ROOT = os.getenv("JARVIS_API_BASE_URL"', api_source)
+        self.assertIn('JARVIS_API_PORT', api_source)
 
     def test_active_chat_uses_accent_visual_state(self) -> None:
         self.assertIn("def set_active(self, active: bool, accent: str)", self.SOURCE)

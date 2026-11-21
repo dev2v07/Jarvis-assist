@@ -88,6 +88,10 @@ API_BASE_URL = os.getenv(
     "JARVIS_API_BASE_URL",
     f"http://127.0.0.1:{os.getenv('JARVIS_API_PORT', '8000')}",
 ).rstrip("/")
+# Keep the desktop API client on the same port as the backend this launcher
+# owns.  Without this, a non-default JARVIS_API_PORT started a backend on one
+# port while app.api still talked to a stale :8000 instance.
+os.environ["JARVIS_API_BASE_URL"] = API_BASE_URL
 HEALTH_URL = f"{API_BASE_URL}/health"
 VOICE_MODELS_URL = f"{API_BASE_URL}/voice/models"
 

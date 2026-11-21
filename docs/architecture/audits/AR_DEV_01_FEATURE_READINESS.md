@@ -82,6 +82,25 @@ unreferenced modules noted below.
 
 ## 4. Технический долг и незавершённые места
 
+### AR-DEV-01.1 regression recovery
+
+The post-checkpoint regression sweep found and fixed incomplete imports in the
+extracted UI modules. Details, scenarios and source/frozen evidence:
+[AR_DEV_01_1_REGRESSION_AUDIT.md](AR_DEV_01_1_REGRESSION_AUDIT.md).
+
+- Chat new/send/response/switch/restart: source **PASS**; frozen backend API
+  **PASS**; frozen visual chat **partially verified**.
+- Models & Providers: source dialog **PASS**; frozen API profiles/models **PASS**;
+  frozen Settings/AI dialog visual **PASS** (13 sections and Ollama configure).
+- GAME: source open/close/reopen **PASS**; frozen GAME window open **PASS**;
+  frozen close/reopen **PASS** (native WM_CLOSE + reopen).
+- Weather detached widget: source **PASS**; frozen weather card/window **PASS**.
+- FreeLLMAPI configured `gemini-3.7-flash` test fails with HTTP 400; `AUTO`
+  succeeds. This is a remaining provider-specific issue, not a module import bug.
+- The fixes are uncommitted pending explicit permission; no push.
+
+## 5. Технический долг (продолжение)
+
 1. `JarvisUI` всё ещё 1 805 строк: theme/accent/hardware handling, account
    profile, chat-model settings and network orchestration are composed there.
    This is accepted composition debt, not a reason for a mass refactor.
@@ -106,7 +125,7 @@ unreferenced modules noted below.
 8. `account_server` is a separate cloud/auth boundary; local UI acceptance does
    not prove deployment.
 
-## 5. Feature Roadmap
+## 6. Feature Roadmap
 
 Ниже — только предлагаемые задачи, ни одна не реализована в этом checkpoint.
 
@@ -179,7 +198,7 @@ unreferenced modules noted below.
 - **Тесты:** chat session integrity, GUI thread network, contract snapshot,
   focused reconnect smoke.
 
-## 6. Следующее решение
+## 7. Следующее решение
 
 Нужно выбрать **одну** задачу roadmap. Рекомендуемый первый выбор: **P0 Voice
 Turn Reliability** — он снимает самый крупный фактический BLOCKED и не требует

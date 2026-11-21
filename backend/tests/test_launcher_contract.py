@@ -19,6 +19,13 @@ class LauncherContractTests(unittest.TestCase):
         self.assertIn('"JARVIS_API_BASE_URL"', self.SOURCE)
         self.assertIn('"JARVIS_API_PORT"', self.SOURCE)
 
+    def test_desktop_client_is_pinned_to_the_launcher_backend_port(self) -> None:
+        self.assertIn('os.environ["JARVIS_API_BASE_URL"] = API_BASE_URL', self.SOURCE)
+        api_source = (
+            Path(__file__).resolve().parents[2] / "frontend" / "app" / "api.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn("JARVIS_API_PORT", api_source)
+
     def test_incompatible_listener_is_not_force_killed(self) -> None:
         self.assertNotIn("taskkill", self.SOURCE.lower())
         self.assertIn("not stopping PID", self.SOURCE)

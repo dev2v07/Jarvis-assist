@@ -10,8 +10,11 @@ detailed architecture documents that already exist in `docs/architecture/`.
 - Full checkpoint backup: `backups/JARVIS_ARCH_02_FULL_20261121_150728`
   (13 866 files, 6.24 GB, content SHA-256
   `eaee6ef8387416124de2b1d8582245b9cd6b63b45ddc746fe6952f09850a9bb1`).
-- Production installer: `dist/Jarvis-Assistant-Setup.exe` (839 335 051 bytes,
-  SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`).
+- Production installer: `dist/Jarvis-Assistant-Setup.exe` (839 334 607 bytes,
+  SHA-256 `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`).
+- AR-DEV-01.1 regression recovery: chat imports, AI section owner, GAME
+  re/winreg, and detached weather widget repaired; see
+  `docs/architecture/audits/AR_DEV_01_1_REGRESSION_AUDIT.md`.
 - Detailed current map and roadmap:
   `docs/architecture/audits/AR_DEV_01_FEATURE_READINESS.md`.
 

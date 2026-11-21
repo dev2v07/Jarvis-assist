@@ -25,7 +25,7 @@
 - Frozen backend: два запуска healthy; 39 команд; `runtime_env_path` в LocalAppData; FreeLLMAPI key/base/model сохранены; `/settings/llm/test` → `ok=true`; `/settings/llm/models` → 329; `voice_last_error=""`; TTS доступен.
 - Frozen GUI: staging и установленный EXE healthy; account DB есть; 39 команд; voice/TTS без ошибки.
 - Account: legacy/canonical по 40 960 B, 6 таблиц, schema=1, device_identity=1, integrity=ok.
-- Installer: `dist/Jarvis-Assistant-Setup.exe`, **839 335 051 байт**, SHA-256 `3d9b3bca94eef96b874409f7ce3b7b4d0cc60277a5b09e9ae46742d60722718a`; собран штатным `build_windows.ps1` E2E (включая `silero_vad.data`); установка, запуск, повторная установка поверх и удаление в `dist_install_final3` проверены; sentinel LocalAppData сохранился; `.env`/SQLite в установленном каталоге отсутствуют.
+- Installer: `dist/Jarvis-Assistant-Setup.exe`, **839 334 607 байт**, SHA-256 `f00444bcf5758147712f8506fdc6f8bec05cc96d902fd9851ff42092f61527a4`; собран штатным `build_windows.ps1` E2E (включая `silero_vad.data` и AR-DEV-01.1 import fixes); установка, запуск, повторная установка поверх и удаление в `dist_install_regression` проверены; sentinel LocalAppData и chat history сохранились; `.env`/SQLite в установленном каталоге отсутствуют.
 
 ## Изменённые/созданные файлы (основное)
 

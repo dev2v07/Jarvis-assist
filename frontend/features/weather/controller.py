@@ -13,6 +13,7 @@ from PySide6.QtWidgets import *
 
 from app.api import API_ROOT
 from app.paths import BASE_DIR
+from features.weather.widgets import FloatingWeatherWidget
 
 
 class WeatherMixin:
