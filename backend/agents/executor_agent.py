@@ -317,6 +317,7 @@ class ExecutorAgent(Agent):
             "backup": "backup",
             "memory": "memory",
             "game": "game_coach",
+            "psychologist": "psychologist",
         }.get(route, "social")
 
         logger.info(

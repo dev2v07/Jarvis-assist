@@ -79,7 +79,26 @@ class Planner(Agent):
 
     def create_plan(self, goal, mode="social"):
 
-        if str(mode or "").lower() == "game":
+        # PSYCHOLOGIST mode: explicit on/off phrases switch the chat's mode;
+        # while it is on, every turn goes to the psychologist agent.
+        from services.psychologist_mode import parse_switch
+
+        mode_name = str(mode or "").lower()
+        switch = parse_switch(goal)
+        if (switch == "on" and mode_name != "game") or (switch == "off" and mode_name == "psychologist"):
+            return [{
+                "title": str(goal or ""),
+                "route": "psychologist",
+                "action": f"psych_{switch}",
+            }]
+        if mode_name == "psychologist":
+            return [{
+                "title": str(goal or ""),
+                "route": "psychologist",
+                "action": "session",
+            }]
+
+        if mode_name == "game":
             # GAME sessions are routed straight to the existing game coach;
             # the normal planner heuristics would otherwise steal game
             # questions into the social route.

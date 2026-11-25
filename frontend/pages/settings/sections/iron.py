@@ -51,7 +51,8 @@ def build_iron_section(owner, section_page):
             owner.assistant_label.setText("Настройки IRON сохранены")
         save.clicked.connect(save_iron)
         actions.addWidget(save)
-        quick = QPushButton("ОТКРЫТЬ РАСШИРЕННЫЙ РЕДАКТОР IRON")
+        quick = QPushButton("РАСШИРЕННЫЙ РЕДАКТОР IRON")
+        quick.setMinimumWidth(quick.sizeHint().width() + 24)  # never cut the label
         quick.clicked.connect(owner.open_widget_settings)
         actions.addWidget(quick)
     section_page("IRON", "Слои, метрики, панели, размеры и скорость анимаций.", extra_builder=iron_inline)

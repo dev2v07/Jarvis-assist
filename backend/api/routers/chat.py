@@ -109,7 +109,9 @@ def create_chat_router(
             CONTEXT.schedule_summary(req.chat_id, chat_store)
         except Exception:  # noqa: BLE001 - memory must never block a chat turn
             pass
-        context_messages = chat_store.list_messages(req.chat_id, limit=12, latest=True)
+        # A psychologist session needs a longer memory of the conversation.
+        history_limit = 40 if chat_store.get_session_mode(req.chat_id) == "PSYCHOLOGIST" else 12
+        context_messages = chat_store.list_messages(req.chat_id, limit=history_limit, latest=True)
         context_messages = [
             {"role": item.get("role", "user"), "content": item.get("content", "")}
             for item in context_messages

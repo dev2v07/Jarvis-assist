@@ -104,7 +104,9 @@ class ChatItemWidget(QWidget):
         self.pin = QLabel()
         self.pin.setFixedSize(12,12)
 
-        self.mode_label = QLabel("SELF-LEARNING" if str(mode or "").upper() == "SELF_LEARNING" else "")
+        self.mode_label = QLabel(
+            {"SELF_LEARNING": "SELF-LEARNING", "PSYCHOLOGIST": "ПСИХОЛОГ"}.get(str(mode or "").upper(), "")
+        )
         self.mode_label.setStyleSheet("color:#00AAFF;font-size:7px;font-weight:600;")
         self.mode_label.setVisible(bool(self.mode_label.text()))
 

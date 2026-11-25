@@ -123,6 +123,15 @@ def build_voice_section(owner):
     owner.intelligence_status_label.setObjectName("settingsHint")
     owner.intelligence_status_label.setWordWrap(True)
     voice_form.addRow(QLabel("Сейчас отвечает"), owner.intelligence_status_label)
+    # Visible confirmation: every switch is saved at once by the backend.
+    owner.voice_saved_label = QLabel("")
+    owner.voice_saved_label.setObjectName("settingsHint")
+    voice_form.addRow(QLabel(""), owner.voice_saved_label)
+
+    def show_saved(ok: bool, text: str = "") -> None:
+        owner.voice_saved_label.setText(text or ("✓ Сохранено" if ok else "Не удалось сохранить, проверьте, запущен ли Jarvis"))
+        owner.voice_saved_label.setStyleSheet("color: #3fd07a;" if ok else "color: #ff6b6b;")
+        QTimer.singleShot(4000, lambda: owner.voice_saved_label.setText(""))
 
     def apply_voice_behaviour(data):
         data = data or {}
@@ -158,10 +167,16 @@ def build_voice_section(owner):
             "intelligence_mode": owner.intelligence_mode_combo.currentData(),
         }
         payload.update(extra or {})
+        saved_text = "✓ Ключ сохранён" if "nvidia_api_key" in (extra or {}) else ""
+
+        def saved(data):
+            apply_voice_behaviour(data)
+            show_saved(True, saved_text)
+
         owner._run_network_operation(
             "voice-settings-save",
-            apply_voice_behaviour,
-            lambda _error: None,
+            saved,
+            lambda _error: show_saved(False),
             payload=payload,
         )
 

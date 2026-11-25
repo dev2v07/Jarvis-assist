@@ -38,6 +38,7 @@ from agents.memory_agent import MemoryAgent
 from agents.backup_agent import BackupAgent
 from agents.performance_agent import PerformanceAgent
 from agents.game_coach_agent import GameCoachAgent
+from agents.psychologist_agent import PsychologistAgent
 from agents.social_agent import SocialAgent
 
 from agents.policy_manager import PolicyManager
@@ -277,6 +278,7 @@ app.include_router(
 )
 performance_agent = PerformanceAgent(bus)
 game_agent = GameCoachAgent(bus)
+psychologist_agent = PsychologistAgent(bus, chat_store=chat_store, psychology_service=psychology_service)
 social_agent = SocialAgent(bus)
 
 policy_manager = PolicyManager(bus, app)
@@ -296,6 +298,7 @@ agents = [
     backup_agent,
     performance_agent,
     game_agent,
+    psychologist_agent,
     social_agent,
     policy_manager,
     selfcheck_agent,

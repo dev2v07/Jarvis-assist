@@ -23,7 +23,7 @@ from config import BASE_DIR, STATE_DB_PATH, UPLOAD_DIR
 # Session modes understood by the chat pipeline.  A mode changes behaviour only
 # where the backend implements it explicitly; the value is stored per session so
 # messages and restarts cannot silently change it.
-SUPPORTED_SESSION_MODES = ("SELF_LEARNING", "GAME")
+SUPPORTED_SESSION_MODES = ("SELF_LEARNING", "GAME", "PSYCHOLOGIST")
 
 
 def normalize_session_mode(mode: str | None) -> str | None:
