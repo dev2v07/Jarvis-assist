@@ -113,6 +113,7 @@ class DialogueLibrary:
         nodes, groups, branches, titles, patterns = {}, {}, {}, {}, []
         overrides: dict[str, dict] = {}
         lexicon: list[tuple[str, str]] = []
+        fu_overrides: list[tuple[str, dict]] = []
         for path in files:
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
@@ -145,6 +146,9 @@ class DialogueLibrary:
                     lexicon.extend((str(level), str(item)) for item in items or [] if item)
             else:
                 lexicon.extend(("indirect", str(item)) for item in raw_lexicon if item)
+            for item in data.get("fu_answer_overrides") or []:
+                if isinstance(item, dict) and item.get("node"):
+                    fu_overrides.append((str(item["node"]), item.get("next")))
             if data.get("risk_route"):
                 self.risk_route = str(data["risk_route"])
             if data.get("risk_route_direct"):
@@ -152,6 +156,15 @@ class DialogueLibrary:
         for ref, patch in overrides.items():
             if ref in branches and isinstance(patch, dict):
                 branches[ref].update(patch)
+        # Later packs refine earlier ones (B3 > B2 > B1): files load in name
+        # order, so each pack's fu_answer_overrides replace `next` of nodes.
+        for node_id, new_next in fu_overrides:
+            node = nodes.get(node_id)
+            if node is not None and isinstance(new_next, dict):
+                node["next"] = dict(new_next)
+                node.setdefault("expects", "yes_no" if {"yes", "no"} & set(new_next) else "choice")
+                if node.get("expects") in {None, "", "none"}:
+                    node["expects"] = "yes_no" if {"yes", "no"} & set(new_next) else "choice"
         patterns.sort(key=lambda item: -len(item[0]))  # longest phrase wins
         self.nodes, self.groups, self.branches, self.short_titles, self._patterns = nodes, groups, branches, titles, patterns
         self.risk_lexicon = lexicon
@@ -248,6 +261,11 @@ class DialogueLibrary:
             return self._reply_from_node(node, card, previous) if node and self._lite_ok(node) else None
         if target.startswith("card:"):
             ref = target[5:]
+            answer = self.nodes.get(f"card.{ref}.fu_answer")
+            if answer is not None and answer.get("next") and self._lite_ok(answer):
+                # B3 deep branches: the follow-up answer asks its own next
+                # question («Рассказать ещё глубже?» -> node:deep.<id>.l3).
+                return self._reply_from_node(answer, ref, previous)
             text = self.card_text(ref)
             if not text:
                 return None

@@ -326,13 +326,16 @@ async def startup_event():
     # not pay the cold-start cost. The warmup is one bounded request and does
     # not write to ChatStore or trigger the voice runtime.
     if os.getenv("JARVIS_OLLAMA_WARMUP", "true").strip().lower() not in {"0", "false", "no", "off"}:
-        warmup = await LocalLLMService().warmup_ollama()
-        print(
-            "Ollama warmup:",
-            warmup.get("status"),
-            warmup.get("model", ""),
-            warmup.get("error_type", ""),
-        )
+        # Background: the window opens while the model is loading (it used to
+        # hold /health, and so the desktop window, for the whole model load).
+        async def _warmup():
+            try:
+                warmup = await LocalLLMService().warmup_ollama()
+                print("Ollama warmup:", warmup.get("status"), warmup.get("model", ""), warmup.get("error_type", ""))
+            except Exception as exc:  # noqa: BLE001 - warm-up is best effort
+                print("Ollama warmup failed:", type(exc).__name__)
+
+        app.state.ollama_warmup_task = asyncio.create_task(_warmup())
 
     await start_agents()
 

@@ -14,12 +14,10 @@ try:
     from .xtts_engine import XTTS_FISH
 except ImportError:  # legacy scripts import this module from voice_engine directly
     from xtts_engine import XTTS_FISH
-try:
-    from TTS.api import TTS
-    TTS_IMPORT_ERROR = None
-except Exception as error:  # optional native package may fail on missing data
-    TTS = None
-    TTS_IMPORT_ERROR = error
+# Coqui TTS (with torch) is imported only when the local voice is really
+# needed: importing it at start-up took ~10 of the backend's 13 s.
+TTS = None
+TTS_IMPORT_ERROR = None
 import logging
 
 logger = logging.getLogger("jarvis.voice")
@@ -35,7 +33,14 @@ VOICE_SAMPLE = os.getenv(
 
 
 def _get_tts():
-    global _tts
+    global _tts, TTS, TTS_IMPORT_ERROR
+    if TTS is None and TTS_IMPORT_ERROR is None:
+        try:
+            from TTS.api import TTS as _TTS
+
+            TTS = _TTS
+        except Exception as error:  # optional native package may fail on missing data
+            TTS_IMPORT_ERROR = error
     if TTS is None:
         raise RuntimeError(f"TTS dependency is unavailable: {TTS_IMPORT_ERROR}")
     if _tts is None:

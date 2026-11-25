@@ -15,10 +15,33 @@ try:
 except ImportError:  # pragma: no cover - optional analysis enhancement
     np = None
 
-try:
-    from scipy import signal as scipy_signal
-except ImportError:  # pragma: no cover - optional loudness enhancement
-    scipy_signal = None
+class _LazyScipySignal:
+    """scipy.signal on first use: importing it cost ~1 s of backend start-up."""
+
+    _module = None
+    _failed = False
+
+    def _load(self):
+        if self._module is None and not self._failed:
+            try:
+                from scipy import signal
+
+                type(self)._module = signal
+            except ImportError:  # pragma: no cover - optional loudness enhancement
+                type(self)._failed = True
+        return self._module
+
+    def __bool__(self) -> bool:
+        return self._load() is not None
+
+    def __getattr__(self, name):
+        module = self._load()
+        if module is None:
+            raise AttributeError(name)
+        return getattr(module, name)
+
+
+scipy_signal = _LazyScipySignal()
 
 
 class MixingService:
@@ -250,7 +273,7 @@ class MixingService:
         polyphase oversampling for true peak. It intentionally reports the
         method so it is not confused with an offline mastering render.
         """
-        if np is None or scipy_signal is None:
+        if np is None or not scipy_signal:
             return {"status": "unavailable", "measurement_method": "numpy_scipy_required"}
         try:
             with wave.open(str(Path(audio_path).expanduser().resolve()), "rb") as source:

@@ -56,6 +56,20 @@ class DialogueLibraryTests(unittest.TestCase):
         self.assertIn("ещё что-нибудь", self.library.reply("нет, не надо", offer.state).text)
         self.assertEqual(self.library.reply("подробнее", offer.state).text, "Подробности про небо.")
 
+    def test_b3_override_makes_follow_up_answer_ask_deeper(self):
+        root = self.library.root
+        write_pack(root, "c_b3.json", {"nodes": [
+            {"id": "deep.enc:0002.l3", "kind": "followup", "text": "Глубже: про длины волн.", "lite": True},
+        ], "fu_answer_overrides": [
+            {"node": "card.enc:0002.fu_answer", "next": {"yes": "node:deep.enc:0002.l3", "no": "group:card.details_offer"}},
+        ]})
+        self.library._loaded_mtime = -1
+        offer = self.library.follow_up("enc:0001")
+        first = self.library.reply("да", offer.state)
+        self.assertEqual(first.text, "Потому что так устроен свет.")
+        self.assertEqual(first.state.expects, "yes_no")
+        self.assertEqual(self.library.reply("давай", first.state).text, "Глубже: про длины волн.")
+
     def test_pending_branch_is_not_offered(self):
         self.assertIsNone(self.library.follow_up("enc:0003"))
 
