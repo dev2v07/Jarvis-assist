@@ -1,0 +1,1128 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B3.3",
+ "title": "Глубокие ветки карточек",
+ "created": "2026-11-25",
+ "notes": "Уровни: 1 — карточка, 2 — ответ на встречный вопрос (B2 fu_answer), 3 — deep.*.l3 с выбором направления, 4 — «почему»/«пример»/«сравнение», 5 — переход в смежную карточку. fu_answer_overrides заменяют next у узлов B2.",
+ "nodes": [
+  {
+   "id": "deep.enc:0214.l3",
+   "group": "deep.enc:0214.l3",
+   "kind": "clarify",
+   "text": "Про кого рассказать: про Сократа, Платона или Аристотеля?",
+   "audio_key": "867e75c0ba23aa50117df05d26b131bc84e44418",
+   "expects": "choice",
+   "choices": {
+    "s": [
+     "сократ"
+    ],
+    "p": [
+     "платон"
+    ],
+    "a": [
+     "аристот"
+    ]
+   },
+   "next": {
+    "s": "node:deep.enc:0214.s",
+    "p": "node:deep.enc:0214.p",
+    "a": "node:deep.enc:0214.a",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0214",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0214.s",
+   "group": "deep.enc:0214.s",
+   "kind": "followup",
+   "text": "Сократ жил в Афинах в пятом веке до нашей эры. Его метод — задавать вопросы, пока собеседник сам не увидит, что не знает того, в чём был уверен. Отсюда фраза «Я знаю, что ничего не знаю». В семьдесят лет его обвинили в непочитании богов и развращении молодёжи и приговорили выпить яд, цикуту. Бежать он отказался. Хотите попробовать сократовский метод на каком-нибудь вопросе?",
+   "audio_key": "0382a79408c62ca0b3d90096b6bb54aafc6ff3db",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0214.sq",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0214",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0214.sq",
+   "group": "deep.enc:0214.sq",
+   "kind": "followup",
+   "text": "Хорошо. Назовите утверждение, в котором вы уверены, например «счастье — это деньги», а я буду задавать вопросы.",
+   "audio_key": "dc83d76461f0f20b8700c64cf6f842168686beb4",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:0214",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0214.p",
+   "group": "deep.enc:0214.p",
+   "kind": "followup",
+   "text": "Платон основал в Афинах Академию, одну из первых философских школ. Он считал, что вещи вокруг — лишь тени идеальных образцов, идей. Лучше всего это объясняет его миф о пещере. Рассказать?",
+   "audio_key": "4cad1a1fb6635f0ce14610db9c57c496d8c33ff4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0214.cave",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0214",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0214.cave",
+   "group": "deep.enc:0214.cave",
+   "kind": "followup",
+   "text": "Представьте узников, которые с рождения смотрят на стену пещеры и видят только тени предметов, которые проносят у костра за их спиной. Один освобождается, выходит наружу и сначала слепнет от солнца, но потом видит настоящий мир. Он возвращается рассказать остальным, а ему не верят и смеются. Для Платона это образ того, как трудно прийти к знанию и поделиться им. Как думаете, что сегодня для нас тени на стене?",
+   "audio_key": "3c25e3ec1b1c615a99d9db002928fdf679970811",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:0214",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0214.a",
+   "group": "deep.enc:0214.a",
+   "kind": "followup",
+   "text": "Аристотель двадцать лет учился у Платона, но во многом с ним спорил: знание, по его мнению, начинается с наблюдения за реальными вещами. Он создал логику силлогизмов: все люди смертны, Сократ — человек, значит, Сократ смертен. Описал сотни видов животных и учил юного Александра Македонского. Рассказать, что было потом, при Римской империи?",
+   "audio_key": "b8ff675111daa42906bd490ebff2471e37484364",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0215",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0214",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0288_ai.l3",
+   "group": "deep.enc:0288_ai.l3",
+   "kind": "followup",
+   "text": "Чаще всего через сообщения и общую память. Агенты передают друг другу структурированные данные, обычно в JSON: задачу, результат, статус и источник. Подходов два: общая доска, куда все пишут и откуда все читают, или прямые сообщения через координатора. Что интереснее: как сделать такой обмен надёжным или как это устроено у меня?",
+   "audio_key": "0395a855da1165ff525de6fea4e1611f14bc65d2",
+   "expects": "choice",
+   "choices": {
+    "r": [
+     "надёжн",
+     "надежн",
+     "ошиб"
+    ],
+    "m": [
+     "у тебя",
+     "тебя",
+     "jarvis",
+     "джарвис"
+    ]
+   },
+   "next": {
+    "r": "node:deep.enc:0288_ai.r",
+    "m": "node:deep.enc:0288_ai.m",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0288_ai",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0288_ai.r",
+   "group": "deep.enc:0288_ai.r",
+   "kind": "followup",
+   "text": "Главное — чёткий формат и проверка. У каждого сообщения есть схема, и всё, что ей не соответствует, отклоняется. Каждый шаг пишется в журнал, чтобы потом найти, где ошибка. А для подключения внешних инструментов сейчас часто используют общий протокол, например MCP, чтобы агент одинаково работал с разными сервисами. Рассказать, что такое API?",
+   "audio_key": "28cf40be1734268c7587c3e2dddebdf7b48d5aa3",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0245_api",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0288_ai",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0288_ai.m",
+   "group": "deep.enc:0288_ai.m",
+   "kind": "followup",
+   "text": "У меня похожая схема. Планировщик разбирает вашу просьбу, исполнитель вызывает нужные инструменты, а результаты собираются в ответ. Память разговора общая, поэтому я помню, о чём мы говорили. А заготовленные реплики вроде этой берутся из записанной заранее библиотеки, они работают и без интернета. Рассказать, как организована память ИИ?",
+   "audio_key": "984066e8536a88b6abea1f1158876e41b7507ef2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0286",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0288_ai",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_bulgakov.l3",
+   "group": "deep.enc:new:book_bulgakov.l3",
+   "kind": "clarify",
+   "text": "Про кого: про Воланда и его свиту, про Пилата и Иешуа или про Мастера и Маргариту?",
+   "audio_key": "3d79ff05fd877159c071fc7e3a76951724c5f357",
+   "expects": "choice",
+   "choices": {
+    "w": [
+     "воланд",
+     "свит",
+     "бегемот",
+     "коровьев"
+    ],
+    "p": [
+     "пилат",
+     "иешуа"
+    ],
+    "m": [
+     "мастер",
+     "маргарит"
+    ]
+   },
+   "next": {
+    "w": "node:deep.enc:new:book_bulgakov.w",
+    "p": "node:deep.enc:new:book_bulgakov.p",
+    "m": "node:deep.enc:new:book_bulgakov.m",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:book_bulgakov",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_bulgakov.w",
+   "group": "deep.enc:new:book_bulgakov.w",
+   "kind": "followup",
+   "text": "Воланд — сатана, который приезжает в Москву тридцатых под видом профессора чёрной магии. Но он не столько творит зло, сколько разоблачает людскую жадность и трусость. Эпиграф к роману взят из «Фауста» Гёте: «Я часть той силы, что вечно хочет зла и вечно совершает благо». Рассказать про сеанс в Варьете?",
+   "audio_key": "b94f731ec47ae149ea9f153b049cc2e92706d95f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_bulgakov.var",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_bulgakov",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_bulgakov.var",
+   "group": "deep.enc:new:book_bulgakov.var",
+   "kind": "followup",
+   "text": "На сеансе чёрной магии в Варьете свита Воланда устраивает денежный дождь из червонцев и бесплатный магазин парижских нарядов. Публика бросается хватать, а потом деньги превращаются в бумажки, а дамы оказываются на улице в одном белье. Воланд подводит итог: люди как люди, любят деньги. Рассказать об «Анне Карениной»?",
+   "audio_key": "09cd7b28ef07fba4b99fefb4e166cf2f3da1606b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_tolstoy",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_bulgakov",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_bulgakov.p",
+   "group": "deep.enc:new:book_bulgakov.p",
+   "kind": "followup",
+   "text": "Пилат — римский прокуратор Иудеи, который допрашивает бродячего философа Иешуа Га-Ноцри. Иешуа верит, что все люди добрые, и Пилат почти готов его отпустить, но из страха за себя утверждает смертный приговор. Трусость в романе названа одним из самых страшных пороков. Эти главы — роман, который пишет Мастер. Рассказать, чем кончается история Пилата?",
+   "audio_key": "ac42ac671fc4c7c09e8f60127b32085ab57a3f44",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_bulgakov.pend",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_bulgakov",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_bulgakov.pend",
+   "group": "deep.enc:new:book_bulgakov.pend",
+   "kind": "followup",
+   "text": "Почти две тысячи лет Пилат сидит в горах на каменной площадке со своим псом Бангой и мечтает договорить с Иешуа. В финале Мастер отпускает его одним словом: «Свободен!» — и Пилат уходит по лунной дороге. Рассказать о «Преступлении и наказании», тоже роман о вине?",
+   "audio_key": "bb713784021f91cd8a4b93a456a1d6dc05d6c8ce",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_dostoevsky",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_bulgakov",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_bulgakov.m",
+   "group": "deep.enc:new:book_bulgakov.m",
+   "kind": "followup",
+   "text": "Мастер — писатель, роман которого о Пилате разгромили критики. Он сжигает рукопись и попадает в клинику. Маргарита, чтобы вернуть его, соглашается стать королевой на балу у Воланда. За это ей возвращают и Мастера, и рукопись, ведь, как говорит Воланд, «рукописи не горят». Как думаете, почему Мастер заслужил не свет, а покой?",
+   "audio_key": "4479e1bbad642a7927a5a11c38da92d64b8bfe87",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:new:book_bulgakov",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_classical.l3",
+   "group": "deep.enc:new:mus_classical.l3",
+   "kind": "clarify",
+   "text": "Какое настроение: бодрое, спокойное, грустное или торжественное?",
+   "audio_key": "72cd401290635a9b1cc594a253a741fa87e4e346",
+   "expects": "choice",
+   "choices": {
+    "e": [
+     "бодр",
+     "энерг",
+     "весел"
+    ],
+    "c": [
+     "спокой",
+     "расслаб",
+     "работ",
+     "сон"
+    ],
+    "s": [
+     "грус",
+     "печал",
+     "тоск"
+    ],
+    "t": [
+     "торжеств",
+     "праздн",
+     "эпич"
+    ]
+   },
+   "next": {
+    "e": "node:deep.enc:new:mus_classical.e",
+    "c": "node:deep.enc:new:mus_classical.c",
+    "s": "node:deep.enc:new:mus_classical.s",
+    "t": "node:deep.enc:new:mus_classical.t",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:mus_classical",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_classical.e",
+   "group": "deep.enc:new:mus_classical.e",
+   "kind": "followup",
+   "text": "Для бодрости: Россини, увертюра к «Вильгельму Теллю», финал с галопом. Хачатурян, «Танец с саблями». Вивальди, «Лето», третья часть, гроза. И увертюра к «Кармен» Бизе. Хотите подборку под другое настроение?",
+   "audio_key": "1052932c23d3db429c90116d07cde373ea8c74cc",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_classical.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_classical",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_classical.c",
+   "group": "deep.enc:new:mus_classical.c",
+   "kind": "followup",
+   "text": "Для спокойствия: Дебюсси, «Лунный свет». Сати, первая «Гимнопедия». Бах, ария из третьей оркестровой сюиты. И ноктюрны Шопена. Под них хорошо работать и засыпать. Хотите подборку под другое настроение?",
+   "audio_key": "5c6d89aea4d6a8453a6fa1cd870295b109b33dbb",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_classical.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_classical",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_classical.s",
+   "group": "deep.enc:new:mus_classical.s",
+   "kind": "followup",
+   "text": "Для грустного настроения: Барбер, «Адажио для струнных». Бетховен, первая часть «Лунной сонаты». Рахманинов, второй фортепианный концерт. И знаменитое «Адажио» Альбинони, которое на самом деле в основном сочинил в двадцатом веке Ремо Джадзотто. Хотите подборку под другое настроение?",
+   "audio_key": "202666ca57f0dc21d5377cc3e22166581c291186",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_classical.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_classical",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_classical.t",
+   "group": "deep.enc:new:mus_classical.t",
+   "kind": "followup",
+   "text": "Для торжественного: Гендель, «Аллилуйя» из «Мессии». Чайковский, увертюра «Тысяча восемьсот двенадцатый год» с пушечными залпами. Бетховен, «Ода к радости» из Девятой симфонии. И «Полёт валькирий» Вагнера. Хотите подборку под другое настроение?",
+   "audio_key": "1d7db1780809f585b4b87fd3d9e53d6ca61e95b1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_classical.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_classical",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0204.l3",
+   "group": "deep.enc:0204.l3",
+   "kind": "followup",
+   "text": "Для сведения часто советуют уровень около семидесяти пяти — восьмидесяти пяти децибел на месте слушателя, это чуть громче обычного разговора. На такой громкости ухо слышит баланс частот ровнее и не устаёт часами. Громко включать стоит ненадолго, только чтобы проверить низ. Что дальше: как выставить этот уровень без шумомера или как часто делать перерывы?",
+   "audio_key": "ca81aa713b464d638d4f2ca742fe07bdfd4aa07c",
+   "expects": "choice",
+   "choices": {
+    "c": [
+     "выстав",
+     "настро",
+     "шумомер",
+     "уровень"
+    ],
+    "b": [
+     "перерыв",
+     "часто"
+    ]
+   },
+   "next": {
+    "c": "node:deep.enc:0204.c",
+    "b": "node:deep.enc:0204.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0204",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0204.c",
+   "group": "deep.enc:0204.c",
+   "kind": "followup",
+   "text": "Подойдёт приложение-шумомер на телефоне. Пустите розовый шум на уровне минус двадцать на мастер-шине и поднимайте громкость мониторов, пока телефон на месте слушателя не покажет около восьмидесяти децибел от каждой колонки. Отметьте положение ручки и возвращайтесь к нему. Рассказать, что такое мастеринг?",
+   "audio_key": "b4e49f9036670369d86641c3c15130d5aaaae754",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0151",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0204",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0204.b",
+   "group": "deep.enc:0204.b",
+   "kind": "followup",
+   "text": "Каждые сорок пять — шестьдесят минут делайте перерыв минут на десять в тишине: уши привыкают, и вы перестаёте замечать перекосы. После перерыва сразу послушайте микс свежими ушами, первые впечатления самые честные. Рассказать, что такое компрессия?",
+   "audio_key": "fdb900b46c99cc7dd5c595be3423cb3485810f34",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0141",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0204",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0199.l3",
+   "group": "deep.enc:0199.l3",
+   "kind": "followup",
+   "text": "Перед измерением посидите спокойно пять минут, не курите и не пейте кофе за полчаса. Сидите, опираясь на спинку, ноги на полу, рука на столе, манжета на голой руке на уровне сердца. Во время измерения не разговаривайте. Сделайте два-три замера с перерывом в минуту и возьмите среднее. Что дальше: какие цифры считаются нормой или что делать, если давление высокое?",
+   "audio_key": "1949ae60aeac5571e2af86d0bee1efbc3da6372e",
+   "expects": "choice",
+   "choices": {
+    "n": [
+     "норм",
+     "цифр"
+    ],
+    "h": [
+     "высок",
+     "повыш",
+     "делать"
+    ]
+   },
+   "next": {
+    "n": "node:deep.enc:0199.n",
+    "h": "node:deep.enc:0199.h",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0199",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0199.n",
+   "group": "deep.enc:0199.n",
+   "kind": "followup",
+   "text": "Для взрослых оптимальным считают давление около ста двадцати на восемьдесят, а нормальным — ниже ста тридцати на восемьдесят пять. Если дома оно регулярно выше ста тридцати пяти на восемьдесят пять, стоит показаться врачу. Первое число — давление, когда сердце сокращается, второе — когда оно расслабляется. Рассказать подробнее, что такое артериальное давление?",
+   "audio_key": "f8f3f4e7a03d6774fe4c7a90939e6eb01f15c05a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:med_pressure",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0199",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0199.h",
+   "group": "deep.enc:0199.h",
+   "kind": "followup",
+   "text": "Если давление повышено один раз, а самочувствие нормальное, перемерьте через несколько минут в покое. Если высокие цифры повторяются, обратитесь к врачу, лекарства лучше не подбирать самому. А если давление очень высокое и при этом сильная головная боль, боль в груди, онемение или нарушение речи — сразу звоните сто двенадцать. Рассказать, как стресс влияет на здоровье?",
+   "audio_key": "85e38fb9ab0e50f7eb831d83683b2822ce1d4801",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:med_stress_body",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0199",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0202.l3",
+   "group": "deep.enc:0202.l3",
+   "kind": "followup",
+   "text": "Лучше всего помогает лёгкое движение: прогулка, спокойная езда на велосипеде, плавание. Кровоток усиливается, и мышцам легче восстанавливаться. Облегчают состояние и тёплый душ, хороший сон, достаточно белка в еде. А в следующий раз наращивайте нагрузку постепенно. Что дальше: нужна ли растяжка или как понять, что это уже травма?",
+   "audio_key": "58602bf3a9e326c4958009f963f7add384420cd2",
+   "expects": "choice",
+   "choices": {
+    "s": [
+     "растяж"
+    ],
+    "i": [
+     "травм",
+     "понять"
+    ]
+   },
+   "next": {
+    "s": "node:deep.enc:0202.s",
+    "i": "node:deep.enc:0202.i",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0202",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0202.s",
+   "group": "deep.enc:0202.s",
+   "kind": "followup",
+   "text": "Исследования показывают, что растяжка после тренировки почти не уменьшает такую боль. Но для гибкости она полезна, так что делайте её мягко, без боли. Разминка перед нагрузкой важнее: разогретые мышцы меньше травмируются. Рассказать, сколько вообще нужно двигаться?",
+   "audio_key": "baa9c27bbb31c1d5c2db89776e39d9b7fe8d9965",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:med_activity",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0202",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0202.i",
+   "group": "deep.enc:0202.i",
+   "kind": "followup",
+   "text": "Тревожные признаки: резкая боль прямо во время движения, отёк, синяк, боль в суставе, а не в мышце, или если через неделю не легче. Тогда нужен покой и врач, особенно если нельзя опереться на ногу или поднять руку. Берегите себя. Поговорим о чём-то ещё?",
+   "audio_key": "6f154fcac0a495122161c9c76d2fbf8df838bcae",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:interest.anything_else",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0202",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0207.l3",
+   "group": "deep.enc:0207.l3",
+   "kind": "followup",
+   "text": "Пожалуйста. Вороны и сороки — одни из самых умных птиц. Новокаледонская ворона умеет согнуть проволоку в крючок, чтобы достать еду, а сорока узнаёт себя в зеркале, что умеют немногие животные. А ещё вороны запоминают лица людей, которые их обидели, и годами кричат на них. Хотите ещё факт или узнать, как птицы вообще летают?",
+   "audio_key": "e90c4f7e586fe42e9ad89397ad9e83c8672f8dbf",
+   "expects": "choice",
+   "choices": {
+    "m": [
+     "ещё",
+     "факт"
+    ],
+    "f": [
+     "летают",
+     "летать",
+     "полёт"
+    ]
+   },
+   "next": {
+    "m": "node:deep.enc:0207.m",
+    "f": "card:enc:0206",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0207",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0207.m",
+   "group": "deep.enc:0207.m",
+   "kind": "followup",
+   "text": "Колибри машет крыльями до восьмидесяти раз в секунду и умеет летать задом наперёд. Сердце у неё бьётся больше тысячи раз в минуту, а ночью она впадает в оцепенение, чтобы сберечь энергию. Рассказать, как общаются животные?",
+   "audio_key": "0cd0a61e435666dec40c3caa9bcfa22e78a825f2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0205",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0207",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ],
+ "fu_answer_overrides": [
+  {
+   "node": "card.enc:0214.fu_answer",
+   "follow_up": "Рассказать подробнее про кого-то из них?",
+   "next": {
+    "yes": "node:deep.enc:0214.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0288_ai.fu_answer",
+   "follow_up": "Рассказать, как агенты обмениваются данными?",
+   "next": {
+    "yes": "node:deep.enc:0288_ai.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:book_bulgakov.fu_answer",
+   "follow_up": "Рассказать про кого-то подробнее?",
+   "next": {
+    "yes": "node:deep.enc:new:book_bulgakov.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:mus_classical.fu_answer",
+   "follow_up": "Под какое настроение подбираем?",
+   "next": {
+    "yes": "node:deep.enc:new:mus_classical.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0204.fu_answer",
+   "follow_up": "Подсказать, на какой громкости сводить?",
+   "next": {
+    "yes": "node:deep.enc:0204.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0199.fu_answer",
+   "follow_up": "Подсказать, как правильно мерить давление?",
+   "next": {
+    "yes": "node:deep.enc:0199.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0202.fu_answer",
+   "follow_up": "Подсказать, как снизить такую боль?",
+   "next": {
+    "yes": "node:deep.enc:0202.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0207.fu_answer",
+   "follow_up": "Рассказать ещё один факт?",
+   "next": {
+    "yes": "node:deep.enc:0207.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0111.fu_answer",
+   "follow_up": "Рассказать, откуда пошёл блэк-метал?",
+   "next": {
+    "yes": "card:enc:0105",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0091.fu_answer",
+   "follow_up": "Объяснить, что такое частота дискретизации?",
+   "next": {
+    "yes": "card:enc:0129",
+    "no": "group:interest.anything_else"
+   }
+  }
+ ]
+}
