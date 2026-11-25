@@ -1,0 +1,5 @@
+17:47:51.353 jarvis.voice voice.turn.start turn_id=272f13f68f95 session=voice_6ee80953947f4e36bf4634bfb71c9b52 mode=ACTIVE chars=18
+17:47:56.985 jarvis.voice voice.turn.start turn_id=bb5ab78d35ad session=voice_6ee80953947f4e36bf4634bfb71c9b52 mode=ACTIVE chars=19
+17:48:27.315 jarvis.voice voice.turn.start turn_id=ee4c5fe3c60b session=voice_6ee80953947f4e36bf4634bfb71c9b52 mode=ACTIVE chars=16
+17:48:36.112 jarvis.voice voice.turn.start turn_id=5fa142605c02 session=voice_6ee80953947f4e36bf4634bfb71c9b52 mode=ACTIVE chars=22
+17:48:39.114 jarvis.voice voice.turn.stop reason=session_closed

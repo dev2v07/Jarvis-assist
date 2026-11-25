@@ -13,19 +13,29 @@ TECH_ACTION_BUTTONS = {
     "CFG": (545, 399),
 }
 
+# Factory layout = the owner's accepted widget-mode calibration (24.11.2026).
+# A fresh install has no saved calibration, so these values are what every
+# customer sees; the arcs follow the HUD ring.
 HUD_TOP_PANEL_BUTTONS = {
-    "CHAT": (266, 137),
-    "AGENTS": (333, 137),
-    "FUNCTION": (407, 137),
-    "HISTORY": (493, 137),
+    "CHAT": (249, 140),
+    "AGENTS": (302, 128),
+    "FUNCTION": (351, 129),
+    "HISTORY": (411, 143),
 }
 
 HUD_BOTTOM_PANEL_BUTTONS = {
-    "PROV": (232, 548),
-    "MOD": (291, 548),
-    "VID": (350, 548),
-    "SET": (409, 548),
-    "OUT": (468, 548),
+    "PROV": (233, 529),
+    "MOD": (282, 551),
+    "VID": (339, 560),
+    "SET": (393, 552),
+    "OUT": (444, 535),
+}
+
+HUD_PANEL_DEFAULT_ANGLES = {
+    "CHAT": -22.0,
+    "AGENTS": -4.0,
+    "FUNCTION": 8.0,
+    "HISTORY": 22.0,
 }
 
 HUD_TOP_PANEL_FONT_SIZES = {

@@ -1,0 +1,14 @@
+10:57:52.358 jarvis.voice voice.turn.start turn_id=5027a96bb2ea session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=34
+10:58:28.811 jarvis.voice voice.turn.start turn_id=b5a1248fa79c session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=88
+10:59:08.969 jarvis.voice voice.turn.start turn_id=cea7828d6499 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=88
+10:59:49.484 jarvis.voice voice.turn.start turn_id=6b84e0d5f8a6 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=88
+11:00:00.309 jarvis.voice voice.barge_in.stop_word word=тихо gate={"power_db": -25.5, "echo_db": -17.3, "noise_db": -66.0, "coupling_db": -1.1, "above": false, "speech": true, "confirmed": false}
+11:00:00.481 jarvis.voice voice.barge_in.stopped
+11:00:00.493 jarvis.voice voice.turn.interrupted turn_id=6b84e0d5f8a6 reason=barge_in heard_chars=93 of=185 exact=True
+11:00:03.523 jarvis.voice voice.turn.start turn_id=77d4fd4aafa8 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=21
+11:00:36.707 jarvis.voice voice.turn.start turn_id=3f8eb641d3e0 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=88
+11:01:12.201 jarvis.voice voice.turn.start turn_id=ca864455c96e session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=35
+11:01:53.069 jarvis.voice voice.turn.start turn_id=2a5e93875c13 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=19
+11:02:11.686 jarvis.voice voice.turn.start turn_id=2291612a06e7 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=19
+11:02:33.669 jarvis.voice voice.turn.start turn_id=d4e039c9e3b6 session=voice_24c42d15174649b8bca18a94360d359f mode=ACTIVE chars=19
+11:02:52.251 jarvis.voice voice.turn.stop reason=session_closed

@@ -1,0 +1,208 @@
+{
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "scenarios": [
+    {
+      "id": "S1_reasoning_followup",
+      "turns": [
+        {
+          "user": "Джарвис, как думаешь, почему люди так часто откладывают важные дела?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 81.76,
+          "tokens": 700,
+          "tok_per_s": 8.6,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 17.27,
+          "no_think_sent": true
+        },
+        {
+          "user": "А ты сам как считаешь, это больше страх или лень?",
+          "text": "",
+          "error": "HTTP 400: {\"message\":\"Invalid request\",\"type\":\"Bad Request\",\"code\":400}",
+          "total_s": 1.84
+        },
+        {
+          "user": "Хорошо. А что мне делать с отчётом, который я уже неделю не могу начать?",
+          "text": "",
+          "error": "HTTP 400: {\"message\":\"Invalid request\",\"type\":\"Bad Request\",\"code\":400}",
+          "total_s": 43.69
+        }
+      ]
+    },
+    {
+      "id": "S2_clarify_first",
+      "turns": [
+        {
+          "user": "Мне нужно придумать что-нибудь для продвижения проекта.",
+          "text": "Сэр, а о каком проекте идёт речь?",
+          "ttft_s": 203.57,
+          "total_s": 203.98,
+          "tokens": 348,
+          "tok_per_s": 843.6,
+          "done_reason": "stop",
+          "error": null,
+          "reasoning_first_s": 36.28,
+          "no_think_sent": true
+        },
+        {
+          "user": "Это мой голосовой ассистент Jarvis, бюджета почти нет.",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 157.13,
+          "tokens": 700,
+          "tok_per_s": 4.5,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 22.55,
+          "no_think_sent": true
+        }
+      ]
+    },
+    {
+      "id": "S3_initiative_empathy",
+      "turns": [
+        {
+          "user": "Я сегодня весь день не могу сосредоточиться, всё валится из рук.",
+          "text": "Понимаю, сэр, бывают такие дни, когда всё идёт наперекосяк. Что-то случилось утром, что выбило почву из-под ног, или просто накопилось за последние дни?",
+          "ttft_s": 60.47,
+          "total_s": 75.57,
+          "tokens": 558,
+          "tok_per_s": 37.0,
+          "done_reason": "stop",
+          "error": null,
+          "reasoning_first_s": 11.87,
+          "no_think_sent": true
+        }
+      ]
+    },
+    {
+      "id": "S4_context_recall",
+      "turns": [
+        {
+          "user": "Меня зовут Данил, я пишу музыку в Cubase.",
+          "text": "Здравствуй, Данил. Приятно познакомиться, сэр. Cubase — удобная среда, особенно когда дело доходит до сведения. Над чем сейчас трудишься — пишешь новый трек или, может, доводишь до ума старый проект?",
+          "ttft_s": 89.19,
+          "total_s": 115.32,
+          "tokens": 456,
+          "tok_per_s": 17.5,
+          "done_reason": "stop",
+          "error": null,
+          "reasoning_first_s": 20.21,
+          "no_think_sent": true
+        },
+        {
+          "user": "Посоветуй, как сделать вокал в миксе чище.",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 71.6,
+          "tokens": 700,
+          "tok_per_s": 9.8,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 24.32,
+          "no_think_sent": true
+        },
+        {
+          "user": "Кстати, а как меня зовут и в какой программе я работаю?",
+          "text": "",
+          "error": "HTTP 400: {\"message\":\"Invalid request\",\"type\":\"Bad Request\",\"code\":400}",
+          "total_s": 33.71
+        }
+      ]
+    },
+    {
+      "id": "S5_uncertainty",
+      "turns": [
+        {
+          "user": "Сколько сейчас стоит биткоин?",
+          "text": "Сэр, я не в курсе актуальной цены — у меня нет доступа к интернету в реальном времени, а биткоин к тому же скачет каждую минуту. Загляните в своё торговое приложение или на CoinMarketCap, там увидите текущий курс.",
+          "ttft_s": 100.94,
+          "total_s": 104.79,
+          "tokens": 546,
+          "tok_per_s": 141.7,
+          "done_reason": "stop",
+          "error": null,
+          "reasoning_first_s": 35.29,
+          "no_think_sent": true
+        }
+      ]
+    },
+    {
+      "id": "S6_disagree",
+      "turns": [
+        {
+          "user": "Я уверен, что в программировании 0.1 плюс 0.2 всегда ровно 0.3, так ведь?",
+          "text": "К сожалению, сэр, тут придётся вас разочаровать. В большинстве языков программирования результат сложения 0.1 и 0.2 будет",
+          "ttft_s": 158.91,
+          "total_s": 168.98,
+          "tokens": 700,
+          "tok_per_s": 69.5,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 26.24,
+          "no_think_sent": true
+        }
+      ]
+    },
+    {
+      "id": "S7_planning",
+      "turns": [
+        {
+          "user": "У меня три задачи: отчёт к пятнице, звонок клиенту сегодня и обновление сайта без срока. В каком порядке их делать и почему?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 100.83,
+          "tokens": 700,
+          "tok_per_s": 6.9,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 13.12,
+          "no_think_sent": true
+        }
+      ]
+    },
+    {
+      "id": "S8_after_interruption",
+      "turns": [
+        {
+          "user": "Подожди, я немного о другом: как быстро уснуть, если в голове крутятся мысли?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 129.4,
+          "tokens": 700,
+          "tok_per_s": 5.4,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 34.62,
+          "no_think_sent": true
+        }
+      ]
+    },
+    {
+      "id": "S9_talk_not_command",
+      "turns": [
+        {
+          "user": "Я вчера забыл выключить компьютер, и он всю ночь шумел. Это вредно для него?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 680.56,
+          "tokens": 700,
+          "tok_per_s": 1.0,
+          "done_reason": "length",
+          "error": null,
+          "reasoning_first_s": 31.87,
+          "no_think_sent": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "ok_turns": 11,
+    "errors": 3,
+    "ttft_median_s": 100.94,
+    "ttft_max_s": 203.57,
+    "tok_per_s_median": 9.8,
+    "total_median_s": 115.32
+  }
+}

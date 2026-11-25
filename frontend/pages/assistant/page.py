@@ -44,7 +44,7 @@ def build_assistant_page(owner):
     # эффект свечения вокруг кнопки
     owner.glow = QGraphicsDropShadowEffect()
     owner.glow.setBlurRadius(60)
-    owner.glow.setColor(QColor(0,170,255))
+    owner.glow.setColor(QColor(owner.accent_color))
     owner.glow.setOffset(0)
 
     # анимация пульса

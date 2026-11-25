@@ -64,16 +64,25 @@ class StartButton(QPushButton):
         option.text = ""
         self.style().drawControl(QStyle.CE_PushButton, option, painter, self)
 
-        # Keep a cyan core even if the platform style declines to paint the
-        # transparent QPushButton background.
+        # The core follows the UI accent (it was a fixed blue): bright centre,
+        # darker rim, same proportions as the original #00aaff look.
         painter.save()
         painter.setRenderHint(QPainter.Antialiasing, True)
         center = QPointF(self.rect().center())
         radius = min(self.width(), self.height()) / 2.0 - 10.0
+        accent = QColor(self.start_accent_color)
+        if not accent.isValid():
+            accent = QColor(0, 170, 255)
+        inner = accent.darker(110)
+        middle = accent.darker(180)
+        outer = accent.darker(420)
+        inner.setAlpha(255)
+        middle.setAlpha(245)
+        outer.setAlpha(235)
         core = QRadialGradient(center, radius)
-        core.setColorAt(0.0, QColor(20, 150, 235, 255))
-        core.setColorAt(0.62, QColor(0, 92, 170, 245))
-        core.setColorAt(1.0, QColor(0, 35, 90, 235))
+        core.setColorAt(0.0, inner)
+        core.setColorAt(0.62, middle)
+        core.setColorAt(1.0, outer)
         painter.setPen(Qt.NoPen)
         painter.setBrush(core)
         painter.drawEllipse(center, radius, radius)

@@ -96,11 +96,25 @@ HEALTH_URL = f"{API_BASE_URL}/health"
 VOICE_MODELS_URL = f"{API_BASE_URL}/voice/models"
 
 
-def wait_for_backend(timeout: float = 25.0) -> bool:
+def backend_start_timeout() -> float:
+    """Cold start of the full backend (agents, voice, Ollama warm-up) measured
+    31 s on the owner's PC; the old fixed 25 s made the launcher kill a
+    healthy backend and exit with code 2.  Override with
+    JARVIS_BACKEND_START_TIMEOUT."""
+    try:
+        return max(5.0, float(os.getenv("JARVIS_BACKEND_START_TIMEOUT", "120")))
+    except ValueError:
+        return 120.0
+
+
+def wait_for_backend(timeout: float = 25.0, process=None) -> bool:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
+        if process is not None and process.poll() is not None:
+            # The child already exited; waiting longer cannot help.
+            return False
         try:
-            if requests.get(HEALTH_URL, timeout=1.0).ok:
+            if requests.get(HEALTH_URL, timeout=3.0).ok:
                 return True
         except requests.RequestException:
             pass
@@ -116,6 +130,45 @@ def backend_has_current_voice_registry() -> bool:
         return {"jarvis", "fish_jarvis", "fish_dean"}.issubset(model_ids)
     except (requests.RequestException, ValueError, AttributeError):
         return False
+
+
+def _expected_data_home() -> Path:
+    override = str(os.getenv("JARVIS_DATA_HOME", "") or "").strip()
+    if override:
+        return Path(override).expanduser()
+    if getattr(sys, "frozen", False):
+        local_appdata = str(os.getenv("LOCALAPPDATA", "") or "").strip()
+        base = Path(local_appdata) if local_appdata else Path.home() / "AppData" / "Local"
+        return base / "Jarvis Assistant" / "data"
+    return BACKEND / "data"
+
+
+def _same_path(left, right) -> bool:
+    try:
+        return os.path.normcase(str(Path(left).resolve())) == os.path.normcase(str(Path(right).resolve()))
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def backend_identity_matches() -> bool:
+    """Reuse a running backend only if it is this checkout/build and data home.
+
+    A healthy process on the port used to be adopted even when it came from
+    another Python, another checkout or another data directory (A24-004),
+    so the UI silently worked with foreign data.
+    """
+    try:
+        identity = requests.get(HEALTH_URL, timeout=5.0).json().get("backend") or {}
+    except (requests.RequestException, ValueError, AttributeError):
+        return False
+    if identity.get("service") != "jarvis-backend":
+        return False
+    frozen = bool(getattr(sys, "frozen", False))
+    if bool(identity.get("frozen")) != frozen:
+        return False
+    if not frozen and not _same_path(identity.get("backend_root", ""), BACKEND):
+        return False
+    return _same_path(identity.get("data_home", ""), _expected_data_home())
 
 
 def default_port_listener() -> str | None:
@@ -185,7 +238,7 @@ def main() -> int:
     reused_backend = False
     try:
         if wait_for_backend(timeout=1.0):
-            if backend_has_current_voice_registry():
+            if backend_identity_matches() and backend_has_current_voice_registry():
                 reused_backend = True
             else:
                 listener_pid = default_port_listener()
@@ -202,7 +255,7 @@ def main() -> int:
                 env=env,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
-        if not wait_for_backend():
+        if not wait_for_backend(timeout=backend_start_timeout(), process=backend_process):
             if backend_process and backend_process.poll() is None:
                 backend_process.terminate()
             return 2

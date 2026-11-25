@@ -65,7 +65,7 @@ class JarvisChatSettingsDialog(QDialog):
         self.compact = QCheckBox("Компактный режим")
         self.autoplay = QCheckBox("Автовоспроизведение видео")
         defaults = {
-            "incoming_glass": (self.incoming_glass, "chat_incoming_acrylic", True),
+            "incoming_glass": (self.incoming_glass, "chat_incoming_acrylic", False),
             "outgoing_glass": (self.outgoing_glass, "chat_outgoing_acrylic", False),
             "avatars": (self.avatars, "chat_show_avatars", True),
             "timestamps": (self.timestamps, "chat_show_timestamps", True),

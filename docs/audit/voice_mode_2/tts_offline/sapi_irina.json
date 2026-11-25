@@ -1,0 +1,30 @@
+{
+  "engine": "sapi_irina",
+  "load_s": 0.02,
+  "rss_base_mb": 15.3,
+  "rss_after_load_mb": 28.4,
+  "sentences": [
+    {
+      "name": "short",
+      "chars": 20,
+      "synth_s": 0.02,
+      "audio_s": 3.83,
+      "rtf": 0.01
+    },
+    {
+      "name": "medium",
+      "chars": 86,
+      "synth_s": 0.05,
+      "audio_s": 7.35,
+      "rtf": 0.01
+    },
+    {
+      "name": "long",
+      "chars": 214,
+      "synth_s": 0.1,
+      "audio_s": 19.74,
+      "rtf": 0.01
+    }
+  ],
+  "rss_peak_mb": 60.7
+}

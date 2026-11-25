@@ -124,7 +124,10 @@ class GameCoachAgentTests(unittest.TestCase):
             failing_chat,
         )
 
-        result = bus.sent[0][1]["payload"]["result"]
+        # A provider failure ends the turn as a failure (tool_failed ->
+        # request_failed), not as a stored pseudo-answer.
+        self.assertEqual(bus.sent[0][1]["type"], "tool_failed")
+        result = bus.sent[0][1]["payload"]["error"]
         self.assertIn("Не удалось получить ответ", result)
         for secret in ("127.0.0.1", "Bearer", "sk-SECRET"):
             self.assertNotIn(secret, result)

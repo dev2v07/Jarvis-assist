@@ -1,0 +1,53 @@
+{
+  "model": "google/gemma-3-12b-it",
+  "scenarios": [
+    {
+      "id": "S1_reasoning_followup",
+      "turns": [
+        {
+          "user": "Джарвис, как думаешь, почему люди так часто откладывают важные дела?",
+          "text": "",
+          "error": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '33rxQtQnITGyhTpdqBcX3agBoqt3vpbrCp2HVoibP2A'\"}",
+          "total_s": 1.23
+        },
+        {
+          "user": "А ты сам как считаешь, это больше страх или лень?",
+          "text": "",
+          "error": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '33rxQtQnITGyhTpdqBcX3agBoqt3vpbrCp2HVoibP2A'\"}",
+          "total_s": 1.23
+        },
+        {
+          "user": "Хорошо. А что мне делать с отчётом, который я уже неделю не могу начать?",
+          "text": "",
+          "error": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '33rxQtQnITGyhTpdqBcX3agBoqt3vpbrCp2HVoibP2A'\"}",
+          "total_s": 1.51
+        }
+      ]
+    },
+    {
+      "id": "S2_clarify_first",
+      "turns": [
+        {
+          "user": "Мне нужно придумать что-нибудь для продвижения проекта.",
+          "text": "",
+          "error": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '33rxQtQnITGyhTpdqBcX3agBoqt3vpbrCp2HVoibP2A'\"}",
+          "total_s": 1.63
+        },
+        {
+          "user": "Это мой голосовой ассистент Jarvis, бюджета почти нет.",
+          "text": "",
+          "error": "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '33rxQtQnITGyhTpdqBcX3agBoqt3vpbrCp2HVoibP2A'\"}",
+          "total_s": 1.4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "ok_turns": 0,
+    "errors": 5,
+    "ttft_median_s": null,
+    "ttft_max_s": null,
+    "tok_per_s_median": null,
+    "total_median_s": null
+  }
+}

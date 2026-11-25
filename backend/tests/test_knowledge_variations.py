@@ -104,7 +104,12 @@ class KnowledgeVariationsTest(unittest.TestCase):
         self.assertEqual(pilot["record"]["variant_count"], 6)
         unsourced = self.search.get("offline:topic:offline_0001_topic_0001")["content"]
         self.assertFalse(unsourced.get("sources"))
-        self.assertIsNone(self.search.answer(unsourced["title"]))
+        # 2026-11-24: the unsourced legacy topic was rewritten as a sourced
+        # encyclopedia card; the legacy text itself is still never served.
+        rewritten = self.search.answer(unsourced["title"])
+        self.assertEqual(rewritten["source"], "encyclopedia")
+        self.assertTrue(rewritten["sources"])
+        self.assertNotEqual(rewritten["answer"], unsourced.get("text"))
 
     def test_news_question_uses_dedicated_news_group(self):
         # The six restructured conversational groups replaced the old

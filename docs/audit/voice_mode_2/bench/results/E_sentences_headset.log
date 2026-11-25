@@ -1,0 +1,12 @@
+23:28:45.725 jarvis.voice voice.turn.start turn_id=3ba14646b79c session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=34
+23:29:24.245 jarvis.voice voice.turn.start turn_id=8f241715cd9a session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=19
+23:29:45.168 jarvis.voice voice.turn.start turn_id=194cbd15b9b7 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=22
+23:30:11.223 jarvis.voice voice.turn.start turn_id=e4235ee467f3 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=17
+23:30:13.784 jarvis.voice voice.turn.start turn_id=1185ee7d6b6e session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=21
+23:30:44.301 jarvis.voice voice.turn.start turn_id=ec958ed59fe0 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=18
+23:30:52.304 jarvis.voice voice.turn.start turn_id=58cba07e2082 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=41
+23:31:26.259 jarvis.voice voice.turn.start turn_id=5a2108734efe session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=47
+23:31:46.351 jarvis.voice voice.turn.start turn_id=13214b29c9a0 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=19
+23:32:23.116 jarvis.voice voice.turn.start turn_id=a7f0404dedfe session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=19
+23:32:44.619 jarvis.voice voice.turn.start turn_id=88491e03abcb session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE chars=19
+23:33:02.427 jarvis.voice voice.turn.stop reason=session_closed

@@ -1,0 +1,202 @@
+{
+  "edition_knowledge_library": true,
+  "rows": [
+    {
+      "expected": "encyclopedia",
+      "query": "что известно о марсе",
+      "answer_source": "encyclopedia",
+      "answer_title": "Что известно о Марсе",
+      "answer_chars": 362,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 362
+    },
+    {
+      "expected": "encyclopedia",
+      "query": "почему у луны есть фазы",
+      "answer_source": "encyclopedia",
+      "answer_title": "Почему у Луны есть фазы",
+      "answer_chars": 345,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 345
+    },
+    {
+      "expected": "encyclopedia",
+      "query": "что такое световой год",
+      "answer_source": "encyclopedia",
+      "answer_title": "Что такое световой год",
+      "answer_chars": 300,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 300
+    },
+    {
+      "expected": "encyclopedia",
+      "query": "как улучшить сон",
+      "answer_source": "encyclopedia",
+      "answer_title": "Как улучшить сон",
+      "answer_chars": 433,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 433
+    },
+    {
+      "expected": "encyclopedia",
+      "query": "что делать если болит голова",
+      "answer_source": "encyclopedia",
+      "answer_title": "Что делать, если болит голова",
+      "answer_chars": 416,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 416
+    },
+    {
+      "expected": "entertainment",
+      "query": "расскажи анекдот",
+      "answer_source": "entertainment",
+      "answer_title": "Анекдот",
+      "answer_chars": 126,
+      "context_modules": [
+        "entertainment"
+      ],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 142
+    },
+    {
+      "expected": "entertainment",
+      "query": "расскажи рецепт блинов",
+      "answer_source": "entertainment",
+      "answer_title": "Рецепт: Блины",
+      "answer_chars": 243,
+      "context_modules": [
+        "entertainment"
+      ],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 243
+    },
+    {
+      "expected": "guided",
+      "query": "у меня есть курица что приготовить",
+      "answer_source": null,
+      "answer_title": null,
+      "answer_chars": 0,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": true,
+      "voice_route": "model",
+      "library_context_in_prompt": false,
+      "spoken_chars": 13
+    },
+    {
+      "expected": "conversational",
+      "query": "как дела",
+      "answer_source": "conversational",
+      "answer_title": "mood_002",
+      "answer_chars": 42,
+      "context_modules": [
+        "voice_production",
+        "psychology"
+      ],
+      "multi_source": true,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 34
+    },
+    {
+      "expected": "conversational",
+      "query": "привет джарвис",
+      "answer_source": "conversational",
+      "answer_title": "greetings_001",
+      "answer_chars": 22,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "library",
+      "library_context_in_prompt": false,
+      "spoken_chars": 43
+    },
+    {
+      "expected": "indexed",
+      "query": "что такое компрессор при сведении",
+      "answer_source": null,
+      "answer_title": null,
+      "answer_chars": 0,
+      "context_modules": [
+        "voice_production",
+        "guitar"
+      ],
+      "multi_source": true,
+      "ingredient_query": false,
+      "voice_route": "model",
+      "library_context_in_prompt": true,
+      "spoken_chars": 13
+    },
+    {
+      "expected": "indexed",
+      "query": "какой процессор intel core i7 920",
+      "answer_source": null,
+      "answer_title": null,
+      "answer_chars": 0,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "model",
+      "library_context_in_prompt": false,
+      "spoken_chars": 13
+    },
+    {
+      "expected": "none",
+      "query": "сколько будет семнадцать умножить на три",
+      "answer_source": null,
+      "answer_title": null,
+      "answer_chars": 0,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "model",
+      "library_context_in_prompt": false,
+      "spoken_chars": 13
+    },
+    {
+      "expected": "none",
+      "query": "придумай название для моего кота",
+      "answer_source": null,
+      "answer_title": null,
+      "answer_chars": 0,
+      "context_modules": [],
+      "multi_source": false,
+      "ingredient_query": false,
+      "voice_route": "model",
+      "library_context_in_prompt": false,
+      "spoken_chars": 13
+    }
+  ],
+  "retrieval_error": {
+    "last_error": "",
+    "model_used_as_fallback": true,
+    "spoken": true
+  }
+}

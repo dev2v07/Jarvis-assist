@@ -481,6 +481,23 @@ def build_main_ui(owner):
     history_page = QFrame()
     history_page.setObjectName("settingsCard")
     history_page.setMaximumWidth(960)
+    # Dense surface: the shared translucent card let another window show
+    # through and made the list hard to read.
+    history_page.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+    history_page.setStyleSheet(
+        "QFrame#settingsCard { background-color: rgba(9, 12, 17, 242); }"
+        "QLineEdit#historySearch { background: rgba(255,255,255,14); color: white; border: 1px solid rgba(0,170,255,90);"
+        " border-radius: 9px; padding: 7px 10px; font-size: 13px; }"
+        "QPushButton#historyArchiveToggle { background: transparent; color: #8fa6b5; border: 1px solid rgba(143,166,181,80);"
+        " border-radius: 9px; padding: 6px 12px; }"
+        "QPushButton#historyArchiveToggle:checked { color: white; border-color: #00aaff; background: rgba(0,170,255,40); }"
+        "QToolButton#historyRowAction { background: transparent; color: #9fb3c2; border: 1px solid transparent;"
+        " border-radius: 7px; padding: 3px 8px; font-size: 12px; }"
+        "QToolButton#historyRowAction:hover { color: white; border-color: rgba(0,170,255,140); }"
+        "QToolButton#historyRowDelete { background: transparent; color: #e38b95; border: 1px solid transparent;"
+        " border-radius: 7px; padding: 3px 8px; font-size: 12px; }"
+        "QToolButton#historyRowDelete:hover { color: white; border-color: #d94b5b; }"
+    )
     history_layout = QVBoxLayout(history_page)
     history_layout.setContentsMargins(20, 20, 20, 20)
     history_layout.setSpacing(14)
@@ -493,6 +510,19 @@ def build_main_ui(owner):
     owner.history_hint = history_hint
     history_toolbar.addWidget(history_hint)
     history_toolbar.addStretch()
+    owner.history_search = QLineEdit()
+    owner.history_search.setObjectName("historySearch")
+    owner.history_search.setPlaceholderText("Поиск по чатам")
+    owner.history_search.setClearButtonEnabled(True)
+    owner.history_search.setFixedWidth(240)
+    owner.history_search.textChanged.connect(lambda _text: owner.render_history_sessions())
+    history_toolbar.addWidget(owner.history_search)
+    owner.history_archive_toggle = QPushButton("АРХИВ")
+    owner.history_archive_toggle.setObjectName("historyArchiveToggle")
+    owner.history_archive_toggle.setCheckable(True)
+    owner.history_archive_toggle.setToolTip("Показать архивированные чаты")
+    owner.history_archive_toggle.toggled.connect(lambda _checked: owner.render_history_sessions())
+    history_toolbar.addWidget(owner.history_archive_toggle)
     refresh_history = QPushButton("ОБНОВИТЬ")
     refresh_history.setObjectName("historyRefresh")
     refresh_history.setFixedSize(92, 32)

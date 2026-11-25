@@ -42335,8 +42335,8 @@
       "canonical": "data/Bible/.internal/sources/voice_responses/questions.json",
       "sha256": "8c866a292de1df988ab3a17594a23050bb2d2053c66a450f85eb517f0b153474",
       "size": 1822559,
-      "canonical_size": 1696545,
-      "canonical_sha256": "c557ed83674f9f805fe6f293c9b27a6802988019be742da41bfaf419d59573ab"
+      "canonical_size": 1794523,
+      "canonical_sha256": "8aa8e970194299d1138eff3a42b503ca4095c9346845d71f64ccacdd9cdd5512"
     },
     {
       "source": "data/voice_responses/reactions/reactions_001_response_01.wav",
@@ -45094,5 +45094,13 @@
     "at": "2026-11-19",
     "old": "Ничего срочного, сэр. Я на связи — рассказывайте, что нового.",
     "new": "Ничего нового, сэр. Я на связи — рассказывайте, что нового."
+  },
+  "intent_rewrite_2026_11_24": {
+    "file": "data/Bible/.internal/sources/voice_responses/questions.json",
+    "reason": "42 instant intents answered off-topic; old replies disabled (enabled=false), new text_only replies added by owner request",
+    "previous_canonical_size": 1696545,
+    "previous_canonical_sha256": "c557ed83674f9f805fe6f293c9b27a6802988019be742da41bfaf419d59573ab",
+    "safety_copy": "data/Bible/.internal/sources/voice_responses/questions.json.pre_rewrite_20261124",
+    "wave2": "extra natural variants for everyday instant intents (text_only), owner-approved"
   }
 }

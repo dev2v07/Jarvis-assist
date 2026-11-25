@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 import re
-from playwright.async_api import async_playwright
+import asyncio
 
 from core.agent_base import Agent
 
@@ -48,85 +48,24 @@ class WebAgent(Agent):
         )
 
     async def run_browser_task(self, step: str, target: str | None):
+        """Open sites and searches in the user's visible default browser.
 
-        async with async_playwright() as p:
+        This used to drive a *headless* Chromium and then report "YouTube
+        открыт" although nothing appeared on screen.  Browser commands are
+        user-visible actions, so they go through the same verified
+        AppCommandService as Voice Mode.
+        """
+        from services.app_command_service import APP_COMMANDS, AppCommand
 
-            browser = await p.chromium.launch(headless=True)
-
-            page = await browser.new_page()
-
-            step_lower = step.lower()
-
-            # -----------------------------------
-            # открыть URL
-            # -----------------------------------
-
-            if target:
-
-                url = target if target.startswith("http") else f"https://{target}"
-
-                await page.goto(url)
-
-                title = await page.title()
-
-                await browser.close()
-
-                return f"Открыл сайт: {title}"
-
-            # -----------------------------------
-            # youtube
-            # -----------------------------------
-
-            if "youtube" in step_lower or "ютуб" in step_lower:
-
-                await page.goto("https://youtube.com")
-
-                title = await page.title()
-
-                await browser.close()
-
-                return f"YouTube открыт: {title}"
-
-            # -----------------------------------
-            # google search
-            # -----------------------------------
-
-            if "найди" in step_lower:
-
-                query = step_lower.replace("найди", "").strip()
-
-                await page.goto(
-                    f"https://www.google.com/search?q={query}"
-                )
-
-                title = await page.title()
-
-                await browser.close()
-
-                return f"Google поиск: {query}"
-
-            # -----------------------------------
-            # открыть google
-            # -----------------------------------
-
-            if "google" in step_lower:
-
-                await page.goto("https://google.com")
-
-                title = await page.title()
-
-                await browser.close()
-
-                return f"Google открыт: {title}"
-
-            # -----------------------------------
-            # fallback
-            # -----------------------------------
-
-            await page.goto("https://google.com")
-
-            title = await page.title()
-
-            await browser.close()
-
-            return f"Открыл браузер: {title}"
+        step_lower = step.lower()
+        if target:
+            command = AppCommand("open_site", target=target)
+        elif "youtube" in step_lower or "ютуб" in step_lower:
+            command = AppCommand("open_site", target="https://youtube.com")
+        elif "найди" in step_lower:
+            query = step_lower.replace("найди", "").strip()
+            command = AppCommand("web_search", text=query) if query else AppCommand("open_site", target="https://google.com")
+        else:
+            command = AppCommand("open_site", target="https://google.com")
+        result = await asyncio.to_thread(APP_COMMANDS.execute, command)
+        return result.message

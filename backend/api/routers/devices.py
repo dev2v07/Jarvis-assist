@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 
 def create_devices_router(*, backup_agent, backup_data, device_capabilities, upload_dir):
@@ -18,7 +18,13 @@ def create_devices_router(*, backup_agent, backup_data, device_capabilities, upl
     async def backups_run():
         """Run a backup off the event loop; intended for an explicit user action."""
 
-        path = await asyncio.to_thread(backup_data, backup_agent.sources, backup_agent.backup_root)
+        try:
+            path = await asyncio.to_thread(backup_data, backup_agent.sources, backup_agent.backup_root, True)
+        except Exception as exc:
+            # Report the failed backup instead of a bare 500 and keep the
+            # reason in /backups/status.
+            backup_agent._last_error = f"{type(exc).__name__}: {str(exc)[:200]}"
+            raise HTTPException(status_code=500, detail="Резервная копия не создана: " + backup_agent._last_error)
         backup_agent._last_backup = path
         backup_agent._last_error = None
         return {"path": path, "status": "completed"}

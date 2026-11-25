@@ -15,7 +15,7 @@ def apply_theme(owner):
             accent_hover = owner.accent_color.lighter(120).name()
             accent_rgb = owner.accent_color.getRgb()[:3]
             accent_soft = f"rgba({accent_rgb[0]},{accent_rgb[1]},{accent_rgb[2]},0.12)"
-            tint = QColor(owner.visual_settings.get("glass_tint", "#00AAFF"))
+            tint = QColor(owner.visual_settings.get("glass_tint", "#000000"))
             tint_rgb = tint.getRgb()[:3] if tint.isValid() else (0, 170, 255)
             glass_rgb = tuple(round(base * 0.68 + component * 0.32) for base, component in zip((12, 18, 24), tint_rgb))
             if owner.visual_settings.get("glass_enabled", True):

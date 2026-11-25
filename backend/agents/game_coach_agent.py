@@ -48,13 +48,27 @@ class GameCoachAgent(Agent):
                 "Игровой тренер не смог подготовить ответ. Уточните вопрос и попробуйте ещё раз."
             )
         except Exception:
-            # The technical cause belongs to the local backend log; the chat
-            # answer stays free of endpoints, keys and provider internals.
+            # The technical cause belongs to the local backend log; the user
+            # sees a turn failure (not a stored pseudo-answer) free of
+            # endpoints, keys and provider internals.
             logger.exception("game coach request failed")
-            result = (
-                "Не удалось получить ответ игрового тренера. "
-                "Проверьте подключение и попробуйте ещё раз."
+            await self.bus.send(
+                "executor",
+                {
+                    "id": str(uuid.uuid4()),
+                    "from": self.name,
+                    "to": "executor",
+                    "type": "tool_failed",
+                    "payload": {
+                        "original_msg_id": payload["original_msg_id"],
+                        "error": (
+                            "Не удалось получить ответ игрового тренера. "
+                            "Проверьте подключение и попробуйте ещё раз."
+                        ),
+                    },
+                },
             )
+            return
 
         await self.bus.send(
             "executor",

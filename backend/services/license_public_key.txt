@@ -1,0 +1,3 @@
+# Tandem Marketing publisher public key (Ed25519, base64).
+# Filled by: python packaging/license/jarvis_license.py init
+gwBLZ7esHfKqjuhzQ6eXWJX28blMs/W+nAsbHzZMpaE=

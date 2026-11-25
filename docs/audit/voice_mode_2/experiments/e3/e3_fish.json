@@ -1,0 +1,51 @@
+{
+  "engine": "fish_audio",
+  "model": "s2.1-pro-free",
+  "rows": [
+    {
+      "name": "p1_short",
+      "chars": 20,
+      "whole_file_s": 2.52,
+      "audio_s": 1.76,
+      "stream_first_audio_s": 1.43,
+      "stream_total_s": 2.34,
+      "stream_bytes": 188416
+    },
+    {
+      "name": "p2_medium",
+      "chars": 86,
+      "whole_file_s": 3.94,
+      "audio_s": 5.34,
+      "stream_first_audio_s": 1.29,
+      "stream_total_s": 3.97,
+      "stream_bytes": 430080
+    },
+    {
+      "name": "p3_question",
+      "chars": 82,
+      "whole_file_s": 3.76,
+      "audio_s": 5.06,
+      "stream_first_audio_s": 1.29,
+      "stream_total_s": 3.79,
+      "stream_bytes": 442368
+    },
+    {
+      "name": "p4_numbers",
+      "chars": 80,
+      "whole_file_s": 4.07,
+      "audio_s": 5.34,
+      "stream_first_audio_s": 1.33,
+      "stream_total_s": 4.19,
+      "stream_bytes": 442368
+    },
+    {
+      "name": "p5_long",
+      "chars": 214,
+      "whole_file_s": 9.17,
+      "audio_s": 13.74,
+      "stream_first_audio_s": 1.35,
+      "stream_total_s": 9.15,
+      "stream_bytes": 1202578
+    }
+  ]
+}

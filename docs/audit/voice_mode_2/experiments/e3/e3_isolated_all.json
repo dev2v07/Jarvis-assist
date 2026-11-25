@@ -1,0 +1,212 @@
+[
+  {
+    "engine": "piper_denis",
+    "load_s": 0.73,
+    "rss_mb": 320.1,
+    "rows": [
+      {
+        "name": "p1_short",
+        "first_chunk_s": 0.056,
+        "synth_s": 0.11,
+        "audio_s": 2.33,
+        "rtf": 0.047
+      },
+      {
+        "name": "p2_medium",
+        "first_chunk_s": 0.234,
+        "synth_s": 0.234,
+        "audio_s": 5.28,
+        "rtf": 0.044
+      },
+      {
+        "name": "p3_question",
+        "first_chunk_s": 0.215,
+        "synth_s": 0.215,
+        "audio_s": 5.48,
+        "rtf": 0.039
+      },
+      {
+        "name": "p4_numbers",
+        "first_chunk_s": 0.21,
+        "synth_s": 0.21,
+        "audio_s": 5.06,
+        "rtf": 0.041
+      },
+      {
+        "name": "p5_long",
+        "first_chunk_s": 0.296,
+        "synth_s": 0.566,
+        "audio_s": 14.4,
+        "rtf": 0.039
+      }
+    ]
+  },
+  {
+    "engine": "piper_dmitri",
+    "load_s": 0.77,
+    "rss_mb": 290.7,
+    "rows": [
+      {
+        "name": "p1_short",
+        "first_chunk_s": 0.065,
+        "synth_s": 0.126,
+        "audio_s": 2.4,
+        "rtf": 0.053
+      },
+      {
+        "name": "p2_medium",
+        "first_chunk_s": 0.213,
+        "synth_s": 0.213,
+        "audio_s": 4.98,
+        "rtf": 0.043
+      },
+      {
+        "name": "p3_question",
+        "first_chunk_s": 0.21,
+        "synth_s": 0.21,
+        "audio_s": 4.56,
+        "rtf": 0.046
+      },
+      {
+        "name": "p4_numbers",
+        "first_chunk_s": 0.202,
+        "synth_s": 0.202,
+        "audio_s": 5.02,
+        "rtf": 0.04
+      },
+      {
+        "name": "p5_long",
+        "first_chunk_s": 0.257,
+        "synth_s": 0.505,
+        "audio_s": 11.77,
+        "rtf": 0.043
+      }
+    ]
+  },
+  {
+    "engine": "piper_irina",
+    "load_s": 0.8,
+    "rss_mb": 387.4,
+    "rows": [
+      {
+        "name": "p1_short",
+        "first_chunk_s": 0.096,
+        "synth_s": 0.152,
+        "audio_s": 3.23,
+        "rtf": 0.047
+      },
+      {
+        "name": "p2_medium",
+        "first_chunk_s": 0.221,
+        "synth_s": 0.221,
+        "audio_s": 5.62,
+        "rtf": 0.039
+      },
+      {
+        "name": "p3_question",
+        "first_chunk_s": 0.246,
+        "synth_s": 0.246,
+        "audio_s": 6.49,
+        "rtf": 0.038
+      },
+      {
+        "name": "p4_numbers",
+        "first_chunk_s": 0.241,
+        "synth_s": 0.241,
+        "audio_s": 6.08,
+        "rtf": 0.04
+      },
+      {
+        "name": "p5_long",
+        "first_chunk_s": 0.357,
+        "synth_s": 0.665,
+        "audio_s": 16.7,
+        "rtf": 0.04
+      }
+    ]
+  },
+  {
+    "engine": "piper_ruslan",
+    "load_s": 0.78,
+    "rss_mb": 317.6,
+    "rows": [
+      {
+        "name": "p1_short",
+        "first_chunk_s": 0.05,
+        "synth_s": 0.096,
+        "audio_s": 1.61,
+        "rtf": 0.059
+      },
+      {
+        "name": "p2_medium",
+        "first_chunk_s": 0.189,
+        "synth_s": 0.189,
+        "audio_s": 4.55,
+        "rtf": 0.041
+      },
+      {
+        "name": "p3_question",
+        "first_chunk_s": 0.191,
+        "synth_s": 0.191,
+        "audio_s": 4.37,
+        "rtf": 0.044
+      },
+      {
+        "name": "p4_numbers",
+        "first_chunk_s": 0.18,
+        "synth_s": 0.18,
+        "audio_s": 4.18,
+        "rtf": 0.043
+      },
+      {
+        "name": "p5_long",
+        "first_chunk_s": 0.299,
+        "synth_s": 0.529,
+        "audio_s": 13.19,
+        "rtf": 0.04
+      }
+    ]
+  },
+  {
+    "engine": "kokoro_v1.0_am_michael_ru_espeak",
+    "load_s": 1.22,
+    "rss_mb": 825.9,
+    "rows": [
+      {
+        "name": "p1_short",
+        "first_chunk_s": 3.697,
+        "synth_s": 3.697,
+        "audio_s": 1.86,
+        "rtf": 1.992
+      },
+      {
+        "name": "p2_medium",
+        "first_chunk_s": 2.365,
+        "synth_s": 2.365,
+        "audio_s": 6.46,
+        "rtf": 0.366
+      },
+      {
+        "name": "p3_question",
+        "first_chunk_s": 2.698,
+        "synth_s": 2.698,
+        "audio_s": 7.45,
+        "rtf": 0.362
+      },
+      {
+        "name": "p4_numbers",
+        "first_chunk_s": 2.701,
+        "synth_s": 2.702,
+        "audio_s": 7.51,
+        "rtf": 0.36
+      },
+      {
+        "name": "p5_long",
+        "first_chunk_s": 6.363,
+        "synth_s": 6.364,
+        "audio_s": 19.03,
+        "rtf": 0.334
+      }
+    ]
+  }
+]

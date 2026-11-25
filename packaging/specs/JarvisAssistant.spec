@@ -49,6 +49,7 @@ a = Analysis(
         "features.hud.buttons",
         "app.navigation",
         "app.network",
+        "app.settings_store",
         "app.theme",
         "features.settings.glass",
         "features.settings.provider_dialog",

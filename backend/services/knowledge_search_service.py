@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import random
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -85,6 +86,14 @@ class KnowledgeSearchService:
         self.daw_path = source_path("knowledge3_daw", "data/knowledge3/daw/catalog.json")
         self.self_learning_path = source_path(
             "self_learning", "data/Bible/.internal/sources/self_learning/catalog.json"
+        )
+        # Jokes, folk tales and recipes (Voice Mode only, like the whole library).
+        self.entertainment_path = source_path(
+            "knowledge3_entertainment", "data/Bible/.internal/sources/knowledge3/entertainment/catalog.json"
+        )
+        # Rewritten, source-checked cards that replace legacy offline topics.
+        self.encyclopedia_path = source_path(
+            "knowledge3_encyclopedia", "data/Bible/.internal/sources/knowledge3/encyclopedia/catalog.json"
         )
         self.variant_state_path = runtime_path(Path(backend_dir), "variant_selection_state.json")
         self.legacy_variant_state_path = root / "data" / "knowledge3" / "variant_selection_state.json"
@@ -301,8 +310,15 @@ class KnowledgeSearchService:
         # Reviewed children are searched by their own question and answer.
         # Legacy answers and WAV links remain in the parent for research, but
         # are never silently paired with a new verified child text.
+        encyclopedia = self._read(self.encyclopedia_path, {})
+        encyclopedia_items = encyclopedia.get("items", []) if isinstance(encyclopedia, dict) else []
+        replaced = {str(item.get("replaces")) for item in encyclopedia_items if item.get("replaces")}
         offline_rows = [{**topic, "status": self._offline_content_status(topic)}
-                        for topic in offline_topics if isinstance(topic, dict) and not topic.get("alias_of")]
+                        for topic in offline_topics if isinstance(topic, dict) and not topic.get("alias_of")
+                        and str(topic.get("id")) not in replaced]
+        # Encyclopedia cards are matched by phrase in answer(), not by lexical
+        # stems here: stem collisions picked wrong cards and the extra module
+        # turned single-topic questions into "multi-source" model turns.
         reviewed_topics = [row for row in offline_rows if row["status"] in {"VERIFIED", "TESTED"}]
         research_topics = [row for row in offline_rows if row["status"] not in {"VERIFIED", "TESTED"}]
         self._append_cards(results, needle, reviewed_topics, "offline_knowledge",
@@ -338,6 +354,12 @@ class KnowledgeSearchService:
         self._append_cards(results, needle, mixing.get("cards", []) if isinstance(mixing, dict) else [], "mixing", ("title", "summary", "topics", "text", "variant_kind"), 0.88)
         daw = self._read(self.daw_path, {})
         self._append_cards(results, needle, daw.get("cards", []) if isinstance(daw, dict) else [], "daw", ("title", "summary", "topics"), 0.87)
+        entertainment = self._read(self.entertainment_path, {})
+        self._append_cards(
+            results, needle,
+            entertainment.get("items", []) if isinstance(entertainment, dict) else [],
+            "entertainment", ("title", "topic", "category", "summary", "query_patterns"), 0.86,
+        )
         self_learning = self._read(self.self_learning_path, {})
         self._append_cards(
             results, needle,
@@ -490,7 +512,7 @@ class KnowledgeSearchService:
                                                       ("title", "topic", "model", "name", "brand", "series")))
                     if token_score(focus, title_anchor) < 1.0:
                         score = min(score, 0.65)
-                results.append({"kind": kind, "id": row.get("id") or row.get("name"), "parent_id": row.get("parent_id"), "variant_kind": row.get("variant_kind"), "exact_query_pattern": exact_pattern, "title": row.get("title") or row.get("model") or row.get("name"), "answer": KnowledgeSearchService._answer_text(row), "status": row.get("status") or row.get("audio_status") or "SOURCE_LINKED", "has_audio": row.get("audio_status") == "AUDIO_READY", "audio_path": self._physical_reference(row.get("audio_path")), "audio_variant": row.get("audio_variant"), "sources": row.get("sources", []), "score": round(score, 3)})
+                results.append({"kind": kind, "id": row.get("id") or row.get("name"), "parent_id": row.get("parent_id"), "variant_kind": row.get("variant_kind"), "exact_query_pattern": exact_pattern, "title": row.get("title") or row.get("model") or row.get("name"), "answer": KnowledgeSearchService._answer_text(row), "status": row.get("status") or row.get("audio_status") or "SOURCE_LINKED", "has_audio": row.get("audio_status") == "AUDIO_READY", "audio_path": self._physical_reference(row.get("audio_path")), "audio_variant": row.get("audio_variant"), "sources": row.get("sources", []), "steps": row.get("steps"), "ingredients": row.get("ingredients"), "details": row.get("details"), "score": round(score, 3)})
 
     def context_bundle(self, query: str, limit: int = 6) -> dict:
         """Collect bounded local evidence for a complex question before LLM use."""
@@ -531,6 +553,12 @@ class KnowledgeSearchService:
         contextual = self._conversation_resolver.resolve(query, history)
         if contextual:
             return contextual
+        # An explicit request for a joke/tale/recipe gets real content from
+        # the library before the generic instant phrases (which only had
+        # "юмор активирован"-style acknowledgements).
+        entertainment = self._entertainment_answer(query)
+        if entertainment:
+            return entertainment
         conversational = self._conversational_answer(query)
         if conversational:
             return conversational
@@ -541,6 +569,7 @@ class KnowledgeSearchService:
             "guitar", "literature", "psychology", "mixing", "daw",
             "voice_production", "music_production", "music_production_lesson",
             "external_music_reference", "programming_lesson", "offline_knowledge",
+            "entertainment",
         }
         indexed_results = [row for row in self.search(query, 100)
                            if row.get("kind") in indexed_kinds and row.get("answer")
@@ -554,8 +583,23 @@ class KnowledgeSearchService:
                           if (row.get("parent_id") or row.get("id")) == (strongest.get("parent_id") or strongest.get("id"))
                           and (not strongest.get("exact_query_pattern") or row.get("exact_query_pattern"))
                           and float(row.get("score", 0)) >= float(strongest.get("score", 0)) - 0.10]
-            fresh = next((row for row in same_topic if str(row.get("id")) not in recent), None)
+            fresh_rows = [row for row in same_topic if str(row.get("id")) not in recent]
+            if strongest.get("kind") == "entertainment" and strongest.get("parent_id"):
+                # Jokes and tales: pick any not-recently-told variant, not the
+                # first in file order (which would cycle only four of them).
+                fresh = random.choice(fresh_rows) if fresh_rows else None
+            else:
+                fresh = fresh_rows[0] if fresh_rows else None
             indexed_results = [fresh or strongest]
+        if not indexed_results:
+            # Rewritten library cards (encyclopedia) by exact/contained phrase.
+            # Reviewed legacy cards with question-specific variants win first.
+            encyclopedia = self._encyclopedia_answer(query)
+            if encyclopedia:
+                return encyclopedia
+            learned = self._self_learning_answer(query)
+            if learned:
+                return learned
         for indexed in indexed_results:
             if indexed.get("kind") not in indexed_kinds or not indexed.get("answer"):
                 continue
@@ -574,8 +618,154 @@ class KnowledgeSearchService:
                 "audio_path": indexed.get("audio_path"),
                 "audio_variant": indexed.get("audio_variant"),
                 "sources": indexed.get("sources", []),
+                "steps": indexed.get("steps"),
+                "ingredients": indexed.get("ingredients"),
+                "details": indexed.get("details"),
             }
         return None
+
+    def _entertainment_answer(self, query: str) -> dict | None:
+        needle = normalize(query)
+        if not needle:
+            return None
+        catalog = self._read(self.entertainment_path, {})
+        rows: list[dict] = []
+        self._append_cards(
+            rows, needle, catalog.get("items", []) if isinstance(catalog, dict) else [],
+            "entertainment", ("title", "topic", "category", "summary", "query_patterns"), 0.86,
+        )
+        exact = [row for row in rows if row.get("exact_query_pattern") and row.get("answer")]
+        if not exact:
+            return None
+        parents = {row.get("parent_id") or row.get("id") for row in exact}
+        # A specific item ("сказка колобок") beats the generic random pool.
+        specific = [row for row in exact if not row.get("parent_id")]
+        pool = specific if specific and len(parents) > 1 else exact
+        recent = self._recent_variant_ids()
+        fresh = [row for row in pool if str(row.get("id")) not in recent] or pool
+        chosen = random.choice(fresh)
+        if chosen.get("parent_id"):
+            self._mark_variant_used(chosen.get("id"))
+        return {
+            "source": "entertainment",
+            "id": chosen.get("id"),
+            "parent_id": chosen.get("parent_id"),
+            "variant_kind": chosen.get("variant_kind"),
+            "title": chosen.get("title"),
+            "answer": chosen.get("answer"),
+            "score": chosen.get("score", 0),
+            "audio_path": chosen.get("audio_path"),
+            "audio_variant": chosen.get("audio_variant"),
+            "sources": chosen.get("sources", []),
+            "steps": chosen.get("steps"),
+            "ingredients": chosen.get("ingredients"),
+        }
+
+    def _encyclopedia_answer(self, query: str) -> dict | None:
+        """Phrase match for encyclopedia cards: exact pattern, else the longest
+        pattern contained in the question as whole words.  Lexical stem
+        scoring alone confused e.g. "производная" with "происходит"."""
+        needle = normalize(query)
+        if not needle:
+            return None
+        catalog = self._read(self.encyclopedia_path, {})
+        items = [i for i in (catalog.get("items", []) if isinstance(catalog, dict) else [])
+                 if i.get("status") in {"VERIFIED", "TESTED"} and i.get("sources")]
+        padded = f" {needle} "
+        best, best_len = None, 0
+        for item in items:
+            for pattern in item.get("query_patterns", []):
+                candidate = normalize(pattern)
+                if not candidate:
+                    continue
+                if candidate == needle:
+                    best, best_len = item, 10_000
+                    break
+                if len(candidate) >= 5 and f" {candidate} " in padded and len(candidate) > best_len:
+                    best, best_len = item, len(candidate)
+            if best_len == 10_000:
+                break
+        if best is None:
+            # Word-form tolerant fallback: every word of a key phrase must be
+            # present as the same stem ("черные дыры" ~ "черная дыра").
+            def stem(word: str) -> str:
+                return word[: max(3, min(5, len(word) - 2))]
+
+            query_words = needle.split()
+            for item in items:
+                for pattern in item.get("query_patterns", []):
+                    words = [w for w in normalize(pattern).split() if w not in QUERY_FILLER]
+                    # Two or more content words: a single stem ("шумоп…") is
+                    # too weak and matched unrelated questions.
+                    if len(words) < 2 or sum(map(len, words)) < 5:
+                        continue
+                    if all(any(q.startswith(stem(w)) for q in query_words) for w in words):
+                        length = sum(map(len, words))
+                        if length > best_len:
+                            best, best_len = item, length
+            if best is None:
+                return None
+        return {
+            "source": "encyclopedia",
+            "id": best.get("id"),
+            "parent_id": None,
+            "title": best.get("title"),
+            "answer": best.get("answer"),
+            "score": 1.0 if best_len == 10_000 else 0.9,
+            "audio_path": best.get("audio_path") if best.get("audio_status") == "AUDIO_READY" else None,
+            "audio_variant": None,
+            "sources": best.get("sources", []),
+            "steps": best.get("steps"),
+            "details": best.get("details"),
+            "story": bool(best.get("story")),
+        }
+
+    def _self_learning_answer(self, query: str) -> dict | None:
+        """Material the owner taught in the «Самообучение» chat.
+
+        These cards are user-provided (status NEEDS_REVIEW), so they are used
+        only on a clear title match and the answer says where it came from.
+        """
+        needle = normalize(query)
+        catalog = self._read(self.self_learning_path, {})
+        entries = catalog.get("entries", []) if isinstance(catalog, dict) else []
+        best, best_len = None, 0
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            title = normalize(entry.get("title", ""))
+            words = [w for w in title.split() if w not in QUERY_FILLER]
+            if len(" ".join(words)) < 5:
+                continue
+            exact = title == needle or " ".join(words) == focus_query(needle)
+            contained = all(any(q.startswith(w[: max(3, min(5, len(w) - 2))]) for q in needle.split()) for w in words)
+            if (exact or contained) and len(title) > best_len:
+                best, best_len = entry, len(title)
+        if best is None:
+            return None
+        body = str(best.get("summary") or best.get("content") or "").strip()
+        if not body:
+            return None
+        return {
+            "source": "self_learning",
+            "id": best.get("id"),
+            "title": best.get("title"),
+            "answer": f"По вашим материалам: {body[:900]}",
+            "score": 0.8,
+            "audio_path": None,
+            "audio_variant": None,
+            "sources": best.get("sources", []),
+            "steps": [str(step) for step in best.get("steps") or [] if str(step).strip()],
+            "details": str(best.get("content") or "")[:1500],
+        }
+
+    def recipes(self) -> list[dict]:
+        """Structured recipe cards (title/ingredients/steps/answer) for ingredient search."""
+        catalog = self._read(self.entertainment_path, {})
+        return [
+            item for item in (catalog.get("items", []) if isinstance(catalog, dict) else [])
+            if str(item.get("id", "")).startswith("entertainment:recipe:")
+        ]
 
     def _conversational_answer(self, query: str) -> dict | None:
         """Resolve instant speech through the existing, rotation-aware matcher."""

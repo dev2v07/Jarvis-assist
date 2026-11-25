@@ -1,0 +1,156 @@
+﻿a3608c818968a25aa9d25fd0d578ab6806db6e91
+## master...origin/master [ahead 6]
+ M .gitignore
+ M backend/.env.example
+ M backend/account/application/google_oauth.py
+ M backend/agents/backup_agent.py
+ M backend/agents/executor_agent.py
+ M backend/agents/game_coach_agent.py
+ M backend/agents/main_agent.py
+ M backend/agents/planner_agent.py
+ M backend/agents/social_agent.py
+ M backend/agents/web_agent.py
+ M backend/api/routers/chat.py
+ M backend/api/routers/devices.py
+ M backend/api/routers/runtime.py
+ M backend/api/routers/system.py
+ M backend/api/routers/voice.py
+ M backend/config.py
+ M backend/core/agent_base.py
+ M backend/main.py
+ M backend/services/chat_store.py
+ M backend/services/config_service.py
+ M backend/services/conversation_resolver.py
+ M backend/services/knowledge_search_service.py
+ M backend/services/llm_service.py
+ M backend/services/provider_adapters.py
+ M backend/services/runtime_service.py
+ M backend/services/sysadmin_service.py
+ M backend/services/telegram_service.py
+ M backend/services/voice_runtime.py
+ M backend/services/voice_session_manager.py
+ M backend/tests/test_game_mode.py
+ M backend/tests/test_knowledge_variations.py
+ M backend/tests/test_voice_runtime_isolated.py
+ M backend/tests/test_voice_status_fresh_turn.py
+ M backend/utils/tooling.py
+ M backend/voice_engine/tts.py
+ M backend/voice_engine/tts_queue.py
+ M backend/voice_engine/voice_player.py
+ M data/Bible/.internal/sources/voice_responses/questions.json
+ M data/Bible/README.md
+ M data/Bible/index/physical_manifest.json
+ M docs/HANDOFF_ASSIST.md
+ M frontend/app/network.py
+ M frontend/app/theme.py
+ M frontend/assets/CHAT/chat.html
+ M frontend/chat_composer.py
+ M frontend/features/chat/controller.py
+ M frontend/features/chat/dialogs.py
+ M frontend/features/chat/sessions.py
+ M frontend/features/hud/panels.py
+ M frontend/features/navigation/controller.py
+ M frontend/features/voice/controller.py
+ M frontend/jarvis_hud.py
+ M frontend/jarvis_ui.py
+ M frontend/launch_jarvis.py
+ M frontend/pages/settings/page.py
+ M frontend/pages/settings/sections/ai.py
+ M frontend/pages/settings/sections/chat.py
+ M frontend/pages/settings/sections/data.py
+ M frontend/pages/shell.py
+ M frontend/tests/test_assistant_toggle_contract.py
+ M frontend/tests/test_backend_read_worker.py
+ M frontend/tests/test_chat_flow.py
+ M frontend/tests/test_chat_session_integrity.py
+ M frontend/tests/test_hud_label_calibration.py
+ M frontend/tests/test_ui_shell_contract.py
+ M frontend/tests/test_voice_input.py
+ M frontend/voice_mode_overlay.py
+ M packaging/Jarvis-Assistant.iss
+ M packaging/build_windows.ps1
+ M packaging/specs/JarvisAssistant.spec
+ M packaging/specs/JarvisBackend.spec
+?? 1
+?? backend/api/routers/edition.py
+?? backend/api/routers/integrations.py
+?? backend/services/app_command_service.py
+?? backend/services/cabinet_client.py
+?? backend/services/clock_answers.py
+?? backend/services/edition_service.py
+?? backend/services/figma_mcp_service.py
+?? backend/services/guided_session_service.py
+?? backend/services/license_public_key.txt
+?? backend/services/phrase_audio_index.py
+?? backend/services/plugin_service.py
+?? backend/tests/test_app_command_service.py
+?? backend/tests/test_backup_agent_config.py
+?? backend/tests/test_backup_integrity.py
+?? backend/tests/test_barge_in.py
+?? backend/tests/test_chat_turn_reliability.py
+?? backend/tests/test_clock_and_pending.py
+?? backend/tests/test_edition_service.py
+?? backend/tests/test_encyclopedia_library.py
+?? backend/tests/test_entertainment_library.py
+?? backend/tests/test_guided_session.py
+?? backend/tests/test_isolated_profile.py
+?? backend/tests/test_phrase_audio_index.py
+?? backend/tests/test_plugins_and_figma.py
+?? backend/tests/test_ui_settings_backup.py
+?? backend/tests/test_voice_failure_persistence.py
+?? backend/tests/test_voice_persistence_phase31.py
+?? backend/tests/test_voice_start_router.py
+?? backend/tests/test_voice_turn_lifecycle.py
+?? backend/utils/ui_settings_backup.py
+?? backend/version.py
+?? backend/voice_engine/apply_intent_rewrites.py
+?? backend/voice_engine/build_entertainment.py
+?? backend/voice_engine/encyclopedia/
+?? backend/voice_engine/fix_wav_headers.py
+?? backend/voice_engine/generate_entertainment_wavs.py
+?? backend/voice_engine/generate_onboarding_wavs.py
+?? backend/voice_engine/generate_phrase_wavs.py
+?? backend/voice_engine/intent_rewrites_2026_11_24.py
+?? backend/voice_engine/recipes_v2.py
+?? data/Bible/.internal/audio/library/
+?? data/Bible/.internal/sources/knowledge3/encyclopedia/
+?? data/Bible/.internal/sources/knowledge3/entertainment/
+?? data/Bible/.internal/sources/voice_responses/questions.json.pre_rewrite_20261124
+?? data/Bible/library/Encyclopedia/
+?? data/Bible/library/Entertainment/
+?? docs/account/api/JARVIS_APP_ACTIVATION_API.md
+?? docs/architecture/audits/AR_DEV_01_3_FINAL_ACCEPTANCE_REPORT.md
+?? docs/audit/
+?? frontend/app/settings_store.py
+?? frontend/assets/onboarding_voice/
+?? frontend/features/activation.py
+?? frontend/features/desktop_widgets.py
+?? frontend/features/edition.py
+?? frontend/features/integrations.py
+?? frontend/pages/settings/sections/widgets.py
+?? frontend/tests/test_activation_onboarding.py
+?? frontend/tests/test_chat_menu_runtime.py
+?? frontend/tests/test_chat_send_queue.py
+?? frontend/tests/test_desktop_widgets.py
+?? frontend/tests/test_dictation_thread_safety.py
+?? frontend/tests/test_history_actions.py
+?? frontend/tests/test_launcher_identity.py
+?? frontend/tests/test_processing_bubble_render.py
+?? frontend/tests/test_voice_phase31_contracts.py
+?? packaging/license/
+?? packaging/prepare_offline_payload.ps1
+?? packaging/sign_windows.ps1
+?? packaging/test_activation_isolated.ps1
+?? plugins/
+F686770062FA6D2CCDD7187D75ED3592B42DBFEF2F5E5B4324C4D4A022327390  backend/services/voice_runtime.py
+70DFAAAB9F7329434228B010E913BCA78724D987DCE4D9C55FEB17C6987D8EED  backend/services/voice_session_manager.py
+00D2C62ED6054CD5B089C27C471BC4D6B4BD5D6E823BD9517E53D0589124F10B  backend/api/routers/voice.py
+A934D555CA62AE5FE5489EC4EB6C6EA10BEFC38A4E26B0CA7EC968E309700806  backend/voice_engine/tts_queue.py
+714F4B244F3B0E099F6D4AD57D01FAF5BA4A978080915BC9C66F750B5DBCAE7E  backend/voice_engine/voice_player.py
+A3480CEB11BA43C2E427DE81C9B63A470300B4CDB1AC9ADF6A3DAB1ED6FA204A  backend/voice_engine/tts.py
+D8C4C459473C4B7B930F83280524AA09099CDB5653B26B20EE34727D59DECAF0  backend/voice_engine/vad.py
+4CB57F495A33F98DC50CA5182BE2FB4316CE6DE16401D29F3D190CA3AD3A872B  backend/voice_engine/voice_models.py
+73D939084DE65434711D850FCEEBE2965D4B2D3406512AECC50B765A22A22625  backend/config.py
+6C8E27BE33C98A0D3858600636AAE8B5AC13B863E2A72E3B83CEEC64AEA4FD19  backend/services/config_service.py
+C00DA8C783B0016B3E104D24FEDB49114D73FBCB1E1736EFBC55BDD7A9D10539  frontend/features/voice/controller.py
+7410F46D1A8E28C330D410E62847D4E7A8FA92133856B8E70B5504FC0F274866  frontend/assets/CHAT/chat.html

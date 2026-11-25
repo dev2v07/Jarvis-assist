@@ -295,9 +295,8 @@ class ChatComposer(QWidget):
         self._picker_cursor: QTextCursor | None = None
         self._build_ui()
 
-    def _build_ui(self):
-        self.setObjectName("chatComposer")
-        self.setStyleSheet(
+    def _composer_stylesheet(self) -> str:
+        return (
             f"QWidget#chatComposer {{ background: transparent; }}"
             f"QFrame#attachmentsPreview {{ background: transparent; border: none; }}"
             f"QWidget#attachmentsContent {{ background: transparent; }}"
@@ -306,6 +305,91 @@ class ChatComposer(QWidget):
             f"QToolButton#voiceBtn[recording=\"true\"] {{ background: {self.accent}; color: #071116; border-radius: 8px; font-size: 16px; font-weight: 700; }}"
             f"QToolButton#voiceChatBtn[active=\"true\"] {{ background: {self.accent}; color: #071116; border-radius: 8px; font-weight: 700; }}"
         )
+
+    def _primary_button_stylesheet(self) -> str:
+        """Round accent button in the HUD style (send / voice chat / stop)."""
+        accent = QColor(self.accent)
+        light = accent.lighter(118).name()
+        dark = accent.darker(135).name()
+        return (
+            "QPushButton#sendBtn { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,"
+            f"stop:0 {light}, stop:1 {dark}); border: 1px solid {self.accent}; border-radius: 21px; }}"
+            f"QPushButton#sendBtn:hover {{ background: {light}; border: 1px solid #ffffff; }}"
+            f"QPushButton#sendBtn:pressed {{ background: {dark}; }}"
+            'QPushButton#sendBtn[mode="stop"] { background: rgba(255,255,255,0.10);'
+            " border: 1px solid rgba(255,255,255,0.35); }"
+        )
+
+    def _draft_is_empty(self) -> bool:
+        try:
+            text = self._draft_text()
+        except Exception:
+            text = self.message_input.toPlainText().strip()
+        return not text and not self.pending_attachments
+
+    def _update_primary_button(self, *_args) -> None:
+        """Send when there is a draft, start/stop the voice chat when it is empty."""
+        if not hasattr(self, "send_button") or not hasattr(self, "_voice_wave_icon"):
+            return
+        if self._sending:
+            mode = "stop"
+        elif self._voice_chat_active:
+            mode = "voice_stop"
+        elif self._draft_is_empty():
+            mode = "voice"
+        else:
+            mode = "send"
+        self._primary_mode = mode
+        self.send_button.setProperty("mode", "stop" if mode in {"stop", "voice_stop"} else mode)
+        self.send_button.style().unpolish(self.send_button)
+        self.send_button.style().polish(self.send_button)
+        if mode == "stop":
+            self.send_button.setIcon(self._voice_stop_icon)
+            self.send_button.setIconSize(QSize(18, 18))
+            self.send_button.setToolTip("Jarvis обрабатывает сообщение… Нажмите, чтобы остановить")
+        elif mode == "voice_stop":
+            self.send_button.setIcon(self._voice_stop_icon)
+            self.send_button.setIconSize(QSize(18, 18))
+            self.send_button.setToolTip("Завершить голосовой разговор")
+        elif mode == "voice":
+            self.send_button.setIcon(self._voice_wave_icon)
+            self.send_button.setIconSize(QSize(22, 22))
+            self.send_button.setToolTip("Начать голосовой разговор")
+        else:
+            self.send_button.setIcon(self._normal_send_icon)
+            self.send_button.setIconSize(QSize(34, 34))
+            self.send_button.setToolTip("Отправить")
+        self.send_button.setAccessibleName(self.send_button.toolTip())
+
+    def _primary_clicked(self) -> None:
+        if not self._sending and self._primary_mode in {"voice", "voice_stop"}:
+            self._toggle_voice_chat()
+            return
+        self.submit()
+
+    def _bar_stylesheet(self) -> str:
+        return (
+            f"QFrame#composerBar {{ background: rgba(24,28,34,0.94); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; }}"
+            f"QFrame#composerBar:focus-within {{ border: 1px solid {self.accent}; }}"
+        )
+
+    def set_accent_color(self, accent) -> None:
+        """Apply a new UI accent to the recording button, its glow and the
+        recording animation (they kept the start-up accent before)."""
+        self.accent = QColor(accent).name() if not isinstance(accent, str) else accent
+        self.setStyleSheet(self._composer_stylesheet())
+        self._composer_bar.setStyleSheet(self._bar_stylesheet())
+        self.voice_visualizer.accent = QColor(self.accent)
+        self.voice_visualizer.update()
+        self._voice_glow.setColor(QColor(self.accent))
+        for button in (self.voice_button, self.voice_chat_button):
+            button.style().unpolish(button)
+            button.style().polish(button)
+        self.send_button.setStyleSheet(self._primary_button_stylesheet())
+
+    def _build_ui(self):
+        self.setObjectName("chatComposer")
+        self.setStyleSheet(self._composer_stylesheet())
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(5)
@@ -344,10 +428,8 @@ class ChatComposer(QWidget):
         bar = QFrame()
         bar.setObjectName("composerBar")
         bar.setFixedHeight(58)
-        bar.setStyleSheet(
-            f"QFrame#composerBar {{ background: rgba(24,28,34,0.94); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; }}"
-            f"QFrame#composerBar:focus-within {{ border: 1px solid {self.accent}; }}"
-        )
+        self._composer_bar = bar
+        bar.setStyleSheet(self._bar_stylesheet())
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(5, 4, 5, 4)
         layout.setSpacing(4)
@@ -427,23 +509,23 @@ class ChatComposer(QWidget):
         self.voice_chat_button.setToolTip("Голосовой чат в этом диалоге")
         self.voice_chat_button.clicked.connect(self._toggle_voice_chat)
         layout.addWidget(self.voice_chat_button)
+        # ChatGPT-style: the headphones button is gone from the bar; the
+        # primary button below starts the voice chat when the draft is empty.
+        self.voice_chat_button.setVisible(False)
         self.send_button = QPushButton("➤")
         self.send_button.setObjectName("sendBtn")
         self.send_button.setText("")
         self.send_button.setIcon(QIcon(str(self.asset_root / "icons" / "отправка.svg")))
         self.send_button.setIconSize(QSize(36, 36))
         self.send_button.setFixedSize(42, 42)
-        self.send_button.setStyleSheet(
-            "QPushButton#sendBtn { background: transparent; color: #e0e0e0; border: none; border-radius: 8px; }"
-            "QPushButton#sendBtn:hover { background: rgba(255,255,255,0.08); border: none; }"
-            "QPushButton#sendBtn:pressed { background: rgba(255,255,255,0.14); border: none; }"
-        )
+        self.send_button.setStyleSheet(self._primary_button_stylesheet())
+        self._voice_wave_icon = QIcon(str(self.asset_root / "icons" / "voice_wave.svg"))
         self._send_press_anim = QVariantAnimation(self)
         self._send_press_anim.setDuration(110)
         self._send_press_anim.valueChanged.connect(self._set_send_icon_size)
         self.send_button.pressed.connect(self._send_button_pressed)
         self.send_button.released.connect(self._send_button_released)
-        self.send_button.clicked.connect(self.submit)
+        self.send_button.clicked.connect(self._primary_clicked)
         layout.addWidget(self.send_button)
         root.addWidget(bar)
         self.message_input.installEventFilter(self)
@@ -453,6 +535,9 @@ class ChatComposer(QWidget):
         self._sending = False
         self._voice_recording = False
         self._voice_chat_active = False
+        self._primary_mode = "send"
+        self.message_input.textChanged.connect(self._update_primary_button)
+        self._update_primary_button()
         self.installEventFilter(self)
         self.voice_visualizer.installEventFilter(self)
 
@@ -474,6 +559,9 @@ class ChatComposer(QWidget):
             self.send_button.setIcon(self._normal_send_icon)
             self.send_button.setIconSize(QSize(36, 36))
             self.send_button.setToolTip(error or "Отправить")
+        self._update_primary_button()
+        if error and not sending:
+            self.send_button.setToolTip(error)
 
     def _set_send_icon_size(self, value):
         size = max(26, min(36, int(value)))
@@ -486,12 +574,12 @@ class ChatComposer(QWidget):
         self._send_press_anim.start()
 
     def _send_button_pressed(self):
-        if not self._sending:
+        if not self._sending and self._primary_mode == "send":
             self._animate_send_icon(self.send_button.iconSize().width(), 28)
 
     def _send_button_released(self):
-        if not self._sending:
-            self._animate_send_icon(self.send_button.iconSize().width(), 36)
+        if not self._sending and self._primary_mode == "send":
+            self._animate_send_icon(self.send_button.iconSize().width(), 34)
 
     def set_voice_recording(self, recording: bool, status: str = ""):
         """Reflect the dictation state without changing the draft."""
@@ -542,6 +630,7 @@ class ChatComposer(QWidget):
             self.voice_chat_button.setIcon(self._voice_chat_icon)
         self.voice_chat_button.setToolTip(status or ("Завершить голосовой чат" if self._voice_chat_active else "Голосовой чат в этом диалоге"))
         self.voice_button.setEnabled(not self._voice_chat_active)
+        self._update_primary_button()
 
     def _set_voice_icon_size(self, value):
         if self._voice_recording:
@@ -679,6 +768,7 @@ class ChatComposer(QWidget):
         self.attachments_scroll.setVisible(True)
         self.attachments_scroll.setMinimumHeight(72)
         self.attachments_content.adjustSize()
+        self._update_primary_button()
 
     def _insert_inline_emote(
         self, path: Path, *, kind: str, pack_id: str, item_id: str,
@@ -832,6 +922,7 @@ class ChatComposer(QWidget):
         self.attachments_scroll.setVisible(bool(self.pending_attachments))
         if not self.pending_attachments:
             self.attachments_scroll.setMinimumHeight(0)
+        self._update_primary_button()
 
     def toggle_picker(self):
         if self.picker and self.picker.isVisible():
@@ -927,4 +1018,5 @@ class ChatComposer(QWidget):
         self._inline_positions.clear()
         self.attachments_scroll.setVisible(False)
         self.clear_reply()
+        self._update_primary_button()
 

@@ -4,6 +4,15 @@ from typing import Any, Dict
 from core.message_bus import MessageBus
 
 
+class ChatTurnFailed(RuntimeError):
+    """A chat turn ended with an explicit failure instead of an answer.
+
+    The message is user-safe (no keys, endpoints or tracebacks).  The chat
+    route turns it into an HTTP error and a ``turn.failed`` event; it is not
+    stored as an assistant answer.
+    """
+
+
 class Agent:
 
     def __init__(self, name: str, bus: MessageBus):
@@ -72,15 +81,54 @@ class Agent:
 
         while self._running:
 
+            message = None
+
             try:
 
                 message = await self.bus.receive(self.name)
 
                 await self.handle_message(message)
 
+            except asyncio.CancelledError:
+
+                raise
+
             except Exception as e:
 
                 print(f"[{self.name}] error:", e)
+                await self._report_request_failure(message, e)
+
+    async def _report_request_failure(self, message, error: BaseException) -> None:
+        """Give the waiting chat turn a terminal outcome instead of hanging.
+
+        Before this, an exception in any agent only reached stdout; the
+        ``MainAgent.pending`` future was never resolved and ``POST /chat``
+        waited forever (A24-006).
+        """
+        if self.name == "main" or not isinstance(message, dict):
+            return
+        payload = message.get("payload") or {}
+        if not isinstance(payload, dict):
+            return
+        request_id = payload.get("original_msg_id") or payload.get("id")
+        if not request_id:
+            return
+        try:
+            await self.bus.send(
+                "main",
+                {
+                    "id": f"{self.name}-failure-{request_id}",
+                    "from": self.name,
+                    "to": "main",
+                    "type": "request_failed",
+                    "payload": {
+                        "original_msg_id": request_id,
+                        "error": f"внутренняя ошибка агента {self.name} ({type(error).__name__})",
+                    },
+                },
+            )
+        except Exception as report_error:  # pragma: no cover - bus is in-memory
+            print(f"[{self.name}] failure report error:", report_error)
 
 
     # ---------------------------

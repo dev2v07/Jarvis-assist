@@ -1,0 +1,25 @@
+{
+  "engine": "xtts_cpu_stream",
+  "load_s": 23.43,
+  "rss_base_mb": 15.6,
+  "rss_after_load_mb": 2503.5,
+  "sentences": [
+    {
+      "name": "short",
+      "chars": 20,
+      "error": "AttributeError: 'int' object has no attribute '_pad_token_tensor'"
+    },
+    {
+      "name": "medium",
+      "chars": 86,
+      "error": "AttributeError: 'int' object has no attribute '_pad_token_tensor'"
+    },
+    {
+      "name": "long",
+      "chars": 214,
+      "error": "AttributeError: 'int' object has no attribute '_pad_token_tensor'"
+    }
+  ],
+  "error": "RuntimeError: probability tensor contains either `inf`, `nan` or element < 0",
+  "rss_peak_mb": 2507.9
+}

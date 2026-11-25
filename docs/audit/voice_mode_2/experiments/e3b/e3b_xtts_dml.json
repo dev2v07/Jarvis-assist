@@ -1,0 +1,50 @@
+{
+  "device": "dml",
+  "threads": 12,
+  "torch": "2.4.1+cpu",
+  "rows": [
+    {
+      "name": "p1_short",
+      "chars": 20,
+      "synth_s": 4.56,
+      "audio_s": 2.04,
+      "rtf": 2.24,
+      "stream_error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, privateuseone:0 and privateuseone!"
+    },
+    {
+      "name": "p2_medium",
+      "chars": 86,
+      "synth_s": 11.41,
+      "audio_s": 5.19,
+      "rtf": 2.2,
+      "stream_error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, privateuseone:0 and privateuseone!"
+    },
+    {
+      "name": "p3_question",
+      "chars": 82,
+      "synth_s": 11.4,
+      "audio_s": 5.39,
+      "rtf": 2.12,
+      "stream_error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, privateuseone:0 and privateuseone!"
+    },
+    {
+      "name": "p4_numbers",
+      "chars": 80,
+      "synth_s": 13.51,
+      "audio_s": 6.26,
+      "rtf": 2.16,
+      "stream_error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, privateuseone:0 and privateuseone!"
+    },
+    {
+      "name": "p5_long",
+      "chars": 214,
+      "synth_s": 33.15,
+      "audio_s": 15.32,
+      "rtf": 2.16,
+      "stream_error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, privateuseone:0 and privateuseone!"
+    }
+  ],
+  "load_s": 19.55,
+  "latents_s": 0.67,
+  "gpu": "AMD Radeon RX 7600\u0000"
+}

@@ -82,24 +82,16 @@ class FloatingWeatherWidget(QWidget):
         )))
         glass_alpha = round(220 * opacity / 100)
         glass_alpha_soft = round(230 * opacity / 100)
-        if self.owner.visual_settings.get("glass_enabled", True):
-            background = (
-                "qlineargradient(x1:0,y1:0,x2:1,y2:1,"
-                f"stop:0 rgba(20,20,25,{glass_alpha}),"
-                f"stop:0.35 rgba(15,15,20,{glass_alpha}),"
-                f"stop:0.65 rgba(10,10,15,{glass_alpha_soft}),"
-                f"stop:1 rgba(30,30,35,{glass_alpha}))"
-            )
-        else:
-            background = f"rgba(15,15,20,{glass_alpha})"
-        return (
-            "QFrame#miniCard { background:" + background + "; border:none; "
-            "border-radius:14px; }"
-        )
+        del glass_alpha, glass_alpha_soft
+        # one look for every desktop widget (features/desktop_card_style.py)
+        from features import desktop_card_style as card_style
+
+        accent = str(getattr(self.owner, "accent_hex", "") or "#00aaff")
+        return card_style.card_frame_stylesheet("QFrame#miniCard", accent, opacity)
 
     def refresh_from_owner(self):
         source = self.owner.widget_settings.get("weather", {})
-        self.city.setText(self.owner.weather_city_label.text())
+        self.city.setText(self.owner.weather_city_label.text().upper())
         self.temp.setText(self.owner.weather_temp_label.text())
         self.desc.setText(self.owner.weather_desc_label.text())
         pixmap = self.owner.weather_icon.pixmap()
@@ -138,9 +130,18 @@ class FloatingWeatherWidget(QWidget):
             scale = self._scale_y if key.endswith("_y") or key.endswith("_h") else self._scale_x
             return round(int(source.get(key, fallback)) * scale)
 
-        self.city.setStyleSheet(f"color:white; font-size:{scaled('city_font', 14)}px;")
-        self.temp.setStyleSheet(f"color:white; font-size:{scaled('temp_font', 16)}px;")
-        self.desc.setStyleSheet(f"color:white; font-size:{scaled('desc_font', 12)}px;")
+        # Same family as the other desktop cards: accent header (city), big
+        # accent value (temperature), muted line (description), Segoe UI.
+        from features import desktop_card_style as card_style
+
+        accent = str(getattr(self.owner, "accent_hex", "") or "#00aaff")
+        base = f"font-family:{card_style.FONT}; background:transparent; border:none;"
+        self.city.setText(self.city.text().upper())
+        self.city.setStyleSheet(
+            f"{base} color:{accent}; font-size:{max(9, scaled('city_font', 14) - 4)}px; font-weight:700; letter-spacing:2px;"
+        )
+        self.temp.setStyleSheet(f"{base} color:{accent}; font-size:{scaled('temp_font', 16) + 8}px; font-weight:700;")
+        self.desc.setStyleSheet(f"{base} color:{card_style.MUTED}; font-size:{scaled('desc_font', 12)}px;")
         for name, label, defaults in (
             ("city", self.city, (12, 8, 92, 24)),
             ("temp", self.temp, (12, 42, 92, 28)),

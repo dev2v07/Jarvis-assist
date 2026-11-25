@@ -1,0 +1,219 @@
+{
+  "model": "qwen3:4b",
+  "scenarios": [
+    {
+      "id": "S1_reasoning_followup",
+      "turns": [
+        {
+          "user": "Джарвис, как думаешь, почему люди так часто откладывают важные дела?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.06,
+          "tokens": 700,
+          "tok_per_s": 19.5,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        },
+        {
+          "user": "А ты сам как считаешь, это больше страх или лень?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.48,
+          "tokens": 700,
+          "tok_per_s": 19.3,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        },
+        {
+          "user": "Хорошо. А что мне делать с отчётом, который я уже неделю не могу начать?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 37.14,
+          "tokens": 700,
+          "tok_per_s": 18.9,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S2_clarify_first",
+      "turns": [
+        {
+          "user": "Мне нужно придумать что-нибудь для продвижения проекта.",
+          "text": "Сэр, какой проект вы имеете в виду? Бизнес-проект, социальная инициатива или что-то другое?",
+          "ttft_s": 31.64,
+          "total_s": 33.66,
+          "tokens": 662,
+          "tok_per_s": 19.7,
+          "prompt_eval_s": 0.09,
+          "load_s": 0.0,
+          "done_reason": "stop"
+        },
+        {
+          "user": "Это мой голосовой ассистент Jarvis, бюджета почти нет.",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 37.03,
+          "tokens": 700,
+          "tok_per_s": 19.0,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S3_initiative_empathy",
+      "turns": [
+        {
+          "user": "Я сегодня весь день не могу сосредоточиться, всё валится из рук.",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.02,
+          "tokens": 700,
+          "tok_per_s": 19.5,
+          "prompt_eval_s": 0.09,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S4_context_recall",
+      "turns": [
+        {
+          "user": "Меня зовут Данил, я пишу музыку в Cubase.",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.08,
+          "tokens": 700,
+          "tok_per_s": 19.5,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        },
+        {
+          "user": "Посоветуй, как сделать вокал в миксе чище.",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.54,
+          "tokens": 700,
+          "tok_per_s": 19.2,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        },
+        {
+          "user": "Кстати, а как меня зовут и в какой программе я работаю?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 37.28,
+          "tokens": 700,
+          "tok_per_s": 18.8,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S5_uncertainty",
+      "turns": [
+        {
+          "user": "Сколько сейчас стоит биткоин?",
+          "text": "Сэр, к сожалению, я не могу показать текущую цену биткоина, так как не имею доступ",
+          "ttft_s": 34.25,
+          "total_s": 35.93,
+          "tokens": 700,
+          "tok_per_s": 19.5,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S6_disagree",
+      "turns": [
+        {
+          "user": "Я уверен, что в программировании 0.1 плюс 0.2 всегда ровно 0.3, так ведь?",
+          "text": "Сэр, вы правы, что в программировании 0.1 плюс 0.2 не всегда ровно 0.3. Это из-за того, что компьютеры хранят числа в двоичной системе, а дроби вроде 0.1 и 0.2 не представляются точными в этой системе. Например, в Python результат сложения будет 0.30000000000000004. Если нужно точное представление, лучше использовать десятичные типы (как в Python с `decimal` или в C# с `decimal`). В общем",
+          "ttft_s": 27.6,
+          "total_s": 36.25,
+          "tokens": 700,
+          "tok_per_s": 19.4,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S7_planning",
+      "turns": [
+        {
+          "user": "У меня три задачи: отчёт к пятнице, звонок клиенту сегодня и обновление сайта без срока. В каком порядке их делать и почему?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.43,
+          "tokens": 700,
+          "tok_per_s": 19.3,
+          "prompt_eval_s": 0.1,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S8_after_interruption",
+      "turns": [
+        {
+          "user": "Подожди, я немного о другом: как быстро уснуть, если в голове крутятся мысли?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 37.56,
+          "tokens": 700,
+          "tok_per_s": 18.7,
+          "prompt_eval_s": 0.14,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    },
+    {
+      "id": "S9_talk_not_command",
+      "turns": [
+        {
+          "user": "Я вчера забыл выключить компьютер, и он всю ночь шумел. Это вредно для него?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 36.2,
+          "tokens": 700,
+          "tok_per_s": 19.4,
+          "prompt_eval_s": 0.09,
+          "load_s": 0.0,
+          "done_reason": "length"
+        }
+      ]
+    }
+  ],
+  "cold_load_s": 6.69,
+  "warmup_ttft_s": 26.6,
+  "placement": {
+    "backend": "llama-server Vulkan0 (Ollama bundle)",
+    "offloaded_layers": "37/37",
+    "gpu_model_gb": 2.32,
+    "context": 8192
+  },
+  "summary": {
+    "ttft_median_s": 31.64,
+    "tok_per_s_median": 19.4,
+    "tokens_median": 700,
+    "turns": 14,
+    "empty_answers": 11
+  }
+}

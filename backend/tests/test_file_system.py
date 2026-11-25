@@ -291,7 +291,15 @@ class FileSandboxTests(unittest.TestCase):
         except OSError as error:
             self.skipTest(f"symlink unavailable: {error}")
         result = self.ops.resolve("c", "да")
-        self.assertIn("не выполнена", result.lower())
+        # Either refusal is correct: the generic failure text or the path
+        # guard's own message.  The test used to be skipped on this host
+        # (no symlink privilege), so only the first wording was ever seen;
+        # what matters is that nothing outside the workspace is touched.
+        self.assertTrue(
+            "не выполнена" in result.lower() or "вне разрешённой рабочей папки" in result.lower(),
+            result,
+        )
+        self.assertNotIn("Подтверждение получено", result)
         self.assertTrue(outside_file.exists())
 
     def test_post_proposal_junction_swap_is_revalidated(self):

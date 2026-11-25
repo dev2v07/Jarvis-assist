@@ -11,7 +11,7 @@ import time
 import urllib.parse
 import webbrowser
 from dataclasses import dataclass
-from queue import Empty, Queue
+from queue import Empty, Full, Queue
 
 import requests
 
@@ -62,6 +62,71 @@ class GoogleOAuthConfig:
         return cls(client_id, redirect_uri) if enabled and client_id else None
 
 
+_CALLBACK_PAGE = """<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} — JARVIS</title>
+<style>
+:root{{--bg:#05080c;--ink:#eaf6ff;--muted:#8c9baa;--acc:{accent};--line:rgba(0,170,255,.22)}}
+*{{box-sizing:border-box}}html,body{{height:100%;margin:0}}
+body{{background:radial-gradient(1200px 700px at 50% 38%,rgba(0,170,255,.12),transparent 60%),var(--bg);color:var(--ink);
+font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}}
+body:before{{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+background:linear-gradient(rgba(0,170,255,.06) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(0,170,255,.06) 1px,transparent 1px) 0 0/32px 100%;
+mask:radial-gradient(circle at 50% 42%,#000 0,transparent 70%)}}
+.card{{position:relative;width:min(440px,calc(100vw - 32px));padding:40px 32px 30px;text-align:center;border:1px solid var(--line);
+border-radius:22px;background:linear-gradient(180deg,rgba(13,20,28,.88),rgba(7,10,14,.92));box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+animation:in .6s cubic-bezier(.2,.8,.2,1) both}}
+.hud{{width:132px;height:132px;margin:0 auto 22px;display:block}}
+.r1{{transform-origin:66px 66px;animation:spin 9s linear infinite}}.r2{{transform-origin:66px 66px;animation:spin 14s linear infinite reverse}}
+.mark{{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .7s .35s ease-out forwards}}
+.brand{{font-size:12px;letter-spacing:.42em;color:var(--acc);font-weight:600;margin-bottom:10px}}
+h1{{margin:0 0 10px;font-size:26px;font-weight:600;letter-spacing:.01em}}
+p{{margin:0 auto;max-width:330px;color:var(--muted);font-size:15px;line-height:1.55}}
+.note{{margin-top:22px;font-size:12px;color:rgba(140,155,170,.75)}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}@keyframes draw{{to{{stroke-dashoffset:0}}}}
+@keyframes in{{from{{opacity:0;transform:translateY(14px) scale(.98)}}to{{opacity:1;transform:none}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.mark{{stroke-dashoffset:0}}}}
+</style></head><body>
+<main class="card">
+<svg class="hud" viewBox="0 0 132 132" fill="none" aria-hidden="true">
+<circle cx="66" cy="66" r="62" stroke="var(--acc)" stroke-opacity=".14" stroke-width="1"/>
+<g class="r1"><circle cx="66" cy="66" r="56" stroke="var(--acc)" stroke-width="2" stroke-dasharray="70 18 8 18" stroke-linecap="round" opacity=".85"/></g>
+<g class="r2"><circle cx="66" cy="66" r="46" stroke="var(--acc)" stroke-width="1" stroke-dasharray="3 7" opacity=".55"/></g>
+<circle cx="66" cy="66" r="34" fill="var(--acc)" fill-opacity=".08" stroke="var(--acc)" stroke-opacity=".5"/>
+<path class="mark" d="{mark}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="brand">JARVIS</div>
+<h1>{title}</h1>
+<p>{text}</p>
+<div class="note" id="note">{note}</div>
+</main>
+<script>{script}</script>
+</body></html>"""
+
+_MARK_OK = "M52 67l10 10 19-21"
+_MARK_ERR = "M55 55l22 22M77 55L55 77"
+
+
+def callback_page(params: dict[str, str]) -> bytes:
+    """Branded page shown in the browser after the site sends the person back to Jarvis."""
+    import html
+
+    error = params.get("error", "")
+    if params.get("code") and not error:
+        title, text, accent, mark = "Вход выполнен", "Вернитесь в JARVIS — приложение уже получило данные входа.", "#00aaff", _MARK_OK
+        note = "Эту вкладку можно закрыть."
+        script = ("setTimeout(function(){try{window.close()}catch(e){}"
+                  "setTimeout(function(){document.getElementById('note').textContent='Эту вкладку можно закрыть.'},300)},2500);")
+    elif error in {"access_denied", "cancelled"}:
+        title, text, accent, mark = "Вход отменён", "Чтобы продолжить, вернитесь в JARVIS и нажмите «Войти» ещё раз.", "#f5a524", _MARK_ERR
+        note, script = "Эту вкладку можно закрыть.", ""
+    else:
+        detail = params.get("error_description") or "Сайт не подтвердил вход."
+        title, text, accent, mark = "Вход не выполнен", html.escape(detail) + " Вернитесь в JARVIS и попробуйте ещё раз.", "#ff6b5b", _MARK_ERR
+        note, script = "Эту вкладку можно закрыть.", ""
+    return _CALLBACK_PAGE.format(title=title, text=text, accent=accent, mark=mark, note=note, script=script).encode("utf-8")
+
+
 class _CallbackHandler(http.server.BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         parsed = urllib.parse.urlparse(self.path)
@@ -69,8 +134,25 @@ class _CallbackHandler(http.server.BaseHTTPRequestHandler):
             self.send_error(404)
             return
         params = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
-        self.server.result_queue.put({key: values[0] for key, values in params.items()})
-        body = b"<html><body><h2>JARVIS</h2><p>Authorization response received. You can return to Jarvis.</p></body></html>"
+        result = {key: values[0] for key, values in params.items()}
+        try:
+            # only the first answer counts; a page reload must not block this thread
+            self.server.result_queue.put_nowait(result)
+        except Full:
+            pass
+        done_url = getattr(self.server, "done_url", "")
+        if done_url:
+            # the "signed in" page lives on the site's domain: the browser leaves
+            # 127.0.0.1 at once, so the one-time code does not stay on screen
+            error = str(result.get("error") or "")
+            target = done_url + ("?" + urllib.parse.urlencode({"error": error[:40]}) if error else "")
+            self.send_response(303)
+            self.send_header("Location", target)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        body = callback_page(result)
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -87,6 +169,8 @@ class _CallbackServer(http.server.ThreadingHTTPServer):
     def __init__(self, address, handler):
         super().__init__(address, handler)
         self.result_queue: Queue[dict[str, str]] = Queue(maxsize=1)
+        # optional https page to send the browser to after the callback (site sign-in)
+        self.done_url = ""
 
 
 class GoogleLoopbackOAuthClient:

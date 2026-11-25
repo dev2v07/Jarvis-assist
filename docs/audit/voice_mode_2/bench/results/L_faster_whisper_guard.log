@@ -1,0 +1,4 @@
+12:25:02.504 jarvis.voice voice.stt.whisper_blocked omp_conflict -> vosk
+12:25:10.039 jarvis.voice voice.turn.start turn_id=1fe667e79b24 session=voice_64234b4826eb4b48bb24bb7a40db5b07 mode=ACTIVE chars=18
+12:25:17.184 jarvis.voice voice.turn.start turn_id=5929f549d0a2 session=voice_64234b4826eb4b48bb24bb7a40db5b07 mode=ACTIVE chars=16
+12:25:25.498 jarvis.voice voice.turn.stop reason=session_closed

@@ -188,6 +188,15 @@ class OllamaAdapter(_HttpAdapter):
                 options["num_predict"] = max(16, min(512, int(num_predict)))
             except (TypeError, ValueError):
                 pass
+        # Optional context window (HEL_OLLAMA_NUM_CTX).  Unset = model default.
+        # A default of 262144 tokens made a 4B model occupy 13 GB and run half
+        # on the CPU (3 tokens/s measured); 8192 keeps it on the GPU.
+        num_ctx = self.config.get("HEL_OLLAMA_NUM_CTX")
+        if num_ctx:
+            try:
+                options["num_ctx"] = max(1024, min(262144, int(num_ctx)))
+            except (TypeError, ValueError):
+                pass
         data = self._post_json(
             f"{self.base_url.rstrip('/')}/api/chat",
             json={
@@ -223,6 +232,16 @@ class OllamaAdapter(_HttpAdapter):
                 options["num_predict"] = max(16, min(512, int(num_predict)))
             except (TypeError, ValueError):
                 pass
+        # Optional context window (HEL_OLLAMA_NUM_CTX).  Unset = model default.
+        # A default of 262144 tokens made a 4B model occupy 13 GB and run half
+        # on the CPU (3 tokens/s measured); 8192 keeps it on the GPU.
+        num_ctx = self.config.get("HEL_OLLAMA_NUM_CTX")
+        if num_ctx:
+            try:
+                options["num_ctx"] = max(1024, min(262144, int(num_ctx)))
+            except (TypeError, ValueError):
+                pass
+        response = None
         try:
             response = requests.post(
                 f"{self.base_url.rstrip('/')}/api/chat",
@@ -239,6 +258,7 @@ class OllamaAdapter(_HttpAdapter):
             )
             if not 200 <= response.status_code < 300:
                 raise ProviderRequestError(self.provider_name, "non_success_response", response.status_code)
+            done = False
             for line in response.iter_lines(decode_unicode=True):
                 if not line:
                     continue
@@ -246,13 +266,25 @@ class OllamaAdapter(_HttpAdapter):
                     data = json.loads(line)
                 except (TypeError, ValueError) as exc:
                     raise ProviderRequestError(self.provider_name, "invalid_stream_response") from exc
+                if data.get("error"):
+                    raise ProviderRequestError(self.provider_name, "stream_error")
                 delta = str((data.get("message") or {}).get("content") or "")
                 if delta:
                     yield delta
                 if data.get("done"):
+                    done = True
                     break
+            if not done:
+                # A dropped connection must not pass for a complete answer.
+                raise ProviderRequestError(self.provider_name, "incomplete_stream")
         except requests.RequestException as exc:
             raise ProviderRequestError(self.provider_name, type(exc).__name__) from exc
+        finally:
+            # Closing the response also lets Ollama stop generating when the
+            # consumer abandons the stream (cancelled turn).
+            close = getattr(response, "close", None)
+            if callable(close):
+                close()
 
 
 class OpenAICompatibleAdapter(_HttpAdapter):
@@ -324,6 +356,7 @@ class OpenAICompatibleAdapter(_HttpAdapter):
         status = self.configuration_status()
         if not status["configured"]:
             raise ProviderConfigurationError(self.provider_name, status["missing"])
+        response = None
         try:
             response = requests.post(
                 f"{self.base_url.rstrip('/')}/chat/completions",
@@ -339,26 +372,41 @@ class OpenAICompatibleAdapter(_HttpAdapter):
             )
             if not 200 <= response.status_code < 300:
                 raise ProviderRequestError(self.provider_name, "non_success_response", response.status_code)
+            finished = False
             for line in response.iter_lines(decode_unicode=True):
                 if not line:
                     continue
                 text = str(line).strip()
+                if text.startswith(":"):
+                    continue  # SSE comment / keep-alive
                 if text.startswith("data:"):
                     text = text[5:].strip()
                 if text == "[DONE]":
+                    finished = True
                     break
                 try:
                     data = json.loads(text)
                 except (TypeError, ValueError) as exc:
                     raise ProviderRequestError(self.provider_name, "invalid_stream_response") from exc
+                if data.get("error"):
+                    raise ProviderRequestError(self.provider_name, "stream_error")
                 choices = data.get("choices") or []
                 if choices and isinstance(choices[0], Mapping):
+                    if choices[0].get("finish_reason"):
+                        finished = True
                     delta = choices[0].get("delta") or {}
                     content = str(delta.get("content") or "") if isinstance(delta, Mapping) else ""
                     if content:
                         yield content
+            if not finished:
+                # Ended without [DONE]/finish_reason: a truncated reply.
+                raise ProviderRequestError(self.provider_name, "incomplete_stream")
         except requests.RequestException as exc:
             raise ProviderRequestError(self.provider_name, type(exc).__name__) from exc
+        finally:
+            close = getattr(response, "close", None)
+            if callable(close):
+                close()
 
 
 class DeepSeekAdapter(OpenAICompatibleAdapter):

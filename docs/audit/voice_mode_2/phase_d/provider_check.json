@@ -1,0 +1,20 @@
+[
+  {
+    "provider": "ollama",
+    "ok": true,
+    "chars": 40,
+    "deltas": 10,
+    "streamed": true,
+    "total_ms": 17137.2,
+    "cancel": "cancelled",
+    "cancel_return_ms": 326.6
+  },
+  {
+    "provider": "freellmapi",
+    "ok": false,
+    "error": "ProviderRequestError: freellmapi request failed: ConnectionError",
+    "total_ms": 2043.5,
+    "cancel": "cancelled",
+    "cancel_return_ms": 325.7
+  }
+]

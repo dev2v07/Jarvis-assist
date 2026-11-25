@@ -26,6 +26,7 @@ os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu --disable-gpu
 os.environ.setdefault("QT_QUICK_BACKEND", "software")
 
 from app.paths import BASE_DIR
+from app.settings_store import open_ui_settings
 from app.network import (
     NetworkOperationBridge,
     NetworkOperationWorker,
@@ -105,6 +106,7 @@ from features.voice.status_client import VoiceStatusClient
 from features.voice.widget import FloatingVoiceStatusWidget
 from features.weather.dialogs import WeatherLayoutEditorDialog, WeatherSettingsDialog
 from features.weather.widgets import FloatingWeatherWidget, WeatherCardFrame
+from features.desktop_widgets import DesktopWidgetManager
 from features.iron.dialog import WidgetSettingsDialog
 from features.game.window import GameCoachWindow, GameHeaderBar
 from profile_dialog import UserProfileDialog
@@ -141,6 +143,7 @@ TECH_FONT_FILES = {
 
 from features.hud.panels import (
     HUD_BOTTOM_PANEL_BUTTONS,
+    HUD_PANEL_DEFAULT_ANGLES,
     HUD_TOP_PANEL_BUTTONS,
     HUD_TOP_PANEL_FONT_SIZES,
     PANEL_ASSIGNMENT_KEYS,
@@ -161,7 +164,7 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self.setWindowFlags(Qt.FramelessWindowHint)
         self.setAttribute(Qt.WA_TranslucentBackground)
 
-        self.ui_settings = QSettings("Jarvis", "Jarvis Assist")
+        self.ui_settings = open_ui_settings()
         # Tray lifecycle is attached by main() after the window exists.
         self._tray_manager = None
         self._force_exit = False
@@ -200,15 +203,16 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self._fullscreen_mode = False
         self._fullscreen_geometry_mode = False
         self.visual_settings = {
-            "window_opacity": int(self.ui_settings.value("window_opacity", 96)),
+            "window_opacity": int(self.ui_settings.value("window_opacity", 100)),
             "transparent_background": self.ui_settings.value(
                 "transparent_background", True, type=bool
             ),
             "glass_enabled": self.ui_settings.value("glass_enabled", True, type=bool),
-            "glass_tint": str(self.ui_settings.value("glass_tint", "#00AAFF")),
+            # factory theme = owner's accepted look: black glass, #00aaff accent
+            "glass_tint": str(self.ui_settings.value("glass_tint", "#000000")),
         }
         if not QColor(self.visual_settings["glass_tint"]).isValid():
-            self.visual_settings["glass_tint"] = "#00AAFF"
+            self.visual_settings["glass_tint"] = "#000000"
         self.hardware_settings = {
             "audio_input_device": int(self.ui_settings.value("audio_input_device", -1)),
             "video_input_device": int(self.ui_settings.value("video_input_device", 0)),
@@ -225,6 +229,7 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         )
         self.widget_settings = self.load_widget_settings()
         self.status_widget = FloatingVoiceStatusWidget(self)
+        self.desktop_widgets = DesktopWidgetManager(self)
         self.panel_calibration_mode = "--calibrate-panels" in sys.argv
         self._panel_drag = None
         self.tech_font_families = self.register_tech_fonts()
@@ -232,10 +237,10 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
             "font_family",
             self.tech_font_families.get("Good Times", "Arial"),
         )
-        stored_accent = self.ui_settings.value("accent_color", "#00ebf5")
+        stored_accent = self.ui_settings.value("accent_color", "#00aaff")
         self.accent_color = QColor(stored_accent)
         if not self.accent_color.isValid():
-            self.accent_color = QColor("#00ebf5")
+            self.accent_color = QColor("#00aaff")
         self.accent_hex = self.accent_color.name()
         stored_text_color = self.ui_settings.value("font_color", "#ffffff")
         self.text_color = QColor(stored_text_color)
@@ -258,6 +263,7 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self._unread_chat_ids = set()
         self._recent_chat_activity = {}
         self._recent_chat_sequence = 0
+        self._last_voice_activity_turn = ""
         self._chat_model_generation = 0
         self._history_sessions_generation = 0
         self._chat_history_generation = 0
@@ -292,6 +298,7 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         QTimer.singleShot(900, self.play_startup_diagnostic)
 
         self.menu.currentRowChanged.connect(self.on_menu_row_changed)
+        self.menu.itemClicked.connect(self.on_menu_item_clicked)
         self.menu.setCurrentRow(0)
         if self.startup_widget_mode:
             QTimer.singleShot(0, self.toggle_widget_mode)
@@ -299,6 +306,7 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self.load_weather()
         if self.widget_settings.get("weather_detached_visible", False):
             QTimer.singleShot(350, self.open_detached_weather)
+        QTimer.singleShot(400, self.desktop_widgets.restore)
 
         if self.panel_calibration_mode:
             self.assistant_label.setText("КАЛИБРОВКА ПАНЕЛЕЙ: перетащите иконки мышью")
@@ -335,6 +343,10 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
     def play_startup_diagnostic(self):
         """Play the optional local startup phrase without blocking the UI."""
         enabled = self.ui_settings.value("startup_diagnostic_enabled", True, type=bool)
+        if getattr(self, "_onboarding_active", False):
+            # first start: activation and the guided tour speak; this phrase
+            # would cut them off (one PlaySound channel)
+            return
         if enabled and os.path.isfile(STARTUP_DIAGNOSTIC_WAV):
             winsound.PlaySound(
                 STARTUP_DIAGNOSTIC_WAV,
@@ -373,9 +385,10 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
                 "icon_x": 144, "icon_y": 23, "icon_w": 64, "icon_h": 64,
             },
             "scale_labels": json.loads(json.dumps(JarvisHUD.SCALE_LABEL_DEFAULTS)),
-            "cpu_dots": {"x": 362.6, "y": 356.6, "size": 150, "scale": 100, "opacity": 100, "brightness": 100, "glow": 20},
+            # factory = owner's accepted calibration (24.11.2026)
+            "cpu_dots": {"x": 370, "y": 347, "size": 190, "scale": 60, "opacity": 100, "brightness": 100, "glow": 20},
             "panel_positions": {
-                key: {"x": position[0], "y": position[1], "angle": 0}
+                key: {"x": position[0], "y": position[1], "angle": HUD_PANEL_DEFAULT_ANGLES.get(key, 0)}
                 for key, position in {**HUD_TOP_PANEL_BUTTONS, **HUD_BOTTOM_PANEL_BUTTONS}.items()
             },
             "panel_positions_by_mode": {},
@@ -396,6 +409,8 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
             default["weather_detached_size"] = saved.get("weather_detached_size", "medium")
             default["status_widget_position"] = saved.get("status_widget_position", {})
             default["status_widget_size"] = saved.get("status_widget_size", "medium")
+            if isinstance(saved.get("desktop_widgets"), dict):
+                default["desktop_widgets"] = saved["desktop_widgets"]
             default["panel_positions"].update(saved.get("panel_positions", {}))
             saved_profiles = saved.get("panel_positions_by_mode", {})
             if isinstance(saved_profiles, dict):
@@ -646,13 +661,10 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self._toggle_voice_runtime()
 
     def handle_composer_tool(self, tool: str):
-        messages = {
-            "control_windows": "Контроль ПК подключается через безопасные обработчики Jarvis.",
-            "browser": "Контроль браузера пока доступен как точка подключения; действующие команды не имитируются.",
-            "figma": "Подключение Figma требует OAuth/API-настройки и пока не авторизовано.",
-            "plugins": "Система плагинов находится в разработке",
-        }
-        self.show_panel_dialog("ИНСТРУМЕНТЫ", [messages.get(tool, "Инструмент недоступен")])
+        """Composer «+» → tools: real help, Figma MCP status, plugin manager."""
+        from features.integrations import show_composer_tool
+
+        show_composer_tool(self, tool)
 
     def toggle_fullscreen_window(self):
         # Fullscreen/window mode belongs to the application shell, not the
@@ -1002,19 +1014,12 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
             self.status_widget.refresh_style()
 
     def status_widget_stylesheet(self):
-        """Return the main-window glass style for the floating status label."""
-        if self.visual_settings["glass_enabled"]:
-            background = (
-                "qlineargradient(x1:0,y1:0,x2:1,y2:1,"
-                "stop:0 rgba(20,20,25,220),stop:0.35 rgba(15,15,20,220),"
-                "stop:0.65 rgba(10,10,15,230),stop:1 rgba(30,30,35,220))"
-            )
-        else:
-            background = "rgba(15,15,20,220)"
-        return (
-            "QLabel { color: " + self.text_color_hex + "; background: " + background + "; "
-            "border: none; border-radius: 10px; "
-            "padding: 4px; font-family: '" + self.active_font_family + "'; font-size: 12px; }"
+        """Floating status window in the shared desktop-widget card style."""
+        from features import desktop_card_style as card_style
+
+        frame = card_style.card_frame_stylesheet("QLabel", self.accent_hex)
+        return frame[:-1] + (
+            f" color: {card_style.TEXT}; padding: 6px; font-family: {card_style.FONT}; font-size: 12px; }}"
         )
 
     def apply_visual_settings(self):
@@ -1175,7 +1180,7 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self._set_accent_palette(color.name())
 
     def pick_glass_tint(self):
-        current = QColor(self.visual_settings.get("glass_tint", "#00AAFF"))
+        current = QColor(self.visual_settings.get("glass_tint", "#000000"))
         color = self.pick_color(current, "Выберите оттенок стекла")
         if color.isValid():
             self._set_glass_tint(color.name())
@@ -1190,6 +1195,10 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         self.ui_settings.setValue("accent_color", self.accent_hex)
         self.hud.set_accent_color(color)
         self.jarvis_button.set_accent_color(color)
+        if getattr(self, "desktop_widgets", None) is not None:
+            self.desktop_widgets.refresh_styles()
+        if hasattr(self, "composer") and hasattr(self.composer, "set_accent_color"):
+            self.composer.set_accent_color(self.accent_hex)
         self._refresh_start_button_style()
         for toggle in getattr(self, "sidebar_toggles", []):
             toggle.set_accent_color(color)
@@ -1588,12 +1597,12 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
 
     def _refresh_user_profile_card(self, profile=None):
         profile = profile or {
-            "display_name": self.ui_settings.value("profile_display_name", "Данил"),
-            "username": self.ui_settings.value("profile_username", "sheff"),
+            "display_name": self.ui_settings.value("profile_display_name", ""),
+            "username": self.ui_settings.value("profile_username", ""),
             "avatar_path": self.ui_settings.value("profile_avatar_path", ""),
         }
-        name = str(profile.get("display_name") or "Данил")
-        username = str(profile.get("username") or "sheff")
+        name = str(profile.get("display_name") or "Пользователь")
+        username = str(profile.get("username") or "jarvis")
         self.profile_name_label.setText(name)
         self.profile_username_label.setText(f"@{username}")
         avatar_path = Path(str(profile.get("avatar_path") or ""))
@@ -1639,13 +1648,91 @@ class JarvisUI(QWidget, ChatControllerMixin, WeatherMixin, HudMixin, GameMixin, 
         dialog.exec()
 
     def _account_section_extra(self, layout, edits, actions):
-        del layout, edits
-        button = QPushButton("ОТКРЫТЬ ACCOUNT CENTER")
+        # Fill empty profile fields (e-mail, name) from the account used to
+        # sign in, then show them in the already-built inputs.
+        from features import edition
+        from features.activation import sync_profile_from_account
+
+        if sync_profile_from_account(self.ui_settings, edition.fetch_state(timeout=2.0)):
+            for key, widget in (edits or {}).items():
+                if hasattr(widget, "setText") and not widget.text():
+                    widget.setText(str(self.ui_settings.value(key, "") or ""))
+            self._refresh_user_profile_card()
+
+        avatar_row = QHBoxLayout()
+        self._account_avatar_preview = QLabel()
+        self._account_avatar_preview.setFixedSize(56, 56)
+        self._account_avatar_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._account_avatar_preview.setStyleSheet(
+            "border-radius: 28px; background: #3b4652; color: white; font-size: 22px; font-weight: bold;"
+        )
+        self._account_avatar_preview.setMask(QRegion(0, 0, 56, 56, QRegion.RegionType.Ellipse))
+        change_avatar = QPushButton("СМЕНИТЬ АВАТАР")
+        change_avatar.setObjectName("settingsTileButton")
+        change_avatar.clicked.connect(self._choose_profile_avatar)
+        avatar_row.addWidget(self._account_avatar_preview)
+        avatar_row.addWidget(change_avatar)
+        avatar_row.addStretch(1)
+        layout.addLayout(avatar_row)
+        self._refresh_account_avatar_preview()
+
+        button = QPushButton("АККАУНТ И ЛИЦЕНЗИЯ")
         button.setObjectName("settingsTileButton")
         button.clicked.connect(self.show_account_center)
         actions.addWidget(button)
 
+    def _refresh_account_avatar_preview(self):
+        preview = getattr(self, "_account_avatar_preview", None)
+        if preview is None:
+            return
+        path = Path(str(self.ui_settings.value("profile_avatar_path", "") or ""))
+        if path.is_file():
+            preview.setPixmap(QPixmap(str(path)).scaled(
+                56, 56, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation,
+            ))
+        else:
+            preview.clear()
+            name = str(self.ui_settings.value("profile_display_name", "") or "")
+            preview.setText((name[:1] or "J").upper())
+
+    def _choose_profile_avatar(self):
+        """Pick, crop and store a new avatar straight from Settings → Account."""
+        import time as _time
+
+        from profile_dialog import AvatarCropDialog
+
+        selected, _ = QFileDialog.getOpenFileName(
+            self, "Выбрать аватар", "", "Изображения (*.png *.jpg *.jpeg *.webp *.bmp)"
+        )
+        if not selected:
+            return
+        image = QImage(selected)
+        if image.isNull():
+            QMessageBox.warning(self, "Аватар", "Не удалось открыть изображение.")
+            return
+        crop = AvatarCropDialog(image, self)
+        if crop.exec() != QDialog.DialogCode.Accepted:
+            return
+        target_dir = Path(BASE_DIR) / "assets" / "profile"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        target = target_dir / f"avatar_{_time.time_ns()}.png"
+        if not crop.preview.cropped_image().save(str(target), "PNG"):
+            QMessageBox.warning(self, "Аватар", "Не удалось сохранить аватар.")
+            return
+        self.ui_settings.setValue("profile_avatar_path", str(target))
+        self.ui_settings.sync()
+        self._refresh_account_avatar_preview()
+        self._refresh_user_profile_card()
+
     def show_account_center(self):
+        # One account: the jarvis-assist.pro cabinet session used for
+        # activation (Google / Telegram / e-mail) plus this PC's license.
+        from features import edition
+        from features.activation import CabinetAccountDialog
+
+        if edition.fetch_state():
+            CabinetAccountDialog(self).exec()
+            return
         coordinator = self._account_coordinator
         if coordinator is None:
             self.assistant_label.setText("Account Layer недоступен; Local Mode продолжает работать")
@@ -1792,8 +1879,19 @@ def main() -> int:
     tray_manager = TrayManager(window, icon_path, app)
     window.attach_tray(tray_manager)
     app.aboutToQuit.connect(tray_manager.shutdown)
+    from features.reminders import ReminderNotifier
+
+    window.reminder_notifier = ReminderNotifier(tray_manager, parent=window)
+    window.reminder_notifier.start()
     window.show()
     QTimer.singleShot(0, window.capture_initial_window_geometry)
+    # Lite/PRO: mandatory activation on the first start of an installed
+    # build, PRO locks, and the guided tour after activation.
+    from features.activation import run_first_start
+
+    if not run_first_start(window, open_ui_settings(), tray_manager):
+        tray_manager.shutdown()
+        return 0
     if "--fullscreen" in sys.argv:
         # Keep this as a launch-time option so calibration can be repeated in
         # fullscreen without overwriting the accepted widget-mode profile.

@@ -19,6 +19,10 @@ class TelegramService:
         return APP_CONTROL.open("telegram")
 
     def open_chat(self, contact: str) -> WindowActionResult:
+        from services.edition_service import feature_allowed, pro_message
+
+        if not feature_allowed("telegram"):
+            return WindowActionResult("FAILED", pro_message("telegram"))
         contact = " ".join(str(contact or "").split()).strip()
         if not contact:
             return WindowActionResult("FAILED", "Не указано имя контакта.")

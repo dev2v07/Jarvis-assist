@@ -12,9 +12,11 @@ datas = [
     (str(backend / "voice_engine" / "model_small"), "voice_engine/model_small"),
     (str(backend / "voice_engine" / "sound"), "voice_engine/sound"),
     (str(backend / "voice_engine" / "commands.yaml"), "voice_engine"),
+    # Publisher public key for offline Lite/PRO license keys.
+    (str(backend / "services" / "license_public_key.txt"), "services"),
 ]
 binaries = []
-hiddenimports = ["vosk"]
+hiddenimports = ["vosk", "cryptography.hazmat.primitives.asymmetric.ed25519"]
 tmp_ret = collect_all("vosk")
 datas += tmp_ret[0]
 binaries += tmp_ret[1]

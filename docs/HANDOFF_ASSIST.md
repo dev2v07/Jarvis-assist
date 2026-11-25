@@ -6255,3 +6255,119 @@ Documentation Update:
 - Runtime Bug Registry: **UPDATED**
 - PROJECT MAP / PROJECT TREE: **NO CHANGE** — структура файлов этой очередью не
   менялась.
+
+## 2026-11-24 — Lite/PRO editions, activation and onboarding (pre-release prep)
+
+Checkpoint (not committed, no build run). Scope agreed with the owner:
+PRO features in Lite are locked (not hidden); activation is mandatory on the
+first start of an installed build; qwen3:4b is the Lite default model; the
+offline installer bundles Ollama + model when a payload is prepared.
+
+- `backend/services/edition_service.py` — editions, PRO feature map, Ed25519
+  activation certificates bound to the PC (`machine_fingerprint`), Lite gates
+  (`gate_knowledge_service`, `feature_allowed`, `provider_allowed`). Source
+  runs default to PRO (`JARVIS_EDITION` overrides), so dev runs/tests keep
+  every feature; frozen builds without a certificate are unactivated Lite.
+- `backend/services/cabinet_client.py` + `backend/api/routers/edition.py` —
+  browser sign-in to jarvis-assist.pro (Google/Telegram, loopback + PKCE),
+  online key activation, daily status re-check; `/api/edition`,
+  `/api/account/login`, `/api/edition/activate`, `/api/version`.
+- Gates: Telegram chat (`telegram_service`), browser navigation and typing
+  into windows (`app_command_service` `_EDITION_LOCKED_ACTIONS`), non-Ollama
+  providers (`config_service.save_llm_settings`), Knowledge Library (router
+  dependency + `answer/search` filter; conversational answers stay).
+- `frontend/features/activation.py` — mandatory ActivationDialog, Lite
+  dictation lock, guided tour overlay (`--tour` forces it), «Что нового» and
+  tour entries in the tray. Hooked in `jarvis_ui.main()`.
+- `backend/version.py` is the single version source (0.3.0);
+  `build_windows.ps1` passes it to Inno Setup; `packaging/prepare_offline_payload.ps1`
+  fills `packaging/payload/` (gitignored).
+- Site contract for the cabinet developer:
+  `docs/account/api/JARVIS_APP_ACTIVATION_API.md` (server side does not exist
+  yet; until it does, an installed build cannot be activated).
+- Owner steps: `packaging/license/jarvis_license.py init` (private key
+  outside the project, on the site server only), code-signing certificate,
+  weak-PC test, `ollama pull qwen3:4b` before preparing the payload.
+
+Verified this task: backend suite 375 OK (2 skipped), frontend suite 247 OK
+(offscreen). Not verified: live sign-in/activation against the real site,
+installed EXE, visual review of the tour on the real window.
+
+Follow-up 2026-11-24: activation screens and tour hints are voiced with the
+Fish Jarvis voice (12 WAVs, 6.3 MB, `frontend/assets/onboarding_voice/` +
+`manifest.json`, regenerate with `backend/voice_engine/generate_onboarding_wavs.py --apply`;
+audio plays only if the manifest text equals the on-screen text;
+`JARVIS_ONBOARDING_VOICE=0` mutes). Voice dictation mode («включи диктовку»)
+is now also PRO-gated in `voice_runtime._handle_dictation`. Backend 376 OK,
+frontend 249 OK. Backup restore intentionally left out (owner decision).
+
+Follow-up 2026-11-24 (signing): `packaging/sign_windows.ps1` (dot-sourced by
+`build_windows.ps1`) signs our EXEs before packing and makes Inno Setup sign
+Setup.exe + uninstaller (`SignTool=jarvis`, `SignedUninstaller=yes`) with
+sha256 + RFC 3161 timestamp. Certificate via `JARVIS_SIGN_THUMBPRINT`
+(CurrentUser\My / EV token) or `JARVIS_SIGN_PFX` + `JARVIS_SIGN_PFX_PASSWORD`;
+`JARVIS_SIGN_REQUIRED=1` fails release builds without one. Installer publisher
+is now "Tandem Marketing". Parsed and dry-checked only; no real certificate yet.
+
+Follow-up 2026-11-24 (live test path): `JARVIS_REQUIRE_ACTIVATION=1` makes a
+source run behave like an installed build. `packaging/test_activation_isolated.ps1`
+starts Jarvis in an isolated profile (`workspace/activation-test-profile`,
+port 8799) to test sign-in + key activation against the live site
+(`/api/v1/app/token` and `/app/login` answer 400, i.e. deployed).
+
+Follow-up 2026-11-24 (owner live test feedback): Fish streams WAVs with
+placeholder RIFF sizes that Windows PlaySound silently rejects — onboarding
+WAVs are rewritten as standard PCM16 (generator does it). Tour rebuilt to 16
+steps over the HUD (CHAT/AGENTS/FUNCTION/HISTORY, GAME, PROV/VID/SET), chat,
+sidebar and toggles; HUD steps advance via `handle_hud_panel_action` (the HUD
+hit router consumes mouse events); no dim veil (translucent window), glowing
+ring + masked overlay; hint text height = heightForWidth. Dialog/tour use
+Segoe UI so the main stylesheet (Good Times) does not leak. Factory HUD layout
+= owner's accepted calibration: panel positions + angles
+(`features/hud/panels.py`), scale labels (`JarvisHUD.SCALE_LABEL_DEFAULTS`),
+CPU dots (`jarvis_ui.load_widget_settings`). Verified in a live JarvisUI in a
+clean profile with screenshots; backend 376 OK, frontend 251 OK.
+
+Follow-up 2026-11-24 (evening): first-start screen also signs in with e-mail +
+password (`CabinetClient.login_password` → `POST /api/v1/app/token`
+`grant_type=password`, app route `/api/account/login/password`; password never
+stored). The site does NOT implement this grant yet — contract section 3.2a.
+Factory theme = owner's look: glass tint #000000, opacity 100, accent #00aaff,
+incoming chat bubbles not acrylic (were #00AAFF tint / 96 / #00ebf5 / acrylic).
+Backend 379 OK, frontend 253 OK.
+
+Follow-up 2026-11-24 (owner test): the startup phrase («Начинаю диагностику
+системы», winsound at 0.9 s) cut off the activation/tour voice (single
+PlaySound channel). `run_first_start` sets `window._onboarding_active` while
+activation or a pending tour runs; `play_startup_diagnostic` skips then; the
+flag clears when the tour ends. A never-toured licensed user gets the tour
+before "What's new". Frontend 254 OK.
+
+Follow-up 2026-11-24 (owner test 2-4): one account window — Settings →
+Account opens `CabinetAccountDialog` (cabinet session + this PC's license,
+sign in / sign out) instead of the old Account Server center whenever the
+backend answers `/api/edition`; `login_state` falls back to the account stored
+with the activation after a restart. Widgets section tiles fit the panel
+(labels wrap, button under the state line). Chat history page: search,
+АРХИВ toggle (archived view + «Вернуть»), per-row Переименовать / В архив /
+Удалить (default chat has none), dense background. Frontend 260 OK.
+
+Follow-up 2026-11-24 (night): desktop widgets share `features/desktop_card_style.py`
+(black glass, accent border, accent header, Segoe UI) — weather card and status
+window restyled through their existing style hooks; new cards: focus timer
+(click start/pause, 5/15/25/50 min), network speed, calendar, sticky note.
+Settings → Account: empty profile fields (e-mail, name) are filled from the
+signed-in cabinet account (masked e-mails ignored; contract asks the site for
+the real e-mail), avatar change right in the section; factory profile is empty
+(no owner name/username). Composer: ChatGPT-style primary button — send with
+a draft, «Начать голосовой разговор» (voice_wave.svg) when empty, stop while
+sending/voice chat; headphones button hidden (kept in code for its contract).
+Frontend 267 OK.
+
+Follow-up 2026-11-24 (night 2): the "missing" self-learning chat was a
+fresh-profile gap — the real data still has it (draft_be92…, SELF_LEARNING,
+pinned, 4 messages, untouched). `ChatStore.ensure_mode_session` now creates a
+pinned «Самообучение Jarvis» (id `self_learning`) only when no SELF_LEARNING
+chat exists; `list_sessions` shows a SELF_LEARNING chat even without
+messages. START core gradient now derives from the accent (was fixed blue);
+initial START glow uses the accent. Backend 416 OK, frontend 267 OK.

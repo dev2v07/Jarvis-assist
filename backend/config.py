@@ -34,10 +34,17 @@ if FROZEN_RUNTIME:
     ]
     migrate_runtime_data(DATA_HOME, list(dict.fromkeys(legacy_roots)))
 
-WORKSPACE_DIR = DATA_HOME / "workspace" if FROZEN_RUNTIME else BASE_DIR / "workspace"
-LOG_DIR = DATA_HOME / "logs" if FROZEN_RUNTIME else BASE_DIR / "logs"
+# An explicit JARVIS_DATA_HOME (isolated test profile, portable data) must
+# keep *all* mutable files together.  Previously a source run with the
+# override still wrote uploads/logs/workspace/backups into the developer's
+# backend folder, mixing test and user data.
+DATA_HOME_OVERRIDDEN = bool(str(os.getenv("JARVIS_DATA_HOME", "") or "").strip())
+_DATA_HOME_LAYOUT = FROZEN_RUNTIME or DATA_HOME_OVERRIDDEN
+
+WORKSPACE_DIR = DATA_HOME / "workspace" if _DATA_HOME_LAYOUT else BASE_DIR / "workspace"
+LOG_DIR = DATA_HOME / "logs" if _DATA_HOME_LAYOUT else BASE_DIR / "logs"
 DATA_DIR = DATA_HOME
-UPLOAD_DIR = DATA_HOME / "uploads" if FROZEN_RUNTIME else BASE_DIR / "uploads"
+UPLOAD_DIR = DATA_HOME / "uploads" if _DATA_HOME_LAYOUT else BASE_DIR / "uploads"
 
 FACTS_PATH = DATA_DIR / "facts"
 CHROMA_PATH = DATA_DIR / "chroma"
@@ -46,7 +53,7 @@ CHROMA_PATH = DATA_DIR / "chroma"
 # BACKUP SETTINGS
 # =========================================================
 
-BACKUP_ROOT = DATA_HOME / "backups" if FROZEN_RUNTIME else BASE_DIR / "backups"
+BACKUP_ROOT = DATA_HOME / "backups" if _DATA_HOME_LAYOUT else BASE_DIR / "backups"
 
 # как часто делать backup (часы)
 BACKUP_SCHEDULE_HOURS = 6
@@ -55,9 +62,10 @@ BACKUP_SCHEDULE_HOURS = 6
 # LLM SETTINGS
 # =========================================================
 
-# Keep the default aligned with the model currently installed on this PC.
-# Override with HEL_OLLAMA_MODEL to select another local model.
-OLLAMA_MODEL = "qwen3:8b"
+# Default local model for a fresh install: the light model bundled with the
+# Lite installer (8 GB RAM / RX 570 class PCs).  An existing installation
+# keeps its own HEL_OLLAMA_MODEL from the runtime config.
+OLLAMA_MODEL = "qwen3:4b"
 
 # =========================================================
 # LLM RETRY / CACHE
@@ -322,7 +330,11 @@ def _migrate_legacy_runtime_config() -> None:
             logging.getLogger("jarvis.config").exception("runtime config migration failed")
 
 
-_migrate_legacy_runtime_config()
+# An explicit JARVIS_CONFIG_HOME is an isolated profile (tests, acceptance
+# runs): it must not silently import the developer's real provider keys
+# from backend/config/.env.
+if not str(os.getenv("JARVIS_CONFIG_HOME", "") or "").strip():
+    _migrate_legacy_runtime_config()
 
 
 def read_runtime_config(mask_secrets: bool = True) -> dict[str, str]:

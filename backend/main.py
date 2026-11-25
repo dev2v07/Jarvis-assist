@@ -5,7 +5,7 @@ import os
 import requests
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -114,6 +114,10 @@ from api.routers.system import router as system_router
 app.include_router(settings_router)
 app.include_router(system_router)
 
+from api.routers.edition import require_feature, router as edition_router
+
+app.include_router(edition_router)
+
 from api.routers.voice import create_voice_router
 from api.routers.chat_sessions import create_chat_sessions_router
 from api.routers.devices import create_devices_router
@@ -138,6 +142,8 @@ chat_store = ChatStore()
 for _learning_title in ("Самообучение Jarvis", "Самообучение"):
     if chat_store.bind_session_mode_by_title(_learning_title, "SELF_LEARNING"):
         break
+# A fresh install has no self-learning chat yet: create the pinned one.
+chat_store.ensure_mode_session("SELF_LEARNING", "Самообучение Jarvis", "self_learning")
 app_server = AppServer(chat_store, runtime_registry)
 voice_sessions = VoiceSessionManager()
 filesystem_service = FileSystemService(
@@ -150,6 +156,11 @@ local_response_service = LocalResponseService(Path(__file__).resolve().parent)
 offline_knowledge_service = OfflineKnowledgeService(Path(__file__).resolve().parent)
 knowledge_index_service = KnowledgeIndexService(Path(__file__).resolve().parent)
 knowledge_search_service = KnowledgeSearchService(Path(__file__).resolve().parent, local_response_service)
+# Lite: the Knowledge Library (music, DAW, guitars, psychology, literature,
+# programming) is a PRO feature; conversational instant answers stay.
+from services.edition_service import gate_knowledge_service
+
+gate_knowledge_service(knowledge_search_service)
 voice_runtime = VoiceRuntime(
     Path(__file__).resolve().parent,
     chat_store,
@@ -193,7 +204,8 @@ app.include_router(
         programming_mentor_service=programming_mentor_service,
         coding_sandbox_service=coding_sandbox_service,
         voice_production_service=voice_production_service,
-    )
+    ),
+    dependencies=[Depends(require_feature("knowledge_library"))],
 )
 app.include_router(
     create_runtime_router(
@@ -204,6 +216,9 @@ app.include_router(
     )
 )
 app.include_router(create_hardware_router(voice_runtime=voice_runtime))
+from api.routers.integrations import create_integrations_router
+
+app.include_router(create_integrations_router())
 app.include_router(
     create_voice_router(
         chat_store=chat_store,

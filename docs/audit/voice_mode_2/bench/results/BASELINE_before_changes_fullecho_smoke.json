@@ -1,0 +1,48 @@
+{
+  "label": "smoke",
+  "in": 2,
+  "out": 5,
+  "echo_gain": 1.0,
+  "stt_engine": "vosk-silero",
+  "env": [],
+  "dialogue": [
+    {
+      "utterance": "q_time.wav",
+      "error": "no turn was created (speech not recognised)"
+    },
+    {
+      "turn_id": "3dfb49b45cbb",
+      "route": "model",
+      "stt_engine": "vosk",
+      "tts_mode": "single",
+      "tts_requests": 1,
+      "outcome": "spoken",
+      "end_of_turn_ms": 765.0,
+      "stt_ms": 844.0,
+      "queue_ms": 0.0,
+      "knowledge_ms": 719.0,
+      "llm_first_token_ms": 28703.0,
+      "llm_total_ms": 33422.0,
+      "tts_first_synth_ms": 17687.0,
+      "speech_ms": 2063.0,
+      "speech_end_to_first_token_ms": 31031.0,
+      "speech_end_to_first_audio_ms": 53437.0,
+      "speech_end_to_answer_end_ms": 55500.0,
+      "utterance": "q_sky.wav",
+      "label": "smoke",
+      "status": "interrupted",
+      "recognised_chars": 19,
+      "vad_tail_ms": -734.0,
+      "user_end_to_llm_first_token_ms": 30297.0,
+      "user_end_to_audio_started_ms": 52703.0,
+      "user_end_to_audio_ended_ms": 54766.0,
+      "answer_chars": 38,
+      "answer_source": "voice_interrupted"
+    }
+  ],
+  "stop": [],
+  "last_error": "",
+  "tts_model": [
+    "vosk-silero"
+  ]
+}

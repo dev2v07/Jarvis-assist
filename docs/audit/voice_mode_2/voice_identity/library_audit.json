@@ -1,0 +1,196 @@
+{
+  "folders": {
+    "voice_engine/sound (корень)": {
+      "exists": true,
+      "files": 63,
+      "unreadable": 0,
+      "total_minutes": 6.0,
+      "median_seconds": 2.76,
+      "longest_seconds": 189.07,
+      "over_10s": 1,
+      "rates": {
+        "44100": 15,
+        "48000": 48
+      },
+      "channels": {
+        "1": 17,
+        "2": 46
+      },
+      "subtypes": {
+        "PCM_16": 63
+      },
+      "subfolders": {
+        "backend\\voice_engine\\sound": 51,
+        "backend\\voice_engine\\sound\\cache": 12
+      }
+    },
+    "data/Bible/.internal/audio": {
+      "exists": true,
+      "files": 8748,
+      "unreadable": 0,
+      "total_minutes": 755.2,
+      "median_seconds": 4.04,
+      "longest_seconds": 39.29,
+      "over_10s": 623,
+      "rates": {
+        "44100": 8748
+      },
+      "channels": {
+        "1": 8748
+      },
+      "subtypes": {
+        "PCM_16": 8748
+      },
+      "subfolders": {
+        "data\\Bible\\.internal\\audio\\library\\phrases": 3028,
+        "data\\Bible\\.internal\\audio\\responses\\presence": 96,
+        "data\\Bible\\.internal\\audio\\responses\\science": 96,
+        "data\\Bible\\.internal\\audio\\responses\\tasks": 96,
+        "data\\Bible\\.internal\\audio\\responses\\emotional": 90,
+        "data\\Bible\\.internal\\audio\\responses\\identity": 90,
+        "data\\Bible\\.internal\\audio\\responses\\computer": 84,
+        "data\\Bible\\.internal\\audio\\responses\\philosophy": 84,
+        "data\\Bible\\.internal\\audio\\responses\\cosmos": 72,
+        "data\\Bible\\.internal\\audio\\responses\\humor": 72,
+        "data\\Bible\\.internal\\audio\\responses\\math": 72,
+        "data\\Bible\\.internal\\audio\\responses\\music": 72,
+        "data\\Bible\\.internal\\audio\\responses\\psychology": 72,
+        "data\\Bible\\.internal\\audio\\responses\\reactions": 72,
+        "data\\Bible\\.internal\\audio\\responses\\stories": 72,
+        "data\\Bible\\.internal\\audio\\responses\\daily": 66,
+        "data\\Bible\\.internal\\audio\\responses\\gratitude": 64,
+        "data\\Bible\\.internal\\audio\\responses\\farewell": 62,
+        "data\\Bible\\.internal\\audio\\responses\\opinion": 60,
+        "data\\Bible\\.internal\\audio\\library\\knowledge3\\entertainment": 53,
+        "data\\Bible\\.internal\\audio\\library\\knowledge3\\programming\\audio": 31,
+        "data\\Bible\\.internal\\audio\\responses\\greetings": 30,
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\greetings": 30,
+        "data\\Bible\\.internal\\audio\\responses\\mood": 26,
+        "data\\Bible\\.internal\\audio\\library\\knowledge3\\audio\\lesson_audio": 25
+      }
+    },
+    "frontend/assets/onboarding_voice": {
+      "exists": true,
+      "files": 20,
+      "unreadable": 0,
+      "total_minutes": 1.9,
+      "median_seconds": 5.67,
+      "longest_seconds": 8.73,
+      "over_10s": 0,
+      "rates": {
+        "44100": 20
+      },
+      "channels": {
+        "1": 20
+      },
+      "subtypes": {
+        "PCM_16": 20
+      },
+      "subfolders": {
+        "frontend\\assets\\onboarding_voice": 20
+      }
+    }
+  },
+  "totals": {
+    "files": 8831,
+    "total_minutes": 763.1,
+    "identical_file_groups": 61,
+    "identical_files_extra": 61,
+    "duplicate_examples": [
+      [
+        "backend\\voice_engine\\sound\\cache\\news_09.wav",
+        "data\\Bible\\.internal\\audio\\responses\\mood\\mood_010_response_09.wav"
+      ],
+      [
+        "backend\\voice_engine\\sound\\Образ создан (второй).wav",
+        "backend\\voice_engine\\sound\\Образ создан.wav"
+      ],
+      [
+        "data\\Bible\\.internal\\audio\\responses\\farewell\\farewell_004_response_01.wav",
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\farewell\\farewell_004_response_01.wav"
+      ],
+      [
+        "data\\Bible\\.internal\\audio\\responses\\farewell\\farewell_004_response_02.wav",
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\farewell\\farewell_004_response_02.wav"
+      ],
+      [
+        "data\\Bible\\.internal\\audio\\responses\\farewell\\farewell_004_response_03.wav",
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\farewell\\farewell_004_response_03.wav"
+      ],
+      [
+        "data\\Bible\\.internal\\audio\\responses\\farewell\\farewell_004_response_04.wav",
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\farewell\\farewell_004_response_04.wav"
+      ],
+      [
+        "data\\Bible\\.internal\\audio\\responses\\farewell\\farewell_004_response_05.wav",
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\farewell\\farewell_004_response_05.wav"
+      ],
+      [
+        "data\\Bible\\.internal\\audio\\responses\\farewell\\farewell_004_response_06.wav",
+        "data\\Bible\\.internal\\audio\\staging_conversational_20261118\\farewell\\farewell_004_response_06.wav"
+      ]
+    ]
+  },
+  "longest": [
+    {
+      "rel": "backend\\voice_engine\\sound\\Джарвис - приветствие (Песня целиком).wav",
+      "seconds": 189.07
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\knowledge3\\entertainment\\entertainment_tale_01.wav",
+      "seconds": 39.29
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\knowledge3\\entertainment\\entertainment_tale_001.wav",
+      "seconds": 36.49
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\4709da5a696ee73e6b55ce14934cc97874506551.wav",
+      "seconds": 33.34
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\1d0768d809f8900f8f30dcf48dbbfa5e2db14777.wav",
+      "seconds": 32.89
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\7a4ff63a47f5b61330c94bf7ee0e7d1a692d3d42.wav",
+      "seconds": 32.14
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\knowledge3\\entertainment\\entertainment_tale_06.wav",
+      "seconds": 31.63
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\d10f6dac6ca6395cdfa7bc2562a0826bd9714550.wav",
+      "seconds": 31.25
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\ec18474d0d16467ee261c2e85236e75d22ed794e.wav",
+      "seconds": 31.0
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\677f697d0387d9a984a6d8d28eecd3d46fe6bed0.wav",
+      "seconds": 30.95
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\31c212b0d0f4a9b6096d8eb1c2b475c799bb1cb9.wav",
+      "seconds": 30.89
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\10c5e16986c898f5b9cb2962cd304b580b1bec50.wav",
+      "seconds": 30.53
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\knowledge3\\entertainment\\entertainment_tale_006.wav",
+      "seconds": 30.48
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\9df557ddb6141b52665694a45ac9947b2ebefa3c.wav",
+      "seconds": 30.12
+    },
+    {
+      "rel": "data\\Bible\\.internal\\audio\\library\\phrases\\675c5c3af3ed509ca03f052c36ac9f37cb78972e.wav",
+      "seconds": 30.03
+    }
+  ]
+}

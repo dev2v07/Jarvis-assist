@@ -1,4 +1,4 @@
-from core.agent_base import Agent
+from core.agent_base import Agent, ChatTurnFailed
 import uuid
 
 
@@ -89,7 +89,10 @@ class MainAgent(Agent):
                 future = self.pending[msg_id]
 
                 if not future.done():
-                    future.set_result(f"Ошибка: {error}")
+                    # Surface the failure as a failure.  Resolving it as a
+                    # normal result stored "Ошибка: ..." as an assistant
+                    # answer and reported the turn as completed.
+                    future.set_exception(ChatTurnFailed(str(error or "неизвестная ошибка")))
 
                 del self.pending[msg_id]
 

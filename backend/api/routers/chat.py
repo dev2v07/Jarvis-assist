@@ -3,10 +3,28 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import uuid
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+
+from core.agent_base import ChatTurnFailed
+
+
+def chat_turn_timeout_seconds() -> float:
+    """Server-side budget for one agent turn (A24-005).
+
+    It must stay below the desktop client's read timeout so that the client
+    always receives a definite answer or error instead of its own timeout
+    while the backend later stores a reply.
+    """
+    try:
+        value = float(os.getenv("JARVIS_CHAT_TURN_TIMEOUT", "240"))
+    except ValueError:
+        value = 240.0
+    return max(5.0, value)
 
 
 class ChatRequest(BaseModel):
@@ -80,9 +98,9 @@ def create_chat_router(
         # Keep a small, ordered context window for conversational replies.  The
         # current message is stored separately below, so only earlier turns are
         # sent to the agents.
-        context_messages = chat_store.list_messages(
-            req.chat_id, limit=12, latest=True, source="chat"
-        )
+        # Text and voice share one conversation.  `source` remains provenance
+        # metadata, but must never hide the other input mode from the model.
+        context_messages = chat_store.list_messages(req.chat_id, limit=12, latest=True)
         context_messages = [
             {"role": item.get("role", "user"), "content": item.get("content", "")}
             for item in context_messages
@@ -293,16 +311,55 @@ def create_chat_router(
         )
 
         try:
-            result = await future
+            # shield: a timeout must not cancel the shared future object that
+            # MainAgent may still resolve; the pending entry is dropped below.
+            result = await asyncio.wait_for(
+                asyncio.shield(future), timeout=chat_turn_timeout_seconds()
+            )
         except asyncio.CancelledError:
             main_agent.pending.pop(msg_id, None)
+            runtime_registry.mark_request_cancelled(msg_id)
             runtime_registry.publish_event(
                 event_type="turn.aborted",
                 source="chat",
                 request_id=msg_id,
                 payload={"chat_id": req.chat_id, "turn_id": turn_id},
             )
+            current = asyncio.current_task()
+            if (
+                runtime_registry.is_request_cancelled(f"turn:{turn_id}")
+                and current is not None
+                and hasattr(current, "uncancel")
+            ):
+                # User pressed «Стоп»: a definite, clean answer.
+                current.uncancel()
+                return JSONResponse(
+                    status_code=409,
+                    content={"detail": "Запрос отменён", "cancelled": True, "turn_id": turn_id},
+                )
             raise
+        except asyncio.TimeoutError:
+            main_agent.pending.pop(msg_id, None)
+            runtime_registry.mark_request_cancelled(msg_id)
+            runtime_registry.publish_event(
+                event_type="turn.failed",
+                source="chat",
+                request_id=msg_id,
+                payload={"chat_id": req.chat_id, "turn_id": turn_id, "error": "timeout"},
+            )
+            raise HTTPException(
+                status_code=504,
+                detail="Модель не ответила вовремя. Попробуйте ещё раз.",
+            )
+        except ChatTurnFailed as error:
+            main_agent.pending.pop(msg_id, None)
+            runtime_registry.publish_event(
+                event_type="turn.failed",
+                source="chat",
+                request_id=msg_id,
+                payload={"chat_id": req.chat_id, "turn_id": turn_id, "error": str(error)},
+            )
+            raise HTTPException(status_code=502, detail=str(error)[:400])
         finally:
             active_chat_tasks.pop(turn_id, None)
 

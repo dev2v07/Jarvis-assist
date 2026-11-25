@@ -251,6 +251,10 @@ class RuntimeRegistry:
     def __init__(self, *, max_events: int = 256) -> None:
         self._events: deque[RuntimeEvent] = deque(maxlen=max_events)
         self._lock = Lock()
+        # Request ids whose chat turn was cancelled or timed out.  Agents that
+        # stream from a provider check it so generation stops (A24-010).
+        self._cancelled_order: deque[str] = deque(maxlen=512)
+        self._cancelled: set[str] = set()
         self.providers = ProviderStatusService()
 
     def create_context(
@@ -271,6 +275,23 @@ class RuntimeRegistry:
             locale=locale,
             metadata=metadata,
         )
+
+    def mark_request_cancelled(self, request_id: str | None) -> None:
+        if not request_id:
+            return
+        with self._lock:
+            if request_id in self._cancelled:
+                return
+            if len(self._cancelled_order) == self._cancelled_order.maxlen:
+                self._cancelled.discard(self._cancelled_order[0])
+            self._cancelled_order.append(request_id)
+            self._cancelled.add(request_id)
+
+    def is_request_cancelled(self, request_id: str | None) -> bool:
+        if not request_id:
+            return False
+        with self._lock:
+            return request_id in self._cancelled
 
     def publish_event(
         self,

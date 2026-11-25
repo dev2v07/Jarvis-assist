@@ -1,0 +1,188 @@
+{
+  "label": "G_speakers_strong_echo",
+  "in": 2,
+  "out": 5,
+  "echo_gain": 0.5,
+  "stt_engine": "vosk-silero",
+  "env": [
+    "JARVIS_VOICE_TTS_STREAMING=sentences",
+    "HEL_OLLAMA_NUM_CTX=8192"
+  ],
+  "settings": {
+    "barge_in": "any",
+    "tts_streaming": "sentences",
+    "options": {
+      "barge_in": [
+        "any",
+        "stopwords"
+      ],
+      "tts_streaming": [
+        "sentences",
+        "off"
+      ]
+    }
+  },
+  "dialogue": [],
+  "scenarios": [
+    {
+      "scenario": "barge_start",
+      "interruption": "barge_new.wav",
+      "delay_s": 0.3,
+      "user_gain": 1.0,
+      "playback_stopped": false,
+      "old_turn_status": "completed",
+      "old_turn_reason": "",
+      "old_answer_source": "voice",
+      "old_answer_chars": 188,
+      "new_turns": 0,
+      "stats": {
+        "stop_word_rejected_as_echo": 29
+      }
+    },
+    {
+      "scenario": "barge_middle",
+      "interruption": "barge_new.wav",
+      "delay_s": 4.0,
+      "user_gain": 1.0,
+      "playback_stopped": false,
+      "old_turn_status": "completed",
+      "old_turn_reason": "",
+      "old_answer_source": "voice",
+      "old_answer_chars": 188,
+      "new_turns": 0,
+      "stats": {
+        "stop_word_rejected_as_echo": 59
+      }
+    },
+    {
+      "scenario": "barge_change_topic",
+      "interruption": "q_change.wav",
+      "delay_s": 4.0,
+      "user_gain": 1.0,
+      "playback_stopped": false,
+      "old_turn_status": "completed",
+      "old_turn_reason": "",
+      "old_answer_source": "voice",
+      "old_answer_chars": 201,
+      "new_turns": 0,
+      "stats": {
+        "stop_word_rejected_as_echo": 76
+      }
+    },
+    {
+      "scenario": "barge_stop_word",
+      "interruption": "stop_word.wav",
+      "delay_s": 3.0,
+      "user_gain": 1.0,
+      "playback_stopped": false,
+      "old_turn_status": "completed",
+      "old_turn_reason": "",
+      "old_answer_source": "voice",
+      "old_answer_chars": 201,
+      "new_turns": 0,
+      "stats": {
+        "stop_word_rejected_as_echo": 99
+      }
+    },
+    {
+      "scenario": "barge_long_answer",
+      "interruption": "barge_new.wav",
+      "delay_s": 6.0,
+      "user_gain": 1.0,
+      "playback_stopped": true,
+      "user_start_to_playback_stop_ms": 1313.0,
+      "old_turn_status": "completed",
+      "old_turn_reason": "",
+      "old_answer_source": "voice",
+      "old_answer_chars": 179,
+      "new_turns": 0,
+      "stats": {
+        "stop_word_rejected_as_echo": 115
+      }
+    },
+    {
+      "scenario": "echo_only",
+      "answers": 4,
+      "completed": 4,
+      "false_interruptions": 0,
+      "stats": {
+        "stop_word_rejected_as_echo": 257
+      }
+    }
+  ],
+  "warmup": {
+    "recognised": true,
+    "seconds": 27.3,
+    "turn_id": "00e11e3d7f64",
+    "route": "model",
+    "stt_engine": "vosk-streaming",
+    "tts_mode": "sentences",
+    "tts_requests": 2,
+    "outcome": "spoken",
+    "end_of_turn_ms": 640.0,
+    "stt_ms": 16.0,
+    "queue_ms": 0.0,
+    "knowledge_ms": 672.0,
+    "llm_first_token_ms": 438.0,
+    "llm_total_ms": 1110.0,
+    "tts_first_synth_ms": 14766.0,
+    "speech_ms": 7844.0,
+    "speech_end_to_ack_ms": 1328.0,
+    "tts_sentences": 2,
+    "segments": [
+      {
+        "index": 0,
+        "chars": 101,
+        "state": "played",
+        "cached": false,
+        "wait_for_synth_ms": 0.0,
+        "synth_ms": 13813.0,
+        "audio_ms": 5990.7,
+        "ready_to_play_ms": 0.0
+      },
+      {
+        "index": 1,
+        "chars": 28,
+        "state": "played",
+        "cached": false,
+        "wait_for_synth_ms": 13656.0,
+        "synth_ms": 1984.0,
+        "audio_ms": 1671.8,
+        "ready_to_play_ms": 4110.0
+      }
+    ],
+    "llm_first_sentence_ms": 953.0,
+    "sentence_gaps_ms": [
+      0.0
+    ],
+    "speech_end_to_first_token_ms": 1781.0,
+    "speech_end_to_first_audio_ms": 16109.0,
+    "speech_end_to_answer_end_ms": 23953.0,
+    "status": "completed",
+    "cancel_reason": "",
+    "vad_tail_ms": -703.0,
+    "user_end_to_end_of_turn_ms": -63.0,
+    "user_end_to_llm_first_token_ms": 1078.0,
+    "user_end_to_audio_started_ms": 15406.0,
+    "user_end_to_audio_ended_ms": 23250.0,
+    "answer_chars": 130,
+    "answer_source": "voice",
+    "user_chars": 34,
+    "barge_in_utterance": false
+  },
+  "last_error": "",
+  "stats": {
+    "stop_word_rejected_as_echo": 257
+  },
+  "live_turns_left": 0,
+  "pending_answers_left": 0,
+  "threads_start_end": [
+    6,
+    6
+  ],
+  "echo_gate": {
+    "calibrated": true,
+    "coupling_db": -0.0,
+    "noise": 2.5e-07
+  }
+}

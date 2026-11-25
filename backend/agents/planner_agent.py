@@ -92,6 +92,45 @@ class Planner(Agent):
         g = goal.lower()
         steps = []
 
+        # Desktop app/window/browser commands (свернуть, развернуть,
+        # полноэкранный режим, написать в приложение, скриншот...) use one
+        # strict parser shared with Voice Mode.  It only matches full command
+        # phrases, so ordinary conversation never reaches it.
+        from services.app_command_service import APP_COMMANDS
+        from services.figma_mcp_service import FigmaService
+        from services.plugin_service import PLUGINS
+
+        def sysadmin(action, params=None):
+            return [{
+                "title": goal, "route": "system", "action": "sysadmin",
+                "sysadmin_action": action, "sysadmin_params": params or {},
+            }]
+
+        # User plugins (plugins/*.py) and Figma over MCP come first: both
+        # match only their own explicit phrases.
+        from services.clock_answers import answer as clock_answer
+
+        if clock_answer(goal):
+            return sysadmin("clock", {"text": goal})
+        if PLUGINS.match(goal) is not None:
+            return sysadmin("plugin", {"text": goal})
+        if FigmaService.parse(goal) is not None:
+            return sysadmin("figma", {"text": goal})
+
+        app_command = APP_COMMANDS.parse(goal)
+        if app_command is not None:
+            return [{
+                "title": goal,
+                "route": "system",
+                "action": "sysadmin",
+                "sysadmin_action": "app_command",
+                "sysadmin_params": {
+                    "action": app_command.action,
+                    "target": app_command.target,
+                    "text": app_command.text,
+                },
+            }]
+
         # FILE 1.0 owns workspace file/folder requests.  Known Windows shell
         # folders stay with SYSADMIN's existing "open folder" path.
         if self._is_file_request(g) and not self._is_system_folder_request(g):

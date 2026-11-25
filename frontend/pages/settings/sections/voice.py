@@ -75,6 +75,54 @@ def build_voice_section(owner):
     voice_form.addRow(QLabel("Фактический движок"), QLabel(
         "Fish Audio: S2.1 Pro Free"
     ))
+
+    # Voice Mode 2.0: how Jarvis can be interrupted and how answers are
+    # voiced.  Stored by the backend in the runtime config; the combos only
+    # show the backend's confirmed value.
+    owner.voice_barge_in_combo = QComboBox()
+    owner.voice_barge_in_combo.addItem("Любая речь", "any")
+    owner.voice_barge_in_combo.addItem("Только стоп-слова", "stopwords")
+    owner.voice_barge_in_combo.setToolTip(
+        "Как перебить Jarvis, пока он говорит. С колонками и громким звуком "
+        "надёжнее «Только стоп-слова»; с наушниками работает любая речь."
+    )
+    voice_form.addRow(QLabel("Перебивание"), owner.voice_barge_in_combo)
+    owner.voice_tts_streaming_combo = QComboBox()
+    owner.voice_tts_streaming_combo.addItem("По предложениям (быстрее начинает)", "sentences")
+    owner.voice_tts_streaming_combo.addItem("Одним запросом (как раньше)", "off")
+    voice_form.addRow(QLabel("Озвучивание ответа"), owner.voice_tts_streaming_combo)
+
+    def apply_voice_behaviour(data):
+        for combo, key in (
+            (owner.voice_barge_in_combo, "barge_in"),
+            (owner.voice_tts_streaming_combo, "tts_streaming"),
+        ):
+            index = combo.findData(str((data or {}).get(key) or ""))
+            if index >= 0:
+                combo.blockSignals(True)
+                combo.setCurrentIndex(index)
+                combo.blockSignals(False)
+
+    def save_voice_behaviour(*_args):
+        owner._run_network_operation(
+            "voice-settings-save",
+            apply_voice_behaviour,
+            lambda _error: None,
+            payload={
+                "barge_in": owner.voice_barge_in_combo.currentData(),
+                "tts_streaming": owner.voice_tts_streaming_combo.currentData(),
+            },
+        )
+
+    owner.voice_barge_in_combo.currentIndexChanged.connect(save_voice_behaviour)
+    owner.voice_tts_streaming_combo.currentIndexChanged.connect(save_voice_behaviour)
+    if hasattr(owner, "_run_network_operation"):
+        QTimer.singleShot(
+            0,
+            lambda: owner._run_network_operation(
+                "voice-settings-load", apply_voice_behaviour, lambda _error: None
+            ),
+        )
     voice_layout.addLayout(voice_form)
     voice_layout.addStretch(1)
     voice_actions = QHBoxLayout()

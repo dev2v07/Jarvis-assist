@@ -28,9 +28,10 @@ class HudLabelCalibrationTests(unittest.TestCase):
         self.hud.set_scale_label_settings({"50": {"x": 321, "y": 222, "size": 27, "scale": 140}})
         self.assertEqual((self.hud.scale_label_settings["50"]["x"], self.hud.scale_label_settings["50"]["y"]), (321.0, 222.0))
         self.assertEqual(self.hud.scale_label_settings["50"]["size"], 27.0)
-        self.assertEqual(self.hud.scale_label_settings["0"], {"x": 355.0, "y": 175.0, "size": 11.0, "scale": 100.0})
-        self.hud.set_scale_label_settings(self.hud.SCALE_LABEL_DEFAULTS)
-        self.assertEqual(self.hud.scale_label_settings["50"]["x"], 475.0)
+        defaults = self.hud.SCALE_LABEL_DEFAULTS
+        self.assertEqual(self.hud.scale_label_settings["0"], {k: float(v) for k, v in defaults["0"].items()})
+        self.hud.set_scale_label_settings(defaults)
+        self.assertEqual(self.hud.scale_label_settings["50"]["x"], float(defaults["50"]["x"]))
 
     def test_calibration_mode_is_local_and_ends(self):
         self.hud.begin_scale_label_calibration("0")

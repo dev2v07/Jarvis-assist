@@ -13,7 +13,7 @@ from PySide6.QtWidgets import *
 def build_chat_section(owner, section_page):
     def chat_inline(layout, edits, actions):
         checks = []
-        for key, label, fallback in (("chat_incoming_acrylic", "Стеклянные входящие сообщения", True), ("chat_outgoing_acrylic", "Стеклянные исходящие сообщения", False), ("chat_show_avatars", "Показывать аватары", True), ("chat_show_timestamps", "Показывать время сообщений", True), ("chat_compact_mode", "Компактный режим", False), ("chat_media_autoplay", "Автовоспроизведение медиа", False)):
+        for key, label, fallback in (("chat_incoming_acrylic", "Стеклянные входящие сообщения", False), ("chat_outgoing_acrylic", "Стеклянные исходящие сообщения", False), ("chat_show_avatars", "Показывать аватары", True), ("chat_show_timestamps", "Показывать время сообщений", True), ("chat_compact_mode", "Компактный режим", False), ("chat_media_autoplay", "Автовоспроизведение медиа", False)):
             check = QCheckBox(label)
             check.setChecked(owner.ui_settings.value(key, fallback, type=bool))
             checks.append((key, check))

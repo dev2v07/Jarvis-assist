@@ -1,0 +1,30 @@
+{
+  "engine": "xtts_cpu",
+  "load_s": 24.32,
+  "rss_base_mb": 15.6,
+  "rss_after_load_mb": 4614.3,
+  "sentences": [
+    {
+      "name": "short",
+      "chars": 20,
+      "synth_s": 16.31,
+      "audio_s": 3.8,
+      "rtf": 4.29
+    },
+    {
+      "name": "medium",
+      "chars": 86,
+      "synth_s": 27.98,
+      "audio_s": 6.12,
+      "rtf": 4.57
+    },
+    {
+      "name": "long",
+      "chars": 214,
+      "synth_s": 103.13,
+      "audio_s": 22.46,
+      "rtf": 4.59
+    }
+  ],
+  "rss_peak_mb": 2798.6
+}

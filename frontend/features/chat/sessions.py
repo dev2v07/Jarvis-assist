@@ -11,6 +11,7 @@ from PySide6.QtGui import *
 from PySide6.QtWidgets import *
 
 from app.diagnostics import ui_trace as _ui_trace
+from app.paths import BASE_DIR
 from features.chat.widgets import ChatItemWidget
 
 
@@ -347,6 +348,8 @@ class ChatSessionsMixin:
                 )
             self.load_chat_history()
         self.load_chat_sessions()
+        if hasattr(self, "history_list"):
+            self.load_history_sessions()
 
     def archive_chat(self, item):
         chat_id = str(item.data(Qt.ItemDataRole.UserRole) or "default")
@@ -561,36 +564,114 @@ class ChatSessionsMixin:
             if str(session.get("mode") or "").upper() != "GAME"
         ]
         self.refresh_history_button.setEnabled(True)
-        self.history_hint.setText("Выберите чат, чтобы открыть его историю")
+        self._history_sessions = sessions
+        self.render_history_sessions()
+
+    def render_history_sessions(self):
+        """Draw the history list: search filter, active/archive view, row actions."""
+        if not hasattr(self, "history_list"):
+            return
+        sessions = list(getattr(self, "_history_sessions", []) or [])
+        search = getattr(self, "history_search", None)
+        query = " ".join(str(search.text() if search is not None else "").lower().replace("ё", "е").split())
+        toggle = getattr(self, "history_archive_toggle", None)
+        show_archive = bool(toggle is not None and toggle.isChecked())
+        shown = [
+            session for session in sessions
+            if bool(session.get("archived")) == show_archive
+            and (not query or query in str(session.get("title") or "").lower().replace("ё", "е"))
+        ]
+        if show_archive:
+            hint = "Архив пуст" if not shown else "Архивированные чаты. «Вернуть» возвращает чат в список."
+        elif query and not shown:
+            hint = "Ничего не найдено"
+        else:
+            hint = "Выберите чат, чтобы открыть его историю"
+        self.history_hint.setText(hint)
         self.history_list.clear()
-        for session in sessions:
+        for session in shown:
+            chat_id = str(session.get("id") or "default")
             item = QListWidgetItem()
-            item.setData(Qt.ItemDataRole.UserRole, str(session.get("id") or "default"))
+            item.setData(Qt.ItemDataRole.UserRole, chat_id)
             # Keep an actual right-side gutter: a size hint equal to the viewport
             # width clips the rounded edge at fractional Windows DPI.
             item.setSizeHint(QSize(max(1, self.history_list.viewport().width() - 12), 64))
             row = QWidget()
             row.setObjectName("historyRow")
-            row.setProperty(
-                "active",
-                str(item.data(Qt.ItemDataRole.UserRole)) == str(getattr(self, "current_chat_id", "default")),
-            )
+            row.setProperty("active", chat_id == str(getattr(self, "current_chat_id", "default")))
             row.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
             row.setAutoFillBackground(False)
-            row_layout = QVBoxLayout(row)
+            row_layout = QHBoxLayout(row)
             row_layout.setContentsMargins(16, 9, 16, 9)
-            row_layout.setSpacing(3)
+            row_layout.setSpacing(6)
+            text_box = QVBoxLayout()
+            text_box.setSpacing(3)
             title = QLabel(str(session.get("title") or "Новый чат"))
             title.setStyleSheet("font-size:14px; color:white;")
+            title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             details = QLabel(
                 "Архив" if session.get("archived") else
                 ("Закреплён" if session.get("pinned") else "Недавний")
             )
             details.setStyleSheet("font-size:11px; color:#888;")
-            row_layout.addWidget(title)
-            row_layout.addWidget(details)
+            text_box.addWidget(title)
+            text_box.addWidget(details)
+            row_layout.addLayout(text_box, 1)
+            row.label = title  # shared rename/delete dialogs read the title here
+            if chat_id != "default":
+                actions = (
+                    ("Переименовать", "historyRowAction", lambda _=False, cid=chat_id, t=title: self.rename_history_chat(cid, t)),
+                    ("Вернуть" if session.get("archived") else "В архив", "historyRowAction",
+                     lambda _=False, cid=chat_id: self.toggle_history_archive(cid)),
+                    ("Удалить", "historyRowDelete", lambda _=False, it=item: self.delete_chat(it)),
+                )
+                for text, name, handler in actions:
+                    button = QToolButton()
+                    button.setObjectName(name)
+                    button.setText(text)
+                    button.setCursor(Qt.CursorShape.PointingHandCursor)
+                    button.clicked.connect(handler)
+                    row_layout.addWidget(button)
             self.history_list.addItem(item)
             self.history_list.setItemWidget(item, row)
+
+    def _refresh_after_history_change(self, _data=None):
+        self.load_history_sessions()
+        self.load_chat_sessions()
+
+    def rename_history_chat(self, chat_id, title_label):
+        dialog = QInputDialog(self)
+        dialog.setWindowTitle("Переименовать чат")
+        dialog.setLabelText("Новое название:")
+        dialog.setTextValue(title_label.text())
+        dialog.setOkButtonText("Сохранить")
+        dialog.setCancelButtonText("Отмена")
+        dialog.setStyleSheet(
+            "QInputDialog { background: #12151c; } QLabel { color: white; font-size: 13px; }"
+            "QLineEdit { background: rgba(255,255,255,18); color: white; border: 1px solid rgba(0,170,255,150);"
+            " border-radius: 8px; padding: 7px 9px; }"
+            "QPushButton { background: #0a86c8; color: white; border: none; border-radius: 9px;"
+            " padding: 7px 16px; min-width: 88px; }"
+        )
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        text = dialog.textValue().strip()
+        if not text or text == title_label.text():
+            return
+        self._run_session_operation(
+            "session-rename", str(chat_id), params={"title": text},
+            on_success=self._refresh_after_history_change,
+        )
+
+    def toggle_history_archive(self, chat_id):
+        chat_id = str(chat_id)
+
+        def done(data):
+            if str(getattr(self, "current_chat_id", "")) == chat_id and isinstance(data, dict) and data.get("archived"):
+                self._remove_chat_item(chat_id)
+            self._refresh_after_history_change()
+
+        self._run_session_operation("session-archive", chat_id, on_success=done)
 
     def open_history_chat(self, item):
         chat_id = str(item.data(Qt.ItemDataRole.UserRole) or "default")

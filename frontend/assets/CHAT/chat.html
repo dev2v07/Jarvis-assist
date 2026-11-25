@@ -265,7 +265,10 @@
         .message.user { align-self: flex-end; flex-direction: row-reverse; width: fit-content; max-width: 82%; }
         .message.agent { align-self: flex-start; }
         .message.system { align-self: center; opacity: 0.7; font-size: 12px; max-width: 100%; }
-        .message.processing .message-content { opacity: 0.7; }
+        /* A reply being generated keeps the exact look of the finished
+           bubble.  Dimming it exposed the incoming texture as a
+           translucent "glass frame" that snapped solid on completion. */
+        .message.processing .message-content { opacity: 1; }
         .typing-indicator { display: inline-flex; align-items: center; gap: 7px; min-width: 76px; color: var(--fg-main); font-style: normal; }
         /* Three native round dots instead of a clipped "..." string. */
         .typing-indicator .typing-dots { display: inline-flex; align-items: center; width: auto; gap: var(--typing-dot-gap, 5px); overflow: visible; }
@@ -369,6 +372,8 @@
         .message-context-actions button:hover { background: rgba(255,255,255,0.10); }
         .message-context-actions button.danger { color: #ff7676; }
         .message-text { line-height: 1.6; }
+        /* Voice Mode 2.0: an answer the user interrupted (source=voice_interrupted). */
+        .voice-interrupted-note { margin-top: 4px; font-size: 0.78em; color: var(--fg-muted); font-style: italic; }
         .message-text code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.9em; }
         .message-text pre { background: rgba(0,0,0,0.5); padding: 12px; border-radius: 8px; overflow-x: auto; margin: 8px 0; }
         .message-text pre code { background: transparent; padding: 0; font-size: 0.85em; }
@@ -394,7 +399,9 @@
         .btn-reply { background: var(--blue); color: white; }
         .btn-pin { background: var(--yellow); color: #121212; }
         .btn-unpin { background: var(--fg-muted); color: white; }
-        .typing-indicator { display: flex; gap: 4px; padding: 10px 14px; align-self: flex-start; }
+        /* Legacy standalone indicator only; the in-bubble indicator keeps
+           the bubble's own padding so the frame does not grow. */
+        .typing-indicator:not([role="status"]) { display: flex; gap: 4px; padding: 10px 14px; align-self: flex-start; }
         .typing-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg-muted); animation: bounce 1.4s infinite ease-in-out both; }
         .typing-dot:nth-child(1) { animation-delay: -0.32s; }
         .typing-dot:nth-child(2) { animation-delay: -0.16s; }
@@ -589,7 +596,8 @@
         function trackProcessingMessage(message) {
             if (!message || message.id === undefined || message.id === null) return;
             const id = String(message.id);
-            if (message.status === 'processing') activeProcessingIds.add(id);
+            // 'speaking': a voice answer whose text grows while Jarvis says it.
+            if (message.status === 'processing' || message.status === 'speaking') activeProcessingIds.add(id);
             else if (TERMINAL_MESSAGE_STATUSES.has(String(message.status || '').toLowerCase())) {
                 activeProcessingIds.delete(id);
             }
@@ -788,9 +796,27 @@
         // Agent messages may contain Unicode emoji from the model. Keep the
         // stored text unchanged, but render those glyphs through our Retro
         // Emoji pack so the chat never mixes in the Windows/browser emoji font.
+        // Jarvis may answer with an animated Mail.Ru Agent kolobok by writing
+        // [[mult:name]].  Only names from the bundled pack are accepted, so a
+        // model can never point the chat at an arbitrary file or URL.
+        const AGENT_MULTS = new Set(["air_kiss", "bad", "biggrin", "blum1", "blush", "bomb", "bye2", "cool", "crazy", "cry", "dance", "diablo", "drinks", "gamer", "girl_angel", "give_heart", "give_rose", "good", "hang1", "hi", "i_am_so_happy", "ireful", "kiss", "kiss3", "lol", "mad", "man_in_love", "mocking", "music", "nea", "pardon", "rofl", "sad", "scratch_one-s_head", "shok", "shout", "smile", "sorry", "unknown", "wacko1", "wink", "yahoo", "yes"]);
+        const AGENT_MULT_PATTERN = /\[\[\s*mult\s*:\s*([a-z0-9_\-]+)\s*\]\]/gi;
+
+        function stripAgentMultTokens(text) {
+            return String(text || '').replace(AGENT_MULT_PATTERN, '').replace(/[ \t]{2,}/g, ' ');
+        }
+
         function renderAgentRetroEmoji(text, inline = false) {
             const replacements = [];
-            const source = String(text || '').replace(
+            const mults = [];
+            const withMults = String(text || '').replace(AGENT_MULT_PATTERN, (match, rawName) => {
+                const name = String(rawName || '').toLowerCase();
+                if (!AGENT_MULTS.has(name)) return '';
+                const token = `CT_AGENT_MULT_${mults.length}_TOKEN`;
+                mults.push({ token, name });
+                return token;
+            });
+            const source = withMults.replace(
                 /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu,
                 emoji => {
                     const knownIndex = retroEmojiFallbacks.indexOf(emoji);
@@ -805,6 +831,10 @@
             let html = inline ? renderInlineMarkdown(source) : renderMarkdown(source);
             replacements.forEach(item => {
                 const markup = `<span class="inline-retro-emoji" data-animation="${item.file}" data-fallback="" aria-label="Retro Emoji"></span>`;
+                html = html.split(item.token).join(markup);
+            });
+            mults.forEach(item => {
+                const markup = `<img class="inline-emote agent-mult" src="stickers/mailru/koloboks/${item.name}.gif" alt="${item.name}" title="${item.name}">`;
                 html = html.split(item.token).join(markup);
             });
             return html;
@@ -1283,7 +1313,7 @@
         function renderMessageBody(message, attachments) {
             const content = String(message.content || '');
             const emotes = attachments.filter(item => item && item.emote);
-            const renderText = message && message.role === 'agent'
+            const renderText = message && (message.role === 'agent' || message.role === 'assistant')
                 ? (value, inline = false) => renderAgentRetroEmoji(value, inline)
                 : (value, inline = false) => inline ? renderInlineMarkdown(value) : renderMarkdown(value);
             if (!emotes.length || !content.includes('\ufffc')) {
@@ -1292,7 +1322,7 @@
             const parts = content.split('\ufffc');
             let html = '';
             parts.forEach((part, index) => {
-                if (message && message.role === 'agent') {
+                if (message && (message.role === 'agent' || message.role === 'assistant')) {
                     html += renderMentions(renderText(part, true), message);
                 } else {
                     html += renderMentions(renderInlineMarkdown(part), message);
@@ -1363,7 +1393,7 @@
             // While deltas arrive, keep the body as escaped plain text. Full
             // Markdown/media rendering happens once, on the terminal result.
             if (content && content !== '[Processing...]' && content !== '[Typing...]') {
-                textNode.innerHTML = escapeHtml(content).replace(/\n/g, '<br>');
+                textNode.innerHTML = escapeHtml(stripAgentMultTokens(content)).replace(/\n/g, '<br>');
             } else if (!textNode.querySelector('.typing-indicator')) {
                 textNode.innerHTML = renderProcessingIndicator(msg);
             }
@@ -1421,6 +1451,10 @@
                 orderedContentHtml += createQuoteBlock(msg.parent_message);
             }
             orderedContentHtml += `<div class="message-text">${inlineMessageBody}</div>`;
+            if (msg.source === 'voice_interrupted' && !String(msg.content || '').startsWith('⏹')) {
+                // Only the part Jarvis actually said before the interruption is stored.
+                orderedContentHtml += `<div class="voice-interrupted-note">⏹ Ответ прерван — показана только произнесённая часть</div>`;
+            }
             if (musicAttachments.length) orderedContentHtml += renderAttachmentGroup(musicAttachments);
             if (otherAttachments.length) orderedContentHtml += renderAttachmentGroup(otherAttachments);
             contentHtml = orderedContentHtml;

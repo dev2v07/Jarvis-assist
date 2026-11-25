@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 from PySide6.QtCore import QPoint, Qt
 
 from app.diagnostics import ui_trace as _ui_trace
@@ -18,7 +20,14 @@ class NavigationMixin:
             pages_index=self.pages.currentIndex() if hasattr(self, "pages") else None,
         )
         self._stop_voice_mode_for_navigation("смене раздела")
+        if row != 1 and hasattr(self, "chat_view"):
+            self.chat_view.page().runJavaScript(
+                "window.stopPolling && window.stopPolling();"
+            )
         if row == 1 and hasattr(self, "create_new_chat"):
+            # A mouse click emits currentRowChanged and itemClicked.  Remember
+            # this timestamp so the shared handler does not create two chats.
+            self._last_new_chat_row_change = time.monotonic()
             self.create_new_chat()
             self.set_settings_header_visible(False)
             _ui_trace("menu.row_changed.end", row=row, result="chat")
@@ -42,6 +51,19 @@ class NavigationMixin:
             result="settings" if row == 3 else "page",
             pages_index=self.pages.currentIndex(),
         )
+
+    def on_menu_item_clicked(self, item):
+        """Create another chat when the already-selected New Chat row is clicked."""
+        if not hasattr(self, "menu"):
+            return
+        if self.menu.row(item) != 1 or not hasattr(self, "create_new_chat"):
+            return
+        last = float(getattr(self, "_last_new_chat_row_change", 0.0) or 0.0)
+        if time.monotonic() - last < 0.5:
+            return
+        self._last_new_chat_row_change = time.monotonic()
+        self.create_new_chat()
+        self.set_settings_header_visible(False)
 
     def set_settings_header_visible(self, visible):
         """Keep the absolute settings labels in sync with the active page."""

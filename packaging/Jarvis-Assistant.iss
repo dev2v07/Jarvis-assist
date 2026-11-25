@@ -1,9 +1,12 @@
 #define MyAppName "Jarvis Assistant"
-#define MyAppVersion "0.2.0"
+#ifndef MyAppVersion
+; build_windows.ps1 passes the value from backend\version.py
+#define MyAppVersion "0.3.0"
+#endif
 #ifndef MySourceDir
 #define MySourceDir "..\dist\JarvisAssistant"
 #endif
-#define MyAppPublisher "Jarvis Assist contributors"
+#define MyAppPublisher "Tandem Marketing"
 #define MyAppPublisherURL "https://tandemarketing.ru"
 #define MyAppExeName "JarvisAssistant.exe"
 
@@ -28,6 +31,15 @@ WizardStyle=modern
 WizardImageFile=jarvis-preview.bmp
 WizardSmallImageFile=jarvis-preview-small.bmp
 Uninstallable=yes
+VersionInfoCompany={#MyAppPublisher}
+VersionInfoVersion={#MyAppVersion}
+VersionInfoProductName={#MyAppName}
+#ifdef SignInstaller
+; build_windows.ps1 defines the "jarvis" sign tool (signtool + Tandem
+; Marketing certificate + RFC 3161 timestamp) and passes /DSignInstaller.
+SignTool=jarvis
+SignedUninstaller=yes
+#endif
 
 [Languages]
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
@@ -35,6 +47,18 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 [Files]
 Source: "{#MySourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Excludes: "backend_runtime\_internal\config\*,backend_runtime\_internal\data\*,backend_runtime\_internal\logs\*,backend_runtime\data\*,backend\data\*,*.env,*.sqlite3,*.sqlite,*.db"
 Source: "..\frontend\assets\jarvis.ico"; DestDir: "{app}"; Flags: ignoreversion
+#ifdef WithOllama
+; Offline Lite payload (prepared by packaging\prepare_offline_payload.ps1):
+; the official Ollama installer and the light model, so the customer
+; installs once and downloads nothing.
+Source: "payload\OllamaSetup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall ignoreversion; Check: not OllamaInstalled
+Source: "payload\ollama-models\*"; DestDir: "{%USERPROFILE}\.ollama\models"; Flags: recursesubdirs onlyifdoesntexist uninsneveruninstall
+#endif
+
+#ifdef WithOllama
+[Run]
+Filename: "{tmp}\OllamaSetup.exe"; Parameters: "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES"; StatusMsg: "Устанавливаю локальную модель (Ollama)..."; Flags: waituntilterminated; Check: not OllamaInstalled
+#endif
 
 [Icons]
 Name: "{autodesktop}\Jarvis Assistant"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\jarvis.ico"; IconIndex: 0
@@ -46,6 +70,12 @@ Filename: "{cmd}"; Parameters: "/C reg delete ""HKCU\Software\Microsoft\Windows\
 [Code]
 var
   TandemLink: TNewStaticText;
+
+function OllamaInstalled: Boolean;
+begin
+  Result := FileExists(ExpandConstant('{localappdata}\Programs\Ollama\ollama.exe'))
+    or FileExists(ExpandConstant('{commonpf}\Ollama\ollama.exe'));
+end;
 
 procedure TandemLinkClick(Sender: TObject);
 var

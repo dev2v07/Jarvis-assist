@@ -86,6 +86,20 @@ class ConversationResolver:
             return "positive"
         return "neutral"
 
+    _NEW_REQUEST_START = (
+        "сколько", "который", "которое", "какой", "какая", "какое", "какие", "что", "чем ", "как ",
+        "где", "когда", "почему", "зачем", "кто", "куда", "откуда", "расскажи", "объясни",
+        "открой", "закрой", "запусти", "включи", "выключи", "найди", "покажи", "сделай",
+        "поставь", "сверни", "разверни", "напиши", "переключи", "посоветуй", "подскажи", "скажи",
+    )
+
+    @classmethod
+    def _is_new_request(cls, normalized: str) -> bool:
+        text = normalized.removeprefix("джарвис").strip(" ,")
+        if text.startswith(("а что", "а как", "а где", "а когда", "а сколько", "а почему")):
+            return True
+        return text.startswith(cls._NEW_REQUEST_START)
+
     @classmethod
     def _pending_reply(cls, kind: str, query: str) -> dict[str, Any] | None:
         mood = cls._classify_reply(query)
@@ -240,9 +254,11 @@ class ConversationResolver:
             }
 
         # Pending dialogue: the user answers the question Jarvis asked last.
+        # A new standalone question or command ("сколько время", "открой
+        # телеграм") is not an answer and must not be hijacked by it.
         last_assistant = cls._last_assistant(history)
         kind = cls._pending_kind(last_assistant)
-        if kind is not None:
+        if kind is not None and not cls._is_new_request(normalized):
             reply = cls._pending_reply(kind, query)
             if reply is not None:
                 return reply

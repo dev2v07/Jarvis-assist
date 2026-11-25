@@ -103,3 +103,14 @@ docs/knowledge/quality/export/
 
 # Runtime rotation state (rewritten while the assistant talks)
 data/Bible/index/runtime/
+
+# Offline installer payload (Ollama installer + model blobs, several GB)
+packaging/payload/
+
+# Google Calendar OAuth client and encrypted tokens (local only)
+backend/config/google_calendar_client.json
+backend/config/google_calendar.dpapi
+
+# Local secrets (owner's provider keys live in backend/config/.env)
+NVIDIA API.txt
+backend/config/.env.bak*

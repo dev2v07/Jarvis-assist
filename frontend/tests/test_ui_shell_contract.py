@@ -214,7 +214,10 @@ class UIShellContractTests(unittest.TestCase):
 
     def test_navigation_closes_voice_mode_without_blocking_gui(self):
         self.assertIn('self._stop_voice_mode_for_navigation("смене раздела")', SOURCE)
-        self.assertIn('self._stop_voice_mode_for_navigation("смене диалога")', SOURCE)
+        self.assertIn(
+            'self._stop_voice_mode_for_navigation("смене диалога", include_runtime=True)',
+            SOURCE,
+        )
         helper = SOURCE.split('def _stop_voice_mode_for_navigation', 1)[1].split(
             'def _sync_voice_mode_overlay', 1
         )[0]

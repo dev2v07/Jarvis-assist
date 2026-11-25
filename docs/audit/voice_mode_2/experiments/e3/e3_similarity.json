@@ -1,0 +1,76 @@
+{
+  "encoder": "wespeaker_en_voxceleb_resnet34 (sherpa-onnx)",
+  "reference": "mean of 24 Fish Jarvis phrases",
+  "rows": [
+    {
+      "engine": "fish_library_heldout",
+      "n": 10,
+      "cos_mean": 0.938,
+      "cos_min": 0.89,
+      "f0_median_hz": 114.1
+    },
+    {
+      "engine": "fish",
+      "n": 5,
+      "cos_mean": 0.912,
+      "cos_min": 0.844,
+      "f0_median_hz": 127.1
+    },
+    {
+      "engine": "xtts_fishref",
+      "n": 5,
+      "cos_mean": 0.9,
+      "cos_min": 0.776,
+      "f0_median_hz": 104.8
+    },
+    {
+      "engine": "piper_ruslan",
+      "n": 5,
+      "cos_mean": 0.816,
+      "cos_min": 0.766,
+      "f0_median_hz": 106.3
+    },
+    {
+      "engine": "film_clips_voice_engine_sound",
+      "n": 8,
+      "cos_mean": 0.727,
+      "cos_min": 0.482,
+      "f0_median_hz": 118.6
+    },
+    {
+      "engine": "piper_dmitri",
+      "n": 5,
+      "cos_mean": 0.707,
+      "cos_min": 0.669,
+      "f0_median_hz": 187.2
+    },
+    {
+      "engine": "piper_denis",
+      "n": 5,
+      "cos_mean": 0.702,
+      "cos_min": 0.65,
+      "f0_median_hz": 137.8
+    },
+    {
+      "engine": "kokoro_am_michael",
+      "n": 5,
+      "cos_mean": 0.655,
+      "cos_min": 0.621,
+      "f0_median_hz": 115.2
+    },
+    {
+      "engine": "silero_aidar",
+      "n": 5,
+      "cos_mean": 0.627,
+      "cos_min": 0.564,
+      "f0_median_hz": 120.7
+    },
+    {
+      "engine": "piper_irina",
+      "n": 5,
+      "cos_mean": 0.511,
+      "cos_min": 0.472,
+      "f0_median_hz": 173.2
+    }
+  ]
+}

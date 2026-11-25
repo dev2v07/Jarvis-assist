@@ -1,0 +1,36 @@
+﻿python.exe : C:\projects\Jarvis\.research\venv_dml\Lib\site-packages\TTS\tts\layers\xtts\xtts_manager.py:5: FutureWarni
+ng: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle mod
+ule implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (
+See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, t
+he default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during 
+unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlist
+ed by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any u
+se case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to 
+this experimental feature.
+At line:1 char:575
++ ... ments/e3b"; & $py docs/audit/voice_mode_2/experiments/e3b_xtts_fast.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\projects\Jar...mental feature.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.speakers = torch.load(speaker_file_path)
+C:\projects\Jarvis\.research\venv_dml\Lib\site-packages\TTS\utils\io.py:54: FutureWarning: You are using `torch.load` w
+ith `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible t
+o construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/p
+ytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_on
+ly` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects wi
+ll no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serial
+ization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have ful
+l control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(f, map_location=map_location, **kwargs)
+C:\projects\Jarvis\.research\venv_dml\Lib\site-packages\TTS\tts\layers\xtts\stream_generator.py:138: UserWarning: You h
+ave modified the pretrained model configuration to control generation. This is a deprecated strategy to control generat
+ion and will be removed soon, in a future version. Please use a generation configuration file (see https://huggingface.
+co/docs/transformers/main_classes/text_generation)
+  warnings.warn(
+{"name": "p1_short", "chars": 20, "synth_s": 3.18, "audio_s": 1.94, "rtf": 1.64, "stream_first_audio_s": 1.55, "stream_total_s": 3.21, "stream_rtf": 1.82}
+{"name": "p2_medium", "chars": 86, "synth_s": 11.51, "audio_s": 6.68, "rtf": 1.72, "stream_first_audio_s": 1.5, "stream_total_s": 19.8, "stream_rtf": 3.05}
+{"name": "p3_question", "chars": 82, "synth_s": 10.63, "audio_s": 6.18, "rtf": 1.72, "stream_first_audio_s": 1.61, "stream_total_s": 15.43, "stream_rtf": 2.7}
+{"name": "p4_numbers", "chars": 80, "synth_s": 12.3, "audio_s": 7.05, "rtf": 1.74, "stream_first_audio_s": 1.61, "stream_total_s": 20.4, "stream_rtf": 2.85}
+{"name": "p5_long", "chars": 214, "synth_s": 31.23, "audio_s": 15.13, "rtf": 2.06, "stream_first_audio_s": 2.25, "stream_total_s": 48.05, "stream_rtf": 3.51}
+SUMMARY {"device": "cpuq", "threads": 12, "torch": "2.4.1+cpu", "load_s": 19.25, "latents_s": 0.67}

@@ -71,7 +71,10 @@ class AssistantToggleContractTests(unittest.TestCase):
         method_start = self.SOURCE.index("def _stop_voice_chat_before_switch")
         method_end = self.SOURCE.index("    def toggle_voice_from_composer", method_start)
         method = self.SOURCE[method_start:method_end]
-        self.assertIn('_stop_voice_mode_for_navigation("смене диалога")', method)
+        self.assertIn(
+            '_stop_voice_mode_for_navigation("смене диалога", include_runtime=True)',
+            method,
+        )
         self.assertNotIn("requests.get(", method)
         self.assertNotIn("requests.post(", method)
         self.assertIn("_dictation_worker", method)

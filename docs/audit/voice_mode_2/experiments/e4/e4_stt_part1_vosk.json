@@ -1,0 +1,60 @@
+[
+  {
+    "engine": "vosk_small",
+    "load_s": 0.97,
+    "note": "streaming (partials), 16 kHz, CPU",
+    "wer_clean": 9.27,
+    "rtf_clean": 0.356,
+    "examples_clean": [
+      {
+        "ref": "задача ясна продолжаем",
+        "hyp": "задача ясна продолжаем"
+      },
+      {
+        "ref": "принято сэр сейчас разберусь",
+        "hyp": "принято с а сейчас разберусь"
+      },
+      {
+        "ref": "похоже ситуация становится любопытной",
+        "hyp": "похожая ситуация становится любопытный"
+      },
+      {
+        "ref": "задача ясна продолжаем",
+        "hyp": "задача ясна продолжаем"
+      }
+    ],
+    "wer_noisy": 16.94,
+    "rtf_noisy": 0.392,
+    "examples_noisy": [
+      {
+        "ref": "задача ясна продолжаем",
+        "hyp": "задача ясна продолжаем"
+      },
+      {
+        "ref": "принято сэр сейчас разберусь",
+        "hyp": "принято с а сейчас разберусь"
+      },
+      {
+        "ref": "похоже ситуация становится любопытной",
+        "hyp": "такая же ситуация становится любопытно"
+      },
+      {
+        "ref": "задача ясна продолжаем",
+        "hyp": "задача ясна продолжаем"
+      }
+    ],
+    "rss_mb": 379.4
+  },
+  {
+    "engine": "whisper_tiny",
+    "error": "LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input."
+  },
+  {
+    "engine": "whisper_base",
+    "error": "LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input."
+  },
+  {
+    "engine": "whisper_small",
+    "error": "LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, pass 'local_files_only=False' as input."
+  }
+]

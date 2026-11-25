@@ -58,6 +58,7 @@ class _AssistantUiProbe(QWidget):
 
 class _VoiceProbe(QWidget):
     _toggle_voice_runtime = JarvisUI._toggle_voice_runtime
+    _apply_voice_ui_state = JarvisUI._apply_voice_ui_state
     _adopt_voice_chat = JarvisUI._adopt_voice_chat
 
     def __init__(self):

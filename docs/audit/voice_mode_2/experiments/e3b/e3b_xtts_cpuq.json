@@ -1,0 +1,59 @@
+{
+  "device": "cpuq",
+  "threads": 12,
+  "torch": "2.4.1+cpu",
+  "rows": [
+    {
+      "name": "p1_short",
+      "chars": 20,
+      "synth_s": 3.18,
+      "audio_s": 1.94,
+      "rtf": 1.64,
+      "stream_first_audio_s": 1.55,
+      "stream_total_s": 3.21,
+      "stream_rtf": 1.82
+    },
+    {
+      "name": "p2_medium",
+      "chars": 86,
+      "synth_s": 11.51,
+      "audio_s": 6.68,
+      "rtf": 1.72,
+      "stream_first_audio_s": 1.5,
+      "stream_total_s": 19.8,
+      "stream_rtf": 3.05
+    },
+    {
+      "name": "p3_question",
+      "chars": 82,
+      "synth_s": 10.63,
+      "audio_s": 6.18,
+      "rtf": 1.72,
+      "stream_first_audio_s": 1.61,
+      "stream_total_s": 15.43,
+      "stream_rtf": 2.7
+    },
+    {
+      "name": "p4_numbers",
+      "chars": 80,
+      "synth_s": 12.3,
+      "audio_s": 7.05,
+      "rtf": 1.74,
+      "stream_first_audio_s": 1.61,
+      "stream_total_s": 20.4,
+      "stream_rtf": 2.85
+    },
+    {
+      "name": "p5_long",
+      "chars": 214,
+      "synth_s": 31.23,
+      "audio_s": 15.13,
+      "rtf": 2.06,
+      "stream_first_audio_s": 2.25,
+      "stream_total_s": 48.05,
+      "stream_rtf": 3.51
+    }
+  ],
+  "load_s": 19.25,
+  "latents_s": 0.67
+}

@@ -61,6 +61,7 @@ class SysadminService:
         "status", "memory", "cpu", "disks", "hardware", "top",
         "open_task_manager", "open_device_manager", "open_disk_management",
         "open_settings", "open_folder", "launch_app", "screenshot",
+        "app_command", "plugin", "figma", "clock",
     }
     STATE_ACTIONS = {"mute", "unmute", "volume", "close_app"}
     CRITICAL_ACTIONS = {"shutdown", "reboot"}
@@ -235,6 +236,21 @@ class SysadminService:
             return self._launch_app(str(params.get("target") or ""))
         if action == "screenshot":
             return self._screenshot()
+        if action == "app_command":
+            return self._app_command(params)
+        if action == "clock":
+            from services.clock_answers import answer as clock_answer
+
+            return clock_answer(str(params.get("text") or "")) or "Не понял вопрос о времени."
+        if action == "plugin":
+            from services.plugin_service import PLUGINS
+
+            reply = PLUGINS.handle(str(params.get("text") or ""))
+            return reply.text if reply else "Подходящий плагин не найден или выключен."
+        if action == "figma":
+            from services.figma_mcp_service import FIGMA
+
+            return FIGMA.handle(str(params.get("text") or "")) or "Команда Figma не распознана."
         if action == "mute":
             return self._set_mute(True)
         if action == "unmute":
@@ -383,23 +399,29 @@ class SysadminService:
         if not target:
             return "Не указано приложение."
         try:
-            item = self.applications.launch(target)
-            return f"Запускаю {item.get('name') or target}."
-        except FileNotFoundError:
-            return f"Приложение {target} не найдено на этом компьютере."
+            # Verified open: activates an already running window instead of
+            # starting a second copy and reports whether a window appeared.
+            from services.app_control_service import APP_CONTROL
+
+            return APP_CONTROL.open(target).message
         except Exception:
             return "Не удалось запустить приложение."
 
     def _screenshot(self) -> str:
-        try:
-            import pyautogui
-            directory = Path(os.getenv("LOCALAPPDATA", str(BASE_DIR))) / "Jarvis Assist" / "screenshots"
-            directory.mkdir(parents=True, exist_ok=True)
-            filename = directory / f"screenshot_{time.strftime('%Y%m%d_%H%M%S')}.png"
-            pyautogui.screenshot().save(filename)
-            return f"Скриншот сохранён: {filename}"
-        except Exception:
-            return "Не удалось создать скриншот."
+        return self._app_command({"action": "screenshot"})
+
+    def _app_command(self, params: dict[str, Any]) -> str:
+        from services.app_command_service import APP_COMMANDS, AppCommand
+
+        command = AppCommand(
+            str(params.get("action") or ""),
+            target=str(params.get("target") or ""),
+            text=str(params.get("text") or ""),
+        )
+        result = APP_COMMANDS.execute(command)
+        if command.action == "screenshot" and result.status == "SUCCESS":
+            return f"{result.message} Скриншот сохранён: {result.path}"
+        return result.message
 
     def _set_mute(self, muted: bool) -> str:
         try:
@@ -437,6 +459,20 @@ class SysadminService:
         lowered = target.lower()
         if lowered in self.PROTECTED_PROCESSES:
             return "Это системный процесс; закрывать его нельзя."
+        # Prefer the application's own close path (title-bar close/WM_CLOSE):
+        # it lets the app save state or ask about unsaved work.  Killing the
+        # process is only the fallback when no window exists.
+        try:
+            from services.app_command_service import APP_COMMANDS
+
+            windows = APP_COMMANDS.resolve_windows(target)
+        except Exception:
+            windows = []
+        windows = [w for w in windows if w.process_name not in self.PROTECTED_PROCESSES]
+        if windows:
+            from services.window_control_service import WINDOW_CONTROL
+
+            return WINDOW_CONTROL.close_window(windows[0]).message
         closed = []
         for process in psutil.process_iter(["pid", "name"]):
             name = str(process.info.get("name") or "")

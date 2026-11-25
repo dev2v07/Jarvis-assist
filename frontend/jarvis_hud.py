@@ -44,9 +44,10 @@ class JarvisHUD(QWidget):
     GAUGE_RADIUS = 300
     GAUGE_BG_SIZE = 82
     SCALE_LABEL_DEFAULTS = {
-        "0": {"x": 355, "y": 175, "size": 11, "scale": 100},
-        "50": {"x": 475, "y": 355, "size": 11, "scale": 100},
-        "100": {"x": 355, "y": 535, "size": 11, "scale": 100},
+        # factory = owner's accepted calibration (24.11.2026)
+        "0": {"x": 352, "y": 242, "size": 11, "scale": 100},
+        "50": {"x": 462, "y": 352, "size": 11, "scale": 100},
+        "100": {"x": 358, "y": 461, "size": 11, "scale": 100},
     }
 
     def __init__(self, accent_color=None, interface_font=None, text_color=None,

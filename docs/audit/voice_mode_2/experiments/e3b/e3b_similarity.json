@@ -1,0 +1,41 @@
+{
+  "encoder": "wespeaker_en_voxceleb_resnet34 (sherpa-onnx)",
+  "reference": "mean of 24 Fish Jarvis phrases",
+  "rows": [
+    {
+      "engine": "fish_library_heldout",
+      "n": 10,
+      "cos_mean": 0.938,
+      "cos_min": 0.89,
+      "f0_median_hz": 114.1
+    },
+    {
+      "engine": "xtts_cpuq",
+      "n": 5,
+      "cos_mean": 0.896,
+      "cos_min": 0.843,
+      "f0_median_hz": 115.6
+    },
+    {
+      "engine": "xtts_dml",
+      "n": 5,
+      "cos_mean": 0.891,
+      "cos_min": 0.835,
+      "f0_median_hz": 126.4
+    },
+    {
+      "engine": "xtts_cpu",
+      "n": 5,
+      "cos_mean": 0.883,
+      "cos_min": 0.755,
+      "f0_median_hz": 114.6
+    },
+    {
+      "engine": "film_clips_voice_engine_sound",
+      "n": 8,
+      "cos_mean": 0.727,
+      "cos_min": 0.482,
+      "f0_median_hz": 118.6
+    }
+  ]
+}

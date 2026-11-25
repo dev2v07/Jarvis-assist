@@ -21,6 +21,11 @@ if ($version -ne "3.11.9") {
 }
 & $python -m PyInstaller --version | Out-Null
 
+# Code signing (publisher Tandem Marketing): resolved before the long build so
+# a release build with JARVIS_SIGN_REQUIRED=1 fails fast.  See sign_windows.ps1.
+. "$PSScriptRoot\sign_windows.ps1"
+$signing = Get-JarvisSigningConfig
+
 New-Item -ItemType Directory -Force $dist | Out-Null
 
 # --clean removes build/ and dist/.  Preserve user-owned mutable state first so
@@ -95,6 +100,12 @@ if (-not (Test-Path -LiteralPath $backendCommands)) {
     throw "Backend bundle is missing _internal/voice_engine/commands.yaml"
 }
 
+# Sign our own executables before they are packed into the installer.
+if ($signing) {
+    $ownExecutables = @(Get-ChildItem -LiteralPath $guiDir -Filter *.exe -File) + @(Get-ChildItem -LiteralPath $frozenBackendDir -Filter *.exe -File)
+    Invoke-JarvisSign -Config $signing -Paths ($ownExecutables | ForEach-Object { $_.FullName })
+}
+
 $isccPath = $null
 $isccCommand = Get-Command iscc -ErrorAction SilentlyContinue
 if ($isccCommand) {
@@ -109,5 +120,27 @@ if (-not $isccPath) {
     Write-Warning "Inno Setup compiler (iscc.exe) was not found. The frozen folder was built; install Inno Setup and rerun this script to create Jarvis-Assistant-Setup.exe."
     exit 0
 }
-& $isccPath "/DMySourceDir=$guiDir" "$PSScriptRoot\Jarvis-Assistant.iss"
+$versionLine = Select-String -LiteralPath (Join-Path $root "backend\version.py") -Pattern '^APP_VERSION\s*=\s*"([^"]+)"' | Select-Object -First 1
+if (-not $versionLine) { throw "backend/version.py has no APP_VERSION" }
+$appVersion = $versionLine.Matches[0].Groups[1].Value
+$isccArgs = @("/DMySourceDir=$guiDir", "/DMyAppVersion=$appVersion")
+# Offline Lite installer: bundle Ollama and the light model when the payload
+# was prepared by packaging\prepare_offline_payload.ps1.
+if ((Test-Path -LiteralPath "$PSScriptRoot\payload\OllamaSetup.exe") -and (Test-Path -LiteralPath "$PSScriptRoot\payload\ollama-models\manifests")) {
+    $isccArgs += "/DWithOllama"
+    Write-Host "Bundling Ollama and the local model into the installer."
+} else {
+    Write-Warning "packaging\payload is not prepared: the installer will NOT include Ollama and the model."
+}
+if ($signing) {
+    # Inno Setup signs Jarvis-Assistant-Setup.exe and the uninstaller itself.
+    $isccArgs += "/DSignInstaller"
+    $isccArgs += (Get-JarvisInnoSignToolArg -Config $signing)
+}
+& $isccPath @isccArgs "$PSScriptRoot\Jarvis-Assistant.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed ($LASTEXITCODE)" }
+if ($signing) {
+    $setupExe = Join-Path $root "dist\Jarvis-Assistant-Setup.exe"
+    $setupSignature = Get-AuthenticodeSignature -LiteralPath $setupExe
+    Write-Host "Installer signature: $($setupSignature.Status) / $($setupSignature.SignerCertificate.Subject)"
+}

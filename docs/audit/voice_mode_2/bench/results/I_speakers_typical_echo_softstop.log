@@ -1,0 +1,35 @@
+10:42:05.961 jarvis.voice voice.turn.start turn_id=5b8e4f8b7213 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=34
+10:42:40.356 jarvis.voice voice.turn.start turn_id=f377fe2f20da session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=88
+10:42:47.536 jarvis.voice voice.barge_in.speech gate={"power_db": -20.9, "echo_db": -34.4, "noise_db": -66.0, "coupling_db": -19.5, "above": true, "speech": true, "confirmed": true}
+10:42:47.707 jarvis.voice voice.barge_in.stopped
+10:42:47.719 jarvis.voice voice.turn.interrupted turn_id=f377fe2f20da reason=barge_in heard_chars=0 of=181 exact=True
+10:42:51.979 jarvis.voice voice.turn.start turn_id=b10f493dddee session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=45
+10:43:07.105 jarvis.voice voice.turn.start turn_id=d8fa02907502 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=88
+10:43:21.485 jarvis.voice voice.barge_in.speech gate={"power_db": -21.2, "echo_db": -37.0, "noise_db": -66.0, "coupling_db": -19.4, "above": true, "speech": true, "confirmed": true}
+10:43:21.673 jarvis.voice voice.barge_in.stopped
+10:43:21.685 jarvis.voice voice.turn.interrupted turn_id=d8fa02907502 reason=barge_in heard_chars=0 of=201 exact=True
+10:43:25.928 jarvis.voice voice.turn.start turn_id=3b74a49234ba session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=45
+10:43:41.694 jarvis.voice voice.turn.start turn_id=6d69dfd21fc3 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=88
+10:43:53.006 jarvis.voice voice.barge_in.speech gate={"power_db": -30.1, "echo_db": -35.3, "noise_db": -66.0, "coupling_db": -18.4, "above": true, "speech": true, "confirmed": true}
+10:43:53.166 jarvis.voice voice.barge_in.stop_word word=замолчи gate={"power_db": -30.1, "echo_db": -35.3, "noise_db": -66.0, "coupling_db": -18.4, "above": true, "speech": true, "confirmed": true}
+10:43:53.206 jarvis.voice voice.barge_in.stopped
+10:43:53.207 jarvis.voice voice.barge_in.stopped
+10:43:53.218 jarvis.voice voice.turn.interrupted turn_id=6d69dfd21fc3 reason=barge_in heard_chars=0 of=186 exact=True
+10:43:54.942 jarvis.voice voice.turn.start turn_id=1daa97ece681 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=19
+10:43:57.504 jarvis.voice voice.turn.start turn_id=6ac1342ea425 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=21
+10:44:31.366 jarvis.voice voice.turn.start turn_id=1d8c8187771b session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=88
+10:44:42.157 jarvis.voice voice.barge_in.stop_word word=стоп gate={"power_db": -58.0, "echo_db": -35.5, "noise_db": -66.0, "coupling_db": -18.0, "above": false, "speech": true, "confirmed": false}
+10:44:42.358 jarvis.voice voice.barge_in.stopped
+10:44:42.370 jarvis.voice voice.turn.interrupted turn_id=1d8c8187771b reason=barge_in heard_chars=0 of=199 exact=True
+10:45:06.110 jarvis.voice voice.turn.start turn_id=ec56a3e87379 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=35
+10:45:19.477 jarvis.voice voice.barge_in.speech gate={"power_db": -23.1, "echo_db": -29.7, "noise_db": -66.0, "coupling_db": -18.0, "above": true, "speech": true, "confirmed": true}
+10:45:19.506 jarvis.voice voice.barge_in.stop_word word=помолчи gate={"power_db": -23.1, "echo_db": -29.7, "noise_db": -66.0, "coupling_db": -18.0, "above": true, "speech": true, "confirmed": true}
+10:45:19.649 jarvis.voice voice.barge_in.stopped
+10:45:19.649 jarvis.voice voice.barge_in.stopped
+10:45:19.660 jarvis.voice voice.turn.interrupted turn_id=ec56a3e87379 reason=barge_in heard_chars=112 of=184 exact=True
+10:45:23.906 jarvis.voice voice.turn.start turn_id=cc225166ffc5 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=45
+10:45:37.369 jarvis.voice voice.turn.start turn_id=dcf5141de552 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=19
+10:46:00.219 jarvis.voice voice.turn.start turn_id=d0b7290d8287 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=19
+10:46:20.540 jarvis.voice voice.turn.start turn_id=ee0ebc8037c8 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=19
+10:46:38.240 jarvis.voice voice.turn.start turn_id=755d94e37ee7 session=voice_40fc9f865dc341c08f17c37dacb043bf mode=ACTIVE chars=19
+10:46:51.559 jarvis.voice voice.turn.stop reason=session_closed

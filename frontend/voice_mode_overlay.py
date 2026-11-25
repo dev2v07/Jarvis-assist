@@ -4,6 +4,8 @@ import math
 
 from pathlib import Path
 
+from app.settings_store import open_ui_settings
+
 from PySide6.QtCore import QAbstractAnimation, QEasingCurve, QParallelAnimationGroup, Property, QPropertyAnimation, QPoint, QPointF, QRectF, QSettings, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap, QRadialGradient, QTransform
 from PySide6.QtWidgets import (
@@ -25,6 +27,8 @@ class _OrbCanvas(QWidget):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
         self._glow_strength = 0.35
+        self.paint_glow = True       # off when the glowing ring is the visual
+        self.on_glow = None          # forwards the animated glow to the ring
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
 
     def _get_glow_strength(self) -> float:
@@ -32,11 +36,15 @@ class _OrbCanvas(QWidget):
 
     def _set_glow_strength(self, value: float) -> None:
         self._glow_strength = max(0.0, min(1.0, float(value)))
+        if self.on_glow is not None:
+            self.on_glow(self._glow_strength)
         self.update()
 
     glowStrength = Property(float, _get_glow_strength, _set_glow_strength)
 
     def paintEvent(self, event) -> None:
+        if not self.paint_glow:
+            return
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         center = self.rect().center()
@@ -188,6 +196,96 @@ class _VoiceWaveform(QWidget):
         painter.end()
 
 
+class _GlowRing(QWidget):
+    """The glowing accent ring from the first-run tour, used as the Voice Mode visual.
+
+    Same drawing as the onboarding highlight (three concentric strokes of
+    #00aaff with 50/110/255 alpha), sized to the stage and animated by the
+    real voice state:
+      * waiting    - slow breathing;
+      * processing - a bright arc runs around the ring;
+      * speaking   - the ring swells with the actual audio level.
+    """
+
+    def __init__(self, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        # A window stylesheet with "background" must not paint a square here.
+        self.setStyleSheet("background: transparent;")
+        self._state = "waiting"
+        self._scale = 1.0
+        self._glow = 0.5
+        self._level = 0.0
+        self._target_level = 0.0
+        self._angle = 0.0
+        self._timer = QTimer(self)
+        self._timer.setInterval(33)
+        self._timer.timeout.connect(self._tick)
+
+    def set_running(self, running: bool) -> None:
+        if running and not self._timer.isActive():
+            self._timer.start()
+        elif not running:
+            self._timer.stop()
+
+    def set_state(self, state: str) -> None:
+        self._state = state
+        self.update()
+
+    def set_scale(self, scale: float) -> None:
+        self._scale = float(scale)
+        self.update()
+
+    def set_glow(self, glow: float) -> None:
+        self._glow = max(0.0, min(1.0, float(glow)))
+
+    def set_level(self, level: float, active: bool) -> None:
+        self._target_level = max(0.0, min(1.0, float(level))) if active else 0.0
+
+    def _tick(self) -> None:
+        self._level += (self._target_level - self._level) * 0.28
+        speed = {"processing": 5.5, "speaking": 1.2}.get(self._state, 0.6)
+        self._angle = (self._angle + speed) % 360.0
+        self.update()
+
+    def paintEvent(self, event) -> None:
+        if self.width() <= 0 or self.height() <= 0:
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        side = min(self.width(), self.height())
+        center = QPointF(self.width() / 2.0, self.height() / 2.0)
+        swell = self._level * 0.06 if self._state == "speaking" else 0.0
+        radius = side * 0.34 * self._scale * (1.0 + swell)
+        unit = max(1.0, side / 160.0)
+        boost = 0.55 + 0.45 * self._glow + (0.5 * self._level if self._state == "speaking" else 0.0)
+        # Soft halo outside the ring, like the tour highlight on a dark
+        # window; kept inside the widget so it never shows a square edge.
+        halo_radius = min(radius * 1.4, side * 0.49)
+        halo = QRadialGradient(center, halo_radius)
+        halo.setColorAt(min(0.95, radius * 0.78 / halo_radius), QColor(0, 170, 255, 0))
+        halo.setColorAt(min(0.97, radius / halo_radius), QColor(0, 170, 255, int(min(70, 38 * boost))))
+        halo.setColorAt(1.0, QColor(0, 170, 255, 0))
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(halo)
+        painter.drawEllipse(center, halo_radius, halo_radius)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        rect = QRectF(center.x() - radius, center.y() - radius, radius * 2, radius * 2)
+        for width, alpha in ((9, 50), (5, 110), (2, 255)):
+            pen = QPen(QColor(0, 170, 255, int(min(255, alpha * min(1.0, boost)))))
+            pen.setWidthF(width * unit * (1.0 + (self._level * 0.8 if self._state == "speaking" else 0.0)))
+            painter.setPen(pen)
+            painter.drawEllipse(rect)
+        if self._state == "processing":
+            arc = QPen(QColor(150, 225, 255, 235))
+            arc.setWidthF(3.2 * unit)
+            arc.setCapStyle(Qt.PenCapStyle.RoundCap)
+            painter.setPen(arc)
+            painter.drawArc(rect, int(-self._angle * 16), 70 * 16)
+        painter.end()
+
+
 class VoiceModeOverlay(QFrame):
     """A child overlay for the existing chat page, backed by real voice state."""
 
@@ -238,7 +336,12 @@ class VoiceModeOverlay(QFrame):
         self._calibration_mode = False
         self._drag_anchor = None
         self._resize_anchor = None
-        self._calibration_settings = QSettings("Jarvis", "Jarvis Assist")
+        self._calibration_settings = open_ui_settings()
+        # Visual of Voice Mode: "ring" (glowing ring from the first-run tour,
+        # default since 2026-11-24 by owner request) or "orb" (stone orb PNGs).
+        # The orb is kept as a fallback: set UI setting voice_mode_visual=orb.
+        visual = str(self._calibration_settings.value("voice_mode_visual", "ring") or "ring").strip().lower()
+        self._visual_mode = "orb" if visual == "orb" else "ring"
         self._build_ui()
         self._frame_timer = QTimer(self)
         self._frame_timer.timeout.connect(self._advance_frame)
@@ -308,6 +411,14 @@ class VoiceModeOverlay(QFrame):
             opacity = QGraphicsOpacityEffect(label)
             label.setGraphicsEffect(opacity)
             self.layers.append((label, opacity))
+        self.glow_ring = _GlowRing(self.orb_stage)
+        if self._visual_mode == "ring":
+            for label, _ in self.layers:
+                label.hide()
+            self.orb_canvas.paint_glow = False
+            self.orb_canvas.on_glow = self.glow_ring.set_glow
+        else:
+            self.glow_ring.hide()
         # The orb is positioned as an absolute child of the overlay. Keeping
         # it inside the layout caused a clipping race when the parent was a
         # QWebEngineView and the overlay was opened more than once.
@@ -450,6 +561,7 @@ class VoiceModeOverlay(QFrame):
                 y = bounds_pos.y() + top_reserve + (usable_height - side) // 2
         self.orb_canvas.setGeometry(x, y, side, side)
         self.orb_stage.setGeometry(0, 0, side, side)
+        self.glow_ring.setGeometry(0, 0, side, side)
         if self._orb_rings is not None:
             ring_side = (
                 max(side + 200, round(side * 2.55))
@@ -533,6 +645,7 @@ class VoiceModeOverlay(QFrame):
         else:
             return False
         self.orb_stage.setGeometry(0, 0, self.orb_canvas.width(), self.orb_canvas.height())
+        self.glow_ring.setGeometry(0, 0, self.orb_canvas.width(), self.orb_canvas.height())
         self._set_stage_pixmaps()
         self._set_layer_pixmaps()
         return True
@@ -552,7 +665,10 @@ class VoiceModeOverlay(QFrame):
         self.raise_()
         self._layout_orb()
         if self._orb_rings is not None:
-            self._orb_rings.set_active(True)
+            # The rotating orbit decoration belongs to the stone orb; the
+            # glowing ring is shown alone, as in the first-run tour.
+            self._orb_rings.set_active(self._visual_mode == "orb")
+        self.glow_ring.set_running(self._visual_mode == "ring")
         self.orb_canvas.show()
         self.orb_canvas.raise_()
         self._refresh_current_frame()
@@ -571,6 +687,7 @@ class VoiceModeOverlay(QFrame):
         self._rotation_animation.stop()
         if self._orb_rings is not None:
             self._orb_rings.set_active(False)
+        self.glow_ring.set_running(False)
         self._set_visual_scale(1.0)
         self._set_rotation_angle(0.0)
         self.orb_canvas.hide()
@@ -594,6 +711,7 @@ class VoiceModeOverlay(QFrame):
             return
         previous_state = self._state
         self._state = state
+        self.glow_ring.set_state(state)
         self._frame_index = 0
         self._sequence_index = 0
         self.state_label.setText(self._LABELS[state])
@@ -617,6 +735,7 @@ class VoiceModeOverlay(QFrame):
 
     def set_voice_activity(self, level: float, active: bool) -> None:
         self.voice_waveform.set_activity(level, active)
+        self.glow_ring.set_level(level, active)
 
     def _start_motion(self) -> None:
         if self._hovered:
@@ -694,6 +813,9 @@ class VoiceModeOverlay(QFrame):
             label.setGeometry(0, 0, side, side)
 
     def _set_stage_pixmaps(self) -> None:
+        if self._visual_mode == "ring":
+            self.glow_ring.set_scale(self._visual_scale)
+            return
         side = max(160, self.orb_stage.width())
         for (label, _), source in zip(self.layers, self._layer_sources):
             if not source.isNull():
@@ -714,6 +836,10 @@ class VoiceModeOverlay(QFrame):
         return 376
 
     def _load_frame(self, index: int, immediate: bool = False) -> None:
+        if self._visual_mode == "ring":
+            # The ring is drawn, not loaded from PNG frames.
+            self.glow_ring.set_state(self._state)
+            return
         files = self._FRAMES[self._state]
         path = self.orb_root / files[index % len(files)]
         pixmap = QPixmap(str(path))

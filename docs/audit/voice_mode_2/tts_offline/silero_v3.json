@@ -1,0 +1,30 @@
+{
+  "engine": "silero_v3",
+  "load_s": 1.05,
+  "rss_base_mb": 15.4,
+  "rss_after_load_mb": 256.8,
+  "sentences": [
+    {
+      "name": "short",
+      "chars": 20,
+      "synth_s": 4.93,
+      "audio_s": 2.08,
+      "rtf": 2.37
+    },
+    {
+      "name": "medium",
+      "chars": 86,
+      "synth_s": 2.71,
+      "audio_s": 5.64,
+      "rtf": 0.48
+    },
+    {
+      "name": "long",
+      "chars": 214,
+      "synth_s": 6.99,
+      "audio_s": 14.89,
+      "rtf": 0.47
+    }
+  ],
+  "rss_peak_mb": 584.9
+}

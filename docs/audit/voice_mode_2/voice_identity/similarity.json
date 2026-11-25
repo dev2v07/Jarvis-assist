@@ -1,0 +1,48 @@
+{
+  "method": "XTTS-v2 speaker encoder, cosine to mean of 24 Fish phrases",
+  "rows": [
+    {
+      "group": "fish_heldout (другие фразы Fish — потолок сходства)",
+      "n": 8,
+      "cos_mean": 0.865,
+      "cos_min": 0.842,
+      "f0_median_hz": 115.1
+    },
+    {
+      "group": "фильмовые клипы (voice_engine/sound)",
+      "n": 6,
+      "cos_mean": 0.598,
+      "cos_min": 0.301,
+      "f0_median_hz": 77.2
+    },
+    {
+      "group": "онбординг (Fish)",
+      "n": 4,
+      "cos_mean": 0.867,
+      "cos_min": 0.799,
+      "f0_median_hz": 102.4
+    },
+    {
+      "group": "xtts_cpu (клон по «Да сэр.wav»)",
+      "n": 3,
+      "cos_mean": 0.653,
+      "cos_min": 0.595,
+      "f0_median_hz": 67.3
+    },
+    {
+      "group": "silero_v3 (aidar)",
+      "n": 3,
+      "cos_mean": 0.243,
+      "cos_min": 0.226,
+      "f0_median_hz": 68.2
+    },
+    {
+      "group": "sapi_irina",
+      "n": 3,
+      "cos_mean": 0.215,
+      "cos_min": 0.209,
+      "f0_median_hz": 194.9
+    }
+  ],
+  "fish_reference_f0_hz": 118.7
+}

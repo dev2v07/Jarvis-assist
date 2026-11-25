@@ -11,8 +11,10 @@ from services.voice_session_manager import VoiceSessionManager
 
 
 class IsolatedVoiceRuntimeTests(unittest.TestCase):
-    def test_vosk_waits_for_a_full_second_of_trailing_silence(self) -> None:
-        self.assertEqual(VoiceRuntime.VOSK_TRAILING_SILENCE_BLOCKS, 32)
+    def test_end_of_speech_pause_is_short_but_tolerates_a_breath(self) -> None:
+        # ~0.75-0.8 s: fast turn-taking without cutting a short pause.
+        self.assertEqual(VoiceRuntime.VOSK_TRAILING_SILENCE_BLOCKS, 24)
+        self.assertEqual(VoiceRuntime.WHISPER_TRAILING_SILENCE_BLOCKS, 25)
 
     def test_vosk_intel_confusions_are_corrected_only_in_processor_context(self) -> None:
         self.assertEqual(

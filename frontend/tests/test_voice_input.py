@@ -5,9 +5,22 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from voice_input import merge_transcript
+from features.voice.controller import VoiceMixin
 
 
 class VoiceInputTests(unittest.TestCase):
+    def test_dictation_model_resolves_in_source(self):
+        path = VoiceMixin._dictation_model_path(object())
+        self.assertTrue(path.is_dir(), path)
+        self.assertEqual(path.name, "model_small")
+
+    def test_dictation_model_has_frozen_layout_fallback(self):
+        source = Path(__file__).resolve().parents[1] / "features" / "voice" / "controller.py"
+        text = source.read_text(encoding="utf-8")
+        self.assertIn("backend_runtime", text)
+        self.assertIn("_internal", text)
+        self.assertIn('getattr(sys, "frozen"', text)
+
     def test_appends_to_existing_draft(self):
         text, position = merge_transcript("Привет", "как дела", position=6)
         self.assertEqual(text, "Привет как дела")

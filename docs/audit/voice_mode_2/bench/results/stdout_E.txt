@@ -1,0 +1,65 @@
+﻿python.exe : LOG (VoskAPI:ReadDataFiles():model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+At line:1 char:571
++ ... out_E.txt"; & $py -X faulthandler docs/audit/voice_mode_2/bench/voice ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (LOG (VoskAPI:Re... lattice-beam=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+LOG (VoskAPI:ReadDataFiles():model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+LOG (VoskAPI:ReadDataFiles():model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+LOG (VoskAPI:ReadDataFiles():model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+LOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+LOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+LOG (VoskAPI:ReadDataFiles():model.cc:248) Loading i-vector extractor from C:\projects\Jarvis\backend\voice_engine\mode
+l_small/ivector/final.ie
+LOG (VoskAPI:ReadDataFiles():model.cc:248) Loading i-vector extractor from C:\projects\Jarvis\backend\voice_engine\mode
+l_small/ivector/final.ie
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:204) Done.
+LOG (VoskAPI:ReadDataFiles():model.cc:282) Loading HCL and G from C:\projects\Jarvis\backend\voice_engine\model_small/g
+raph/HCLr.fst C:\projects\Jarvis\backend\voice_engine\model_small/graph/Gr.fst
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:204) Done.
+LOG (VoskAPI:ReadDataFiles():model.cc:282) Loading HCL and G from C:\projects\Jarvis\backend\voice_engine\model_small/g
+raph/HCLr.fst C:\projects\Jarvis\backend\voice_engine\model_small/graph/Gr.fst
+LOG (VoskAPI:ReadDataFiles():model.cc:308) Loading winfo C:\projects\Jarvis\backend\voice_engine\model_small/graph/phon
+es/word_boundary.int
+LOG (VoskAPI:ReadDataFiles():model.cc:308) Loading winfo C:\projects\Jarvis\backend\voice_engine\model_small/graph/phon
+es/word_boundary.int
+LOG (VoskAPI:UpdateGrammarFst():recognizer.cc:287) ["стоп", "стой", "хватит", "замолчи", "помолчи", "тихо", "достаточно
+", "джарвис", "[unk]"]
+LOG (VoskAPI:Estimate():language_model.cc:142) Estimating language model with ngram-order=2, discount=0.5
+LOG (VoskAPI:OutputToFst():language_model.cc:209) Created language model with 10 states and 18 arcs.
+INFO:jarvis.voice:voice.turn.start turn_id=8f241715cd9a session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=19
+INFO:jarvis.voice:voice.turn.start turn_id=194cbd15b9b7 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=22
+INFO:jarvis.voice:voice.turn.start turn_id=e4235ee467f3 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=17
+INFO:jarvis.voice:voice.turn.start turn_id=1185ee7d6b6e session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=21
+INFO:jarvis.voice:voice.turn.start turn_id=ec958ed59fe0 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=18
+INFO:jarvis.voice:voice.turn.start turn_id=58cba07e2082 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=41
+INFO:jarvis.voice:voice.turn.start turn_id=5a2108734efe session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=47
+INFO:jarvis.voice:voice.turn.start turn_id=13214b29c9a0 session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=19
+INFO:jarvis.voice:voice.turn.start turn_id=a7f0404dedfe session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=19
+INFO:jarvis.voice:voice.turn.start turn_id=88491e03abcb session=voice_c5115623cca34a90add12d9347e72c18 mode=ACTIVE char
+s=19
+INFO:jarvis.voice:voice.turn.stop reason=session_closed
+WARNING: OPENAI_TOKEN не найден в dev.env
+{"recognised": true, "seconds": 39.4, "turn_id": "3ba14646b79c", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 2, "outcome": "spoken", "end_of_turn_ms": 641.0, "stt_ms": 15.0, "queue_ms": 0.0, "knowledge_ms": 672.0, "llm_first_token_ms": 9297.0, "llm_total_ms": 10063.0, "tts_first_synth_ms": 24766.0, "speech_ms": 9937.0, "speech_end_to_ack_ms": 1328.0, "tts_sentences": 2, "llm_first_sentence_ms": 9891.0, "sentence_gaps_ms": [0.0], "speech_end_to_first_token_ms": 10625.0, "speech_end_to_first_audio_ms": 26094.0, "speech_end_to_answer_end_ms": 36031.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -719.0, "user_end_to_end_of_turn_ms": -78.0, "user_end_to_llm_first_token_ms": 9906.0, "user_end_to_audio_started_ms": 25375.0, "user_end_to_audio_ended_ms": 35312.0, "answer_chars": 163, "answer_source": "voice", "user_chars": 34, "barge_in_utterance": false}
+{"utterance": "q_sky.wav", "label": "E_sentences_headset", "turns": 1, "turn_id": "8f241715cd9a", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 3, "outcome": "spoken", "end_of_turn_ms": 640.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 391.0, "llm_first_token_ms": 531.0, "llm_total_ms": 1406.0, "tts_first_synth_ms": 3125.0, "speech_ms": 14047.0, "speech_end_to_ack_ms": 1047.0, "tts_sentences": 3, "llm_first_sentence_ms": 703.0, "sentence_gaps_ms": [2390.0, 0.0], "speech_end_to_first_token_ms": 1578.0, "speech_end_to_first_audio_ms": 4172.0, "speech_end_to_answer_end_ms": 18219.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -672.0, "user_end_to_end_of_turn_ms": -32.0, "user_end_to_llm_first_token_ms": 906.0, "user_end_to_audio_started_ms": 3500.0, "user_end_to_audio_ended_ms": 17547.0, "answer_chars": 187, "answer_source": "voice", "user_chars": 19, "barge_in_utterance": false}
+{"utterance": "q_followup.wav", "label": "E_sentences_headset", "turns": 1, "turn_id": "194cbd15b9b7", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 2, "outcome": "spoken", "end_of_turn_ms": 640.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 437.0, "llm_first_token_ms": 610.0, "llm_total_ms": 1485.0, "tts_first_synth_ms": 9266.0, "speech_ms": 13313.0, "speech_end_to_ack_ms": 1093.0, "tts_sentences": 2, "llm_first_sentence_ms": 1485.0, "sentence_gaps_ms": [0.0], "speech_end_to_first_token_ms": 1703.0, "speech_end_to_first_audio_ms": 10359.0, "speech_end_to_answer_end_ms": 23672.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -625.0, "user_end_to_end_of_turn_ms": 15.0, "user_end_to_llm_first_token_ms": 1078.0, "user_end_to_audio_started_ms": 9734.0, "user_end_to_audio_ended_ms": 23047.0, "answer_chars": 192, "answer_source": "voice", "user_chars": 22, "barge_in_utterance": false}
+{"utterance": "q_change.wav", "label": "E_sentences_headset", "turns": 2, "turn_id": "1185ee7d6b6e", "route": "knowledge", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 4, "outcome": "spoken", "end_of_turn_ms": 641.0, "stt_ms": 31.0, "queue_ms": 0.0, "knowledge_ms": 359.0, "tts_first_synth_ms": 3250.0, "speech_ms": 23735.0, "tts_sentences": 4, "sentence_gaps_ms": [2953.0, 94.0, 0.0], "speech_end_to_first_audio_ms": 4281.0, "speech_end_to_answer_end_ms": 28016.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -656.0, "user_end_to_end_of_turn_ms": -15.0, "user_end_to_audio_started_ms": 3625.0, "user_end_to_audio_ended_ms": 27360.0, "answer_chars": 344, "answer_source": "voice", "user_chars": 21, "barge_in_utterance": false, "earlier_turns": [{"status": "cancelled", "cancel_reason": "superseded", "user_chars": 17, "barge_in_utterance": false}]}
+{"utterance": "q_time.wav", "label": "E_sentences_headset", "turns": 1, "turn_id": "ec958ed59fe0", "stt_engine": "vosk-streaming", "end_of_turn_ms": 640.0, "stt_ms": 16.0, "queue_ms": 0.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -687.0, "user_end_to_end_of_turn_ms": -47.0, "answer_chars": 29, "answer_source": "voice", "user_chars": 18, "barge_in_utterance": false}
+{"utterance": "pause_mid.wav", "label": "E_sentences_headset", "turns": 1, "turn_id": "58cba07e2082", "route": "knowledge", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 4, "outcome": "spoken", "end_of_turn_ms": 625.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 421.0, "tts_first_synth_ms": 3391.0, "speech_ms": 24063.0, "tts_sentences": 4, "sentence_gaps_ms": [4172.0, 0.0, 0.0], "speech_end_to_first_audio_ms": 4469.0, "speech_end_to_answer_end_ms": 28532.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -750.0, "user_end_to_end_of_turn_ms": -125.0, "user_end_to_audio_started_ms": 3719.0, "user_end_to_audio_ended_ms": 27782.0, "answer_chars": 313, "answer_source": "voice", "user_chars": 41, "barge_in_utterance": false}
+{"utterance": "pause_long.wav", "label": "E_sentences_headset", "turns": 1, "turn_id": "5a2108734efe", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 3, "outcome": "spoken", "end_of_turn_ms": 641.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 437.0, "llm_first_token_ms": 828.0, "llm_total_ms": 1688.0, "tts_first_synth_ms": 4313.0, "speech_ms": 12125.0, "speech_end_to_ack_ms": 1094.0, "tts_sentences": 3, "llm_first_sentence_ms": 1110.0, "sentence_gaps_ms": [954.0, 0.0], "speech_end_to_first_token_ms": 1922.0, "speech_end_to_first_audio_ms": 5407.0, "speech_end_to_answer_end_ms": 17532.0, "status": "completed", "cancel_reason": "", "vad_tail_ms": -625.0, "user_end_to_end_of_turn_ms": 16.0, "user_end_to_llm_first_token_ms": 1297.0, "user_end_to_audio_started_ms": 4782.0, "user_end_to_audio_ended_ms": 16907.0, "answer_chars": 154, "answer_source": "voice", "user_chars": 47, "barge_in_utterance": false}
+{"scenario": "echo_only", "answers": 3, "completed": 3, "false_interruptions": 0, "stats": {"stop_word_rejected_as_echo": 447}}
+saved C:\projects\Jarvis\docs\audit\voice_mode_2\bench\results\E_sentences_headset.json

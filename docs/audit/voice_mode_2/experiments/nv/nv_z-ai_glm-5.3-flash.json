@@ -1,0 +1,28 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "scenarios": [
+    {
+      "id": "S1_reasoning_followup",
+      "turns": [
+        {
+          "user": "Джарвис, как думаешь, почему люди так часто откладывают важные дела?",
+          "text": "",
+          "ttft_s": null,
+          "total_s": 120.57,
+          "tokens": 0,
+          "tok_per_s": null,
+          "done_reason": null,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120)"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "ok_turns": 0,
+    "errors": 1,
+    "ttft_median_s": null,
+    "ttft_max_s": null,
+    "tok_per_s_median": null,
+    "total_median_s": null
+  }
+}

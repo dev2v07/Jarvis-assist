@@ -1,0 +1,44 @@
+{
+  "blocked_attempts": 2,
+  "hosts": {
+    "api.fish.audio": 2
+  },
+  "log": [
+    {
+      "t": 1795618104.43,
+      "kind": "dns",
+      "host": "api.fish.audio",
+      "port": 443,
+      "stack": [
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\api.py:59 request",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\sessions.py:589 request",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\sessions.py:703 send",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\adapters.py:644 send",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connectionpool.py:787 urlopen",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connectionpool.py:464 _make_request",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connectionpool.py:1093 _validate_conn",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connection.py:759 connect",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connection.py:204 _new_conn",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\util\\connection.py:60 create_connection"
+      ]
+    },
+    {
+      "t": 1795618117.79,
+      "kind": "dns",
+      "host": "api.fish.audio",
+      "port": 443,
+      "stack": [
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\api.py:59 request",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\sessions.py:589 request",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\sessions.py:703 send",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\requests\\adapters.py:644 send",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connectionpool.py:787 urlopen",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connectionpool.py:464 _make_request",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connectionpool.py:1093 _validate_conn",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connection.py:759 connect",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\connection.py:204 _new_conn",
+        "\\backend\\jarvis_env\\Lib\\site-packages\\urllib3\\util\\connection.py:60 create_connection"
+      ]
+    }
+  ]
+}

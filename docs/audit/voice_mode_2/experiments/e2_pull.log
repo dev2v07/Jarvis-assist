@@ -1,0 +1,39 @@
+== gemma4:e4b 13:14:58
+writing manifest [K
+success [K[?25h[?2026l
+== gemma4:e2b 13:24:35
+== restarted without GigaChat (owner request) 13:27:14
+== gemma4:e2b 13:27:15
+writing manifest [K
+success [K[?25h[?2026l
+== ministral-3:8b 13:33:17
+== resumed after session restart 14:12:08
+== ministral-3:8b 14:12:08
+writing manifest [K
+success [K[?25h[?2026l
+== ministral-3:3b 14:23:34
+writing manifest [K
+success [K[?25h[?2026l
+== llama3.1:8b 14:33:37
+writing manifest [K
+success [K[?25h[?2026l
+== hf.co/t-tech/T-lite-it-1.0-Q8_0-GGUF:Q8_0 14:48:50
+writing manifest [K
+success [K[?25h[?2026l
+done 15:01:04
+NAME                                                                 ID              SIZE      MODIFIED               
+hf.co/t-tech/T-lite-it-1.0-Q8_0-GGUF:Q8_0                            a7fbd7de97a6    8.1 GB    Less than a second ago    
+llama3.1:8b                                                          46e0c10c039e    4.9 GB    12 minutes ago            
+ministral-3:3b                                                       f04aa1c738f6    3.0 GB    27 minutes ago            
+ministral-3:8b                                                       1922accd5827    6.0 GB    37 minutes ago            
+gemma4:e2b                                                           b37049369adf    4.6 GB    About an hour ago         
+gemma4:e4b                                                           dc35e8d9c606    6.6 GB    2 hours ago               
+qwen3:4b                                                             359d7dd4bcda    2.5 GB    19 hours ago              
+qwen3.5:4b                                                           d8b0f5e9760c    3.3 GB    3 days ago                
+qwen3.5:9b                                                           56671c2ab938    6.6 GB    3 days ago                
+hf.co/lmstudio-community/DeepSeek-R1-Distill-Qwen-14B-GGUF:Q4_K_M    7fd976324f07    9.0 GB    6 days ago                
+hf.co/Qwen/Qwen3-8B-GGUF:Q4_K_M                                      b14ffb635b5b    5.0 GB    6 days ago                
+qwen2.5-coder:7b-instruct-q5_K_M                                     771d6745a8b6    5.4 GB    7 days ago                
+ornith15:q4                                                          9183207fcacf    5.9 GB    8 days ago                
+ornith-1.5:9b                                                        e5df7dcdd8a2    6.6 GB    8 days ago                
+qwen3:8b                                                             500a1f067a9f    5.2 GB    11 days ago               

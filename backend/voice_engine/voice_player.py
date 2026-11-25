@@ -36,6 +36,17 @@ def get_voice_files():
 # воспроизведение
 # ------------------------------------------------
 
+def _playback_monitor():
+    try:
+        from voice_engine.playback import MONITOR
+    except ImportError:  # legacy scripts run from inside voice_engine
+        try:
+            from playback import MONITOR
+        except ImportError:
+            return None
+    return MONITOR
+
+
 def play_voice(file):
 
     try:
@@ -61,17 +72,28 @@ def play_voice(file):
         if len(data.shape) > 1:
             data = data.mean(axis=1)
 
-        # воспроизводим
-        sd.play(data, samplerate)
+        # Voice Mode 2.0: tell the echo gate what Jarvis is playing now.
+        monitor = _playback_monitor()
+        if monitor is not None:
+            monitor.begin(data, samplerate)
 
-        # ждём окончания, но не позволяем драйверу навсегда заблокировать
-        # голосовой обработчик
-        waiter = threading.Thread(target=sd.wait, name="jarvis-wav-wait", daemon=True)
-        waiter.start()
-        playback_timeout = max(5.0, min(30.0, len(data) / float(samplerate) + 5.0))
-        waiter.join(timeout=playback_timeout)
-        if waiter.is_alive():
-            sd.stop()
+        try:
+            # воспроизводим
+            sd.play(data, samplerate)
+
+            # ждём окончания, но не позволяем драйверу навсегда заблокировать
+            # голосовой обработчик
+            waiter = threading.Thread(target=sd.wait, name="jarvis-wav-wait", daemon=True)
+            waiter.start()
+            # Library answers and story parts can run 30-60 s; a 30 s cap cut
+            # them off mid-sentence.  Keep a bounded but sufficient window.
+            playback_timeout = max(5.0, min(180.0, len(data) / float(samplerate) + 5.0))
+            waiter.join(timeout=playback_timeout)
+            if waiter.is_alive():
+                sd.stop()
+        finally:
+            if monitor is not None:
+                monitor.end()
 
     except Exception as e:
 

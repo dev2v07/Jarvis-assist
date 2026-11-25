@@ -9,7 +9,7 @@ def build_personalization_section(owner, section_page):
         "Инструкции, предпочтительное обращение и локальная память.",
         fields=(
             ("custom_instructions", "Ваши инструкции Jarvis", ""),
-            ("preferred_address", "Как обращаться", "Данил"),
+            ("preferred_address", "Как обращаться", ""),
         ),
         checks=(("memory_enabled", "Использовать память", True),),
         max_width=960,

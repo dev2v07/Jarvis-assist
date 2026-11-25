@@ -93,7 +93,12 @@ class NetworkOperationWorker(QObject):
                     params=self.params, timeout=5,
                 )
             elif self.operation == "chat-send":
-                response = requests.post(API_URL, json=self.payload, timeout=60)
+                # Read timeout must exceed the backend turn budget
+                # (JARVIS_CHAT_TURN_TIMEOUT, 240 s): the backend then always
+                # answers first with a reply or an explicit 502/504 error
+                # instead of the client giving up while a reply is still
+                # being stored (A24-005).
+                response = requests.post(API_URL, json=self.payload, timeout=(5, 300))
             elif self.operation == "chat-cancel":
                 turn_id = requests.utils.quote(str(self.params.get("turn_id") or ""), safe="")
                 if not turn_id:
@@ -118,6 +123,16 @@ class NetworkOperationWorker(QObject):
                 )
             elif self.operation == "voice-session-stop":
                 response = requests.post(f"{API_ROOT}/voice/session/stop", timeout=4)
+            elif self.operation == "plugins":
+                response = requests.get(f"{API_ROOT}/plugins", timeout=6)
+            elif self.operation == "plugin-toggle":
+                plugin_id = requests.utils.quote(str(self.params.get("id") or ""), safe="")
+                response = requests.post(
+                    f"{API_ROOT}/plugins/{plugin_id}/enabled",
+                    json={"enabled": bool(self.params.get("enabled"))}, timeout=6,
+                )
+            elif self.operation == "figma-status":
+                response = requests.get(f"{API_ROOT}/figma/status", timeout=15)
             elif self.operation in {"weather", "weather-validate"}:
                 city = str(self.payload.get("city", "")).strip()
                 key = str(self.payload.get("api_key", "")).strip()
@@ -261,6 +276,12 @@ class NetworkOperationWorker(QObject):
                 response = requests.post(f"{API_ROOT}/voice/stop", timeout=4)
             elif self.operation == "voice-status":
                 response = requests.get(f"{API_ROOT}/voice/status", timeout=3)
+            elif self.operation == "voice-settings-load":
+                response = requests.get(f"{API_ROOT}/voice/settings", timeout=3)
+            elif self.operation == "voice-settings-save":
+                response = requests.post(
+                    f"{API_ROOT}/voice/settings", json=self.payload, timeout=4
+                )
             elif self.operation == "voice-session-start":
                 response = requests.post(
                     f"{API_ROOT}/voice/session/start", json=self.payload, timeout=5

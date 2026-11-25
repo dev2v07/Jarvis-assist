@@ -128,6 +128,12 @@ class ProviderDialogRegressionTests(unittest.TestCase):
 
     def test_long_model_catalogue_does_not_resize_the_dialog(self):
         owner = _Owner()
+        # The dialog loads its config and model list from the local backend
+        # on open; when a real Jarvis answers on that port its reply
+        # ("Провайдер недоступен…") raced this test's status assertion.
+        no_network = patch.object(AIProviderDialog, "_run_provider_operation", lambda *a, **k: None)
+        no_network.start()
+        self.addCleanup(no_network.stop)
         dialog = AIProviderDialog(owner, "ollama")
         dialog.show()
         self.app.processEvents()

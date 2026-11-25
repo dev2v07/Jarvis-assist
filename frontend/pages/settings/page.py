@@ -67,6 +67,7 @@ def build_settings_page(
         ("УВЕДОМЛЕНИЯ", "Уведомления"),
         ("IRON", "HUD, слои и метрики"),
         ("ПОГОДА", "API и карточка погоды"),
+        ("ВИДЖЕТЫ", "Виджеты на рабочем столе"),
         ("AI", "Провайдеры и модели"),
         ("ГОЛОС AI", "Микрофон и голос"),
         ("КОМАНДЫ", "Команды Jarvis"),
@@ -227,6 +228,9 @@ def build_settings_page(
     from pages.settings.sections.weather import build_weather_section
 
     build_weather_section(owner, section_page)
+    from pages.settings.sections.widgets import build_widgets_section
+
+    build_widgets_section(owner, section_page)
     from pages.settings.sections.ai import build_ai_section
 
     ai_page = build_ai_section(

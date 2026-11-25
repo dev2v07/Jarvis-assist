@@ -10,8 +10,14 @@ from frontend.jarvis_ui import JarvisUI
 
 
 class _Page:
+    def __init__(self):
+        self.index = None
+
     def setCurrentIndex(self, index):
         self.index = index
+
+    def currentIndex(self):
+        return self.index
 
 
 class _PageHost:
@@ -66,6 +72,38 @@ class _ChatFlowProbe(QWidget):
 
     def load_chat_history(self):
         self.loaded_history.append(self.current_chat_id)
+
+
+class _Menu:
+    def __init__(self):
+        self.current_row = 0
+
+    def row(self, _item):
+        return 1
+
+    def currentRow(self):
+        return self.current_row
+
+
+class _NavProbe(QWidget):
+    on_menu_row_changed = JarvisUI.on_menu_row_changed
+    on_menu_item_clicked = JarvisUI.on_menu_item_clicked
+
+    def __init__(self):
+        super().__init__()
+        self.menu = _Menu()
+        self.pages = _Page()
+        self.created = 0
+        self.headers = []
+
+    def _stop_voice_mode_for_navigation(self, _reason):
+        pass
+
+    def create_new_chat(self):
+        self.created += 1
+
+    def set_settings_header_visible(self, visible):
+        self.headers.append(visible)
 
 
 class _Settings:
@@ -133,6 +171,17 @@ class ChatFlowRegressionTests(unittest.TestCase):
         probe.create_new_chat()
         self.assertNotEqual(probe.current_chat_id, first)
         self.assertTrue(probe.current_chat_id.startswith("draft_"))
+
+    def test_repeated_click_on_selected_new_chat_creates_another_chat(self):
+        probe = _NavProbe()
+        item = object()
+        probe.on_menu_row_changed(1)
+        self.assertEqual(probe.created, 1)
+        probe.on_menu_item_clicked(item)
+        self.assertEqual(probe.created, 1, "the same click must not create twice")
+        probe._last_new_chat_row_change = 0.0
+        probe.on_menu_item_clicked(item)
+        self.assertEqual(probe.created, 2, "a new click must create a new chat")
 
     def test_selecting_chat_restores_that_chat_id_and_history(self):
         probe = _ChatFlowProbe()

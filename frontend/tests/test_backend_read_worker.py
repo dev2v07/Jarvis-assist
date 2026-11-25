@@ -218,7 +218,9 @@ class BackendReadWorkerTests(unittest.TestCase):
         def fake_post(url, json, timeout):
             self.assertTrue(url.endswith("/chat"))
             self.assertEqual(json["chat_id"], "temporary-test-chat")
-            self.assertEqual(timeout, 60)
+            # (connect, read): the read timeout must exceed the backend
+            # turn budget (240 s) so the backend always answers first.
+            self.assertEqual(timeout, (5, 300))
             return _SettingsResponse({"response": "готово", "message_id": "assistant-1"})
 
         with patch("app.network.requests.post", side_effect=fake_post):

@@ -13,6 +13,7 @@ from PySide6.QtGui import *
 from PySide6.QtWidgets import *
 
 from app.api import API_ROOT
+from app.diagnostics import ui_trace as _ui_trace
 from features.chat.dialogs import JarvisChatProfileDialog, JarvisChatSettingsDialog
 from features.chat.runtime_delta import RuntimeDeltaWorker
 
@@ -20,7 +21,29 @@ from features.chat.runtime_delta import RuntimeDeltaWorker
 class ChatControllerMixin:
     """Methods mixed into JarvisUI; they use the window's existing state."""
 
-    def send_command(self, text=None, attachments=None):
+    def _mark_chat_activity(self, chat_id, *, unread=False):
+        """Bump recents and optionally unread for any input source."""
+        chat_id = str(chat_id or "")
+        if not chat_id:
+            return
+        self._recent_chat_sequence = int(
+            getattr(self, "_recent_chat_sequence", 0)
+        ) + 1
+        activity = getattr(self, "_recent_chat_activity", None)
+        if activity is None:
+            activity = {}
+            self._recent_chat_activity = activity
+        activity[chat_id] = self._recent_chat_sequence
+        if unread and chat_id != str(getattr(self, "current_chat_id", "")):
+            unread_ids = getattr(self, "_unread_chat_ids", None)
+            if unread_ids is None:
+                unread_ids = set()
+                self._unread_chat_ids = unread_ids
+            unread_ids.add(chat_id)
+        if hasattr(self, "load_chat_sessions"):
+            self.load_chat_sessions()
+
+    def send_command(self, text=None, attachments=None, _chat_id=None):
         if text is None:
             text = self.composer.message_input.toPlainText().strip()
         attachments = attachments or []
@@ -28,13 +51,30 @@ class ChatControllerMixin:
         if not text and not attachments:
             return
         if getattr(self, "_chat_request_in_flight", False):
+            # The composer has already cleared its draft.  Returning here lost
+            # the message, e.g. when the user pressed «Стоп» and immediately
+            # sent the next one while the cancelled turn was still closing.
+            # Keep it and send it, in its own chat, right after this turn.
+            queued = getattr(self, "_queued_chat_sends", None)
+            if queued is None:
+                queued = []
+                self._queued_chat_sends = queued
+            queued.append((text, list(attachments), str(getattr(self, "current_chat_id", "default"))))
+            self._set_chat_status_override(
+                "#00aaff", "Сообщение будет отправлено после текущего ответа", 30.0
+            )
             return
 
+        target_chat_id = str(_chat_id or getattr(self, "current_chat_id", "default"))
         display_text = text or "[Вложение]"
-        local_user_id = self.add_message(display_text, True, attachments=attachments)
+        if target_chat_id == str(getattr(self, "current_chat_id", "default")):
+            local_user_id = self.add_message(display_text, True, attachments=attachments)
+        else:
+            # Queued for a chat the user has left: the history reload shows it.
+            local_user_id = None
         self._chat_request_local_id = local_user_id
         self._chat_request_display_text = display_text
-        self._chat_request_chat_id = getattr(self, "current_chat_id", "default")
+        self._chat_request_chat_id = target_chat_id
         self._recent_chat_sequence += 1
         self._recent_chat_activity[str(self._chat_request_chat_id)] = self._recent_chat_sequence
         self.load_chat_sessions()
@@ -44,8 +84,10 @@ class ChatControllerMixin:
         self._chat_overlay_generation = getattr(self, "_chat_overlay_generation", 0) + 1
         self._set_chat_status_override("#00aaff", "Jarvis обрабатывает запрос", 90.0)
         self._set_text_turn_overlay_state("processing")
-        self._chat_request_processing_id = self.add_message(
-            "[Processing...]", False, status="processing"
+        self._chat_request_processing_id = (
+            self.add_message("[Processing...]", False, status="processing")
+            if target_chat_id == str(getattr(self, "current_chat_id", "default"))
+            else None
         )
         self.composer.set_sending(True)
         self._run_network_operation(
@@ -113,7 +155,7 @@ class ChatControllerMixin:
         self.chat_view.page().runJavaScript(
             "window.updateMessage && window.updateMessage(" + json.dumps({
                 "id": processing_id,
-                "role": "agent",
+                "role": "assistant",  # same role as the placeholder and the final reply
                 "content": accumulated,
                 "status": "processing",
                 "attachments": [], "reactions": [], "pinned": False,
@@ -193,7 +235,7 @@ class ChatControllerMixin:
             self.chat_view.page().runJavaScript(
                 "window.updateMessage && window.updateMessage(" + json.dumps({
                     "id": processing_id,
-                    "role": "agent",
+                    "role": "assistant",  # same role as the placeholder and the final reply
                     "content": "[Typing...]",
                     "status": "processing",
                     "attachments": [], "reactions": [], "pinned": False,
@@ -250,6 +292,13 @@ class ChatControllerMixin:
         self._chat_request_in_flight = False
         self._chat_request_thread = None
         self._chat_request_worker = None
+        queued = getattr(self, "_queued_chat_sends", None)
+        if queued:
+            text, attachments, chat_id = queued.pop(0)
+            QTimer.singleShot(
+                0,
+                lambda: self.send_command(text, attachments, _chat_id=chat_id),
+            )
 
     def _set_chat_status_override(self, color: str, tooltip: str, seconds: float = 0.0) -> None:
         """Keep ordinary text turns visible in the same status indicator as voice turns."""
@@ -291,7 +340,7 @@ class ChatControllerMixin:
             "show_avatars": self.ui_settings.value("chat_show_avatars", True, type=bool),
             "show_timestamps": self.ui_settings.value("chat_show_timestamps", True, type=bool),
             "media_autoplay": self.ui_settings.value("chat_media_autoplay", False, type=bool),
-            "incoming_bubble_acrylic": self.ui_settings.value("chat_incoming_acrylic", True, type=bool),
+            "incoming_bubble_acrylic": self.ui_settings.value("chat_incoming_acrylic", False, type=bool),
             "outgoing_bubble_acrylic": self.ui_settings.value("chat_outgoing_acrylic", False, type=bool),
             "compact_mode": self.ui_settings.value("chat_compact_mode", False, type=bool),
             "chat_history_page_size": int(self.ui_settings.value("chat_history_page_size", 25)),
@@ -396,6 +445,12 @@ class ChatControllerMixin:
         self.chat_view.page().runJavaScript(
             "window.loadMessages && window.loadMessages(" +
             json.dumps(messages, ensure_ascii=False) + ");"
+        )
+        # Existing chats need the same live updates as a newly created one.
+        # The JS side owns the single polling loop and stops the previous chat.
+        self.chat_view.page().runJavaScript(
+            "window.startPolling && window.startPolling(" +
+            json.dumps(chat_id) + ");"
         )
 
     def _chat_history_failed(self, _error, chat_id, generation):

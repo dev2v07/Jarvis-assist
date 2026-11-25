@@ -9,6 +9,7 @@
 - `library/Audio/` — звук, DAW, плагины и голосовые материалы.
 - `library/Music/` — музыка, гитары и музыкальные справочники.
 - `library/Psychology/`, `library/Literature/`, `library/Responses/` — остальные разделы.
+- `library/Entertainment/` — анекдоты, сказки и рецепты (только Voice Mode); читаемые файлы `Анекдоты.md`, `Сказки.md`, `Рецепты.md`. Источник: `.internal/sources/knowledge3/entertainment/catalog.json`.
 
 ## Канонические индексы
 

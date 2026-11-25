@@ -22,6 +22,13 @@ class VoiceModelRequest(BaseModel):
     model_id: str
 
 
+class VoiceBehaviourRequest(BaseModel):
+    # "any": any recognised speech interrupts Jarvis; "stopwords": only stop words.
+    barge_in: str | None = None
+    # "sentences": one TTS request per sentence; "off": one request per answer.
+    tts_streaming: str | None = None
+
+
 def create_voice_router(
     *,
     chat_store,
@@ -38,19 +45,26 @@ def create_voice_router(
     def voice_start(req: VoiceStartRequest):
         source = str(req.source or "widget").lower()
         chat_id = str(req.chat_id or "")
-        if source == "widget" and not chat_id:
-            created = chat_store.create_session("Голосовой разговор")
-            chat_id = str(created.get("id"))
-        elif source == "chat":
+        if source == "chat":
             if not chat_id or not chat_store.get_session(chat_id):
                 raise HTTPException(status_code=404, detail="Chat session not found")
         active = voice_sessions.active
         if active and not req.replace:
-            if active.get("source") == source and active.get("chat_id") == chat_id and voice_runtime.enabled:
+            # A widget start without a chat joins the running widget session
+            # instead of creating yet another "Голосовой разговор" chat.
+            same_chat = active.get("chat_id") == chat_id or (
+                source == "widget" and not chat_id
+            )
+            if active.get("source") == source and same_chat and voice_runtime.enabled:
                 result = voice_runtime.status()
                 result["voice_session"] = active
                 return result
+            # Reject before creating anything: a 409 used to leave an empty
+            # "Голосовой разговор" chat behind (A24-011).
             raise HTTPException(status_code=409, detail="Another voice session is active")
+        if source == "widget" and not chat_id:
+            created = chat_store.create_session("Голосовой разговор")
+            chat_id = str(created.get("id"))
         if active:
             voice_runtime.stop()
         try:
@@ -76,6 +90,42 @@ def create_voice_router(
         result = voice_runtime.stop()
         result["voice_session"] = voice_sessions.status()
         return result
+
+    @router.post("/voice/turn/cancel")
+    def voice_turn_cancel():
+        """Stop the current voice turn but keep the voice session open.
+
+        Stops playback, cancels a running generation and pending speech, and
+        records the turn as cancelled/interrupted.  ``/voice/stop`` still
+        closes the whole session.
+        """
+        result = voice_runtime.cancel_current_turn("user_stop")
+        result["voice_session"] = voice_sessions.status()
+        return result
+
+    @router.get("/voice/settings")
+    def voice_behaviour_settings():
+        return voice_runtime.voice_settings()
+
+    @router.post("/voice/settings")
+    def save_voice_behaviour_settings(req: VoiceBehaviourRequest):
+        """Persist Voice Mode behaviour switches (runtime config, no DB)."""
+        from config import update_runtime_config
+
+        updates: dict[str, str] = {}
+        if req.barge_in is not None:
+            value = str(req.barge_in).strip().lower()
+            if value not in {"any", "stopwords"}:
+                raise HTTPException(status_code=400, detail="barge_in must be any or stopwords")
+            updates["JARVIS_VOICE_BARGE_IN"] = value
+        if req.tts_streaming is not None:
+            value = str(req.tts_streaming).strip().lower()
+            if value not in {"sentences", "off"}:
+                raise HTTPException(status_code=400, detail="tts_streaming must be sentences or off")
+            updates["JARVIS_VOICE_TTS_STREAMING"] = value
+        if updates:
+            update_runtime_config(updates)
+        return voice_runtime.voice_settings()
 
     @router.post("/voice/session/start")
     def voice_session_start(req: VoiceStartRequest):

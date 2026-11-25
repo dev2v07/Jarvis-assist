@@ -28,11 +28,17 @@ def build_data_section(owner, section_page):
 
             def success(data):
                 backup_now.setEnabled(True)
-                state = "включены" if data.get("enabled") else "не запущены"
-                backup_status.setText(
-                    f"Фоновые резервные копии: {state}; интервал: {data.get('interval_hours', '?')} ч. "
-                    f"Последняя: {data.get('last_backup') or 'ещё не создавалась'}"
-                )
+                last = data.get('last_backup') or 'ещё не создавалась'
+                if data.get("mode") == "manual":
+                    backup_status.setText(
+                        f"Резервные копии создаются только вручную. Последняя: {last}"
+                    )
+                else:
+                    state = "включены" if data.get("enabled") else "не запущены"
+                    backup_status.setText(
+                        f"Фоновые резервные копии: {state}; интервал: {data.get('interval_hours', '?')} ч. "
+                        f"Последняя: {last}"
+                    )
 
             def failure(_error):
                 backup_now.setEnabled(True)

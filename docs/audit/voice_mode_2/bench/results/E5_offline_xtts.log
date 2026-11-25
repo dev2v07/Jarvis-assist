@@ -1,0 +1,6 @@
+17:50:04.934 jarvis.voice voice.turn.start turn_id=a4b448f1e9cf session=voice_dd532fc0aabc4a3aaa4c30dc6733ce43 mode=ACTIVE chars=18
+17:50:10.634 jarvis.voice voice.turn.start turn_id=1ec44a51e781 session=voice_dd532fc0aabc4a3aaa4c30dc6733ce43 mode=ACTIVE chars=19
+17:50:51.800 jarvis.voice voice.barge_in.stop_word word=тихо gate={"calibrating": true, "coupling_db": -0.1}
+17:50:52.561 jarvis.voice voice.turn.interrupted turn_id=1ec44a51e781 reason=barge_in heard_chars=0 of=180 exact=False
+17:50:52.561 jarvis.voice voice.barge_in.stopped
+17:50:55.378 jarvis.voice voice.turn.start turn_id=4c56c4ba8356 session=voice_dd532fc0aabc4a3aaa4c30dc6733ce43 mode=ACTIVE chars=16

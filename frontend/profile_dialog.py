@@ -178,14 +178,14 @@ class UserProfileDialog(QDialog):
         root.addLayout(avatar_buttons)
 
         form = QFormLayout()
-        self.name_input = QLineEdit(str(self.settings.value("profile_display_name", "Данил")))
-        self.username_input = QLineEdit(str(self.settings.value("profile_username", "sheff")))
+        self.name_input = QLineEdit(str(self.settings.value("profile_display_name", "")))
+        self.username_input = QLineEdit(str(self.settings.value("profile_username", "")))
         self.username_input.setPlaceholderText("без @")
         self.email_input = QLineEdit(str(self.settings.value("profile_email", "")))
         self.email_input.setPlaceholderText("name@example.com")
         self.age_input = QLineEdit(str(self.settings.value("profile_age", "")))
         self.age_input.setPlaceholderText("например, 30")
-        self.address_input = QLineEdit(str(self.settings.value("profile_address", "Данил")))
+        self.address_input = QLineEdit(str(self.settings.value("profile_address", "")))
         self.address_input.setPlaceholderText("Как к вам обращаться")
         form.addRow("Имя:", self.name_input)
         form.addRow("Username:", self.username_input)
@@ -214,7 +214,7 @@ class UserProfileDialog(QDialog):
             self.avatar.setPixmap(pixmap)
         else:
             self.avatar.clear()
-            self.avatar.setText((self.name_input.text() if hasattr(self, "name_input") else "Д")[:1].upper())
+            self.avatar.setText((self.name_input.text() if hasattr(self, "name_input") else "")[:1].upper() or "J")
 
     def _choose_avatar(self):
         selected, _ = QFileDialog.getOpenFileName(
@@ -231,7 +231,7 @@ class UserProfileDialog(QDialog):
             return
         target_dir = Path(__file__).resolve().parent / "assets" / "profile"
         target_dir.mkdir(parents=True, exist_ok=True)
-        target = target_dir / f"user_danil_{time.time_ns()}.png"
+        target = target_dir / f"avatar_{time.time_ns()}.png"
         if not crop.preview.cropped_image().save(str(target), "PNG"):
             QMessageBox.warning(self, "Аватар", "Не удалось сохранить аватар.")
             return

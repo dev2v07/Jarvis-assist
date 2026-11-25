@@ -1,0 +1,8 @@
+﻿minimaxai/minimax-m3.1-flash S1_reasoning_followup [(18.07, 179.4, 700, None), (61.48, 594.3, 700, None), (23.9, 154.5, 700, None)]
+minimaxai/minimax-m3.1-flash S2_clarify_first [(8.81, 141.8, 279, None), (None, None, None, 'HTTP 503: {"error": {"message": "content safety screening is temporarily unavailable"}}')]
+SUMMARY minimaxai/minimax-m3.1-flash {"ok_turns": 4, "errors": 1, "ttft_median_s": 23.9, "ttft_max_s": 61.48, "tok_per_s_median": 179.4, "total_median_s": 28.43}
+z-ai/glm-5.3-flash S1_reasoning_followup [(None, None, 0, "ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120)")]
+SUMMARY z-ai/glm-5.3-flash {"ok_turns": 0, "errors": 1, "ttft_median_s": null, "ttft_max_s": null, "tok_per_s_median": null, "total_median_s": null}
+nvidia/nemotron-3.5-lightning-30b-a3b S1_reasoning_followup [(None, 125.8, 700, None), (None, 112.8, 700, None), (None, 122.9, 700, None)]
+nvidia/nemotron-3.5-lightning-30b-a3b S2_clarify_first [(5.69, 2584.2, 621, None), (None, 133.5, 700, None)]
+nvidia/nemotron-3.5-lightning-30b-a3b S3_initiative_empathy [(None, 97.7, 700, None)]

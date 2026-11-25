@@ -31,7 +31,7 @@ def build_ai_section(
         )
         labels = {key: label for key, label, _asset, _prefix in provider_specs}
         defaults = {
-            "ollama": ("http://127.0.0.1:11434", "qwen3:8b"),
+            "ollama": ("http://127.0.0.1:11434", "qwen3:4b"),
             "openai": ("https://api.openai.com/v1", "gpt-4o-mini"),
             "codex": ("", ""),
             "claude": ("https://api.anthropic.com/v1", ""),
@@ -160,6 +160,10 @@ def build_ai_section(
                 model_text = str(profile_status.get("model") or "Профиль настроен")
             if not model_text:
                 model_text = "Не настроен"
+            from features import edition
+
+            if not edition.allows_provider(provider_id):
+                model_text = f"{edition.LOCK} Jarvis PRO"
             card["model"].setText(model_text)
             card["toggle"].blockSignals(True)
             card["toggle"].setChecked(provider_id in enabled)
@@ -175,6 +179,10 @@ def build_ai_section(
         def provider_block_reason(provider_id):
             """Explain why a provider cannot become active, without switching it."""
 
+            from features import edition
+
+            if not edition.allows_provider(provider_id):
+                return f"{edition.LOCK} {labels[provider_id]} доступен в Jarvis PRO. {edition.UPGRADE_HINT}"
             profile_status = profile_for(provider_id).get("status") or {}
             if not profile_status.get("implemented", True):
                 return f"Провайдер {labels[provider_id]} не реализован в этой сборке."

@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import threading
 import time
 from typing import Dict, List
 
@@ -22,6 +23,10 @@ from utils.logging_setup import get_logger
 logger = get_logger("jarvis.llm")
 
 _cache = TTLCache(maxsize=128, ttl=SEARCH_CACHE_TTL)
+
+
+class LLMProviderUnavailable(RuntimeError):
+    """The configured provider failed; the message is safe to show the user."""
 
 
 # ---------------------------------------------------------
@@ -147,6 +152,9 @@ class LocalLLMService:
             # 64 tokens clipped ordinary chat answers in the middle of
             # markdown lists. Voice runtime supplies its own shorter override.
             "HEL_OLLAMA_NUM_PREDICT": self._getenv("HEL_OLLAMA_NUM_PREDICT", "256"),
+            # Optional context window for Ollama.  Empty keeps the model's
+            # own default (unchanged behaviour); see provider_adapters.
+            "HEL_OLLAMA_NUM_CTX": self._getenv("HEL_OLLAMA_NUM_CTX", ""),
             "HEL_CODEX_API_KEY": self._getenv("HEL_CODEX_API_KEY"),
             "HEL_CODEX_MODEL": self._getenv("HEL_CODEX_MODEL"),
             "HEL_ANTHROPIC_API_KEY": self._getenv("HEL_ANTHROPIC_API_KEY"),
@@ -233,25 +241,31 @@ class LocalLLMService:
                 extra={"provider": exc.provider},
             )
             missing = ", ".join(exc.missing)
-            response = f"Провайдер {exc.provider} не настроен. Укажите: {missing}."
+            # Deterministic and actionable, but still not a model answer:
+            # never cache it, so the first request after configuring the
+            # provider reaches the provider.
+            return f"Провайдер {exc.provider} не настроен. Укажите: {missing}."
 
-        except ProviderError:
-
-            logger.exception(
-                "llm_provider_failed",
-                extra={"provider": self.backend_name},
-            )
-
-            response = self._chat_stub(messages, system_prompt)
-
-        except Exception:
+        except Exception as exc:
 
             logger.exception(
                 "llm_provider_failed",
                 extra={"provider": self.backend_name},
             )
 
-            response = self._chat_stub(messages, system_prompt)
+            # A failed/timed-out provider call used to return a fake
+            # "Jarvis (stub режим)" answer and cache it for the TTL, so the
+            # same question kept returning the stub after the provider
+            # recovered (and the critic could replace a real answer with it).
+            raise LLMProviderUnavailable(
+                f"Провайдер {self.backend_name} не ответил: {type(exc).__name__}."
+            ) from exc
+
+        if not str(response or "").strip():
+            # An empty completion is a provider failure, not an answer.
+            raise LLMProviderUnavailable(
+                f"Провайдер {self.backend_name} вернул пустой ответ."
+            )
 
         _cache[key] = response
 
@@ -315,14 +329,26 @@ class LocalLLMService:
         adapter = build_provider_adapter(self.backend_name, self._provider_config())
         queue: asyncio.Queue[str | BaseException | None] = asyncio.Queue()
         loop = asyncio.get_running_loop()
+        stop = threading.Event()
 
         def produce():
+            stream = adapter.stream_chat(messages, system_prompt)
             try:
-                for delta in adapter.stream_chat(messages, system_prompt):
+                for delta in stream:
+                    if stop.is_set():
+                        # The consumer is gone (turn cancelled/timed out):
+                        # stop pulling tokens so the provider stops
+                        # generating (A24-010).  task.cancel() cannot stop
+                        # this worker thread.
+                        break
                     asyncio.run_coroutine_threadsafe(queue.put(str(delta)), loop)
                 asyncio.run_coroutine_threadsafe(queue.put(None), loop)
             except BaseException as error:
                 asyncio.run_coroutine_threadsafe(queue.put(error), loop)
+            finally:
+                close = getattr(stream, "close", None)
+                if callable(close):
+                    close()
 
         task = asyncio.create_task(asyncio.to_thread(produce))
         try:
@@ -334,6 +360,7 @@ class LocalLLMService:
                     raise item
                 yield item
         finally:
+            stop.set()
             if not task.done():
                 task.cancel()
 

@@ -1,0 +1,53 @@
+﻿python.exe : LOG (VoskAPI:ReadDataFiles():model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+At line:1 char:600
++ ... g[0]).txt"; & $py -X faulthandler docs/audit/voice_mode_2/bench/voice ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (LOG (VoskAPI:Re... lattice-beam=2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+LOG (VoskAPI:ReadDataFiles():model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+LOG (VoskAPI:ReadDataFiles():model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+LOG (VoskAPI:ReadDataFiles():model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+LOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+LOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+LOG (VoskAPI:ReadDataFiles():model.cc:248) Loading i-vector extractor from C:\projects\Jarvis\backend\voice_engine\mode
+l_small/ivector/final.ie
+LOG (VoskAPI:ReadDataFiles():model.cc:248) Loading i-vector extractor from C:\projects\Jarvis\backend\voice_engine\mode
+l_small/ivector/final.ie
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:204) Done.
+LOG (VoskAPI:ReadDataFiles():model.cc:282) Loading HCL and G from C:\projects\Jarvis\backend\voice_engine\model_small/g
+raph/HCLr.fst C:\projects\Jarvis\backend\voice_engine\model_small/graph/Gr.fst
+LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:204) Done.
+LOG (VoskAPI:ReadDataFiles():model.cc:282) Loading HCL and G from C:\projects\Jarvis\backend\voice_engine\model_small/g
+raph/HCLr.fst C:\projects\Jarvis\backend\voice_engine\model_small/graph/Gr.fst
+LOG (VoskAPI:ReadDataFiles():model.cc:308) Loading winfo C:\projects\Jarvis\backend\voice_engine\model_small/graph/phon
+es/word_boundary.int
+LOG (VoskAPI:UpdateGrammarFst():recognizer.cc:287) ["стоп", "стой", "хватит", "замолчи", "помолчи", "тихо", "достаточно
+", "джарвис", "[unk]"]
+LOG (VoskAPI:Estimate():language_model.cc:142) Estimating language model with ngram-order=2, discount=0.5
+LOG (VoskAPI:OutputToFst():language_model.cc:209) Created language model with 10 states and 18 arcs.
+LOG (VoskAPI:ReadDataFiles():model.cc:308) Loading winfo C:\projects\Jarvis\backend\voice_engine\model_small/graph/phon
+es/word_boundary.int
+INFO:jarvis.voice:voice.turn.start turn_id=a8c9bd0dc00f session=voice_35edba6bf75048a0865120907993b84e mode=ACTIVE char
+s=19
+INFO:jarvis.voice:voice.turn.start turn_id=9529e463a426 session=voice_35edba6bf75048a0865120907993b84e mode=ACTIVE char
+s=22
+INFO:jarvis.voice:voice.turn.start turn_id=44798a177102 session=voice_35edba6bf75048a0865120907993b84e mode=ACTIVE char
+s=88
+INFO:jarvis.voice:voice.turn.start turn_id=e5122df630bc session=voice_35edba6bf75048a0865120907993b84e mode=ACTIVE char
+s=17
+INFO:jarvis.voice:voice.turn.start turn_id=ce7ca915eb29 session=voice_35edba6bf75048a0865120907993b84e mode=ACTIVE char
+s=21
+INFO:jarvis.voice:voice.turn.stop reason=session_closed
+INFO:jarvis.voice:voice.turn.interrupted turn_id=ce7ca915eb29 reason=session_closed heard_chars=0 of=344 exact=True
+WARNING: OPENAI_TOKEN не найден в dev.env
+{"utterance": "q_weekend.wav", "recognised": true, "seconds": 32.9, "turn_id": "b03d22038e9d", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 3, "outcome": "spoken", "end_of_turn_ms": 640.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 688.0, "llm_first_token_ms": 625.0, "llm_total_ms": 1500.0, "tts_first_synth_ms": 16390.0, "speech_ms": 11625.0, "speech_end_to_ack_ms": 1344.0, "tts_sentences": 3, "segments": [{"index": 0, "chars": 138, "state": "played", "cached": false, "wait_for_synth_ms": 0.0, "synth_ms": 15125.0, "audio_ms": 8266.3, "ready_to_play_ms": 0.0}, {"index": 1, "chars": 36, "state": "played", "cached": false, "wait_for_synth_ms": 14890.0, "synth_ms": 2250.0, "audio_ms": 2229.1, "ready_to_play_ms": 6125.0}, {"index": 2, "chars": 3, "state": "played", "cached": false, "wait_for_synth_ms": 17140.0, "synth_ms": 2063.0, "audio_ms": 835.9, "ready_to_play_ms": 6390.0}], "llm_first_sentence_ms": 1265.0, "sentence_gaps_ms": [0.0, 0.0], "speech_end_to_first_token_ms": 1969.0, "speech_end_to_first_audio_ms": 17734.0, "speech_end_to_answer_end_ms": 29359.0}
+{"turn_id": "a8c9bd0dc00f", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 2, "outcome": "spoken", "end_of_turn_ms": 641.0, "stt_ms": 31.0, "queue_ms": 0.0, "knowledge_ms": 563.0, "llm_first_token_ms": 500.0, "llm_total_ms": 1297.0, "tts_first_synth_ms": 6031.0, "speech_ms": 11328.0, "speech_end_to_ack_ms": 1235.0, "tts_sentences": 2, "segments": [{"index": 0, "chars": 111, "state": "played", "cached": false, "wait_for_synth_ms": 0.0, "synth_ms": 5031.0, "audio_ms": 7105.3, "ready_to_play_ms": 0.0}, {"index": 1, "chars": 63, "state": "played", "cached": false, "wait_for_synth_ms": 4734.0, "synth_ms": 3500.0, "audio_ms": 4040.3, "ready_to_play_ms": 3703.0}], "llm_first_sentence_ms": 1000.0, "sentence_gaps_ms": [0.0], "speech_end_to_first_token_ms": 1735.0, "speech_end_to_first_audio_ms": 7266.0, "speech_end_to_answer_end_ms": 18594.0, "utterance": "q_sky.wav", "label": "C_sentences_ctx8192", "status": "completed", "recognised_chars": 19, "vad_tail_ms": -657.0, "user_end_to_llm_first_token_ms": 1078.0, "user_end_to_audio_started_ms": 6609.0, "user_end_to_audio_ended_ms": 17937.0, "answer_chars": 175, "answer_source": "voice", "cancel_reason": ""}
+{"turn_id": "9529e463a426", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 2, "outcome": "spoken", "end_of_turn_ms": 640.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 422.0, "llm_first_token_ms": 640.0, "llm_total_ms": 1515.0, "tts_first_synth_ms": 7969.0, "speech_ms": 11750.0, "speech_end_to_ack_ms": 1078.0, "tts_sentences": 2, "segments": [{"index": 0, "chars": 134, "state": "played", "cached": false, "wait_for_synth_ms": 0.0, "synth_ms": 6735.0, "audio_ms": 7987.7, "ready_to_play_ms": 0.0}, {"index": 1, "chars": 55, "state": "played", "cached": false, "wait_for_synth_ms": 6454.0, "synth_ms": 3453.0, "audio_ms": 3529.4, "ready_to_play_ms": 4656.0}], "llm_first_sentence_ms": 1234.0, "sentence_gaps_ms": [0.0], "speech_end_to_first_token_ms": 1718.0, "speech_end_to_first_audio_ms": 9047.0, "speech_end_to_answer_end_ms": 20797.0, "utterance": "q_followup.wav", "label": "C_sentences_ctx8192", "status": "completed", "recognised_chars": 22, "vad_tail_ms": -609.0, "user_end_to_llm_first_token_ms": 1109.0, "user_end_to_audio_started_ms": 8438.0, "user_end_to_audio_ended_ms": 20188.0, "answer_chars": 190, "answer_source": "voice", "cancel_reason": ""}
+{"turn_id": "44798a177102", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 2, "outcome": "spoken", "end_of_turn_ms": 641.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 500.0, "llm_first_token_ms": 656.0, "llm_total_ms": 1578.0, "tts_first_synth_ms": 6218.0, "speech_ms": 12125.0, "speech_end_to_ack_ms": 1157.0, "tts_sentences": 2, "segments": [{"index": 0, "chars": 99, "state": "played", "cached": false, "wait_for_synth_ms": 0.0, "synth_ms": 5062.0, "audio_ms": 5990.7, "ready_to_play_ms": 0.0}, {"index": 1, "chars": 96, "state": "played", "cached": false, "wait_for_synth_ms": 4640.0, "synth_ms": 5610.0, "audio_ms": 5944.3, "ready_to_play_ms": 484.0}], "llm_first_sentence_ms": 1156.0, "sentence_gaps_ms": [15.0], "speech_end_to_first_token_ms": 1813.0, "speech_end_to_first_audio_ms": 7375.0, "speech_end_to_answer_end_ms": 19500.0, "utterance": "q_long.wav", "label": "C_sentences_ctx8192", "status": "completed", "recognised_chars": 88, "vad_tail_ms": -657.0, "user_end_to_llm_first_token_ms": 1156.0, "user_end_to_audio_started_ms": 6718.0, "user_end_to_audio_ended_ms": 18843.0, "answer_chars": 196, "answer_source": "voice", "cancel_reason": ""}
+{"turn_id": "e5122df630bc", "route": "model", "stt_engine": "vosk-streaming", "tts_mode": "sentences", "tts_requests": 1, "outcome": "interrupted", "end_of_turn_ms": 640.0, "stt_ms": 16.0, "queue_ms": 0.0, "knowledge_ms": 406.0, "llm_first_token_ms": 672.0, "llm_total_ms": 1328.0, "speech_end_to_ack_ms": 1062.0, "tts_sentences": 2, "segments": [{"index": 0, "chars": 21, "state": "skipped", "cached": false, "wait_for_synth_ms": 0.0, "synth_ms": null, "audio_ms": null, "ready_to_play_ms": null}, {"index": 1, "chars": 116, "state": "skipped", "cached": false, "wait_for_synth_ms": null, "synth_ms": null, "audio_ms": null, "ready_to_play_ms": null}], "llm_first_sentence_ms": 781.0, "sentence_gaps_ms": [], "speech_end_to_first_token_ms": 1734.0, "utterance": "q_change.wav", "label": "C_sentences_ctx8192", "status": "cancelled", "recognised_chars": 21, "vad_tail_ms": -3187.0, "user_end_to_llm_first_token_ms": -1453.0, "answer_chars": 0, "answer_source": null, "cancel_reason": "superseded"}
+saved C:\projects\Jarvis\docs\audit\voice_mode_2\bench\results\C_sentences_ctx8192.json

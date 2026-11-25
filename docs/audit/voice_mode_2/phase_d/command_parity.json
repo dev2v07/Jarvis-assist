@@ -1,0 +1,1625 @@
+{
+  "rows": [
+    {
+      "source": "gaming_mode_on",
+      "phrase": "включи игровой режим",
+      "voice": "legacy_intent:gaming_mode_on",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "gaming_mode_on",
+      "phrase": "перейди в игровой режим",
+      "voice": "legacy_intent:gaming_mode_on",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_on",
+      "phrase": "запусти игровой режим",
+      "voice": "legacy_intent:gaming_mode_on",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "gaming_mode_on",
+      "phrase": "я хочу поиграть",
+      "voice": "legacy_intent:gaming_mode_on",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_on",
+      "phrase": "переключись на телевизор",
+      "voice": "app_command:focus",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "gaming_mode_on",
+      "phrase": "включи режим игры",
+      "voice": "legacy_intent:gaming_mode_on",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "gaming_mode_on",
+      "phrase": "давай играть",
+      "voice": "legacy_intent:gaming_mode_on",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "выключи игровой режим",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "отключи игровой режим",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "выйди из игрового режима",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "вернись в рабочий режим",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "переключись на компьютер",
+      "voice": "app_command:focus",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "обратно на компьютер",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "рабочий режим",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "gaming_mode_off",
+      "phrase": "рабочее пространство",
+      "voice": "legacy_intent:gaming_mode_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music",
+      "phrase": "включи музыку",
+      "voice": "legacy_intent:music",
+      "text": "web:open_url"
+    },
+    {
+      "source": "music",
+      "phrase": "давай музыку",
+      "voice": "legacy_intent:music",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music",
+      "phrase": "поставь музыку",
+      "voice": "legacy_intent:music",
+      "text": "web:open_url"
+    },
+    {
+      "source": "music",
+      "phrase": "хочу музыку",
+      "voice": "legacy_intent:music",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music",
+      "phrase": "включи что нибудь послушать",
+      "voice": "legacy_intent:music",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "music",
+      "phrase": "давай что нибудь послушаем",
+      "voice": "legacy_intent:music",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music",
+      "phrase": "открой музыку",
+      "voice": "legacy_intent:music",
+      "text": "web:open_url"
+    },
+    {
+      "source": "music",
+      "phrase": "врубай музыку",
+      "voice": "legacy_intent:music",
+      "text": "web:open_url"
+    },
+    {
+      "source": "music_next",
+      "phrase": "следующий трек",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_next",
+      "phrase": "следующая песня",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_next",
+      "phrase": "следующая мелодия",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_next",
+      "phrase": "переключи трек",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_next",
+      "phrase": "переключи песню",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_next",
+      "phrase": "следующий трек пожалуйста",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_next",
+      "phrase": "давай следующий трек",
+      "voice": "legacy_intent:music_next",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "предыдущий трек",
+      "voice": "legacy_intent:music_prev",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "предыдущая песня",
+      "voice": "legacy_intent:music_prev",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "предыдущая мелодия",
+      "voice": "legacy_intent:music_prev",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "верни прошлый трек",
+      "voice": "app_command:windowed",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "верни предыдущий трек",
+      "voice": "app_command:windowed",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "переключи на прошлый трек",
+      "voice": "app_command:focus",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "music_prev",
+      "phrase": "верни то что играло",
+      "voice": "app_command:windowed",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "music_off",
+      "phrase": "выключи музыку",
+      "voice": "legacy_intent:music_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_off",
+      "phrase": "отключи музыку",
+      "voice": "legacy_intent:music_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_off",
+      "phrase": "останови музыку",
+      "voice": "legacy_intent:music_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_off",
+      "phrase": "хватит музыки",
+      "voice": "legacy_intent:music_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_off",
+      "phrase": "убери музыку",
+      "voice": "legacy_intent:music_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_off",
+      "phrase": "закрой музыку",
+      "voice": "legacy_intent:music_off",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "music_save",
+      "phrase": "сохрани трек",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "сохрани песню",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "мне нравится трек",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "мне нравится песня",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "добавь трек в избранное",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "добавь песню в избранное",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "лайкни трек",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "лайкни песню",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "добавь то что сейчас играет в избранное",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "music_save",
+      "phrase": "запомни этот трек",
+      "voice": "legacy_intent:music_save",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_browser",
+      "phrase": "открой браузер",
+      "voice": "legacy_intent:open_browser",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_browser",
+      "phrase": "запусти браузер",
+      "voice": "legacy_intent:open_browser",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_browser",
+      "phrase": "открой гугл хром",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_browser",
+      "phrase": "запусти гугл хром",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_browser",
+      "phrase": "открой chrome",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "close_browser",
+      "phrase": "закрой браузер",
+      "voice": "legacy_intent:close_browser",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "close_browser",
+      "phrase": "закрой гугл хром",
+      "voice": "legacy_intent:close_browser",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_browser",
+      "phrase": "закрой chrome",
+      "voice": "legacy_intent:close_browser",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_browser",
+      "phrase": "выключи браузер",
+      "voice": "legacy_intent:close_browser",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_google",
+      "phrase": "открой гугл",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_google",
+      "phrase": "запусти гугл",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_google",
+      "phrase": "открой google",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_google",
+      "phrase": "найди в гугле",
+      "voice": "app_command:web_search",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "open_youtube",
+      "phrase": "открой ютуб",
+      "voice": "legacy_intent:open_youtube",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_youtube",
+      "phrase": "запусти ютуб",
+      "voice": "legacy_intent:open_youtube",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_youtube",
+      "phrase": "открой youtube",
+      "voice": "legacy_intent:open_youtube",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_youtube",
+      "phrase": "включи youtube",
+      "voice": "legacy_intent:open_youtube",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_music_service",
+      "phrase": "открой яндекс музыку",
+      "voice": "legacy_intent:open_music_service",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_music_service",
+      "phrase": "включи яндекс музыку",
+      "voice": "legacy_intent:open_music_service",
+      "text": "web:open_url"
+    },
+    {
+      "source": "open_music_service",
+      "phrase": "открой сервис музыки",
+      "voice": "legacy_intent:open_music_service",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_music_service",
+      "phrase": "включи сервис музыки",
+      "voice": "legacy_intent:open_music_service",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "открой cubase",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "запусти cubase",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "открой кубейс",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "запусти кубейс",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "открой кубейс тринадцать",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "запусти кубейс тринадцать",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "открой программу для записи",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_cubase",
+      "phrase": "запусти студию",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "sound_on",
+      "phrase": "включи звук",
+      "voice": "legacy_intent:sound_on",
+      "text": "sysadmin:unmute"
+    },
+    {
+      "source": "sound_on",
+      "phrase": "верни звук",
+      "voice": "legacy_intent:sound_on",
+      "text": "sysadmin:unmute"
+    },
+    {
+      "source": "sound_on",
+      "phrase": "режим со звуком",
+      "voice": "legacy_intent:sound_on",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "sound_on",
+      "phrase": "включи звук обратно",
+      "voice": "legacy_intent:sound_on",
+      "text": "sysadmin:unmute"
+    },
+    {
+      "source": "sound_off",
+      "phrase": "выключи звук",
+      "voice": "legacy_intent:sound_off",
+      "text": "sysadmin:mute"
+    },
+    {
+      "source": "sound_off",
+      "phrase": "отключи звук",
+      "voice": "legacy_intent:sound_off",
+      "text": "sysadmin:mute"
+    },
+    {
+      "source": "sound_off",
+      "phrase": "беззвучный режим",
+      "voice": "legacy_intent:sound_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "sound_off",
+      "phrase": "режим без звука",
+      "voice": "legacy_intent:sound_off",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "переключи на динамики",
+      "voice": "app_command:focus",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "включи динамики",
+      "voice": "legacy_intent:switch_to_dynamics",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "перейди на динамики",
+      "voice": "legacy_intent:switch_to_dynamics",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "звук в динамики",
+      "voice": "legacy_intent:switch_to_dynamics",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "переключи звук на колонки",
+      "voice": "legacy_intent:switch_to_dynamics",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "включи колонки",
+      "voice": "legacy_intent:switch_to_dynamics",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "switch_to_dynamics",
+      "phrase": "звук на колонки",
+      "voice": "legacy_intent:switch_to_dynamics",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "переключи на наушники",
+      "voice": "app_command:focus",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "включи наушники",
+      "voice": "legacy_intent:switch_to_headphones",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "перейди на наушники",
+      "voice": "legacy_intent:switch_to_headphones",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "звук в наушники",
+      "voice": "legacy_intent:switch_to_headphones",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "переключи звук на наушники",
+      "voice": "legacy_intent:switch_to_headphones",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "переключи на кракены",
+      "voice": "app_command:focus",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "switch_to_headphones",
+      "phrase": "включи кракены",
+      "voice": "legacy_intent:switch_to_headphones",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_telegram",
+      "phrase": "открой телеграм",
+      "voice": "legacy_intent:open_telegram",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_telegram",
+      "phrase": "запусти телеграм",
+      "voice": "legacy_intent:open_telegram",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_telegram",
+      "phrase": "открой telegram",
+      "voice": "legacy_intent:open_telegram",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_telegram",
+      "phrase": "включи телеграм",
+      "voice": "legacy_intent:open_telegram",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_discord",
+      "phrase": "открой дискорд",
+      "voice": "legacy_intent:open_discord",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_discord",
+      "phrase": "запусти дискорд",
+      "voice": "legacy_intent:open_discord",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_discord",
+      "phrase": "открой discord",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_discord",
+      "phrase": "включи дискорд",
+      "voice": "legacy_intent:open_discord",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_steam",
+      "phrase": "открой стим",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_steam",
+      "phrase": "запусти стим",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_steam",
+      "phrase": "запусти steam",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_steam",
+      "phrase": "включи стим",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_steam",
+      "phrase": "запусти игру",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "weather",
+      "phrase": "покажи погоду",
+      "voice": "legacy_intent:weather",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "weather",
+      "phrase": "какая погода",
+      "voice": "legacy_intent:weather",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "weather",
+      "phrase": "открой погоду",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "weather",
+      "phrase": "погода сегодня",
+      "voice": "legacy_intent:weather",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "weather",
+      "phrase": "прогноз погоды",
+      "voice": "legacy_intent:weather",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "currency_dollar",
+      "phrase": "курс доллара",
+      "voice": "legacy_intent:currency_dollar",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "currency_dollar",
+      "phrase": "сколько стоит доллар",
+      "voice": "legacy_intent:currency_dollar",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "currency_dollar",
+      "phrase": "доллар сегодня",
+      "voice": "legacy_intent:currency_dollar",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "currency_dollar",
+      "phrase": "курс usd",
+      "voice": "legacy_intent:currency_dollar",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "google_search",
+      "phrase": "найди",
+      "voice": "legacy_intent:google_search",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "google_search",
+      "phrase": "поищи",
+      "voice": "legacy_intent:google_search",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "google_search",
+      "phrase": "загугли",
+      "voice": "legacy_intent:google_search",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "google_search",
+      "phrase": "найди в интернете",
+      "voice": "app_command:web_search",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "google_search",
+      "phrase": "поищи в интернете",
+      "voice": "app_command:web_search",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "show_desktop",
+      "phrase": "покажи рабочий стол",
+      "voice": "legacy_intent:show_desktop",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "show_desktop",
+      "phrase": "рабочий стол",
+      "voice": "legacy_intent:show_desktop",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "show_desktop",
+      "phrase": "сверни все окна",
+      "voice": "app_command:minimize_all",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "show_desktop",
+      "phrase": "покажи десктоп",
+      "voice": "legacy_intent:show_desktop",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "close_window",
+      "phrase": "закрой окно",
+      "voice": "legacy_intent:close_window",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "close_window",
+      "phrase": "закрыть окно",
+      "voice": "legacy_intent:close_window",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "close_window",
+      "phrase": "закрой текущее окно",
+      "voice": "legacy_intent:close_window",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "screenshot",
+      "phrase": "сделай скрин",
+      "voice": "app_command:screenshot",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "screenshot",
+      "phrase": "сделай скриншот",
+      "voice": "app_command:screenshot",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "screenshot",
+      "phrase": "скриншот",
+      "voice": "app_command:screenshot",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "screenshot",
+      "phrase": "сфотографируй экран",
+      "voice": "legacy_intent:screenshot",
+      "text": "vision:screenshot"
+    },
+    {
+      "source": "reminder",
+      "phrase": "напомни",
+      "voice": "legacy_intent:reminder",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "reminder",
+      "phrase": "напомни мне",
+      "voice": "legacy_intent:reminder",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "reminder",
+      "phrase": "поставь напоминание",
+      "voice": "legacy_intent:reminder",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "shutdown",
+      "phrase": "выключи компьютер",
+      "voice": "legacy_intent:shutdown",
+      "text": "sysadmin:shutdown"
+    },
+    {
+      "source": "shutdown",
+      "phrase": "выключи пк",
+      "voice": "legacy_intent:shutdown",
+      "text": "sysadmin:shutdown"
+    },
+    {
+      "source": "shutdown",
+      "phrase": "завершение работы",
+      "voice": "legacy_intent:shutdown",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "shutdown",
+      "phrase": "выключи систему",
+      "voice": "legacy_intent:shutdown",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "reboot",
+      "phrase": "перезагрузи компьютер",
+      "voice": "legacy_intent:reboot",
+      "text": "sysadmin:reboot"
+    },
+    {
+      "source": "reboot",
+      "phrase": "перезагрузка компьютера",
+      "voice": "legacy_intent:reboot",
+      "text": "sysadmin:reboot"
+    },
+    {
+      "source": "reboot",
+      "phrase": "перезагрузи систему",
+      "voice": "legacy_intent:reboot",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "выключись",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "завершить работу",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "завершай работу",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "отключись",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "закрывайся",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "пора спать",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": false,
+      "phrase": "заверши работу",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "спасибо",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "благодарю",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "молодец",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "отличная работа",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "хорошая работа",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "ты крут",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "thanks",
+      "phrase": "ты супер",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "stupid",
+      "phrase": "ты дурак",
+      "voice": "legacy_intent:stupid",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "stupid",
+      "phrase": "ты тупой",
+      "voice": "legacy_intent:stupid",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "stupid",
+      "phrase": "ты глупый",
+      "voice": "legacy_intent:stupid",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "stupid",
+      "phrase": "ты дебил",
+      "voice": "legacy_intent:stupid",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_folder",
+      "phrase": "открой папку",
+      "voice": "legacy_intent:open_folder",
+      "text": "files:file_operation"
+    },
+    {
+      "source": "open_folder",
+      "phrase": "открой каталог",
+      "voice": "legacy_intent:open_folder",
+      "text": "files:file_operation"
+    },
+    {
+      "source": "open_folder",
+      "phrase": "найди папку",
+      "voice": "legacy_intent:open_folder",
+      "text": "files:file_operation"
+    },
+    {
+      "source": "open_folder",
+      "phrase": "покажи папку",
+      "voice": "legacy_intent:open_folder",
+      "text": "files:file_operation"
+    },
+    {
+      "source": "open_folder",
+      "phrase": "перейди в папку",
+      "voice": "legacy_intent:open_folder",
+      "text": "sysadmin:open_folder"
+    },
+    {
+      "source": "open_folder",
+      "phrase": "мне нужна папка",
+      "voice": "legacy_intent:open_folder",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_bible",
+      "phrase": "открой библию",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_bible",
+      "phrase": "открой перевод нового мира",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_bible",
+      "phrase": "открой библию в русском переводе",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_bible",
+      "phrase": "найди библию",
+      "voice": "legacy_intent:open_bible",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_bible",
+      "phrase": "открой сайт jw org",
+      "voice": "legacy_intent:open_bible",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_bible",
+      "phrase": "открой ежедневный библейский текст",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_system_settings",
+      "phrase": "открой параметры windows",
+      "voice": "legacy_intent:open_system_settings",
+      "text": "sysadmin:open_settings"
+    },
+    {
+      "source": "open_system_settings",
+      "phrase": "открой панель управления",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_system_settings",
+      "phrase": "открой диспетчер задач",
+      "voice": "app_control.open_tool",
+      "text": "sysadmin:open_task_manager"
+    },
+    {
+      "source": "open_system_settings",
+      "phrase": "открой диспетчер устройств",
+      "voice": "app_control.open_tool",
+      "text": "sysadmin:open_device_manager"
+    },
+    {
+      "source": "open_system_settings",
+      "phrase": "открой управление дисками",
+      "voice": "app_control.open_tool",
+      "text": "sysadmin:open_disk_management"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "открой компьютер",
+      "voice": "legacy_intent:open_computer",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "открой мой компьютер",
+      "voice": "legacy_intent:open_computer",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "открой этот компьютер",
+      "voice": "legacy_intent:open_computer",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "покажи компьютер",
+      "voice": "legacy_intent:open_computer",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "открой проводник",
+      "voice": "legacy_intent:open_computer",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "запусти проводник",
+      "voice": "legacy_intent:open_computer",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_computer",
+      "phrase": "открой explorer",
+      "voice": "legacy_intent:open_computer",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "close_explorer",
+      "phrase": "закрой компьютер",
+      "voice": "legacy_intent:close_explorer",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_explorer",
+      "phrase": "закрой мой компьютер",
+      "voice": "legacy_intent:close_explorer",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_explorer",
+      "phrase": "закрой этот компьютер",
+      "voice": "legacy_intent:close_explorer",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_explorer",
+      "phrase": "закрой проводник",
+      "voice": "legacy_intent:close_explorer",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_explorer",
+      "phrase": "закрой окна проводника",
+      "voice": "legacy_intent:close_explorer",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "close_explorer",
+      "phrase": "закрой explorer",
+      "voice": "legacy_intent:close_explorer",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "computer_info",
+      "phrase": "покажи информацию о компьютере",
+      "voice": "legacy_intent:computer_info",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "computer_info",
+      "phrase": "покажи характеристики пк",
+      "voice": "legacy_intent:computer_info",
+      "text": "sysadmin:hardware"
+    },
+    {
+      "source": "computer_info",
+      "phrase": "какой у меня процессор",
+      "voice": "legacy_intent:computer_info",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "computer_info",
+      "phrase": "сколько оперативной памяти",
+      "voice": "legacy_intent:computer_info",
+      "text": "sysadmin:memory"
+    },
+    {
+      "source": "computer_info",
+      "phrase": "какая у меня видеокарта",
+      "voice": "legacy_intent:computer_info",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "computer_info",
+      "phrase": "сколько свободного места",
+      "voice": "legacy_intent:computer_info",
+      "text": "sysadmin:disks"
+    },
+    {
+      "source": "open_productivity",
+      "phrase": "открой калькулятор",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_productivity",
+      "phrase": "открой календарь",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_productivity",
+      "phrase": "открой заметки",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_productivity",
+      "phrase": "открой почту",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "open_productivity",
+      "phrase": "открой новую вкладку",
+      "voice": "app_command:new_tab",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "extra",
+      "phrase": "сверни окно",
+      "voice": "app_command:minimize",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "extra",
+      "phrase": "разверни окно",
+      "voice": "app_command:maximize",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "extra",
+      "phrase": "сделай скриншот",
+      "voice": "app_command:screenshot",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "extra",
+      "phrase": "напиши в телеграм привет",
+      "voice": "app_command:type",
+      "text": "sysadmin:app_command"
+    },
+    {
+      "source": "extra",
+      "phrase": "который час",
+      "voice": "clock",
+      "text": "sysadmin:clock"
+    },
+    {
+      "source": "extra",
+      "phrase": "какое сегодня число",
+      "voice": "clock",
+      "text": "sysadmin:clock"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой figma",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "создай фрейм в figma",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой чат с мамой",
+      "voice": "telegram.open_chat",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "напиши ивану",
+      "voice": "telegram.open_chat",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "закрой телеграм",
+      "voice": "close_app",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "закрой калькулятор",
+      "voice": "close_app",
+      "text": "sysadmin:close_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой калькулятор",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "запусти блокнот",
+      "voice": "app_control.open",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой диспетчер задач",
+      "voice": "app_control.open_tool",
+      "text": "sysadmin:open_task_manager"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой диспетчер устройств",
+      "voice": "app_control.open_tool",
+      "text": "sysadmin:open_device_manager"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой настройки звука",
+      "voice": "sound_settings",
+      "text": "sysadmin:open_settings"
+    },
+    {
+      "source": "extra",
+      "phrase": "управление дисками",
+      "voice": "app_control.open_tool",
+      "text": "sysadmin:open_disk_management"
+    },
+    {
+      "source": "extra",
+      "phrase": "выключи компьютер",
+      "voice": "legacy_intent:shutdown",
+      "text": "sysadmin:shutdown"
+    },
+    {
+      "source": "extra",
+      "phrase": "перезагрузи компьютер",
+      "voice": "legacy_intent:reboot",
+      "text": "sysadmin:reboot"
+    },
+    {
+      "source": "extra",
+      "phrase": "выключи звук",
+      "voice": "legacy_intent:sound_off",
+      "text": "sysadmin:mute"
+    },
+    {
+      "source": "extra",
+      "phrase": "включи звук",
+      "voice": "legacy_intent:sound_on",
+      "text": "sysadmin:unmute"
+    },
+    {
+      "source": "extra",
+      "phrase": "громкость 30",
+      "voice": "conversation (knowledge → model)",
+      "text": "sysadmin:volume"
+    },
+    {
+      "source": "extra",
+      "phrase": "сколько свободного места на диске c",
+      "voice": "sysadmin:disks",
+      "text": "sysadmin:disks"
+    },
+    {
+      "source": "extra",
+      "phrase": "сколько занято оперативной памяти",
+      "voice": "sysadmin:memory",
+      "text": "sysadmin:memory"
+    },
+    {
+      "source": "extra",
+      "phrase": "насколько загружен процессор",
+      "voice": "sysadmin:cpu",
+      "text": "sysadmin:cpu"
+    },
+    {
+      "source": "extra",
+      "phrase": "какие характеристики у компьютера",
+      "voice": "sysadmin:hardware",
+      "text": "sysadmin:hardware"
+    },
+    {
+      "source": "extra",
+      "phrase": "что нагружает компьютер",
+      "voice": "sysadmin:top",
+      "text": "sysadmin:top"
+    },
+    {
+      "source": "extra",
+      "phrase": "как себя чувствует компьютер",
+      "voice": "sysadmin:status",
+      "text": "sysadmin:status"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой папку загрузки",
+      "voice": "legacy_intent:open_folder",
+      "text": "sysadmin:open_folder"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой диск d",
+      "voice": "conversation (knowledge → model)",
+      "text": "sysadmin:open_folder"
+    },
+    {
+      "source": "extra",
+      "phrase": "прочитай файл notes.txt",
+      "voice": "conversation (knowledge → model)",
+      "text": "files:file_operation"
+    },
+    {
+      "source": "extra",
+      "phrase": "создай файл план.txt",
+      "voice": "conversation (knowledge → model)",
+      "text": "files:file_operation"
+    },
+    {
+      "source": "extra",
+      "phrase": "включи диктовку",
+      "voice": "dictation",
+      "text": "sysadmin:launch_app"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой ютуб",
+      "voice": "legacy_intent:open_youtube",
+      "text": "web:open_url"
+    },
+    {
+      "source": "extra",
+      "phrase": "открой браузер",
+      "voice": "legacy_intent:open_browser",
+      "text": "web:open_url"
+    },
+    {
+      "source": "extra",
+      "phrase": "включи музыку",
+      "voice": "legacy_intent:music",
+      "text": "web:open_url"
+    },
+    {
+      "source": "extra",
+      "phrase": "найди погоду в москве",
+      "voice": "legacy_intent:google_search",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "расскажи анекдот",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "почему небо голубое",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "как приготовить борщ",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "составь контент-план по теме музыка",
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)"
+    },
+    {
+      "source": "extra",
+      "phrase": "у меня есть курица что приготовить",
+      "voice": "spoken feedback",
+      "text": "conversation (model, no library)"
+    }
+  ],
+  "summary": [
+    {
+      "voice": "legacy_intent",
+      "text": "conversation (model, no library)",
+      "count": 86
+    },
+    {
+      "voice": "legacy_intent",
+      "text": "sysadmin",
+      "count": 50
+    },
+    {
+      "voice": "app_control.open",
+      "text": "sysadmin",
+      "count": 33
+    },
+    {
+      "voice": "app_command",
+      "text": "sysadmin",
+      "count": 21
+    },
+    {
+      "voice": "conversation (knowledge → model)",
+      "text": "conversation (model, no library)",
+      "count": 19
+    },
+    {
+      "voice": "legacy_intent",
+      "text": "web",
+      "count": 15
+    },
+    {
+      "voice": "app_control.open_tool",
+      "text": "sysadmin",
+      "count": 6
+    },
+    {
+      "voice": "sysadmin",
+      "text": "sysadmin",
+      "count": 6
+    },
+    {
+      "voice": "legacy_intent",
+      "text": "files",
+      "count": 4
+    },
+    {
+      "voice": "clock",
+      "text": "sysadmin",
+      "count": 2
+    },
+    {
+      "voice": "close_app",
+      "text": "sysadmin",
+      "count": 2
+    },
+    {
+      "voice": "conversation (knowledge → model)",
+      "text": "sysadmin",
+      "count": 2
+    },
+    {
+      "voice": "conversation (knowledge → model)",
+      "text": "files",
+      "count": 2
+    },
+    {
+      "voice": "legacy_intent",
+      "text": "vision",
+      "count": 1
+    },
+    {
+      "voice": "telegram.open_chat",
+      "text": "sysadmin",
+      "count": 1
+    },
+    {
+      "voice": "telegram.open_chat",
+      "text": "conversation (model, no library)",
+      "count": 1
+    },
+    {
+      "voice": "sound_settings",
+      "text": "sysadmin",
+      "count": 1
+    },
+    {
+      "voice": "dictation",
+      "text": "sysadmin",
+      "count": 1
+    },
+    {
+      "voice": "spoken feedback",
+      "text": "conversation (model, no library)",
+      "count": 1
+    }
+  ]
+}

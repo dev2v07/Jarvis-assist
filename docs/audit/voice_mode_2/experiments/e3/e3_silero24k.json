@@ -1,0 +1,37 @@
+[
+  {
+    "speaker": "aidar",
+    "name": "p1_short",
+    "synth_s": 8.08,
+    "audio_s": 2.08,
+    "rtf": 3.894
+  },
+  {
+    "speaker": "aidar",
+    "name": "p2_medium",
+    "synth_s": 8.78,
+    "audio_s": 5.64,
+    "rtf": 1.558
+  },
+  {
+    "speaker": "aidar",
+    "name": "p3_question",
+    "synth_s": 7.53,
+    "audio_s": 5.14,
+    "rtf": 1.465
+  },
+  {
+    "speaker": "aidar",
+    "name": "p4_numbers",
+    "synth_s": 7.3,
+    "audio_s": 5.12,
+    "rtf": 1.425
+  },
+  {
+    "speaker": "aidar",
+    "name": "p5_long",
+    "synth_s": 22.12,
+    "audio_s": 14.29,
+    "rtf": 1.549
+  }
+]

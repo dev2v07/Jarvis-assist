@@ -155,6 +155,25 @@ class ChatStore:
             )
         return self.get_session(session_id) or {}
 
+    def ensure_mode_session(self, mode: str, title: str, chat_id: str) -> dict[str, Any]:
+        """Make sure one chat with ``mode`` exists (fresh installs).
+
+        An existing chat with that mode — active or archived — is kept as is;
+        otherwise a pinned chat is created.  Nothing is ever deleted.
+        """
+        normalized = normalize_session_mode(mode)
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT chat_id FROM chat_session_modes WHERE mode=? LIMIT 1", (normalized,)
+            ).fetchone()
+        if row:
+            return self.get_session(str(row["chat_id"])) or {}
+        session = self.get_session(chat_id) or self.create_session(title, chat_id=chat_id)
+        self.set_session_mode(session["id"], normalized)
+        with self._lock, self._connect() as conn:
+            conn.execute("UPDATE chat_sessions SET pinned=1 WHERE id=?", (str(session["id"]),))
+        return self.get_session(session["id"]) or {}
+
     def get_session(self, chat_id: str) -> dict[str, Any] | None:
         with self._lock, self._connect() as conn:
             row = conn.execute(
@@ -177,6 +196,7 @@ class ChatStore:
                 WHERE {archive_clause}
                   AND (
                       id='default'
+                      OR modes.mode='SELF_LEARNING'
                       OR EXISTS (
                           SELECT 1 FROM chat_messages
                           WHERE chat_messages.chat_id=sessions.id
@@ -465,10 +485,98 @@ class ChatStore:
             )
         return self.get_message(message_id) or {}
 
+    def add_message_idempotent(
+        self,
+        *,
+        chat_id: str,
+        role: str,
+        content: str,
+        message_id: str,
+        attachments: list[dict[str, Any]] | None = None,
+        reply_to: str | None = None,
+        source: str = "chat",
+    ) -> tuple[dict[str, Any], bool]:
+        """Insert a message unless its deterministic id already exists.
+
+        Returns ``(message, inserted)``.  A repeated callback with the same
+        turn/message id is a no-op, while two turns with identical text remain
+        two independent rows because their ids differ.
+        """
+        message_key = str(message_id or "").strip()
+        if not message_key:
+            raise ValueError("message_id is required")
+        existing = self.get_message(message_key)
+        if existing is not None:
+            return existing, False
+        try:
+            message = self.add_message(
+                chat_id=chat_id,
+                role=role,
+                content=content,
+                attachments=attachments,
+                reply_to=reply_to,
+                message_id=message_key,
+                source=source,
+            )
+            return message, True
+        except sqlite3.IntegrityError:
+            # Another worker won the race for the same deterministic id.
+            existing = self.get_message(message_key)
+            if existing is not None:
+                return existing, False
+            raise
+
     def get_message(self, message_id: str) -> dict[str, Any] | None:
         with self._lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM chat_messages WHERE id=?", (message_id,)).fetchone()
         return self._row(row) if row else None
+
+    # ------------------------------------------------------------------
+    # Voice Mode 2.0: an answer that is being spoken is shown while it
+    # sounds and gets its final text when speech ends.  No schema change:
+    # the row content/source is updated in place and the "being spoken"
+    # flag lives only in memory.
+    # ------------------------------------------------------------------
+    _LIVE_STATUS_LIMIT = 64
+
+    def upsert_message_content(
+        self,
+        *,
+        chat_id: str,
+        message_id: str,
+        role: str,
+        content: str,
+        source: str = "chat",
+    ) -> dict[str, Any]:
+        """Insert the row, or replace content/source of the existing one."""
+        message_key = str(message_id or "").strip()
+        if not message_key:
+            raise ValueError("message_id is required")
+        safe_source = str(source or "chat").strip().lower()[:24] or "chat"
+        with self._lock, self._connect() as conn:
+            updated = conn.execute(
+                "UPDATE chat_messages SET content=?, source=? WHERE id=? AND chat_id=?",
+                (str(content or ""), safe_source, message_key, str(chat_id or "default")),
+            ).rowcount
+        if not updated:
+            message, _inserted = self.add_message_idempotent(
+                chat_id=chat_id, role=role, content=content,
+                message_id=message_key, source=safe_source,
+            )
+            return message
+        return self.get_message(message_key) or {}
+
+    def set_live_status(self, message_id: str, status: str | None) -> None:
+        """In-memory presentation status (e.g. ``speaking``/``completed``)."""
+        statuses = self.__dict__.setdefault("_live_statuses", {})
+        key = str(message_id or "")
+        if not key:
+            return
+        statuses.pop(key, None)
+        if status:
+            statuses[key] = str(status)
+            while len(statuses) > self._LIVE_STATUS_LIMIT:
+                statuses.pop(next(iter(statuses)))
 
     def replace_message_attachments(self, message_id: str, attachments: list[dict[str, Any]]) -> None:
         with self._lock, self._connect() as conn:
@@ -573,11 +681,17 @@ class ChatStore:
             self.replace_message_attachments(str(row["id"]), migrated)
             attachments = migrated
         content = self._content_with_emote_markers(row["content"], attachments)
-        return {
+        result = {
             "id": row["id"], "chat_id": row["chat_id"], "role": row["role"],
             "content": content, "attachments": attachments,
             "source": str(row["source"] or "chat") if "source" in row.keys() else "chat",
             "reply_to": row["reply_to"], "created_at": row["created_at"],
             "reactions": reactions, "pinned": pinned, "is_pinned": pinned,
         }
+        live_status = self.__dict__.get("_live_statuses", {}).get(str(row["id"]))
+        if live_status:
+            # Only present for a voice answer that is being spoken right now
+            # (or has just finished); ordinary rows are unchanged.
+            result["status"] = live_status
+        return result
 

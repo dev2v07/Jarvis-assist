@@ -55,15 +55,37 @@ class SelfLearningService:
             [{"role": "user", "content": prompt}],
             "Ты редактор Knowledge Library. Соблюдай JSON и сохраняй происхождение каждого утверждения.",
         )
-        try:
-            parsed = json.loads(str(raw).strip())
-            if isinstance(parsed, dict) and parsed.get("content"):
-                return parsed
-        except json.JSONDecodeError:
-            pass
+        parsed = self._parse_json_object(str(raw or ""))
+        if isinstance(parsed, dict) and parsed.get("content"):
+            return parsed
         # Never persist a raw user task as if it were a knowledge card. The
         # caller reports this as an uncompleted learning turn instead.
         raise RuntimeError("structured_draft_unavailable")
+
+    @staticmethod
+    def _parse_json_object(text: str) -> dict[str, Any] | None:
+        """Accept the JSON object even when the model wraps it in ```json
+        fences or adds a sentence before/after it (local models usually do;
+        strict json.loads made every learning turn fail)."""
+        text = text.strip()
+        candidates = [text]
+        if "```" in text:
+            for block in text.split("```")[1::2]:
+                candidates.append(block[4:] if block.lower().startswith("json") else block)
+        start, end = text.find("{"), text.rfind("}")
+        if 0 <= start < end:
+            candidates.append(text[start:end + 1])
+        for candidate in candidates:
+            try:
+                parsed = json.loads(candidate.strip())
+            except (json.JSONDecodeError, ValueError):
+                continue
+            if isinstance(parsed, dict):
+                # Models sometimes return content/facts as lists or numbers.
+                if isinstance(parsed.get("content"), list):
+                    parsed["content"] = " ".join(str(item) for item in parsed["content"])
+                return parsed
+        return None
 
     @staticmethod
     def _entry_id(draft: dict[str, Any]) -> str:

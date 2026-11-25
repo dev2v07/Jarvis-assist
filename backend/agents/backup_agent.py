@@ -5,18 +5,20 @@ import uuid
 import time
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 from core.agent_base import Agent
 from config import (
     BACKUP_ROOT,
     CHROMA_PATH,
+    CONFIG_HOME,
     FACTS_PATH,
     UPLOAD_DIR,
     BACKUP_SCHEDULE_HOURS
     ,STATE_DB_PATH
 )
 
-from utils.tooling import backup_data, list_backups
+from utils.tooling import backup_data, list_backups, newest_backup_time
 
 
 class BackupAgent(Agent):
@@ -31,6 +33,9 @@ class BackupAgent(Agent):
             str(FACTS_PATH),
             str(UPLOAD_DIR),
             str(STATE_DB_PATH),
+            # The owner requires settings/secrets in the explicit backup.
+            # Keep this source last; backup_data skips missing paths.
+            str(CONFIG_HOME),
         ]
 
         self._scheduler_task = None
@@ -42,7 +47,19 @@ class BackupAgent(Agent):
     # запуск агента
     # --------------------------------
 
+    @staticmethod
+    def auto_backup_enabled() -> bool:
+        """Owner decision 24.11: backups are manual only.
+
+        The scheduler stays available for an explicit opt-in
+        (JARVIS_AUTO_BACKUP=1) but never starts by default.
+        """
+        return str(os.getenv("JARVIS_AUTO_BACKUP", "") or "").strip().lower() in {"1", "true", "yes", "on"}
+
     async def on_start(self):
+
+        if not self.auto_backup_enabled():
+            return
 
         if not self._scheduler_task:
 
@@ -69,9 +86,10 @@ class BackupAgent(Agent):
 
             try:
 
-                self._next_backup_at = datetime.now(timezone.utc).timestamp() + BACKUP_SCHEDULE_HOURS * 3600
-                await asyncio.sleep(BACKUP_SCHEDULE_HOURS * 3600)
-                path = await asyncio.to_thread(backup_data, self.sources, self.backup_root)
+                delay = self._seconds_until_due()
+                self._next_backup_at = datetime.now(timezone.utc).timestamp() + delay
+                await asyncio.sleep(delay)
+                path = await asyncio.to_thread(backup_data, self.sources, self.backup_root, True)
                 self._last_backup = path
                 self._last_error = None
                 self.publish_runtime_event("backup.completed", {"payload": {}}, {"path": path})
@@ -83,12 +101,33 @@ class BackupAgent(Agent):
                 self._last_error = str(e)
                 print(f"[BackupAgent ERROR] {e}")
 
+    STARTUP_GRACE_SECONDS = 120
+
+    def _seconds_until_due(self) -> float:
+        """Schedule from the newest existing backup, not from process start.
+
+        The old timer restarted at every backend launch, so with sessions
+        shorter than the interval an automatic backup never ran (A24-013).
+        An overdue backup runs shortly after startup instead.
+        """
+        interval = BACKUP_SCHEDULE_HOURS * 3600
+        newest = newest_backup_time(self.backup_root)
+        if newest is None:
+            return float(self.STARTUP_GRACE_SECONDS)
+        remaining = newest + interval - time.time()
+        return float(max(self.STARTUP_GRACE_SECONDS, remaining))
+
     def status(self) -> dict:
+        last_backup = self._last_backup
+        if not last_backup:
+            newest = sorted(Path(self.backup_root).glob("*.zip")) if Path(self.backup_root).is_dir() else []
+            last_backup = str(newest[-1]) if newest else None
         return {
+            "mode": "auto" if self.auto_backup_enabled() else "manual",
             "enabled": bool(self._scheduler_task and not self._scheduler_task.done()),
             "interval_hours": BACKUP_SCHEDULE_HOURS,
             "sources": self.sources,
-            "last_backup": self._last_backup,
+            "last_backup": last_backup,
             "last_error": self._last_error,
             "next_backup_at": self._next_backup_at,
         }
@@ -115,7 +154,8 @@ class BackupAgent(Agent):
 
                 path = backup_data(
                     self.sources,
-                    self.backup_root
+                    self.backup_root,
+                    True,
                 )
 
                 result = f"Backup создан:\n{path}"

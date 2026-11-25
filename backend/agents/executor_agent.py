@@ -128,6 +128,28 @@ class ExecutorAgent(Agent):
             await self._run_next_step(request_id)
 
         # --------------------------------------------------
+        # TOOL FAILED (provider error, empty completion)
+        # --------------------------------------------------
+
+        elif msg_type == "tool_failed":
+
+            request_id = payload.get("original_msg_id")
+            self.sessions.pop(request_id, None)
+            await self.bus.send(
+                "main",
+                {
+                    "id": str(uuid.uuid4()),
+                    "from": self.name,
+                    "to": "main",
+                    "type": "request_failed",
+                    "payload": {
+                        "original_msg_id": request_id,
+                        "error": str(payload.get("error") or "инструмент не вернул ответ"),
+                    },
+                },
+            )
+
+        # --------------------------------------------------
         # PERMISSION RESULT
         # --------------------------------------------------
 

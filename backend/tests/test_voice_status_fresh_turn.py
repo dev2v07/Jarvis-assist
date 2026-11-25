@@ -24,7 +24,9 @@ class VoiceStatusFreshTurnTests(unittest.TestCase):
         self.assertEqual(runtime._last_response, "")
         self.assertEqual(runtime._last_error, "")
         self.assertEqual(runtime._phase, "уточняю информацию")
-        self.assertEqual(runtime._conversation_queue.get_nowait(), "new question")
+        queued = runtime._conversation_queue.get_nowait()
+        self.assertEqual(queued[0], "new question")
+        self.assertTrue(queued[1])
 
 
 if __name__ == "__main__":

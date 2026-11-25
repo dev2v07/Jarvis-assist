@@ -59,6 +59,9 @@ def create_runtime_router(
         task = active_chat_tasks.get(str(turn_id))
         if not task or task.done():
             return {"ok": True, "cancelled": False, "turn_id": str(turn_id)}
+        # Marks this as a user stop (not a client disconnect/shutdown) so the
+        # chat handler answers cleanly instead of an ASGI 500 traceback.
+        runtime_registry.mark_request_cancelled(f"turn:{turn_id}")
         task.cancel()
         return {"ok": True, "cancelled": True, "turn_id": str(turn_id)}
 

@@ -1,0 +1,123 @@
+"""Voice runtime/session API router."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+
+
+class VoiceStartRequest(BaseModel):
+    microphone_index: int = -1
+    microphone_enabled: bool = True
+    source: str = "widget"
+    chat_id: str | None = None
+    replace: bool = False
+
+
+class VoiceMicrophoneRequest(BaseModel):
+    enabled: bool = True
+
+
+class VoiceModelRequest(BaseModel):
+    model_id: str
+
+
+def create_voice_router(
+    *,
+    chat_store,
+    voice_sessions,
+    voice_runtime,
+    voice_models_status,
+    select_voice_model,
+    local_response_service,
+    offline_knowledge_service,
+):
+    router = APIRouter()
+
+    @router.post("/voice/start")
+    def voice_start(req: VoiceStartRequest):
+        source = str(req.source or "widget").lower()
+        chat_id = str(req.chat_id or "")
+        if source == "chat":
+            if not chat_id or not chat_store.get_session(chat_id):
+                raise HTTPException(status_code=404, detail="Chat session not found")
+        active = voice_sessions.active
+        if active and not req.replace:
+            # A widget start without a chat joins the running widget session
+            # instead of creating yet another "Голосовой разговор" chat.
+            same_chat = active.get("chat_id") == chat_id or (
+                source == "widget" and not chat_id
+            )
+            if active.get("source") == source and same_chat and voice_runtime.enabled:
+                result = voice_runtime.status()
+                result["voice_session"] = active
+                return result
+            # Reject before creating anything: a 409 used to leave an empty
+            # "Голосовой разговор" chat behind (A24-011).
+            raise HTTPException(status_code=409, detail="Another voice session is active")
+        if source == "widget" and not chat_id:
+            created = chat_store.create_session("Голосовой разговор")
+            chat_id = str(created.get("id"))
+        if active:
+            voice_runtime.stop()
+        try:
+            session = voice_sessions.start(source=source, chat_id=chat_id, replace=False)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        voice_runtime.set_device(req.microphone_index)
+        try:
+            result = voice_runtime.start()
+            result = voice_runtime.set_microphone_enabled(req.microphone_enabled)
+        except Exception:
+            voice_sessions.stop(session_id=session["session_id"])
+            raise
+        result["voice_session"] = session
+        return result
+
+    @router.post("/voice/microphone")
+    def voice_microphone(req: VoiceMicrophoneRequest):
+        return voice_runtime.set_microphone_enabled(req.enabled)
+
+    @router.post("/voice/stop")
+    def voice_stop():
+        result = voice_runtime.stop()
+        result["voice_session"] = voice_sessions.status()
+        return result
+
+    @router.post("/voice/session/start")
+    def voice_session_start(req: VoiceStartRequest):
+        req.source = "chat"
+        return voice_start(req)
+
+    @router.post("/voice/session/stop")
+    def voice_session_stop():
+        return voice_stop()
+
+    @router.get("/voice/status")
+    def voice_status():
+        result = voice_runtime.status()
+        result["voice_model"] = voice_models_status()
+        result["voice_session"] = voice_sessions.status()
+        return result
+
+    @router.get("/voice/models")
+    def voice_models():
+        return voice_models_status()
+
+    @router.get("/voice/library")
+    def voice_library_status():
+        return local_response_service.summary()
+
+    @router.get("/voice/knowledge")
+    def voice_knowledge_status():
+        """Report the separate offline-knowledge catalog without exposing answers."""
+        return offline_knowledge_service.summary()
+
+    @router.post("/voice/model")
+    def voice_model(req: VoiceModelRequest):
+        try:
+            return select_voice_model(req.model_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return router
