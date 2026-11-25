@@ -22,6 +22,22 @@ class PhraseAudioIndexTest(unittest.TestCase):
             self.assertEqual(phrases.lookup(" Привет, сэр. "), wav)
             self.assertIsNone(phrases.lookup("Другая фраза"))
 
+    def test_dialogue_index_is_read_too(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            main_wav, dialogue_wav = Path(tmp) / "a.wav", Path(tmp) / "b.wav"
+            main_wav.write_bytes(b"RIFF")
+            dialogue_wav.write_bytes(b"RIFF")
+            index, dialogue = Path(tmp) / "index.json", Path(tmp) / "index_dialogue.json"
+            index.write_text(json.dumps({"phrases": {phrase_key("Да, сэр."): str(main_wav)}}), encoding="utf-8")
+            dialogue.write_text(json.dumps({"phrases": {
+                phrase_key("На какое время, сэр?"): str(dialogue_wav),
+                phrase_key("Да, сэр."): str(dialogue_wav),
+            }}), encoding="utf-8")
+            phrases = PhraseAudioIndex(index, extra_paths=(dialogue,))
+            self.assertEqual(phrases.lookup("На какое время, сэр?"), dialogue_wav)
+            self.assertEqual(phrases.lookup("Да, сэр."), main_wav)  # main index wins
+            self.assertEqual(len(phrases), 2)
+
     def test_runtime_uses_wav_only_for_fish_jarvis(self):
         from services.voice_runtime import VoiceRuntime
 

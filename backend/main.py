@@ -167,6 +167,17 @@ voice_runtime = VoiceRuntime(
     voice_sessions,
     knowledge_search_service=knowledge_search_service,
 )
+try:
+    # A fired reminder is said aloud ("Сэр, напоминаю: …"), not only shown
+    # as a tray notification (Voice 2.0).  The scheduler itself is started
+    # by the integrations router.
+    from services.reminder_service import REMINDERS
+
+    REMINDERS.add_notifier(lambda reminder: voice_runtime.announce(f"Сэр, напоминаю: {reminder.text}"))
+except Exception as reminder_error:  # noqa: BLE001 - reminders must not block startup
+    import logging as _logging
+
+    _logging.getLogger("jarvis").warning("reminder_voice_notifier_unavailable error=%s", type(reminder_error).__name__)
 programming_mentor_service = ProgrammingMentorService(Path(__file__).resolve().parent)
 coding_sandbox_service = CodingSandboxService(Path(__file__).resolve().parent)
 music_intelligence_service = MusicIntelligenceService(Path(__file__).resolve().parent)

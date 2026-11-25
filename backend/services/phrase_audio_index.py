@@ -17,6 +17,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INDEX_PATH = PROJECT_ROOT / "data/Bible/.internal/audio/library/phrases/index.json"
 AUDIO_DIR = INDEX_PATH.parent
+# Separate index of the dialogue library (clarifying questions, follow-ups,
+# slot prompts, confirmations); written by generate_dialogue_wavs.py so the
+# main index is never rewritten.  Same format: {"phrases": {sha1: path}}.
+DIALOGUE_INDEX_PATH = AUDIO_DIR / "index_dialogue.json"
 
 
 def phrase_key(text: str) -> str:
@@ -25,25 +29,41 @@ def phrase_key(text: str) -> str:
 
 
 class PhraseAudioIndex:
-    def __init__(self, path: Path = INDEX_PATH) -> None:
+    def __init__(self, path: Path = INDEX_PATH, extra_paths: tuple[Path, ...] | None = None) -> None:
         self.path = Path(path)
+        if extra_paths is None:
+            extra_paths = (DIALOGUE_INDEX_PATH,) if self.path == INDEX_PATH else ()
+        self.paths = (self.path, *(Path(item) for item in extra_paths))
         self._lock = threading.Lock()
-        self._mtime = 0.0
+        self._mtimes: tuple[float, ...] = ()
         self._data: dict[str, str] = {}
 
-    def _refresh(self) -> None:
+    @staticmethod
+    def _read(path: Path) -> dict[str, str]:
         try:
-            mtime = self.path.stat().st_mtime
-        except OSError:
-            self._data, self._mtime = {}, 0.0
-            return
-        if mtime != self._mtime:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        phrases = data.get("phrases", {}) if isinstance(data, dict) else {}
+        return phrases if isinstance(phrases, dict) else {}
+
+    def _refresh(self) -> None:
+        mtimes = []
+        for path in self.paths:
             try:
-                data = json.loads(self.path.read_text(encoding="utf-8"))
-                self._data = data.get("phrases", {}) if isinstance(data, dict) else {}
-            except (OSError, ValueError):
-                self._data = {}
-            self._mtime = mtime
+                mtimes.append(path.stat().st_mtime)
+            except OSError:
+                mtimes.append(0.0)
+        mtimes = tuple(mtimes)
+        if mtimes == self._mtimes:
+            return
+        merged: dict[str, str] = {}
+        # Later indexes only add phrases; the main index wins on a conflict.
+        for path, mtime in reversed(list(zip(self.paths, mtimes))):
+            if mtime:
+                merged.update(self._read(path))
+        self._data = merged
+        self._mtimes = mtimes
 
     def lookup(self, text: str) -> Path | None:
         with self._lock:

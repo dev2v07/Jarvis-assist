@@ -7,6 +7,28 @@
 `JARVIS_VOICE_IDENTITY_RESEARCH.md`, отчёты Phase A–D, `JARVIS_COMMAND_DISPATCHER_DESIGN.md`.
 Новые замеры этого этапа: проверка NVIDIA API (§3), данные в `docs/audit/voice_mode_2/experiments/nv/`.
 
+## Статус внедрения
+
+**2026-11-25, решения владельца:** чекпоинт-коммит `84638dc`; ключ NVIDIA перенесён в `backend/config/.env`
+(`HEL_NVIDIA_API_KEY`), в git и в сборку не попадает (покупателям не передаётся); в Lite разрешены свой облачный
+ключ и FreeLLMAPI (`edition_service.LITE_PROVIDERS`); правило: Jarvis рассуждает, уточняет и задаёт вопросы и офлайн,
+в том числе в заготовленных сценариях (формат диалоговой библиотеки согласован с тредом библиотеки).
+
+**Этап 1 — сделан (не закоммичен):**
+* `voice_engine/xtts_engine.py`: локальный голос Jarvis = XTTS по записи Fish (`voice_refs/jarvis_fish_reference.wav`,
+  запасной вариант — фразы Voice Library), латенты один раз, загрузка модели по локальному пути (без сетевой проверки),
+  потоки поднимаются только на время синтеза, защита от NaN-звука.
+* `voice_engine/tts.py`: Fish → XTTS при любой ошибке Fish (`JARVIS_TTS_OFFLINE_FALLBACK=off` — выключить), пауза
+  Fish 60 с после сбоя, статус `offline_voice` в `/voice` статусе моделей; профиль `jarvis` больше не использует клип фильма.
+* Записи библиотеки звучат и при выбранном локальном голосе; `PhraseAudioIndex` читает и `index_dialogue.json`.
+* `services/command_bridge.py`: напоминания, заметки, календарь, Game Mode, маршруты — голосом и в чате, с вопросами
+  `needs_slot`; сработавшее напоминание произносится вслух (`main.py` → `VoiceRuntime.announce`).
+* Окружение: torch 2.4.1, transformers 4.40.2 (установил владелец; версии до обновления сохранены
+  в `voice_mode_2/jarvis_env_freeze_before_torch_update_*.txt`), `requirements-optional.txt` обновлён.
+* Проверено: backend 490 + новые тесты, frontend 271 — зелёные; E5 с отрезанной сетью — ответ модели озвучен XTTS
+  (`experiments/e5/E5_stage1_fallback.console.log`). Не проверено: скорость XTTS после обновления (CPU занят сборкой
+  Chromium), живой микрофон, установленный EXE (файл `voice_refs/*.wav` нужно включить в сборку: `*.wav` в .gitignore).
+
 ## 0. Приоритеты владельца (своими словами) и как план на них отвечает
 
 | Приоритет | Что делаем | Этап |

@@ -112,6 +112,12 @@ class Planner(Agent):
 
         if clock_answer(goal):
             return sysadmin("clock", {"text": goal})
+        # Reminders, notes, calendar, game mode and routes, including the
+        # answer to their follow-up question ("Когда напомнить, сэр?").
+        from services.command_bridge import COMMANDS
+
+        if COMMANDS.claims(goal, chat_id="text", channel="text"):
+            return sysadmin("command_service", {"text": goal, "chat_id": "text"})
         if PLUGINS.match(goal) is not None:
             return sysadmin("plugin", {"text": goal})
         if FigmaService.parse(goal) is not None:

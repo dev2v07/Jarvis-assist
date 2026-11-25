@@ -59,10 +59,14 @@ PRO_FEATURES: dict[str, str] = {
     "telegram": "Управление Telegram",
     "browser": "Команды браузера",
     "dictation": "Диктовка в любое окно",
-    "llm_providers": "Подключение любых LLM-провайдеров",
 }
 
-LITE_PROVIDERS = frozenset({"ollama"})
+# Owner decision 2026-11-25: Lite may use the local model, FreeLLMAPI and any
+# cloud provider with the user's own key (the owner's key is never bundled).
+# Experimental agent providers (codex/claude stubs) stay out of Lite.
+LITE_PROVIDERS = frozenset({
+    "ollama", "freellmapi", "openai", "openai_compatible", "deepseek", "nvidia",
+})
 
 # Knowledge kinds that belong to the PRO Knowledge Library.  Conversational
 # instant answers (voice_responses), contextual follow-ups and jokes stay in

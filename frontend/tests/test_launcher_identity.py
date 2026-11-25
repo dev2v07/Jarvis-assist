@@ -93,6 +93,57 @@ class LauncherStartupWaitTest(LauncherIdentityTest):
             self.assertFalse(self.launcher.wait_for_backend(timeout=30, process=_Dead()))
         self.assertLess(_time.monotonic() - started, 2)
 
+    def _fake_process(self, name, cmdline):
+        class _Proc:
+            def __init__(self, pid):
+                self.pid = pid
+
+            def name(self):
+                return name
+
+            def cmdline(self):
+                return cmdline
+
+            def parents(self):
+                return []
+
+        return _Proc
+
+    def test_only_jarvis_backend_processes_are_recognized(self):
+        import psutil
+
+        cases = [
+            ("python.exe", ["python.exe", r"C:\projects\Jarvis\backend\main.py"], True),
+            ("JarvisBackend.exe", [r"C:\Program Files\Jarvis\backend_runtime\JarvisBackend.exe"], True),
+            ("python.exe", ["python.exe", r"C:\other\server.py"], False),
+            ("nginx.exe", ["nginx.exe"], False),
+        ]
+        for name, cmdline, expected in cases:
+            with patch.object(psutil, "Process", self._fake_process(name, cmdline)):
+                self.assertEqual(self.launcher._is_jarvis_backend_process(123), expected, cmdline)
+
+    def test_foreign_port_owner_is_never_stopped(self):
+        import psutil
+
+        terminated = []
+        proc_cls = self._fake_process("nginx.exe", ["nginx.exe"])
+        proc_cls.terminate = lambda self: terminated.append(self.pid)
+        with patch.object(psutil, "Process", proc_cls):
+            self.assertFalse(self.launcher.stop_stale_backend(4321, timeout=0.1))
+        self.assertEqual(terminated, [])
+
+    def test_stale_jarvis_backend_is_stopped(self):
+        import psutil
+
+        terminated = []
+        proc_cls = self._fake_process("python.exe", ["python.exe", r"C:\projects\Jarvis\backend\main.py"])
+        proc_cls.terminate = lambda self: terminated.append(self.pid)
+        with patch.object(psutil, "Process", proc_cls), \
+                patch.object(psutil, "wait_procs", return_value=([], [])), \
+                patch.object(self.launcher, "default_port_listener", return_value=None):
+            self.assertTrue(self.launcher.stop_stale_backend(4321, timeout=0.5))
+        self.assertEqual(terminated, [4321])
+
 
 if __name__ == "__main__":
     unittest.main()

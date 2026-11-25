@@ -71,7 +71,10 @@ def allows_provider(provider: str) -> bool:
     current = state()
     if not current or current.get("edition") != "lite":
         return True
-    return str(provider or "").strip().lower() == "ollama"
+    # Mirrors backend edition_service.LITE_PROVIDERS (owner decision 2026-11-25).
+    return str(provider or "").strip().lower().replace("-", "_") in {
+        "ollama", "freellmapi", "openai", "openai_compatible", "deepseek", "nvidia",
+    }
 
 
 def feature_label(feature: str) -> str:

@@ -327,14 +327,15 @@ def save_llm_settings(payload: dict[str, Any]) -> dict[str, Any]:
             if current_provider not in enabled_providers:
                 enabled_providers.append(current_provider)
 
-    # Lite works with the local Ollama model only; other providers are PRO.
-    from services.edition_service import pro_message, provider_allowed
+    # Lite: local model, FreeLLMAPI and cloud providers with the user's own key
+    # (edition_service.LITE_PROVIDERS); only experimental providers are PRO.
+    from services.edition_service import provider_allowed
 
     if not provider_allowed(provider) or any(
         not provider_allowed(item) for item in (enabled_providers or []) if item != "ollama"
         and item not in _enabled_providers(current_config)
     ):
-        raise ValueError(pro_message("llm_providers"))
+        raise ValueError("Этот провайдер доступен в Jarvis PRO.")
 
     updates = {
 

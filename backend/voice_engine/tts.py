@@ -11,11 +11,18 @@ try:
 except ImportError:  # legacy scripts import this module from voice_engine directly
     from voice_models import VoiceModelManager
 try:
+    from .xtts_engine import XTTS_FISH
+except ImportError:  # legacy scripts import this module from voice_engine directly
+    from xtts_engine import XTTS_FISH
+try:
     from TTS.api import TTS
     TTS_IMPORT_ERROR = None
 except Exception as error:  # optional native package may fail on missing data
     TTS = None
     TTS_IMPORT_ERROR = error
+import logging
+
+logger = logging.getLogger("jarvis.voice")
 
 # Load XTTS lazily so the backend can start while the voice model is warming up.
 _tts = None
@@ -37,7 +44,71 @@ def _get_tts():
 
 
 def voice_models_status():
-    return _voice_models.status()
+    status = _voice_models.status()
+    status["offline_voice"] = {
+        **XTTS_FISH.status(),
+        "fallback_enabled": _fallback_enabled(),
+        "last_engine": LAST_ENGINE.get("engine", ""),
+        "fallback_reason": LAST_ENGINE.get("reason", ""),
+        "fish_paused_seconds": max(0, round(_FISH_STATE["down_until"] - time.monotonic())),
+    }
+    return status
+
+
+# --- Voice 2.0 stage 1: Fish -> local XTTS (Fish voice) fallback ---------
+# When Fish Audio cannot answer (no network, timeout, quota, missing key) the
+# same sentence is spoken by the local XTTS clone of the Jarvis Fish voice, so
+# a model answer is never silently lost.  After a Fish failure Fish is not
+# retried for a short pause, so every following sentence does not wait for
+# another network timeout.  JARVIS_TTS_OFFLINE_FALLBACK=off restores the old
+# behaviour (error, no audio).
+LAST_ENGINE = {"engine": "", "reason": ""}
+_FISH_STATE = {"down_until": 0.0}
+
+
+def warmup_offline_voice() -> None:
+    """Load the local voice in the background (costs ~2-3 GB RAM)."""
+    XTTS_FISH.warmup_async()
+
+
+if str(os.getenv("JARVIS_XTTS_PRELOAD", "") or "").strip().lower() in {"1", "on", "true", "yes"}:
+    warmup_offline_voice()
+
+
+def _fallback_enabled() -> bool:
+    return str(os.getenv("JARVIS_TTS_OFFLINE_FALLBACK", "on") or "on").strip().lower() not in {
+        "0", "off", "false", "no",
+    }
+
+
+def _fish_pause_seconds() -> float:
+    try:
+        return max(5.0, min(900.0, float(os.getenv("JARVIS_FISH_RETRY_PAUSE", "60"))))
+    except (TypeError, ValueError):
+        return 60.0
+
+
+def _synthesize_xtts_fish(text: str, reason: str):
+    audio, rate = XTTS_FISH.synthesize(text)
+    LAST_ENGINE.update(engine="xtts_fish", reason=reason)
+    return audio, rate
+
+
+def _synthesize_fish_with_fallback(text: str, profile: str):
+    fallback = _fallback_enabled() and profile == "jarvis"
+    if fallback and time.monotonic() < _FISH_STATE["down_until"]:
+        return _synthesize_xtts_fish(text, "fish_paused")
+    try:
+        audio_bytes = _voice_models.synthesize_fish(text, profile=profile)
+    except Exception as error:
+        if not fallback:
+            raise
+        _FISH_STATE["down_until"] = time.monotonic() + _fish_pause_seconds()
+        logger.warning("voice.tts.fish_failed -> xtts_fish error=%s", type(error).__name__)
+        return _synthesize_xtts_fish(text, "fish_failed")
+    _FISH_STATE["down_until"] = 0.0
+    LAST_ENGINE.update(engine="fish", reason="")
+    return sf.read(io.BytesIO(audio_bytes), dtype="float32")
 
 
 def select_voice_model(model_id: str):
@@ -105,8 +176,12 @@ def synthesize(text: str, model_id: str | None = None):
     selected_id = model_id or _voice_models.selected_id
     if selected_id in {"fish_jarvis", "fish_dean"}:
         profile = "dean" if selected_id == "fish_dean" else "jarvis"
-        audio_bytes = _voice_models.synthesize_fish(text, profile=profile)
-        return sf.read(io.BytesIO(audio_bytes), dtype="float32")
+        return _synthesize_fish_with_fallback(text, profile)
+
+    if not os.getenv("JARVIS_VOICE_SAMPLE"):
+        # The local "Jarvis" voice is the XTTS clone of the Fish recordings
+        # (owner decision 2026-11-25), not the film clip sample.
+        return _synthesize_xtts_fish(text, "selected")
 
     sample = Path(VOICE_SAMPLE)
     if not sample.is_file():
@@ -137,10 +212,8 @@ def play(audio, sr: int) -> None:
 
 def speak(text: str, model_id: str | None = None):
     selected_id = model_id or _voice_models.selected_id
-    if selected_id in {"fish_jarvis", "fish_dean"}:
-        profile = "dean" if selected_id == "fish_dean" else "jarvis"
-        audio_bytes = _voice_models.synthesize_fish(text, profile=profile)
-        audio, sample_rate = sf.read(io.BytesIO(audio_bytes), dtype="float32")
+    if selected_id in {"fish_jarvis", "fish_dean"} or not os.getenv("JARVIS_VOICE_SAMPLE"):
+        audio, sample_rate = synthesize(text, model_id=selected_id)
         _play_audio(audio, sample_rate)
         return
 

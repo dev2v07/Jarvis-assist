@@ -263,7 +263,10 @@ class ActivationTests(unittest.TestCase):
     def test_lite_provider_lock(self):
         edition.set_state(LITE_STATE)
         self.assertTrue(edition.allows_provider("ollama"))
-        self.assertFalse(edition.allows_provider("deepseek"))
+        # Owner decision 2026-11-25: own cloud key and FreeLLMAPI in Lite.
+        self.assertTrue(edition.allows_provider("deepseek"))
+        self.assertTrue(edition.allows_provider("freellmapi"))
+        self.assertFalse(edition.allows_provider("codex"))
         edition.set_state({})
         self.assertTrue(edition.allows_provider("deepseek"))
 

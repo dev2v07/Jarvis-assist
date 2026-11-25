@@ -191,6 +191,60 @@ def default_port_listener() -> str | None:
     return None
 
 
+def _is_jarvis_backend_process(pid: int) -> bool:
+    """True only for a Jarvis backend process (backend/main.py or JarvisBackend.exe)."""
+    try:
+        import psutil
+
+        process = psutil.Process(int(pid))
+        command = " ".join(process.cmdline()).replace("/", "\\").lower()
+        name = process.name().lower()
+    except Exception:
+        return False
+    if name == "jarvisbackend.exe":
+        return True
+    return "python" in name and command.rstrip().endswith("backend\\main.py")
+
+
+def stop_stale_backend(pid: int, timeout: float = 8.0) -> bool:
+    """Stop an orphaned Jarvis backend left by an earlier launch.
+
+    Called only after this launcher holds the single-instance lock, so no
+    live Jarvis window owns that backend.  Foreign processes are never
+    touched.  The venv launcher parent of a dev backend exits with its child.
+    """
+    if not _is_jarvis_backend_process(pid):
+        return False
+    try:
+        import psutil
+
+        process = psutil.Process(int(pid))
+        parents = [p for p in process.parents()[:1] if _is_jarvis_backend_process(p.pid)]
+        for target in [process, *parents]:
+            target.terminate()
+        _gone, alive = psutil.wait_procs([process, *parents], timeout=timeout)
+        for target in alive:
+            target.kill()
+    except Exception:
+        return False
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if default_port_listener() is None:
+            return True
+        time.sleep(0.2)
+    return default_port_listener() is None
+
+
+def _show_launch_error(text: str) -> None:
+    """A windowed launch has no console: show why Jarvis did not open."""
+    print(text, file=sys.stderr)
+    if os.name == "nt" and os.getenv("JARVIS_LAUNCHER_SILENT") != "1":
+        try:
+            ctypes.windll.user32.MessageBoxW(None, text, "Jarvis", 0x10)
+        except Exception:
+            pass
+
+
 def main() -> int:
     _write_launch_diagnostic("launcher-start")
     # The launcher owns one interpreter for both backend and desktop UI.  A
@@ -237,15 +291,22 @@ def main() -> int:
     backend_process = None
     reused_backend = False
     try:
-        if wait_for_backend(timeout=1.0):
-            if backend_identity_matches() and backend_has_current_voice_registry():
+        listener_pid = default_port_listener()
+        if listener_pid or wait_for_backend(timeout=1.0):
+            # We hold the single-instance lock, so a backend already on the
+            # port has no live window: it is left over from an earlier launch
+            # (crash, killed launcher) and may run old code.  Replace it.
+            # JARVIS_REUSE_BACKEND=1 keeps the old adopt-if-identical behaviour
+            # for a backend started on purpose (development).
+            reuse = os.getenv("JARVIS_REUSE_BACKEND") == "1"
+            if reuse and backend_identity_matches() and backend_has_current_voice_registry():
                 reused_backend = True
+            elif listener_pid and stop_stale_backend(int(listener_pid)):
+                _write_launch_diagnostic(f"stale-backend-stopped pid={listener_pid}")
             else:
-                listener_pid = default_port_listener()
-                print(
-                    "Jarvis API port is occupied by an incompatible backend; "
-                    f"not stopping PID {listener_pid or 'unknown'}. "
-                    "Close that process or choose an explicit test port."
+                _show_launch_error(
+                    "Порт API Jarvis занят другой программой "
+                    f"(PID {listener_pid or 'неизвестен'}). Закройте её и запустите Jarvis снова."
                 )
                 return 4
         if not reused_backend:
@@ -258,6 +319,7 @@ def main() -> int:
         if not wait_for_backend(timeout=backend_start_timeout(), process=backend_process):
             if backend_process and backend_process.poll() is None:
                 backend_process.terminate()
+            _show_launch_error("Сервер Jarvis не запустился. Подробности в журнале backend\\logs.")
             return 2
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         _write_launch_diagnostic("before-ui-import")

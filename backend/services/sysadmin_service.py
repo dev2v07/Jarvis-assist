@@ -61,7 +61,7 @@ class SysadminService:
         "status", "memory", "cpu", "disks", "hardware", "top",
         "open_task_manager", "open_device_manager", "open_disk_management",
         "open_settings", "open_folder", "launch_app", "screenshot",
-        "app_command", "plugin", "figma", "clock",
+        "app_command", "plugin", "figma", "clock", "command_service",
     }
     STATE_ACTIONS = {"mute", "unmute", "volume", "close_app"}
     CRITICAL_ACTIONS = {"shutdown", "reboot"}
@@ -242,6 +242,14 @@ class SysadminService:
             from services.clock_answers import answer as clock_answer
 
             return clock_answer(str(params.get("text") or "")) or "Не понял вопрос о времени."
+        if action == "command_service":
+            # Reminders, notes, calendar, game mode, routes (shared with voice).
+            from services.command_bridge import COMMANDS
+
+            outcome = COMMANDS.handle(
+                str(params.get("text") or ""), chat_id=str(params.get("chat_id") or "text"), channel="text",
+            )
+            return str((outcome or {}).get("text") or "Команда не распознана.")
         if action == "plugin":
             from services.plugin_service import PLUGINS
 

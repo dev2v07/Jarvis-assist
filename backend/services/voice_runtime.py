@@ -2045,6 +2045,39 @@ class VoiceRuntime:
             return True
         return False
 
+    def _handle_command_services(self, command: str) -> bool:
+        """Reminders, notes, calendar, game mode, routes (shared with text chat).
+
+        Follow-up slot questions ("Когда напомнить, сэр?") keep Jarvis in
+        the follow-up window so the answer is heard without the wake word.
+        """
+        from services.command_bridge import COMMANDS
+
+        chat_id = str(self._voice_chat_id() or "")
+        outcome = COMMANDS.handle(command, chat_id=chat_id, channel="voice")
+        if outcome is None:
+            return False
+        reply = str(outcome.get("text") or "Готово, сэр.")
+        self._phase = "выполняю команду"
+        self._mark(self._current_turn_id, "route", "command")
+        self._last_response = reply
+        self._persist_voice_assistant(reply)
+        self._remember_conversation_turn(command, reply, chat_id=chat_id)
+        self._speak_feedback(reply)
+        if self._enabled:
+            self._follow_up_until = time.monotonic() + 45.0
+        return True
+
+    def announce(self, text: str) -> None:
+        """Say a proactive message (a fired reminder) even outside a turn."""
+        text = str(text or "").strip()
+        if not text:
+            return
+        try:
+            self._speak_feedback(text)
+        except Exception as error:  # noqa: BLE001 - must never break the scheduler
+            logger.warning("voice.announce_failed error=%s", type(error).__name__)
+
     def _handle_app_command(self, command: str) -> bool:
         """Window/app/browser commands and screenshots (shared with text chat)."""
         from services.app_command_service import APP_COMMANDS
@@ -2306,6 +2339,8 @@ class VoiceRuntime:
         if self._handle_clock(command):
             return
         if self._handle_guided_turn(command):
+            return
+        if self._handle_command_services(command):
             return
         if self._handle_app_command(command):
             return
@@ -2570,7 +2605,9 @@ class VoiceRuntime:
         try:
             from voice_engine.tts import _voice_models
 
-            if _voice_models.selected_id != "fish_jarvis":
+            # The local "jarvis" voice is the XTTS clone of the same Fish
+            # recordings (Voice 2.0), so the recorded audio fits it too.
+            if _voice_models.selected_id not in {"fish_jarvis", "jarvis"}:
                 return None
             from services.phrase_audio_index import PHRASE_AUDIO
 
@@ -2605,7 +2642,9 @@ class VoiceRuntime:
         try:
             from voice_engine.tts import _voice_models
 
-            if _voice_models.selected_id != "fish_jarvis":
+            # The local "jarvis" voice is the XTTS clone of the same Fish
+            # recordings (Voice 2.0), so the recorded audio fits it too.
+            if _voice_models.selected_id not in {"fish_jarvis", "jarvis"}:
                 return None
         except Exception:
             return None

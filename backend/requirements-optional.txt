@@ -13,9 +13,13 @@ opencv-python
 # Installed for the device adapters in backend/device_env (kept separate from
 # jarvis_env because MediaPipe/CAD require NumPy 2 while the voice stack uses NumPy 1.x).
 # See requirements-device.txt.
-torch
-torchaudio
-transformers==4.49.0
+# Voice 2.0 (2026-11-25): XTTS v2 runs multi-threaded and ~4x faster with
+# torch 2.4.1 + transformers 4.40.2; torch 2.4.0 + transformers 4.49 gave
+# single-thread/NaN audio and 15-20x slower synthesis.
+torch==2.4.1
+torchaudio==2.4.1
+transformers==4.40.2
+tokenizers==0.19.1
 diffusers
 flask
 flask-cors

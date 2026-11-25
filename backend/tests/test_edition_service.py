@@ -191,12 +191,12 @@ class LiteGatingTests(EditionTestBase):
         self.assertEqual(runtime._dictation_state, "IDLE")
         self.assertIn("PRO", spoken[-1])
 
-    def test_cloud_providers_are_pro(self):
-        from services import config_service
-
-        with self.assertRaises(ValueError) as caught:
-            config_service.save_llm_settings({"provider": "deepseek", "enabled_providers": ["deepseek", "ollama"]})
-        self.assertIn("PRO", str(caught.exception))
+    def test_lite_allows_cloud_and_freellmapi_but_not_experimental(self):
+        # Owner decision 2026-11-25: own cloud key and FreeLLMAPI work in Lite.
+        for provider in ("ollama", "freellmapi", "openai_compatible", "deepseek", "nvidia"):
+            self.assertTrue(ed.provider_allowed(provider), provider)
+        self.assertFalse(ed.provider_allowed("codex"))
+        self.assertNotIn("llm_providers", ed.PRO_FEATURES)
 
     def test_knowledge_library_hidden_but_conversation_kept(self):
         class Library:
