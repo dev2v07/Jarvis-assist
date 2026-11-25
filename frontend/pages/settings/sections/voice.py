@@ -183,6 +183,21 @@ def build_voice_section(owner):
                 "voice-settings-load", apply_voice_behaviour, lambda _error: None
             ),
         )
+    # Long combo items and status texts used to set the card's minimum width
+    # beyond the visible panel, so fields and text were cut on the right.
+    voice_form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+    voice_form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+    for widget in (owner.audio_source_combo, owner.voice_model_combo, owner.voice_barge_in_combo,
+                   owner.voice_tts_streaming_combo, owner.voice_fish_stream_combo, owner.voice_stt_final_combo,
+                   owner.intelligence_mode_combo):
+        widget.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        widget.setMinimumContentsLength(12)
+        widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    for widget in (owner.voice_model_status_label, owner.intelligence_status_label):
+        widget.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        widget.setMinimumWidth(0)
+    voice_page.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+    voice_page.setMinimumWidth(0)
     voice_layout.addLayout(voice_form)
     voice_layout.addStretch(1)
     voice_actions = QHBoxLayout()

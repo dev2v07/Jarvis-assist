@@ -60,6 +60,17 @@ class SafetyTests(unittest.TestCase):
             reply = safety_guard.safety_reply("direct")
         self.assertIn("112", reply.text)
 
+    def test_contacts_follow_the_home_address_country(self):
+        with patch("services.user_location.get_home_address", return_value="Алматы, ул. Абая 10"):
+            self.assertEqual(safety_guard.home_country(), "kz")
+            self.assertIn("111", safety_guard.crisis_contacts())
+            self.assertNotIn("8-800", safety_guard.crisis_contacts())
+        with patch("services.user_location.get_home_address", return_value="Москва, Тверская 1"):
+            self.assertIn("8-800-333-44-34", safety_guard.crisis_contacts())
+        with patch("services.user_location.get_home_address", return_value=""):
+            self.assertEqual(safety_guard.home_country(), "other")
+            self.assertNotIn("051", safety_guard.crisis_contacts())
+
     def test_voice_never_asks_a_model_on_risk(self):
         from services.voice_runtime import VoiceRuntime
 
