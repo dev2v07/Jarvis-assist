@@ -132,6 +132,17 @@ class LauncherStartupWaitTest(LauncherIdentityTest):
             self.assertFalse(self.launcher.stop_stale_backend(4321, timeout=0.1))
         self.assertEqual(terminated, [])
 
+    def test_backend_never_runs_under_pythonw(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pythonw = Path(tmp) / "pythonw.exe"
+            python = Path(tmp) / "python.exe"
+            pythonw.write_bytes(b"")
+            python.write_bytes(b"")
+            self.assertEqual(self.launcher._console_python(str(pythonw)), str(python))
+            self.assertEqual(self.launcher._console_python(str(python)), str(python))
+
     def test_stale_jarvis_backend_is_stopped(self):
         import psutil
 

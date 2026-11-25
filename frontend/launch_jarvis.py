@@ -33,6 +33,13 @@ def _install_crash_log() -> None:
 
 _install_crash_log()
 
+# pythonw (desktop shortcut) has no console streams; libraries that write to
+# or inspect sys.stdout/sys.stderr must not crash the windowed UI.
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")
+
 
 def _write_launch_diagnostic(stage: str) -> None:
     """Write non-secret interpreter facts for isolated runtime diagnostics."""
@@ -235,6 +242,21 @@ def stop_stale_backend(pid: int, timeout: float = 8.0) -> bool:
     return default_port_listener() is None
 
 
+def _console_python(executable: str) -> str:
+    """python.exe next to pythonw.exe for the backend.
+
+    Under pythonw (desktop shortcut) sys.stdout/stderr are None, and the
+    backend's startup prints/warnings crash it with exit code 1.  The backend
+    still gets no visible window (CREATE_NO_WINDOW).
+    """
+    path = Path(executable)
+    if path.name.lower() == "pythonw.exe":
+        console = path.with_name("python.exe")
+        if console.is_file():
+            return str(console)
+    return executable
+
+
 def _show_launch_error(text: str) -> None:
     """A windowed launch has no console: show why Jarvis did not open."""
     print(text, file=sys.stderr)
@@ -286,7 +308,7 @@ def main() -> int:
         backend_command = [str(FROZEN_BACKEND / "JarvisBackend.exe")]
         backend_cwd = FROZEN_BACKEND
     else:
-        backend_command = [sys.executable, str(BACKEND / "main.py")]
+        backend_command = [_console_python(sys.executable), str(BACKEND / "main.py")]
         backend_cwd = BACKEND
     backend_process = None
     reused_backend = False
