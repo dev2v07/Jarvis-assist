@@ -509,7 +509,9 @@ class AppCommandService:
         if not match:
             return None
         destination = match.group("dest").strip(" ,.")
-        if not destination:
+        if not destination or any(word in destination for words in cls.MAP_SERVICES.values() for word in words):
+            # "построй маршрут в гугл картах" names the service, not a destination;
+            # maps_service asks "Куда строим маршрут?" for that case.
             return None
         service = "yandex"
         spoken = (match.group("service") or "").strip()
@@ -519,27 +521,28 @@ class AppCommandService:
                 break
         return AppCommand("route", target=service, text=destination + "|" + (match.group("origin") or "").strip(" ,."))
 
+    SERVICE_NAMES = {"google": "Google Картах", "2gis": "2ГИС", "yandex": "Яндекс Картах"}
+
     def _do_route(self, command: AppCommand) -> AppCommandResult:
+        """Resolve places (slang -> real place, near the user) and open a real route."""
+        from services.geo_service import plan_route, route_url
+
         destination, _, origin = command.text.partition("|")
-        if command.target == "google":
-            params = {"api": "1", "destination": destination}
-            if origin:
-                params["origin"] = origin
-            url = "https://www.google.com/maps/dir/?" + "&".join(f"{k}={quote_plus(v)}" for k, v in params.items())
-            name = "Google Картах"
-        elif command.target == "2gis":
-            # 2GIS has no public "route by address text" link; open the place
-            # search, where the route button is one click away.
-            url = f"https://2gis.ru/search/{quote_plus(destination)}"
-            name = "2ГИС (нажмите «Маршрут» у найденного места)"
-        else:
-            # Empty origin in rtext = current location.
-            url = f"https://yandex.ru/maps/?rtext={quote_plus(origin)}~{quote_plus(destination)}&rtt=auto"
-            name = "Яндекс Картах"
+        plan = plan_route(destination, origin)
+        if plan.status == "not_found":
+            return AppCommandResult("FAILED", f"Не нашёл на карте «{destination}», сэр. Скажите точнее, например улицу или станцию метро.")
+        target = plan.destination or plan.options[0]
+        url = route_url(command.target, plan.origin, target)
         if not webbrowser.open(url, new=2):
             return AppCommandResult("FAILED", "Не удалось открыть карту.")
-        start = f" от {origin}" if origin else ""
-        return AppCommandResult("SUCCESS", f"Строю маршрут{start} до {destination} в {name}.")
+        place = target.name.split(",")[0]
+        text = f"Строю маршрут до «{place}» в {self.SERVICE_NAMES.get(command.target, 'Яндекс Картах')}."
+        if plan.origin is None:
+            text += " Откуда — не знаю: укажите домашний адрес в настройках, и маршрут будет строиться сразу."
+        if plan.status == "choose":
+            others = ", ".join(p.name.split(",")[0] for p in plan.options[1:])
+            text += f" Есть и другие варианты: {others}."
+        return AppCommandResult("SUCCESS", text, extra={"url": url})
 
     def _do_web_search(self, command: AppCommand) -> AppCommandResult:
         url = f"https://www.google.com/search?q={quote_plus(command.text)}"
@@ -574,3 +577,52 @@ class AppCommandService:
 
 
 APP_COMMANDS = AppCommandService()
+
+
+# ---------------------------------------------------------------------------
+# Dispatcher contract: app.open / folder.open with a "name" slot.
+# Closing apps is deliberately not here (confirmation flow of the dispatcher).
+# ---------------------------------------------------------------------------
+
+OPEN_TRIGGER_PHRASES = ("открой ...", "запусти ...", "открой папку ...", "открой", "запусти", "открой папку")
+
+_OPEN_FOLDER = re.compile(r"(?:открой|покажи|перейди\s+в)\s+(?:папку|каталог|директорию)(?:\s+(?P<name>.+))?")
+_OPEN_APP = re.compile(r"(?:открой|запусти|включи)(?:\s+(?:приложение|программу))?(?:\s+(?P<name>.+))?")
+_NOT_AN_APP = ("сайт", "маршрут", "дорогу", "путь", "заметк", "записк", "вкладк", "файл", "диск ")
+
+
+class OpenService:
+    """Open an application or a folder; ask «Что открыть, сэр?» when the name is missing."""
+
+    def parse(self, text: str, *, channel: str = "voice"):
+        from services.command_contract import CommandMatch
+
+        g = _normalize(text)
+        match = _OPEN_FOLDER.fullmatch(g)
+        if match:
+            return CommandMatch("folder.open", {"name": (match.group("name") or "").strip()})
+        match = _OPEN_APP.fullmatch(g)
+        if match:
+            name = (match.group("name") or "").strip()
+            if name and (name.startswith(_NOT_AN_APP) or "." in name):
+                return None  # sites, routes, notes, files belong to other commands
+            return CommandMatch("app.open", {"name": name})
+        return None
+
+    def handle(self, match, *, chat_id: str = "", channel: str = "voice") -> dict:
+        from services.command_contract import ask_slot, result
+
+        name = str(match.params.get("name") or "").strip(" ,.")
+        if not name:
+            group = "folder.open.ask_name" if match.id == "folder.open" else "app.open.ask_name"
+            return ask_slot("name", group, "Что открыть, сэр?")
+        if match.id == "folder.open":
+            from services.sysadmin_service import SYSADMIN
+
+            return result("done", SYSADMIN.execute("open_folder", {"target": name}).text)
+        opened = APP_COMMANDS.app_control.open(name)
+        status = "done" if opened.status in {"SUCCESS", "PARTIAL"} else "error"
+        return result(status, opened.message)
+
+
+OPEN = OpenService()

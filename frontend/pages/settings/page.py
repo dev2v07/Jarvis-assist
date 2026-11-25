@@ -126,7 +126,7 @@ def build_settings_page(
     settings_body.addWidget(settings_scroll, 1)
     settings_layout.addLayout(settings_body, 1)
 
-    def section_page(title, hint, callback=None, button_text="ОТКРЫТЬ НАСТРОЙКИ", fields=(), checks=(), extra_builder=None, max_width=960, min_width=0):
+    def section_page(title, hint, callback=None, button_text="ОТКРЫТЬ НАСТРОЙКИ", fields=(), checks=(), extra_builder=None, max_width=960, min_width=0, on_save=None):
         page = QFrame()
         page.setObjectName("settingsCard")
         page.setMinimumSize(0, 0)
@@ -193,6 +193,9 @@ def build_settings_page(
                     owner.ui_settings.setValue(key, check.isChecked())
                 owner.ui_settings.sync()
                 owner.assistant_label.setText(f"Раздел «{title}» сохранён")
+                if on_save is not None:
+                    on_save({key: (edit.toPlainText() if hasattr(edit, "toPlainText") else edit.text()).strip()
+                             for key, edit in edits.items()})
             action.clicked.connect(save_section)
             footer_layout.addWidget(action)
             if callback and not extra_builder:

@@ -16,7 +16,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-from services.command_contract import CommandMatch, result
+from services.command_contract import CommandMatch, ask_slot, result
 
 TRIGGER_PHRASES = (
     "создай заметку ...", "запиши заметку ...", "новая заметка ...", "добавь заметку ...",
@@ -66,6 +66,8 @@ class NotesService:
         g = _norm(text)
         match = re.fullmatch(r"(?:создай|запиши|добавь|сделай)\s+(?:новую\s+)?(?:заметку|записку)\s*[:,]?\s*(.+)|"
                              r"(?:новая\s+)?(?:заметка|записка)\s*[:,]\s*(.+)", g)
+        if re.fullmatch(r"(?:создай|запиши|добавь|сделай)\s+(?:новую\s+)?(?:заметку|записку)", g):
+            return CommandMatch("notes.add", {"text": ""})
         if match:
             body = (match.group(1) or match.group(2) or "").strip()
             # keep the user's original casing for the note body
@@ -101,7 +103,10 @@ class NotesService:
                 self._open_app()
                 return result("done", "Открываю записки.")
             if match.id == "notes.add":
-                return self._add(match.params.get("text", ""))
+                text = match.params.get("text", "") or match.params.get("what", "")
+                if not str(text).strip():
+                    return ask_slot("what", "notes.ask_text", "Что записать, сэр?")
+                return self._add(text)
         except sqlite3.Error:
             return result("error", "Не удалось прочитать записки Windows.")
         return result("error", "Не понял команду заметок.")

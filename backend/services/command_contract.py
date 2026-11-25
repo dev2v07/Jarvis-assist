@@ -22,3 +22,38 @@ class CommandMatch:
 
 def result(status: str, text: str, risk: str = "safe", **extra) -> dict:
     return {"status": status, "text": text, "risk": risk, **extra}
+
+
+# -- dialogue prompts (library pack C) ----------------------------------------
+
+_PACK_C = None
+
+
+def _pack_c() -> dict[str, list[str]]:
+    global _PACK_C
+    if _PACK_C is None:
+        import json
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parents[2] / "data/Bible/.internal/sources/dialogue/pack_c_commands.json"
+        groups: dict[str, list[str]] = {}
+        try:
+            for node in json.loads(path.read_text(encoding="utf-8")).get("nodes", []):
+                if node.get("group") and node.get("text"):
+                    groups.setdefault(node["group"], []).append(node["text"])
+        except (OSError, ValueError):
+            pass
+        _PACK_C = groups
+    return _PACK_C
+
+
+def prompt(group: str, fallback: str) -> str:
+    """A variant of the library prompt `group` (random, for variety)."""
+    import random
+
+    variants = _pack_c().get(group)
+    return random.choice(variants) if variants else fallback
+
+
+def ask_slot(slot: str, group: str, fallback: str, **extra) -> dict:
+    return result("needs_slot", prompt(group, fallback), slot=slot, prompt_node_id=group, **extra)

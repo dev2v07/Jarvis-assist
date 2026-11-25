@@ -74,6 +74,11 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(keys, [("ctrl", "n")])
         self.assertEqual(typed.texts, ["Купить Батарейки"])
 
+    def test_add_without_text_asks_for_slot(self):
+        service = NotesService(self.db)
+        reply = service.handle(service.parse("создай заметку"))
+        self.assertEqual((reply["status"], reply["slot"]), ("needs_slot", "what"))
+
     def test_add_refuses_when_another_window_is_active(self):
         keys, typed = [], FakeInput()
         service = NotesService(self.db, windows=FakeWindows("chrome.exe"), text_input=typed,

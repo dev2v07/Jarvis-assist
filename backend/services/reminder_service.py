@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from services.command_contract import CommandMatch, result
+from services.command_contract import CommandMatch, ask_slot, result
 
 # Declarative trigger list (checked by tests for overlaps with commands.yaml).
 TRIGGER_PHRASES = (
@@ -218,12 +218,17 @@ class ReminderService:
             return result("done", "Напоминание отменено." if count == 1 else f"Отменил напоминаний: {count}.", "state")
         if match.id == "reminder.create":
             raw = match.params.get("raw", "")
-            when, what = parse_when(raw, now)
+            when, what = parse_when(words_to_digits(raw), now)
             what = re.sub(r"^(?:о\s+том,?\s+что|что|чтобы|про|о)\s+", "", what).strip(" ,.")
+            # Slot answers from a follow-up turn (dispatcher "needs_slot" contract).
+            if match.params.get("when"):
+                when = parse_when(words_to_digits(_norm(match.params["when"])), now)[0] or when
+            if match.params.get("what"):
+                what = str(match.params["what"]).strip(" ,.")
             if when is None:
-                return result("done", "Когда напомнить, сэр? Например: через 20 минут или завтра в 9.")
+                return ask_slot("when", "reminder.ask_when", "Когда напомнить, сэр?")
             if not what:
-                return result("done", "О чём напомнить, сэр?")
+                return ask_slot("what", "reminder.ask_what", "О чём напомнить, сэр?")
             reminder = self.add(what, when, chat_id)
             return result("done", f"Хорошо, сэр, напомню {_spoken_time(when, now)}: {what}.", reminder_id=reminder.id)
         return result("error", "Не понял команду напоминаний.")

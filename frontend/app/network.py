@@ -131,6 +131,11 @@ class NetworkOperationWorker(QObject):
                     f"{API_ROOT}/plugins/{plugin_id}/enabled",
                     json={"enabled": bool(self.params.get("enabled"))}, timeout=6,
                 )
+            elif self.operation == "home-address-save":
+                response = requests.post(
+                    f"{API_ROOT}/settings/home-address",
+                    json={"address": str(self.payload.get("address") or "")}, timeout=15,
+                )
             elif self.operation == "figma-status":
                 response = requests.get(f"{API_ROOT}/figma/status", timeout=15)
             elif self.operation in {"weather", "weather-validate"}:

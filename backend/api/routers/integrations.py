@@ -13,6 +13,10 @@ class PluginToggle(BaseModel):
     enabled: bool
 
 
+class HomeAddress(BaseModel):
+    address: str = ""
+
+
 def create_integrations_router(*, plugins=None, figma=None):
     router = APIRouter()
 
@@ -73,6 +77,25 @@ def create_integrations_router(*, plugins=None, figma=None):
         from services.ui_events import since as events_since
 
         return {"events": events_since(since), "now": time.time()}
+
+    # -- home address (optional, start point for map routes) --------------------
+    @router.get("/settings/home-address")
+    async def get_home_address():
+        from services.user_location import get_home_address as read
+
+        return {"address": await asyncio.to_thread(read)}
+
+    @router.post("/settings/home-address")
+    async def set_home_address(body: HomeAddress):
+        """Save the address and report what the map found, so the user can check it."""
+        from services.geo_service import GEO
+        from services.user_location import set_home_address as save
+
+        address = await asyncio.to_thread(save, body.address)
+        if not address:
+            return {"address": "", "found": None}
+        place = await asyncio.to_thread(GEO.locate, address)
+        return {"address": address, "found": place.name if place else None}
 
     @router.get("/figma/status")
     async def figma_status():

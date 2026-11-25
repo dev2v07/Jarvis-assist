@@ -34,9 +34,17 @@ class ReminderTest(unittest.TestCase):
         self.assertIn("сегодня в 11:00", self.say("напомни через час сделать перерыв")["text"])
         self.assertIn("завтра в 8:00", self.say("напомни в 8 утра про тренировку")["text"])
 
-    def test_missing_time_or_text_asks(self):
-        self.assertIn("Когда напомнить", self.say("напомни позвонить маме")["text"])
-        self.assertIn("О чём напомнить", self.say("напомни через 5 минут")["text"])
+    def test_missing_time_or_text_asks_for_a_slot(self):
+        first = self.say("напомни позвонить маме")
+        self.assertEqual((first["status"], first["slot"]), ("needs_slot", "when"))
+        match = self.service.parse("напомни позвонить маме")
+        match.params["when"] = "через десять минут"
+        self.assertIn("сегодня в 10:10: позвонить маме", self.service.handle(match)["text"])
+        second = self.say("напомни через 5 минут")
+        self.assertEqual((second["status"], second["slot"]), ("needs_slot", "what"))
+        match = self.service.parse("напомни через 5 минут")
+        match.params["what"] = "выключить плиту"
+        self.assertIn("10:05: выключить плиту", self.service.handle(match)["text"])
 
     def test_list_cancel_and_persistence(self):
         self.say("напомни через 20 минут проверить духовку")
