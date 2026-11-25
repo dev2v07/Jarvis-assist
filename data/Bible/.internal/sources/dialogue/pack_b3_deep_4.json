@@ -1,0 +1,900 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B3.4",
+ "title": "Глубокие ветки карточек",
+ "created": "2026-11-25",
+ "notes": "Уровни: 1 — карточка, 2 — ответ на встречный вопрос (B2 fu_answer), 3 — deep.*.l3 с выбором направления, 4 — «почему»/«пример»/«сравнение», 5 — переход в смежную карточку. fu_answer_overrides заменяют next у узлов B2.",
+ "nodes": [
+  {
+   "id": "deep.enc:new:book_dostoevsky.l3",
+   "group": "deep.enc:new:book_dostoevsky.l3",
+   "kind": "clarify",
+   "text": "Какой интересен: «Идиот», «Бесы», «Братья Карамазовы» или «Подросток»?",
+   "audio_key": "fe7debfc7670473dca1826fb41d98cf3fc72e54d",
+   "expects": "choice",
+   "choices": {
+    "i": [
+     "идиот",
+     "мышкин"
+    ],
+    "b": [
+     "бес"
+    ],
+    "k": [
+     "карамаз",
+     "брат"
+    ],
+    "p": [
+     "подрост"
+    ]
+   },
+   "next": {
+    "i": "node:deep.enc:new:book_dostoevsky.i",
+    "b": "node:deep.enc:new:book_dostoevsky.b",
+    "k": "node:deep.enc:new:book_dostoevsky.k",
+    "p": "node:deep.enc:new:book_dostoevsky.p",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_dostoevsky.i",
+   "group": "deep.enc:new:book_dostoevsky.i",
+   "kind": "followup",
+   "text": "Князь Мышкин возвращается в Петербург после лечения в Швейцарии. Он искренний, добрый и наивный, за это его и зовут идиотом. Вокруг него кипят страсти: роковая красавица Настасья Филипповна, купец Рогожин, генеральская дочь Аглая. Достоевский хотел изобразить положительно прекрасного человека и показать, что с ним происходит среди обычных людей. Именно в этом романе звучит фраза «мир спасёт красота». Рассказать об «Анне Карениной» Толстого?",
+   "audio_key": "7b758874726e6bf37a768cd461da16e30532cff7",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_tolstoy",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_dostoevsky.b",
+   "group": "deep.enc:new:book_dostoevsky.b",
+   "kind": "followup",
+   "text": "Роман вырос из реального дела: в тысяча восемьсот шестьдесят девятом году революционный кружок Нечаева убил своего же товарища. Достоевский показывает, как красивые идеи превращаются в манипуляцию и насилие. Центральный загадочный герой — Николай Ставрогин, обаятельный и опустошённый человек. Многие считают роман пророческим. Хотите узнать, как Достоевский сам побывал в революционном кружке?",
+   "audio_key": "78dd6f2d6fc193be14d16492e651958d9120608c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_dostoevsky.petr",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_dostoevsky.petr",
+   "group": "deep.enc:new:book_dostoevsky.petr",
+   "kind": "followup",
+   "text": "В молодости он ходил в кружок петрашевцев, где читали запрещённые тексты. В тысяча восемьсот сорок девятом году его арестовали и приговорили к расстрелу. Уже на площади, перед строем, объявили помилование и замену каторгой. Это ожидание смерти он потом описал в «Идиоте». Рассказать о «Мастере и Маргарите»?",
+   "audio_key": "acfbae59de0370f4e307ae936d9ce824e56011ec",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_bulgakov",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_dostoevsky.k",
+   "group": "deep.enc:new:book_dostoevsky.k",
+   "kind": "followup",
+   "text": "Это история отца, Фёдора Карамазова, и трёх его сыновей: страстного Дмитрия, рассудочного Ивана и доброго послушника Алёши. Отца убивают, и подозрение падает на Дмитрия. Через детективный сюжет Достоевский спорит о вере, свободе и ответственности: если Бога нет, то всё ли позволено? Самая знаменитая глава — «Великий инквизитор». Рассказать о ней?",
+   "audio_key": "9d87cf9c91b5b85d4d095b596d9c4c7b187bff4a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_dostoevsky.inq",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_dostoevsky.inq",
+   "group": "deep.enc:new:book_dostoevsky.inq",
+   "kind": "followup",
+   "text": "Иван рассказывает Алёше свою поэму. Христос возвращается в Севилью времён инквизиции, и старый кардинал-инквизитор арестовывает его. Ночью он объясняет: людям не нужна свобода, им нужны хлеб, чудо и власть, а церковь сняла с них тяжесть выбора. Христос молча слушает и в ответ целует старика. Тот отпускает его со словами: иди и не приходи более. Как думаете, кто из них прав?",
+   "audio_key": "ec39d96d654380438fb7ed3c0efdd1cf4bbfe636",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_dostoevsky.p",
+   "group": "deep.enc:new:book_dostoevsky.p",
+   "kind": "followup",
+   "text": "«Подросток» написан от лица девятнадцатилетнего Аркадия Долгорукого, незаконного сына помещика Версилова. У Аркадия есть своя идея: стать богатым, как Ротшильд, чтобы быть независимым. Но жизнь втягивает его в интриги вокруг семьи и тайного письма. Это роман о взрослении и поиске отца. Рассказать о «Братьях Карамазовых»?",
+   "audio_key": "83a8ad961c4f35e84727b46dfc6929f16dbebfc4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_dostoevsky.k",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_dostoevsky",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0194.l3",
+   "group": "deep.enc:0194.l3",
+   "kind": "followup",
+   "text": "Упрощённо так. Карий цвет — доминантный признак, голубой — рецессивный. Если у ребёнка хотя бы одна «карая» копия, глаза, скорее всего, карие, а голубые получаются, когда обе копии «голубые». Поэтому у двух кареглазых родителей может родиться голубоглазый ребёнок, если оба несут скрытую голубую копию. Что интереснее: почему на самом деле всё сложнее или откуда вообще взялись голубые глаза?",
+   "audio_key": "a59f9e87f0a5e3ddb41bac421dec43d44a6ccc5d",
+   "expects": "choice",
+   "choices": {
+    "c": [
+     "сложн",
+     "на самом деле"
+    ],
+    "o": [
+     "откуда",
+     "взялись",
+     "голуб"
+    ]
+   },
+   "next": {
+    "c": "node:deep.enc:0194.c",
+    "o": "node:deep.enc:0194.o",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0194",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0194.c",
+   "group": "deep.enc:0194.c",
+   "kind": "followup",
+   "text": "На цвет глаз влияет больше десятка генов, главные из них — OCA2 и HERC2. Поэтому бывают зелёные, серые и ореховые оттенки, а у двух голубоглазых родителей изредка рождается кареглазый ребёнок. А у младенцев цвет может меняться до двух-трёх лет. Рассказать, как работает ДНК?",
+   "audio_key": "f97f567e5ca7b59e8b853c8a9fdc2478706831ab",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0193",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0194",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0194.o",
+   "group": "deep.enc:0194.o",
+   "kind": "followup",
+   "text": "Голубые глаза связывают с одной мутацией рядом с геном OCA2, которая возникла, по оценкам, шесть — десять тысяч лет назад. Она снижает количество пигмента в радужке. Интересно, что голубого пигмента в глазу нет вовсе: цвет получается от рассеяния света, как у неба. Рассказать, почему небо голубое?",
+   "audio_key": "fe4340cd45602583b400ba53d61f7f1ceb0262f8",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0203.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0194",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0301.l3",
+   "group": "deep.enc:0301.l3",
+   "kind": "followup",
+   "text": "Сложим два бита. Ноль плюс ноль — ноль, ноль плюс один — один. А один плюс один — это два, в двоичной записи один-ноль: ноль пишем, единицу переносим. Значит, у схемы два выхода: сумма и перенос. Перенос — это «И»: единица, только если оба входа единицы. А сумма — «исключающее ИЛИ»: единица, если истинно одно из двух, но не оба сразу, и оно собирается из тех же «И», «ИЛИ» и «НЕ». Такая схема называется полусумматором. Показать, как складывать многоразрядные числа?",
+   "audio_key": "c201e2f03e5ab25b6c918603f8d644968574d426",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0301.multi",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0301",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0301.multi",
+   "group": "deep.enc:0301.multi",
+   "kind": "followup",
+   "text": "Для этого берут полный сумматор: он складывает два бита и ещё перенос из предыдущего разряда. Такие сумматоры ставят цепочкой, по одному на разряд, точно как при сложении в столбик. Например, три плюс один: один-один плюс ноль-один даёт один-ноль-ноль, то есть четыре. В процессоре таких схем миллионы, и срабатывают они за миллиардные доли секунды. Рассказать, как компьютер выполняет другие математические операции?",
+   "audio_key": "c824b9e3fe6bcc776fb39a7af2eae6204e73c2a1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0308",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0301",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0300.l3",
+   "group": "deep.enc:0300.l3",
+   "kind": "followup",
+   "text": "Пусть кто-то утверждает, что составил полный список всех чисел от нуля до единицы в виде десятичных дробей. Строим новое число: меняем первую цифру после запятой у первого числа, вторую — у второго, третью — у третьего, и так далее по диагонали. Получается число, которое отличается от каждого в списке хотя бы одной цифрой. Значит, его в списке нет, и список не полный. Что интереснее: какие ещё бывают бесконечности или где этот приём пригодился потом?",
+   "audio_key": "f8c7ece89892d202367d62389fbabf9f5c0ed2fc",
+   "expects": "choice",
+   "choices": {
+    "m": [
+     "бесконечн",
+     "бывают"
+    ],
+    "u": [
+     "пригодил",
+     "где",
+     "потом"
+    ]
+   },
+   "next": {
+    "m": "node:deep.enc:0300.m",
+    "u": "node:deep.enc:0300.u",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0300",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0300.m",
+   "group": "deep.enc:0300.m",
+   "kind": "followup",
+   "text": "Кантор показал, что бесконечностей бесконечно много: множество всех подмножеств всегда больше самого множества. А вопрос, есть ли бесконечность между натуральными и действительными числами, оказался вообще неразрешимым в обычной математике. Это доказали Гёдель и Коэн. Рассказать, что такое булева алгебра?",
+   "audio_key": "d00e53c38f32a4ba66b6216b50be34f96c2014c2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0301",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0300",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0300.u",
+   "group": "deep.enc:0300.u",
+   "kind": "followup",
+   "text": "Тот же диагональный приём лёг в основу теорем Гёделя о неполноте и доказательства Тьюринга: не существует программы, которая для любой другой программы скажет, остановится ли она. Поэтому идеальный анализатор любых программ невозможен в принципе. Рассказать, что такое алгоритм?",
+   "audio_key": "c55a31b6b808ba8ba65d0272a309e65e27262d9f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0304",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0300",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:med_fever.l3",
+   "group": "deep.enc:new:med_fever.l3",
+   "kind": "followup",
+   "text": "Сначала решите, нужно ли сбивать. Взрослым обычно советуют снижать температуру выше тридцати восьми с половиной, или ниже, если её тяжело переносить. Пейте больше тёплой жидкости, одевайтесь легко, проветривайте комнату. Из лекарств взрослые обычно используют парацетамол или ибупрофен строго по инструкции, не превышая дозу. Детям лекарства и дозу подбирают по возрасту и весу, лучше с педиатром. Что дальше: можно ли обтираться холодной водой или когда нужен врач?",
+   "audio_key": "03d3ec07b18c0330b2771d61415b4acc58c6d074",
+   "expects": "choice",
+   "choices": {
+    "w": [
+     "обтира",
+     "вод",
+     "холодн",
+     "уксус",
+     "спирт"
+    ],
+    "d": [
+     "врач",
+     "когда"
+    ]
+   },
+   "next": {
+    "w": "node:deep.enc:new:med_fever.w",
+    "d": "node:deep.enc:new:med_fever.d",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:med_fever",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:med_fever.w",
+   "group": "deep.enc:new:med_fever.w",
+   "kind": "followup",
+   "text": "Холодной водой, а тем более спиртом или уксусом обтираться не стоит: сосуды сужаются, и тело хуже отдаёт тепло, а спирт и уксус ещё и всасываются через кожу. Можно протереть кожу тёплой водой и не кутаться. Рассказать, как работает иммунная система, ведь жар — её оружие?",
+   "audio_key": "97c6d4618ff030c8d3692460751cc76a8ec5ace4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0198",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:med_fever",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:med_fever.d",
+   "group": "deep.enc:new:med_fever.d",
+   "kind": "followup",
+   "text": "Врача нужно вызвать, если температура выше тридцати девяти и не снижается после лекарства, держится больше трёх дней, или появились сыпь, сильная головная боль, напряжённая шея, спутанность, судороги или трудно дышать. В таких случаях, особенно у ребёнка, сразу звоните сто двенадцать. Рассказать, как лечить простуду?",
+   "audio_key": "cbe67030beb2cd6dce2211da8a1ad24799899c5c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:med_cold",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:med_fever",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_chords.l3",
+   "group": "deep.enc:new:mus_chords.l3",
+   "kind": "followup",
+   "text": "Возьмём до, соль, ля минор и фа. До мажор: третий лад пятой струны, второй лад четвёртой, первый лад второй. Соль: третий лад шестой струны, второй лад пятой, третий лад первой. Ля минор: второй лад четвёртой и третьей струн, первый лад второй. Фа упрощённо: указательным прижмите первый лад первой и второй струн, второй лад третьей, третий лад четвёртой. Что дальше: какой ритм играть или как быстрее менять аккорды?",
+   "audio_key": "9a16976773e075fea6f826a9a4ce91cde7fc8621",
+   "expects": "choice",
+   "choices": {
+    "r": [
+     "ритм",
+     "бой",
+     "играть"
+    ],
+    "c": [
+     "менять",
+     "смен",
+     "быстр"
+    ]
+   },
+   "next": {
+    "r": "node:deep.enc:new:mus_chords.r",
+    "c": "node:deep.enc:new:mus_chords.c",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:mus_chords",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_chords.r",
+   "group": "deep.enc:new:mus_chords.r",
+   "kind": "followup",
+   "text": "Начните с простого боя: вниз, вниз-вверх, вверх-вниз-вверх, по такту на аккорд. Если пока трудно, играйте четыре удара вниз на каждый аккорд, медленно, под счёт раз-два-три-четыре. Когда пойдёт, ускоряйтесь. Рассказать, что такое ритм и размер?",
+   "audio_key": "524a7ba30417e78ada5bfd80b12165ee7643e2fe",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:mus_rhythm",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_chords",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_chords.c",
+   "group": "deep.enc:new:mus_chords.c",
+   "kind": "followup",
+   "text": "Секрет в общих пальцах и опережении. Между до и ля минор указательный и средний остаются на месте, переставляется только безымянный. Тренируйте каждую пару аккордов отдельно по минуте, туда и обратно, без боя. И начинайте менять аккорд чуть раньше последнего удара в такте. Рассказать, как появились электрогитары?",
+   "audio_key": "a4d9de4f496c9a9961a2f10c368277ec5be970a3",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0041",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_chords",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0321.l3",
+   "group": "deep.enc:0321.l3",
+   "kind": "clarify",
+   "text": "У вас iPhone или Android?",
+   "audio_key": "baca1e64da6ed550e46af62c989f8439f6c94bdb",
+   "expects": "choice",
+   "choices": {
+    "i": [
+     "iphone",
+     "айфон",
+     "эпл",
+     "apple"
+    ],
+    "a": [
+     "android",
+     "андроид",
+     "samsung",
+     "самсунг",
+     "xiaomi",
+     "сяоми",
+     "pixel"
+    ]
+   },
+   "next": {
+    "i": "node:deep.enc:0321.i",
+    "a": "node:deep.enc:0321.a",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0321",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0321.i",
+   "group": "deep.enc:0321.i",
+   "kind": "followup",
+   "text": "Откройте Настройки, затем Аккумулятор и раздел Зарядка. На моделях начиная с пятнадцатой можно выбрать предел, например восемьдесят процентов. На более старых включите оптимизированную зарядку: телефон запомнит ваш режим и будет дозаряжаться до ста ближе к утру. Получилось?",
+   "audio_key": "1ee9554a604aeb7b83629cafa23b662fcaf1ea49",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:interest.anything_else",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0321",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0321.a",
+   "group": "deep.enc:0321.a",
+   "kind": "followup",
+   "text": "На Android это зависит от производителя. У Samsung ищите в настройках раздел Аккумулятор и пункт Защита аккумулятора. У Pixel — Аккумулятор, затем Оптимизация зарядки. У других марок ищите в настройках батареи слова «защита», «оптимизация» или «ограничение заряда». Если не найдёте, назовите марку телефона.",
+   "audio_key": "330dde77b919e7515d015f9652f3d90c2ac3c8f7",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:0321",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ],
+ "fu_answer_overrides": [
+  {
+   "node": "card.enc:new:book_dostoevsky.fu_answer",
+   "follow_up": "Какой интересен?",
+   "next": {
+    "yes": "node:deep.enc:new:book_dostoevsky.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0194.fu_answer",
+   "follow_up": "Объяснить на примере цвета глаз?",
+   "next": {
+    "yes": "node:deep.enc:0194.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0301.fu_answer",
+   "follow_up": "Показать, как из них собрать сложение?",
+   "next": {
+    "yes": "node:deep.enc:0301.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0300.fu_answer",
+   "follow_up": "Рассказать, как работает диагональный метод?",
+   "next": {
+    "yes": "node:deep.enc:0300.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_fever.fu_answer",
+   "follow_up": "Подсказать, как сбивать температуру?",
+   "next": {
+    "yes": "node:deep.enc:new:med_fever.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:mus_chords.fu_answer",
+   "follow_up": "Хотите, разберём одну на гитаре?",
+   "next": {
+    "yes": "node:deep.enc:new:mus_chords.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0321.fu_answer",
+   "follow_up": "Рассказать, как включить ограничение заряда?",
+   "next": {
+    "yes": "node:deep.enc:0321.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_hearing.fu_answer",
+   "follow_up": "Подсказать, как откалибровать уровень мониторов?",
+   "next": {
+    "yes": "node:deep.enc:0204.c",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0338.fu_answer",
+   "follow_up": "Рассказать про резервное копирование?",
+   "next": {
+    "yes": "card:enc:0339",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0176.fu_answer",
+   "follow_up": "Показать, как складывает сумматор?",
+   "next": {
+    "yes": "node:deep.enc:0301.l3",
+    "no": "group:interest.anything_else"
+   }
+  }
+ ]
+}
