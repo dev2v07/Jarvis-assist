@@ -1,0 +1,1187 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "D",
+ "batch": "D2",
+ "title": "первая помощь, быт, поздравления",
+ "created": "2026-11-25",
+ "nodes": [
+  {
+   "id": "diag.fa_headache.root",
+   "group": "diag.fa_headache.root",
+   "kind": "clarify",
+   "text": "Сочувствую, сэр. Сначала важное: боль внезапная и очень сильная, как удар, или есть слабость в руке, онемение лица, спутанная речь?",
+   "audio_key": "89ad87c575fe5b43cea95abd7b9917b910c31437",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.fa_headache.danger",
+    "no": "node:diag.fa_headache.usual",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "болит голова",
+    "голова болит",
+    "раскалывается голова"
+   ],
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/headaches/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_headache.danger",
+   "group": "diag.fa_headache.danger",
+   "kind": "answer",
+   "text": "Это может быть опасно. Немедленно звоните сто двенадцать и не оставайтесь одни. Если человек теряет сознание, положите его на бок.",
+   "audio_key": "0e260d72bf221b855a64622f211d55ef1339794f",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/headaches/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_headache.usual",
+   "group": "diag.fa_headache.usual",
+   "kind": "clarify",
+   "text": "Хорошо. Похоже на обычную головную боль. Вы сегодня достаточно пили воды, спали и делали перерывы от экрана?",
+   "audio_key": "7608ae04f0a32c1aef94971850295fb7914090fc",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.fa_headache.other",
+    "no": "node:diag.fa_headache.basics",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/headaches/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_headache.basics",
+   "group": "diag.fa_headache.basics",
+   "kind": "answer",
+   "text": "Тогда попробуйте так: выпейте стакан воды, проветрите комнату, отойдите от экрана минут на пятнадцать и сделайте лёгкий массаж шеи и висков. Если боль не проходит несколько дней или повторяется часто, обязательно покажитесь врачу. Стало лучше?",
+   "audio_key": "112a578f05e842f40cf22e023cbb1caabbed1e4f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/headaches/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_headache.other",
+   "group": "diag.fa_headache.other",
+   "kind": "answer",
+   "text": "Тогда отдохните в тихом тёмном месте. Обезболивающее можно принять по инструкции, если оно вам подходит. А если такие боли бывают часто или появилась температура и напряжённая шея — нужен врач. Как вы сейчас?",
+   "audio_key": "4abb64336f0e528b2a5248289fbad9a5a324239b",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/headaches/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_cut.root",
+   "group": "diag.fa_cut.root",
+   "kind": "clarify",
+   "text": "Спокойно, сэр. Кровь бьёт струёй или не останавливается за десять минут давления?",
+   "audio_key": "c1b174d89437e99d01e09aa201491755567f967c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.fa_cut.danger",
+    "no": "node:diag.fa_cut.small",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "порезался",
+    "порез",
+    "кровь идёт",
+    "порезал палец"
+   ],
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/cuts-and-grazes/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_cut.danger",
+   "group": "diag.fa_cut.danger",
+   "kind": "answer",
+   "text": "Звоните сто двенадцать. Пока ждёте, сильно прижмите рану чистой тканью и не отпускайте, а руку держите выше сердца.",
+   "audio_key": "b856d661d7261cd1e1c34bc4146add401e4f6d87",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/cuts-and-grazes/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_cut.small",
+   "group": "diag.fa_cut.small",
+   "kind": "answer",
+   "text": "Тогда по шагам. Промойте рану чистой проточной водой. Прижмите чистой салфеткой на несколько минут, пока кровь не остановится. Наклейте пластырь или повязку. Если рана глубокая, края расходятся, или порез грязным предметом — нужен врач, возможно, швы или прививка от столбняка. Кровь остановилась?",
+   "audio_key": "2303e344296dab4266a52c9a46be7af0ad6cf2bc",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/cuts-and-grazes/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_poison.root",
+   "group": "diag.fa_poison.root",
+   "kind": "clarify",
+   "text": "Сочувствую. Есть ли сильная боль в животе, кровь, высокая температура, или вы не можете пить из-за рвоты?",
+   "audio_key": "d7f89b52e9be481c1304facd6d45fe5210e26801",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.fa_poison.danger",
+    "no": "node:diag.fa_poison.mild",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "отравился",
+    "тошнит",
+    "рвота",
+    "расстройство желудка"
+   ],
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/food-poisoning/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_poison.danger",
+   "group": "diag.fa_poison.danger",
+   "kind": "answer",
+   "text": "Тогда нужен врач. Звоните сто двенадцать или вызывайте неотложную помощь. Если отравился ребёнок или пожилой человек — тоже не ждите.",
+   "audio_key": "879cb1720e8a87ee938b889221ff21995abf9658",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/food-poisoning/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_poison.mild",
+   "group": "diag.fa_poison.mild",
+   "kind": "answer",
+   "text": "Главное — пить, понемногу и часто: воду или раствор для регидратации из аптеки. Есть сразу не обязательно, потом начните с лёгкой еды. Обычно становится легче за день-два. Если не проходит больше двух дней или появились признаки обезвоживания — тёмная моча, головокружение — обратитесь к врачу. Поставить напоминание пить воду каждые полчаса?",
+   "audio_key": "6c28bcda09e53a47c67a27a808c5d99e6e4e268b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/food-poisoning/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_choke.root",
+   "group": "diag.fa_choke.root",
+   "kind": "clarify",
+   "text": "Человек может кашлять или говорить?",
+   "audio_key": "f5a052f5b420bae7fc11d1d1e0befd8acb2edf99",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "кашляет"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не может"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.fa_choke.cough",
+    "no": "node:diag.fa_choke.choke",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "подавился",
+    "поперхнулся",
+    "не может дышать",
+    "застряло в горле"
+   ],
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/choking/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_choke.cough",
+   "group": "diag.fa_choke.cough",
+   "kind": "answer",
+   "text": "Хорошо, пусть кашляет как можно сильнее, кашель — лучший способ. Не стучите по спине, пока он сам откашливается. Если кашель слабеет — скажите мне.",
+   "audio_key": "9658895bc8cbbabdacd1114057a2aaab8e925458",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/choking/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_choke.choke",
+   "group": "diag.fa_choke.choke",
+   "kind": "answer",
+   "text": "Звоните сто двенадцать прямо сейчас. Наклоните человека вперёд и сделайте до пяти резких ударов основанием ладони между лопаток. Если не помогло — встаньте сзади, обхватите, сцепите кулак над пупком и резко надавите внутрь и вверх, до пяти раз. Чередуйте до приезда помощи.",
+   "audio_key": "4f08051369fe02d868a7b0c098792b85bac87609",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/choking/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_sprain.root",
+   "group": "diag.fa_sprain.root",
+   "kind": "clarify",
+   "text": "Можете наступить на ногу или двигать суставом? Нет ли сильной деформации?",
+   "audio_key": "00ff20cecd1f97d311477967f5b31ea9a15ed1b8",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "могу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не могу"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.fa_sprain.mild",
+    "no": "node:diag.fa_sprain.danger",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "подвернул ногу",
+    "растяжение",
+    "ушиб",
+    "ударился"
+   ],
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/sprains-and-strains/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_sprain.danger",
+   "group": "diag.fa_sprain.danger",
+   "kind": "answer",
+   "text": "Возможен перелом. Не нагружайте конечность, зафиксируйте её в удобном положении и обратитесь в травмпункт или звоните сто двенадцать.",
+   "audio_key": "4b1308ae307aa5faf84d5e002dafa23fe9b923d8",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/sprains-and-strains/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.fa_sprain.mild",
+   "group": "diag.fa_sprain.mild",
+   "kind": "answer",
+   "text": "Тогда помогает схема: покой, холод, давление, возвышение. Приложите холод через ткань на пятнадцать-двадцать минут, наложите эластичный бинт не туго и держите ногу повыше. Первые пару дней не грейте. Если через несколько дней не легче — к врачу. Поставить напоминание снять холод через двадцать минут?",
+   "audio_key": "4e526004392beecff4260cc938893c20400919e5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "fa"
+   ],
+   "sources": [
+    "https://www.nhs.uk/conditions/sprains-and-strains/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_stain.root",
+   "group": "diag.home_stain.root",
+   "kind": "clarify",
+   "text": "Сначала уточню: какое пятно — жирное, от кофе или чая, от вина, или кровь?",
+   "audio_key": "d04174e29c5509fc691a04c03bd5c92953e0da92",
+   "expects": "choice",
+   "choices": {
+    "fat": [
+     "жир",
+     "масл"
+    ],
+    "coffee": [
+     "кофе",
+     "чай"
+    ],
+    "wine": [
+     "вин"
+    ],
+    "blood": [
+     "кров"
+    ]
+   },
+   "next": {
+    "fat": "node:diag.home_stain.fat",
+    "coffee": "node:diag.home_stain.coffee",
+    "wine": "node:diag.home_stain.wine",
+    "blood": "node:diag.home_stain.blood",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "пятно на одежде",
+    "как вывести пятно",
+    "посадил пятно"
+   ],
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://www.cleanipedia.com/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_stain.fat",
+   "group": "diag.home_stain.fat",
+   "kind": "answer",
+   "text": "На жирное пятно капните средство для мытья посуды, аккуратно вотрите и оставьте минут на пятнадцать, потом постирайте в самой тёплой воде, допустимой для ткани. Посмотрите ярлык. Получилось?",
+   "audio_key": "eefd8018eca12d7f4fbdbe2564e07dc8d31d9fd6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://www.cleanipedia.com/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_stain.coffee",
+   "group": "diag.home_stain.coffee",
+   "kind": "answer",
+   "text": "Промойте пятно с изнанки холодной водой, потом обработайте жидким средством для стирки и постирайте. Чем раньше, тем лучше. Горячей водой не начинайте, она закрепит пятно. Помогло?",
+   "audio_key": "75325805a8cda60c2230b6991188614c3082a663",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://www.cleanipedia.com/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_stain.wine",
+   "group": "diag.home_stain.wine",
+   "kind": "answer",
+   "text": "Промокните, но не трите. Засыпьте солью, чтобы она впитала вино, затем промойте холодной водой и постирайте с пятновыводителем. Для белого хлопка подойдёт кислородный отбеливатель. Получилось?",
+   "audio_key": "3d5e4f38077e295296cb49761781e25a0e33d3f9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://www.cleanipedia.com/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_stain.blood",
+   "group": "diag.home_stain.blood",
+   "kind": "answer",
+   "text": "Только холодная вода: горячая сворачивает белок, и пятно останется навсегда. Замочите в холодной воде, потом потрите хозяйственным мылом и постирайте. Помогло?",
+   "audio_key": "bf70a4b124aff6be5293917fd1e4955fbbcc22d9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://www.cleanipedia.com/"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_clog.root",
+   "group": "diag.home_clog.root",
+   "kind": "clarify",
+   "text": "Где засор: на кухне или в ванной?",
+   "audio_key": "167c3dc0a78037daf87f5e225c87d78c8860a089",
+   "expects": "choice",
+   "choices": {
+    "kitchen": [
+     "кухн"
+    ],
+    "bath": [
+     "ванн",
+     "душ",
+     "раковин в ванной"
+    ]
+   },
+   "next": {
+    "kitchen": "node:diag.home_clog.kitchen",
+    "bath": "node:diag.home_clog.bath",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "засорилась раковина",
+    "засор",
+    "не уходит вода"
+   ],
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Вантуз"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_clog.kitchen",
+   "group": "diag.home_clog.kitchen",
+   "kind": "answer",
+   "text": "На кухне засор обычно жировой. Налейте горячую воду, не кипяток в пластиковые трубы, и поработайте вантузом, закрыв перелив мокрой тряпкой. Если не помогло — открутите сифон под раковиной над ведром и промойте его. Помогло?",
+   "audio_key": "9855102773a8e25091fb70f232ba97b3d22c4f31",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Вантуз"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_clog.bath",
+   "group": "diag.home_clog.bath",
+   "kind": "answer",
+   "text": "В ванной чаще всего виноваты волосы. Снимите решётку слива и вытащите их, удобно пластиковым тросиком с зубчиками. Затем вантуз. Химию из магазина используйте по инструкции и в перчатках. Ушла вода?",
+   "audio_key": "70f0e2d82a41ad71582f3902b1b4f398ed827d68",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Вантуз"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_clean15.root",
+   "group": "diag.home_clean15.root",
+   "kind": "answer",
+   "text": "Успеем, сэр. План на пятнадцать минут. Первые пять: соберите всё лишнее в одну корзину. Ещё пять: протрите видимые поверхности — стол, раковину, зеркало. Последние пять: вынесите мусор и проветрите. Засечь пятнадцать минут?",
+   "audio_key": "9247f33078fac8f888e4ff412ed178414d5b9eb1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": [
+    "уборка за 15 минут",
+    "быстро убраться",
+    "скоро гости"
+   ],
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Уборка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.home_fridge_smell.root",
+   "group": "diag.home_fridge_smell.root",
+   "kind": "answer",
+   "text": "Сначала найдите источник: проверьте сроки и выбросьте подозрительное. Вымойте полки тёплой водой с содой. Проверьте и прочистите сливное отверстие на задней стенке. А чтобы запах не вернулся, поставьте открытую баночку соды или активированный уголь. Помочь чем-то ещё?",
+   "audio_key": "e88216791ecef9842d75766e7c8e9be2401e4971",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": [
+    "запах в холодильнике",
+    "воняет холодильник"
+   ],
+   "tags": [
+    "scenario",
+    "home"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Холодильник"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.hol_birthday.root",
+   "group": "diag.hol_birthday.root",
+   "kind": "clarify",
+   "text": "С удовольствием. Кого поздравляем: близкого человека, друга или коллегу?",
+   "audio_key": "67efe69279e60ab73b22e9631937749b64974d50",
+   "expects": "choice",
+   "choices": {
+    "close": [
+     "близк",
+     "маму",
+     "папу",
+     "жену",
+     "мужа",
+     "девушк",
+     "парн"
+    ],
+    "friend": [
+     "друг",
+     "подруг"
+    ],
+    "work": [
+     "коллег",
+     "начальн",
+     "работ"
+    ]
+   },
+   "next": {
+    "close": "node:diag.hol_birthday.close",
+    "friend": "node:diag.hol_birthday.friend",
+    "work": "node:diag.hol_birthday.work",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "поздравь с днём рождения",
+    "как поздравить с днём рождения",
+    "придумай поздравление"
+   ],
+   "tags": [
+    "scenario",
+    "hol"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/День_рождения"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.hol_birthday.close",
+   "group": "diag.hol_birthday.close",
+   "kind": "answer",
+   "text": "Вот вариант: «С днём рождения! Спасибо, что ты есть. Пусть этот год будет тёплым, спокойным и полным радостей, а все мечты сбываются одна за другой». Сделать короче или добавить шутку?",
+   "audio_key": "5481cc14f016727d655ebb067faca513b6c0decc",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "hol"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/День_рождения"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.hol_birthday.friend",
+   "group": "diag.hol_birthday.friend",
+   "kind": "answer",
+   "text": "Вот вариант: «С днём рождения, дружище! Пусть в жизни будет больше поводов для смеха, меньше для забот, и чтобы мы ещё сто раз так собрались». Сделать серьёзнее или веселее?",
+   "audio_key": "7b000543b9df7f949d91ab59e5212ee13c9eeb15",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "hol"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/День_рождения"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.hol_birthday.work",
+   "group": "diag.hol_birthday.work",
+   "kind": "answer",
+   "text": "Вот вариант: «Поздравляем с днём рождения! Желаем успехов, интересных задач и вдохновения, а вне работы — отдыха и радости». Подойдёт?",
+   "audio_key": "83dcc4c74da8a90401c2ca496f7876c1334a0729",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "hol"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/День_рождения"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.hol_newyear.root",
+   "group": "diag.hol_newyear.root",
+   "kind": "answer",
+   "text": "Вот вариант тоста: «Пусть всё плохое останется в уходящем году, а в новом будет только то, что мы сами захотим взять с собой: здоровье, близких и хорошее настроение. С Новым годом!» Нужен вариант для коллег?",
+   "audio_key": "c2256a8cedfc8b3a0fd435788f03b0fda6b3c689",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": [
+    "поздравь с новым годом",
+    "новогоднее поздравление",
+    "тост на новый год"
+   ],
+   "tags": [
+    "scenario",
+    "hol"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Новый_год"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.hol_apology.root",
+   "group": "diag.hol_apology.root",
+   "kind": "answer",
+   "text": "Хорошее извинение простое: признать, что именно сделали не так, сказать, что понимаете, как это задело, и предложить, как исправить. Без «но»: «Извини, я был неправ, когда… Я понимаю, что тебе было неприятно. Давай я…». Расскажете ситуацию, подберу слова?",
+   "audio_key": "3c9ee8deab221e4e41b3e9b3425a73b4f8972c33",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": [
+    "как извиниться",
+    "помоги извиниться",
+    "я обидел"
+   ],
+   "tags": [
+    "scenario",
+    "hol"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Извинение"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}

@@ -1,0 +1,1131 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "D",
+ "batch": "D3",
+ "title": "кухня, дорога, учёба, спорт, деньги",
+ "created": "2026-11-25",
+ "nodes": [
+  {
+   "id": "diag.cook_what.root",
+   "group": "diag.cook_what.root",
+   "kind": "clarify",
+   "text": "Давайте подумаем, сэр. Сколько у вас времени: минут пятнадцать или можно повозиться час?",
+   "audio_key": "82ab526d6e28ae4c1767cde72c114e93354387ac",
+   "expects": "choice",
+   "choices": {
+    "fast": [
+     "быстро",
+     "15",
+     "пятнадцать",
+     "мало",
+     "полчаса"
+    ],
+    "long": [
+     "час",
+     "долго",
+     "есть время",
+     "не спешу"
+    ]
+   },
+   "next": {
+    "fast": "node:diag.cook_what.fast",
+    "long": "node:diag.cook_what.long",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "что приготовить",
+    "не знаю что приготовить",
+    "что на ужин",
+    "что поесть"
+   ],
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Кулинария"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_what.fast",
+   "group": "diag.cook_what.fast",
+   "kind": "answer",
+   "text": "Тогда быстрые варианты: омлет с овощами, паста с сыром и чесноком или гречка с яйцом. Если скажете, какие продукты есть, подберу точнее. Что есть в холодильнике?",
+   "audio_key": "7625865b9295743f387349b980f89670c642d2a2",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Кулинария"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_what.long",
+   "group": "diag.cook_what.long",
+   "kind": "answer",
+   "text": "Тогда можно что-то основательное: куриную грудку в сливочном соусе, плов или борщ. Рецепты у меня есть, могу провести по шагам. Что выберем?",
+   "audio_key": "78ea9da54f7e1c579c8742feaa094c01a9b9a519",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Кулинария"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_salty.root",
+   "group": "diag.cook_salty.root",
+   "kind": "clarify",
+   "text": "Бывает с каждым. Что пересолили: суп или второе блюдо?",
+   "audio_key": "29abcd9c7ba410ff440abd9fc00cff600fb63c7e",
+   "expects": "choice",
+   "choices": {
+    "soup": [
+     "суп",
+     "бульон",
+     "борщ"
+    ],
+    "main": [
+     "второе",
+     "мясо",
+     "гарнир",
+     "рагу"
+    ]
+   },
+   "next": {
+    "soup": "node:diag.cook_salty.soup",
+    "main": "node:diag.cook_salty.main",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "пересолил",
+    "пересолила",
+    "слишком солёно",
+    "пересолен суп"
+   ],
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Поваренная_соль"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_salty.soup",
+   "group": "diag.cook_salty.soup",
+   "kind": "answer",
+   "text": "Проще всего разбавить: добавьте воды или несолёного бульона и, если нужно, ещё овощей. Можно отварить в супе немного риса или картофель — они возьмут часть соли, но немного. Помогло?",
+   "audio_key": "a7e4050733cff8f4074bf6b78632c3fea83a8163",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Поваренная_соль"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_salty.main",
+   "group": "diag.cook_salty.main",
+   "kind": "answer",
+   "text": "Подайте блюдо с несолёным гарниром: рисом, картофелем, хлебом. Для рагу и соуса добавьте сметану, сливки или немного воды. А в следующий раз солите в конце, понемногу. Спасло?",
+   "audio_key": "4fb990fa4641834253d42ee6f7dda7cbd49272c1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Поваренная_соль"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_replace.root",
+   "group": "diag.cook_replace.root",
+   "kind": "clarify",
+   "text": "Что нужно заменить: яйца, молоко, сливочное масло или сахар?",
+   "audio_key": "d4293862535492a3f03cd3fe9db0c485035b0b0e",
+   "expects": "choice",
+   "choices": {
+    "egg": [
+     "яйц"
+    ],
+    "milk": [
+     "молок"
+    ],
+    "butter": [
+     "масл"
+    ],
+    "sugar": [
+     "сахар"
+    ]
+   },
+   "next": {
+    "egg": "node:diag.cook_replace.egg",
+    "milk": "node:diag.cook_replace.milk",
+    "butter": "node:diag.cook_replace.butter",
+    "sugar": "node:diag.cook_replace.sugar",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "чем заменить",
+    "нет яиц",
+    "нет молока",
+    "закончились яйца"
+   ],
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Заменители_яиц"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_replace.egg",
+   "group": "diag.cook_replace.egg",
+   "kind": "answer",
+   "text": "В выпечке одно яйцо можно заменить половиной банана, столовой ложкой молотого льна с тремя ложками воды или четвертью стакана йогурта. Для блинов яйца можно вообще не класть, станут чуть мягче. Что готовите?",
+   "audio_key": "a26ea45f7eff7a59e9bebc2c280d378f70375385",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Заменители_яиц"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_replace.milk",
+   "group": "diag.cook_replace.milk",
+   "kind": "answer",
+   "text": "Подойдёт вода, кефир, разбавленный водой, или растительное молоко. В блинах и тесте на воде получится чуть суше, но вполне вкусно. Что готовите?",
+   "audio_key": "7b0ffc84f6e201001c791db6d1c9da3acdc8facb",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Заменители_яиц"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_replace.butter",
+   "group": "diag.cook_replace.butter",
+   "kind": "answer",
+   "text": "В выпечке сливочное масло можно заменить растительным, примерно на четверть меньше по объёму. Для жарки — любое растительное масло. Подойдёт?",
+   "audio_key": "d1adae7074261c7dd17b5cd1ee73153276e5c884",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Заменители_яиц"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_replace.sugar",
+   "group": "diag.cook_replace.sugar",
+   "kind": "answer",
+   "text": "Можно мёд, примерно три четверти от количества сахара и чуть меньше жидкости, или спелый банан в выпечке. Подойдёт?",
+   "audio_key": "f03337d9ad48415cbb6154c3013fc10462b7d379",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Заменители_яиц"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_time.root",
+   "group": "diag.cook_time.root",
+   "kind": "clarify",
+   "text": "Что варим: яйца, гречку, рис, макароны или картошку?",
+   "audio_key": "7a809677c97b26acef331a5033edff53c48136a5",
+   "expects": "choice",
+   "choices": {
+    "egg": [
+     "яйц"
+    ],
+    "buck": [
+     "греч"
+    ],
+    "rice": [
+     "рис"
+    ],
+    "pasta": [
+     "макарон",
+     "паст",
+     "спагетти"
+    ],
+    "potato": [
+     "картош",
+     "картоф"
+    ]
+   },
+   "next": {
+    "egg": "node:diag.cook_time.egg",
+    "buck": "node:diag.cook_time.buck",
+    "rice": "node:diag.cook_time.rice",
+    "pasta": "node:diag.cook_time.pasta",
+    "potato": "node:diag.cook_time.potato",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "сколько варить",
+    "сколько варить яйца",
+    "сколько варить гречку",
+    "сколько варить макароны"
+   ],
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Варка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_time.egg",
+   "group": "diag.cook_time.egg",
+   "kind": "answer",
+   "text": "После закипания: всмятку — три-четыре минуты, в мешочек — пять-шесть, вкрутую — восемь-десять. Потом сразу в холодную воду, так легче чистятся. Засечь время?",
+   "audio_key": "98f750db594864241fec71b46aa02088593df3c9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Варка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_time.buck",
+   "group": "diag.cook_time.buck",
+   "kind": "answer",
+   "text": "Гречку: одна часть крупы на две части воды, после закипания на слабом огне под крышкой минут пятнадцать-двадцать, потом дать постоять. Засечь время?",
+   "audio_key": "61d10068ae4efddbeee832e76696125c93f3414b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Варка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_time.rice",
+   "group": "diag.cook_time.rice",
+   "kind": "answer",
+   "text": "Белый рис: одна часть на полторы-две части воды, на слабом огне под крышкой около пятнадцати-двадцати минут, крышку не открывать. Засечь время?",
+   "audio_key": "e14540aa5a759bd58bc420a0c7ead90abce5dbcf",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Варка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_time.pasta",
+   "group": "diag.cook_time.pasta",
+   "kind": "answer",
+   "text": "Макароны — в кипящую подсоленную воду, время смотрите на пачке, обычно восемь-двенадцать минут. Попробуйте за минуту до конца. Засечь время?",
+   "audio_key": "382b9bb4efa8ed9d70418ec9f8420acc6cec4d9b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Варка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.cook_time.potato",
+   "group": "diag.cook_time.potato",
+   "kind": "answer",
+   "text": "Картошку целиком — минут двадцать-двадцать пять после закипания, кусочками — пятнадцать. Готовность проверьте ножом: должен легко входить. Засечь время?",
+   "audio_key": "63044c1e43e9bc449474e7cc20837f3e0bf9cd55",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "cook"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Варка"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.trip_pack.root",
+   "group": "diag.trip_pack.root",
+   "kind": "clarify",
+   "text": "Отличная идея, сэр. Куда едем: за границу или по России? И надолго?",
+   "audio_key": "69df123077aeb61462335319e62f147bb1afc326",
+   "expects": "choice",
+   "choices": {
+    "abroad": [
+     "заграниц",
+     "за границ",
+     "в другую страну"
+    ],
+    "home": [
+     "по россии",
+     "дача",
+     "к родственникам",
+     "в город"
+    ]
+   },
+   "next": {
+    "abroad": "node:diag.trip_pack.abroad",
+    "home": "node:diag.trip_pack.home",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "собраться в поездку",
+    "что взять в дорогу",
+    "собираюсь в отпуск",
+    "список вещей"
+   ],
+   "tags": [
+    "scenario",
+    "trip"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Туризм"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.trip_pack.abroad",
+   "group": "diag.trip_pack.abroad",
+   "kind": "answer",
+   "text": "Главное: загранпаспорт и его срок, билеты, страховка, бронь жилья, банковская карта, которая работает в той стране, немного наличных, зарядки и переходник для розетки, лекарства. Остальное докупите на месте. Записать список в заметку?",
+   "audio_key": "d7756cfd17ace311ff503cd2dc70f74922df51a6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "trip"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Туризм"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.trip_pack.home",
+   "group": "diag.trip_pack.home",
+   "kind": "answer",
+   "text": "Главное: паспорт, билеты, карта и немного наличных, зарядки, лекарства, удобная обувь и одежда по погоде, вода и перекус в дорогу. Записать список в заметку?",
+   "audio_key": "f2b6440c0bcbb4452ecc196cca4e3b35e2263d56",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "trip"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Туризм"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.trip_motion.root",
+   "group": "diag.trip_motion.root",
+   "kind": "answer",
+   "text": "Помогает вот что. Сядьте спереди или у окна по ходу движения и смотрите вдаль, на горизонт. Не читайте и не смотрите в телефон. Проветривайте, не ешьте плотно перед поездкой. А таблетки от укачивания принимают заранее, по инструкции. Ехать долго?",
+   "audio_key": "880352a252f3286ad31a9d9b18cfb197c6e0dbc4",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": [
+    "укачивает",
+    "меня укачивает",
+    "тошнит в машине"
+   ],
+   "tags": [
+    "scenario",
+    "trip"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Морская_болезнь"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.study_math.root",
+   "group": "diag.study_math.root",
+   "kind": "clarify",
+   "text": "С удовольствием. Какой класс и какая тема: дроби, уравнения, проценты или задача на движение?",
+   "audio_key": "570fc6d187eb5a4e48225eabaa86abd8c74dedb0",
+   "expects": "choice",
+   "choices": {
+    "frac": [
+     "дроб"
+    ],
+    "eq": [
+     "уравнен"
+    ],
+    "perc": [
+     "процент"
+    ],
+    "move": [
+     "движени",
+     "скорост"
+    ]
+   },
+   "next": {
+    "frac": "node:diag.study_math.frac",
+    "eq": "node:diag.study_math.eq",
+    "perc": "node:diag.study_math.perc",
+    "move": "node:diag.study_math.move",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "помоги с математикой",
+    "помоги решить задачу",
+    "домашнее задание по математике"
+   ],
+   "tags": [
+    "scenario",
+    "study"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Математика"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.study_math.frac",
+   "group": "diag.study_math.frac",
+   "kind": "answer",
+   "text": "Главное правило: складывать и вычитать дроби можно только с одинаковым знаменателем. Например, одна вторая плюс одна треть: приводим к шести, получаем три шестых плюс две шестых, итого пять шестых. Прочитайте мне свой пример, разберём вместе.",
+   "audio_key": "f1e05a3b40505bd39b753aa94978a70ffec633a3",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "study"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Математика"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.study_math.eq",
+   "group": "diag.study_math.eq",
+   "kind": "answer",
+   "text": "Уравнение — как весы: что делаем с одной стороной, то и с другой. Например, два икс плюс три равно одиннадцати. Вычитаем три: два икс равно восьми. Делим на два: икс равен четырём. Прочитайте своё уравнение, решим по шагам.",
+   "audio_key": "ef7bab6bb3cc4069e0d99e5e58ded8cdcb4ac735",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "study"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Математика"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.study_math.perc",
+   "group": "diag.study_math.perc",
+   "kind": "answer",
+   "text": "Процент — это сотая часть. Чтобы найти двадцать процентов от ста пятидесяти, умножаем сто пятьдесят на ноль целых две десятых — получается тридцать. Какая у вас задача?",
+   "audio_key": "73bea4a038a23e0796bdf14f77871f91af81f2b9",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "study"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Математика"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.study_math.move",
+   "group": "diag.study_math.move",
+   "kind": "answer",
+   "text": "Главная формула: расстояние равно скорости, умноженной на время. Если знаете две величины, третью найдёте делением. Например, сто двадцать километров за два часа — скорость шестьдесят. Прочитайте условие, разберём.",
+   "audio_key": "05b92802f99d6f336565bb63b1c88183173093d2",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "study"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Математика"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.study_learn.root",
+   "group": "diag.study_learn.root",
+   "kind": "answer",
+   "text": "Лучше всего работают два приёма. Первый — вспоминать, а не перечитывать: закройте учебник и расскажите своими словами. Второй — повторять с паузами: через день, через три дня, через неделю. И высыпайтесь: память закрепляется во сне. К какому экзамену готовитесь?",
+   "audio_key": "b7cd267e02d6a6e63607eb6bbf6b48ce6d3a3f11",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": [
+    "как лучше запоминать",
+    "как учить к экзамену",
+    "не могу запомнить"
+   ],
+   "tags": [
+    "scenario",
+    "study"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Интервальные_повторения"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.sport_home.root",
+   "group": "diag.sport_home.root",
+   "kind": "clarify",
+   "text": "Отлично, сэр! Короткая разминка минут на пять или полноценная тренировка минут на пятнадцать?",
+   "audio_key": "53f8608ddf4c256b41c1da7b82227c0c51f84e18",
+   "expects": "choice",
+   "choices": {
+    "warm": [
+     "разминк",
+     "пять",
+     "коротк"
+    ],
+    "full": [
+     "полноцен",
+     "пятнадцать",
+     "тренировк"
+    ]
+   },
+   "next": {
+    "warm": "node:diag.sport_home.warm",
+    "full": "node:diag.sport_home.full",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "тренировка дома",
+    "давай позанимаемся",
+    "зарядка",
+    "хочу размяться"
+   ],
+   "tags": [
+    "scenario",
+    "sport"
+   ],
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/physical-activity"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.sport_home.warm",
+   "group": "diag.sport_home.warm",
+   "kind": "answer",
+   "text": "Поехали. Вращения головой — по пять в каждую сторону. Круги плечами — десять. Наклоны в стороны — по десять. Приседания — пятнадцать. И в конце потянитесь вверх на носочках. Готовы? Скажите «дальше», когда закончите каждое упражнение.",
+   "audio_key": "93629169cb9d5c7457b85cf687828633139dfa80",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "sport"
+   ],
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/physical-activity"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.sport_home.full",
+   "group": "diag.sport_home.full",
+   "kind": "answer",
+   "text": "План на пятнадцать минут, три круга. Двадцать приседаний, десять отжиманий, можно с колен, тридцать секунд планки, пятнадцать выпадов на каждую ногу. Минута отдыха между кругами. Если что-то болит — остановитесь. Начинаем первый круг?",
+   "audio_key": "b718e08de6cea5db6133519c22c6acac97c65c83",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "sport"
+   ],
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/physical-activity"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.money_budget.root",
+   "group": "diag.money_budget.root",
+   "kind": "answer",
+   "text": "Простой способ — правило пятьдесят, тридцать, двадцать. Половина дохода на обязательное: жильё, еду, транспорт. Тридцать процентов на желания. Двадцать — в накопления, причём откладывать лучше сразу в день зарплаты, а не то, что останется. Хотите, поставлю напоминание отложить деньги в день зарплаты?",
+   "audio_key": "fd6c5d4e0cb0dff2ded3124b5160ac8c5b5ca03d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": [
+    "как составить бюджет",
+    "не хватает денег до зарплаты",
+    "как начать копить"
+   ],
+   "tags": [
+    "scenario",
+    "money"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Личные_финансы"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}

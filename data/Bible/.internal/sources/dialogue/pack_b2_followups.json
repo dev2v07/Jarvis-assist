@@ -1,0 +1,4610 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B2",
+ "title": "Ответы на встречные вопросы карточек",
+ "created": "2026-11-25",
+ "notes": "branch_overrides заменяют pending:B2 из pack_b1_cards.json. fu_answer — ответ на «да» после встречного вопроса карточки; сам заканчивается новым вопросом, ветки которого идут в локальную модель (llm_or:), а без модели — в честный fallback.",
+ "nodes": [
+  {
+   "id": "card.enc:0163.fu_answer",
+   "group": "card.enc:0163.fu_answer",
+   "kind": "followup",
+   "text": "Проверок много. В 1919 году во время солнечного затмения увидели, что звёзды рядом с Солнцем сместились: их свет изогнулся. Орбита Меркурия поворачивается ровно настолько, насколько предсказывает теория. Часы на спутниках GPS идут быстрее земных. А в 2015 году поймали гравитационные волны от слияния чёрных дыр. Рассказать про гравитационные волны?",
+   "audio_key": "28f235f1021f7dea9bf267b2a108cc00f7edc038",
+   "card_ref": "enc:0163",
+   "answers_follow_up": "Хотите узнать, как это проверяли на практике?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Экспериментальная_проверка_общей_теории_относительности"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0164.fu_answer",
+   "group": "card.enc:0164.fu_answer",
+   "kind": "followup",
+   "text": "Один близнец улетает на ракете почти со скоростью света и возвращается. Для него прошло, скажем, пять лет, а для брата на Земле — двадцать. Парадокс кажется противоречием: ведь каждый видит, что движется другой. Разгадка в том, что путешественник разворачивался и ускорялся, а значит, их положения не равноправны. Удивительно, правда?",
+   "audio_key": "09605fae65297980ee8b2e134c87be7653b25c77",
+   "card_ref": "enc:0164",
+   "answers_follow_up": "Рассказать про парадокс близнецов?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Парадокс_близнецов"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0165.fu_answer",
+   "group": "card.enc:0165.fu_answer",
+   "kind": "followup",
+   "text": "Монетка в полёте — это не орёл и не решка, а как будто оба сразу. Только упав, она выбирает. С квантовой частицей похоже, но глубже: пока её не измерили, она по-настоящему находится в смеси состояний, и эти состояния даже интерферируют друг с другом. Измерение заставляет выбрать одно. Рассказать про кота Шрёдингера?",
+   "audio_key": "77bd41cff8bc4799d928653e1ccfa8b0f379cad6",
+   "card_ref": "enc:0165",
+   "answers_follow_up": "Объяснить на простом примере, что такое суперпозиция?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Квантовая_суперпозиция"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0166.fu_answer",
+   "group": "card.enc:0166.fu_answer",
+   "kind": "followup",
+   "text": "Кубиты квантового компьютера запутывают друг с другом, чтобы они работали как единая система: так машина обрабатывает огромное число вариантов одновременно. Запутанность используют и в квантовой криптографии: если кто-то подслушивает, это нарушает связь частиц, и подслушивание сразу видно. Рассказать, чем кубит отличается от бита?",
+   "audio_key": "d0e8ef2c5324b0b517741bc335c0a3a923b1a928",
+   "card_ref": "enc:0166",
+   "answers_follow_up": "Рассказать, как это применяют в квантовых компьютерах?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Квантовый_компьютер"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0167.fu_answer",
+   "group": "card.enc:0167.fu_answer",
+   "kind": "followup",
+   "text": "Через две узкие щели пускают электроны по одному. Если бы они были шариками, на экране вышли бы две полосы. А получается много полос, интерференция, как от волн. Но если поставить прибор, который смотрит, через какую щель прошёл электрон, полосы исчезают, и он ведёт себя как частица. Наблюдение меняет результат. Странно, правда?",
+   "audio_key": "7d6014f4177fd7218fcd4143c3de7a1fcfd28f5a",
+   "card_ref": "enc:0167",
+   "answers_follow_up": "Описать опыт с двумя щелями?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Опыт_Юнга"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0168.fu_answer",
+   "group": "card.enc:0168.fu_answer",
+   "kind": "followup",
+   "text": "Беспорядочных состояний неизмеримо больше, чем упорядоченных. Разбить чашку можно миллионом способов, а собрать — одним. Поэтому системы сами по себе идут к беспорядку, и мы видим, как чашка бьётся, но никогда — как собирается. Это направление роста энтропии многие физики и считают стрелой времени. Интересная мысль?",
+   "audio_key": "0428ed7e685f8299997b282b5a3b72323e82846f",
+   "card_ref": "enc:0168",
+   "answers_follow_up": "Объяснить, почему из-за энтропии время идёт только вперёд?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Стрела_времени"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0170.fu_answer",
+   "group": "card.enc:0170.fu_answer",
+   "kind": "followup",
+   "text": "Чайник мощностью два киловатта кипятит воду примерно три минуты. Это две тысячи ватт на сто восемьдесят секунд — около трёхсот шестидесяти тысяч джоулей, или одна десятая киловатт-часа. При цене, скажем, шесть рублей за киловатт-час одно кипячение стоит примерно шестьдесят копеек. Посчитать другой прибор?",
+   "audio_key": "2d3538a62523242e45d71e7eca4a246602237a22",
+   "card_ref": "enc:0170",
+   "answers_follow_up": "Посчитать что-нибудь на примере, скажем, расход чайника?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Киловатт-час"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0171.fu_answer",
+   "group": "card.enc:0171.fu_answer",
+   "kind": "followup",
+   "text": "Передатчик заставляет электроны в антенне колебаться, и от неё расходится электромагнитная волна. Звук или данные зашифрованы в изменениях этой волны: её амплитуды, как в AM, или частоты, как в FM. Антенна приёмника ловит волну, а приёмник извлекает из неё звук. Всё это со скоростью света. Объяснить разницу AM и FM?",
+   "audio_key": "a0621b561dad5e617b49847bc97e2aee244d38d2",
+   "card_ref": "enc:0171",
+   "answers_follow_up": "Рассказать, как работает радиосвязь?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Радиосвязь"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0172.fu_answer",
+   "group": "card.enc:0172.fu_answer",
+   "kind": "followup",
+   "text": "Понадобится большой железный гвоздь, метр-два тонкого изолированного провода и батарейка. Плотно намотайте провод на гвоздь, витков пятьдесят и больше. Концы провода зачистите и прижмите к полюсам батарейки. Гвоздь начнёт притягивать скрепки. Отключили ток — магнит пропал. Держите подключённым недолго: провод и батарейка греются. Понятно?",
+   "audio_key": "3884a6ca2cc8421485f60a9c1a17110c8c281f92",
+   "card_ref": "enc:0172",
+   "answers_follow_up": "Объяснить, как сделать простой электромагнит?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Электромагнит"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0173.fu_answer",
+   "group": "card.enc:0173.fu_answer",
+   "kind": "followup",
+   "text": "Закон Ома: сила тока равна напряжению, делённому на сопротивление. Пример: светодиодная лента на двенадцать вольт и сопротивление цепи двадцать четыре ома. Двенадцать делим на двадцать четыре — получаем половину ампера. Мощность — напряжение на ток, то есть шесть ватт. Посчитать ваш пример?",
+   "audio_key": "b60c109dfb1d378b1e4fc535ab7493e960addc12",
+   "card_ref": "enc:0173",
+   "answers_follow_up": "Посчитать по закону Ома какой-нибудь пример?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Закон_Ома"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0174.fu_answer",
+   "group": "card.enc:0174.fu_answer",
+   "kind": "followup",
+   "text": "Серебро проводит чуть лучше меди, всего на несколько процентов, но стоит в десятки раз дороже. Медь почти так же хороша, дешёвая, гибкая и хорошо паяется. Поэтому серебро используют там, где важна каждая доля, например в покрытии контактов, а провода делают из меди. Понятно?",
+   "audio_key": "ee4e1220e0ab60a3123d03dd5379831905360d3a",
+   "card_ref": "enc:0174",
+   "answers_follow_up": "Рассказать, почему медь используют в проводах чаще серебра?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Медь"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0176.fu_answer",
+   "group": "card.enc:0176.fu_answer",
+   "kind": "followup",
+   "text": "Транзистор — это выключатель: есть ток или нет, единица или ноль. Два транзистора подряд дают элемент «И»: ток пройдёт, только если открыты оба. Параллельно — «ИЛИ». Из таких элементов собирают сумматоры, из сумматоров — арифметический блок, а из миллиардов транзисторов — весь процессор. Показать, как складывает сумматор?",
+   "audio_key": "2c078efeaa7a029ebbe648ceef798ba3849958e4",
+   "card_ref": "enc:0176",
+   "answers_follow_up": "Рассказать, как из транзисторов собирают логику процессора?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Логический_вентиль"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0177.fu_answer",
+   "group": "card.enc:0177.fu_answer",
+   "kind": "followup",
+   "text": "Лазер собирает свет в узкий луч, и хрусталик глаза фокусирует его в крошечную точку на сетчатке. Даже несколько милливатт там превращаются в сильный ожог. Повреждение может появиться за долю секунды, а боли сетчатка не чувствует. Поэтому лазер нельзя направлять в глаза людям, животным и, конечно, пилотам. Понятно?",
+   "audio_key": "f7f0f0bb74864f3490892b4cb05b270ac4a09caa",
+   "card_ref": "enc:0177",
+   "answers_follow_up": "Рассказать, почему лазерные указки опасны для глаз?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Лазерная_указка"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0179.fu_answer",
+   "group": "card.enc:0179.fu_answer",
+   "kind": "followup",
+   "text": "Безопасность строят слоями. Топливо заключено в герметичные стержни, они — в толстостенный корпус реактора, а он — в бетонную защитную оболочку. Аварийные системы глушат реактор автоматически, без участия человека. Охлаждение дублируют несколько независимых контуров. А вокруг станции ведут постоянный радиационный контроль. Рассказать, что произошло в Чернобыле?",
+   "audio_key": "bd64cc4a082bdd98b4eb1c6c43f6d5e6da4b196d",
+   "card_ref": "enc:0179",
+   "answers_follow_up": "Рассказать про меры безопасности на АЭС?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Безопасность_атомных_электростанций"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0180.fu_answer",
+   "group": "card.enc:0180.fu_answer",
+   "kind": "followup",
+   "text": "Период полураспада — время, за которое распадается половина атомов. У йода сто тридцать один это восемь дней: через восемь дней остаётся половина, через шестнадцать — четверть. У углерода четырнадцать — около пяти тысяч семисот лет, по нему определяют возраст древних находок. Объяснить, как датируют находки по углероду?",
+   "audio_key": "b3c89eaf42a09f93e2a94a9ac043adfd8bdbb199",
+   "card_ref": "enc:0180",
+   "answers_follow_up": "Объяснить, что такое период полураспада?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Период_полураспада"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0181.fu_answer",
+   "group": "card.enc:0181.fu_answer",
+   "kind": "followup",
+   "text": "Возьмём золото. Оно почти не окисляется, поэтому древние украшения сияют до сих пор. Из грамма золота можно вытянуть проволоку длиной больше двух километров. А всё золото, добытое людьми за историю, поместилось бы в куб со стороной чуть больше двадцати метров. Назовите элемент, расскажу про него.",
+   "audio_key": "db583e1c7a5a58535acca5704bdfeb768f1570d9",
+   "card_ref": "enc:0181",
+   "answers_follow_up": "Рассказать про какой-нибудь элемент?",
+   "expects": "slot",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Золото"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0182.fu_answer",
+   "group": "card.enc:0182.fu_answer",
+   "kind": "followup",
+   "text": "Изотопы — это атомы одного элемента с разным числом нейтронов. Протонов столько же, поэтому химия та же, а масса разная. У водорода три изотопа: обычный, дейтерий с одним нейтроном и радиоактивный тритий с двумя. А углерод двенадцать и углерод четырнадцать отличаются на два нейтрона. Понятно?",
+   "audio_key": "e269c70282ce14f5ec36ad6e0993b6cdf1a54f57",
+   "card_ref": "enc:0182",
+   "answers_follow_up": "Объяснить, что такое изотопы?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Изотопы"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0183.fu_answer",
+   "group": "card.enc:0183.fu_answer",
+   "kind": "followup",
+   "text": "Нейтрино почти ни с чем не взаимодействуют, поэтому детекторы огромные и глубоко под землёй, чтобы отсечь лишние частицы. Например, японский «Супер-Камиоканде» — гигантский бак с пятьюдесятью тысячами тонн чистой воды и тысячами датчиков света. Изредка нейтрино ударяет частицу, и датчики ловят слабую вспышку. Удивительно?",
+   "audio_key": "becc84ac0a6c939d4bf37a6bf8cf2c8db794cd00",
+   "card_ref": "enc:0183",
+   "answers_follow_up": "Рассказать, как устроены нейтринные детекторы?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Супер-Камиоканде"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0184.fu_answer",
+   "group": "card.enc:0184.fu_answer",
+   "kind": "followup",
+   "text": "Большой адронный коллайдер — кольцо длиной двадцать семь километров на границе Швейцарии и Франции, на глубине до ста семидесяти метров. В нём два пучка протонов разгоняют почти до скорости света навстречу друг другу. Сверхпроводящие магниты охлаждают до температуры холоднее открытого космоса. А огромные детекторы фотографируют столкновения. Рассказать, как там нашли бозон Хиггса?",
+   "audio_key": "b876f5d05266a674eb030f45fe9a5b899825fa8b",
+   "card_ref": "enc:0184",
+   "answers_follow_up": "Рассказать, как устроен Большой адронный коллайдер?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Большой_адронный_коллайдер"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0186.fu_answer",
+   "group": "card.enc:0186.fu_answer",
+   "kind": "followup",
+   "text": "Расстояние измеряют по стандартным свечам: например, сверхновые определённого типа вспыхивают с известной яркостью, и по тому, насколько тусклыми мы их видим, считают расстояние. А скорость удаления галактик — по сдвигу их света в красную сторону. Сравнив одно с другим, в 1998 году и обнаружили, что расширение ускоряется. Понятно?",
+   "audio_key": "322666a7abcbc47681f938e68ad6bdd7f6f5d643",
+   "card_ref": "enc:0186",
+   "answers_follow_up": "Рассказать, как вообще измеряют расширение Вселенной?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Ускоренное_расширение_Вселенной"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0187.fu_answer",
+   "group": "card.enc:0187.fu_answer",
+   "kind": "followup",
+   "text": "Сила тяжести на Луне примерно в шесть раз меньше земной, на Марсе — примерно втрое меньше, точнее, тридцать восемь процентов. Человек с весом восемьдесят килограммов на Луне ощущал бы себя как тринадцать с небольшим, а на Марсе — как тридцать. Масса при этом та же. Посчитать для вашего веса?",
+   "audio_key": "e0967671eb00384b6634df3bffa5d8cd6d9ed5e7",
+   "card_ref": "enc:0187",
+   "answers_follow_up": "Посчитать, сколько вы весили бы на Луне или Марсе?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Ускорение_свободного_падения"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0188.fu_answer",
+   "group": "card.enc:0188.fu_answer",
+   "kind": "followup",
+   "text": "Когда у очень массивной звезды, примерно в двадцать раз тяжелее Солнца и больше, кончается топливо, ядро больше не может сопротивляться собственной тяжести. Оно сжимается так сильно, что даже свет не может вырваться: получается чёрная дыра. Есть и гиганты в центрах галактик, их происхождение ещё изучают. Рассказать про чёрную дыру в центре нашей галактики?",
+   "audio_key": "fcb3aead380f86bbadfc17d5ca87bb77a8389ae1",
+   "card_ref": "enc:0188",
+   "answers_follow_up": "Рассказать, как образуются чёрные дыры?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Чёрная_дыра"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0190.fu_answer",
+   "group": "card.enc:0190.fu_answer",
+   "kind": "followup",
+   "text": "Нейтронная звезда — остаток взорвавшейся массивной звезды. В ней масса больше солнечной сжата в шар диаметром около двадцати километров. Чайная ложка её вещества весила бы миллиарды тонн. Некоторые быстро вращаются и посылают лучи, как маяки, — это пульсары. Удивительно, правда?",
+   "audio_key": "26d59689d7ed4b2d2e7c30c41eef78a0c13ef1a4",
+   "card_ref": "enc:0190",
+   "answers_follow_up": "Объяснить, что такое нейтронная звезда?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Нейтронная_звезда"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0291.fu_answer",
+   "group": "card.enc:0291.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Площадь под прямой y равно x от нуля до двух. Это треугольник: основание два, высота два, площадь — половина от двух на два, то есть два. Интеграл даёт то же: x в квадрате пополам, подставляем два — получаем два. Совпало! Попробуем посложнее, x в квадрате?",
+   "audio_key": "74f74680f2bbc102e1e8736abe46f4ea15709e28",
+   "card_ref": "enc:0291",
+   "answers_follow_up": "Посчитать какой-нибудь интеграл вместе?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Интеграл"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0292.fu_answer",
+   "group": "card.enc:0292.fu_answer",
+   "kind": "followup",
+   "text": "Ухо слышит громкость не линейно, а по отношению. Звук в десять раз мощнее нам кажется лишь заметно громче, а не в десять раз. Децибелы как раз считают это отношение логарифмом: плюс десять децибел — мощность в десять раз больше, плюс двадцать — в сто раз. Так огромный диапазон от шёпота до самолёта умещается в числа от нуля до ста сорока. Понятно?",
+   "audio_key": "7aae382c7a2ca6967bd77a23c4091b332d18d527",
+   "card_ref": "enc:0292",
+   "answers_follow_up": "Объяснить, почему громкость в децибелах — это логарифм?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Децибел"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0293.fu_answer",
+   "group": "card.enc:0293.fu_answer",
+   "kind": "followup",
+   "text": "Пример: сто тысяч рублей под десять процентов годовых с капитализацией раз в год. Через год — сто десять тысяч. Через второй проценты начисляются уже на сто десять, получится сто двадцать одна тысяча. Через десять лет — примерно двести пятьдесят девять тысяч, хотя простыми процентами было бы двести. Это и есть сила экспоненты. Посчитать вашу сумму?",
+   "audio_key": "7bd2ddf5336af88a3a76ec4a73dd07f4b214c012",
+   "card_ref": "enc:0293",
+   "answers_follow_up": "Посчитать сложные проценты на примере вклада?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Сложные_проценты"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0294.fu_answer",
+   "group": "card.enc:0294.fu_answer",
+   "kind": "followup",
+   "text": "Задача: бросаем два кубика. Какая сумма выпадает чаще всего? Всего тридцать шесть вариантов. Сумму семь дают шесть из них: один и шесть, два и пять, и так далее. Поэтому вероятность семи — одна шестая, больше, чем у любой другой суммы. А двенадцать выпадает лишь в одном случае из тридцати шести. Ещё задачку?",
+   "audio_key": "c7776dc04a9abd98b57b32b7fed2c82b4db17059",
+   "card_ref": "enc:0294",
+   "answers_follow_up": "Разобрать какую-нибудь задачу на вероятность?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Вероятность"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0299.fu_answer",
+   "group": "card.enc:0299.fu_answer",
+   "kind": "followup",
+   "text": "Два класса, средняя оценка у обоих — четыре. В первом у всех четвёрки: разброс нулевой, отклонение ноль. Во втором половина пятёрок и половина троек: каждый отличается от среднего на единицу, стандартное отклонение — один. Среднее одинаковое, а картины совсем разные. Именно это отклонение и показывает. Понятно?",
+   "audio_key": "08e14e6dcc3332a1f3dff029867743d099cd57b3",
+   "card_ref": "enc:0299",
+   "answers_follow_up": "Разобрать на примере?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Среднеквадратическое_отклонение"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0300.fu_answer",
+   "group": "card.enc:0300.fu_answer",
+   "kind": "followup",
+   "text": "Кантор доказал удивительную вещь. Натуральные числа можно пересчитать: первое, второе, третье. А все действительные числа — нельзя: какой бы список вы ни составили, всегда найдётся число, которого в нём нет. Это доказывают диагональным методом. Значит, бесконечность действительных чисел больше, чем натуральных. Рассказать, как работает диагональный метод?",
+   "audio_key": "7904dae2b4cf23c8603f42b5a6fded66fd11efe3",
+   "card_ref": "enc:0300",
+   "answers_follow_up": "Рассказать, почему бесконечности бывают разными?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Диагональный_аргумент"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0301.fu_answer",
+   "group": "card.enc:0301.fu_answer",
+   "kind": "followup",
+   "text": "Таблица для «И»: ложь и ложь — ложь, ложь и истина — ложь, истина и ложь — ложь, истина и истина — истина. Для «ИЛИ» истина получается, если истинно хотя бы одно. А «НЕ» просто переворачивает значение. Из этих трёх операций собирается вся логика процессора. Показать, как из них собрать сложение?",
+   "audio_key": "5ca94a7b8639fc29e0eae7748fc473991c978fb1",
+   "card_ref": "enc:0301",
+   "answers_follow_up": "Показать таблицу истинности?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Таблица_истинности"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0303.fu_answer",
+   "group": "card.enc:0303.fu_answer",
+   "kind": "followup",
+   "text": "Переведём двести пятьдесят пять. Делим на шестнадцать: пятнадцать и остаток пятнадцать. Пятнадцать в шестнадцатеричной — это F. Значит, двести пятьдесят пять — это FF. Так и в цветах: FF в коде цвета означает максимальную яркость канала. Назовите число, переведу.",
+   "audio_key": "26a2bee51d33887f1113ca8fc12722f09ce89ce7",
+   "card_ref": "enc:0303",
+   "answers_follow_up": "Перевести число в hex?",
+   "expects": "slot",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Шестнадцатеричная_система_счисления"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0304.fu_answer",
+   "group": "card.enc:0304.fu_answer",
+   "kind": "followup",
+   "text": "Бинарный поиск ищет в отсортированном списке. Шаг первый: смотрим середину. Шаг второй: если искомое меньше, отбрасываем правую половину, если больше — левую. Шаг третий: повторяем на оставшейся половине. В списке из тысячи элементов хватает десяти шагов, а из миллиона — двадцати. Сыграем в угадай число по этому принципу?",
+   "audio_key": "f8a8b313006cd153d8080f2fff1cab5b9f28909b",
+   "card_ref": "enc:0304",
+   "answers_follow_up": "Разобрать какой-нибудь алгоритм по шагам, например бинарный поиск?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Двоичный_поиск"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0305.fu_answer",
+   "group": "card.enc:0305.fu_answer",
+   "kind": "followup",
+   "text": "Представьте словарь на тысячу страниц. Открываем середину, страницу пятьсот. Нужное слово раньше? Тогда смотрим двести пятьдесят. Позже? Триста семьдесят пять. Каждый шаг отбрасывает половину. Поэтому сложность логарифмическая: вдвое больше страниц — всего на один шаг больше. Понятно?",
+   "audio_key": "2ff7e7e22e27df0726d46723c30795dff779c394",
+   "card_ref": "enc:0305",
+   "answers_follow_up": "Объяснить бинарный поиск по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Двоичный_поиск"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0306.fu_answer",
+   "group": "card.enc:0306.fu_answer",
+   "kind": "followup",
+   "text": "Факториал пяти — это пять умножить на факториал четырёх. Факториал четырёх — четыре на факториал трёх. И так до факториала единицы, он равен одному, это база рекурсии. Теперь собираем обратно: два, шесть, двадцать четыре, сто двадцать. Ответ — сто двадцать. Без базы функция вызывала бы себя бесконечно. Понятна идея?",
+   "audio_key": "ad92d94e44ae3d60c45dbbe7b5d75a8b12153281",
+   "card_ref": "enc:0306",
+   "answers_follow_up": "Разобрать вычисление факториала по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Рекурсия"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0307.fu_answer",
+   "group": "card.enc:0307.fu_answer",
+   "kind": "followup",
+   "text": "Классические методы, вроде деревьев решений, работают с признаками, которые человек выбрал сам: размер, цена, возраст. Нейросеть сама находит признаки в сырых данных: в пикселях картинки или в звуке. Поэтому она лучше справляется с изображениями, речью и текстом, но ей нужно больше данных и вычислений. Рассказать, как обучаются нейросети?",
+   "audio_key": "023cc15bc8cd825c759bb99378c2f9447988cd9a",
+   "card_ref": "enc:0307",
+   "answers_follow_up": "Рассказать, чем нейросети отличаются от других методов?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Машинное_обучение"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0308.fu_answer",
+   "group": "card.enc:0308.fu_answer",
+   "kind": "followup",
+   "text": "Сложим пять и три. Пять в двоичной — один, ноль, один. Три — ноль, один, один. Справа: один плюс один — ноль и единица в перенос. Дальше: ноль плюс один плюс перенос — снова ноль и перенос. Дальше: один плюс ноль плюс перенос — ноль и перенос. Получается один, ноль, ноль, ноль, то есть восемь. Верно!",
+   "audio_key": "6f3409bf87a7241b63d267756d8977a56327e194",
+   "card_ref": "enc:0308",
+   "answers_follow_up": "Показать сложение двух двоичных чисел по шагам?",
+   "expects": "none",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Двоичная_система_счисления"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0191.fu_answer",
+   "group": "card.enc:0191.fu_answer",
+   "kind": "followup",
+   "text": "После первых одноклеточных прошли миллиарды лет. Около двух миллиардов лет назад появились клетки с ядром, затем многоклеточные организмы. Примерно пятьсот сорок миллионов лет назад случился кембрийский взрыв: за короткое по геологическим меркам время возникли почти все основные группы животных. Рассказать, как жизнь вышла на сушу?",
+   "audio_key": "21d48c7259465bf7185e016a05d7a65f5dcbb67e",
+   "card_ref": "enc:0191",
+   "answers_follow_up": "Рассказать, что было дальше — как появились сложные организмы?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Кембрийский_взрыв",
+    "https://ru.wikipedia.org/wiki/Эукариоты"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0192.fu_answer",
+   "group": "card.enc:0192.fu_answer",
+   "kind": "followup",
+   "text": "Пример — берёзовая пяденица в Англии. До промышленной революции чаще встречались светлые бабочки, незаметные на коре. Когда сажа зачернила деревья, светлых стали легче находить птицам, и за десятки лет больше стало тёмных. Никто их не перекрашивал: просто тёмные чаще выживали и оставляли потомство. Понятен принцип?",
+   "audio_key": "240b7d98bb6f4d80b95ffcb18678d638d5cae878",
+   "card_ref": "enc:0192",
+   "answers_follow_up": "Объяснить, как работает естественный отбор на примере?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Индустриальный_меланизм"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0194.fu_answer",
+   "group": "card.enc:0194.fu_answer",
+   "kind": "followup",
+   "text": "У человека два набора хромосом: один от мамы, другой от папы. Когда образуются половые клетки, в каждую попадает по одной копии каждой хромосомы, причём в случайной комбинации. Поэтому братья и сёстры похожи, но не одинаковы. Если ген доминантный, достаточно одной копии, чтобы признак проявился, а рецессивный проявляется только при двух копиях. Объяснить на примере цвета глаз?",
+   "audio_key": "91641d9b0f55ab1c8867b9683efc4d4c0c33df3d",
+   "card_ref": "enc:0194",
+   "answers_follow_up": "Объяснить, как гены передаются от родителей детям?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Наследственность",
+    "https://ru.wikipedia.org/wiki/Доминантность"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0195.fu_answer",
+   "group": "card.enc:0195.fu_answer",
+   "kind": "followup",
+   "text": "Митохондрии — энергостанции клетки. Они превращают питательные вещества и кислород в АТФ, молекулу-батарейку для всех процессов. Интересно, что у митохондрий есть собственная ДНК: учёные считают, что когда-то это были отдельные бактерии, которые поселились внутри другой клетки. И эту ДНК мы получаем только от мамы. Удивительно, правда?",
+   "audio_key": "ed4e8b3046f67ea8a42c3aa1cf4b04389e282eb3",
+   "card_ref": "enc:0195",
+   "answers_follow_up": "Рассказать подробнее про митохондрии?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Митохондрия"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0197.fu_answer",
+   "group": "card.enc:0197.fu_answer",
+   "kind": "followup",
+   "text": "Нейромедиаторы — это химические посредники между нервными клетками. Сигнал доходит до конца нейрона, тот выбрасывает в щель молекулы, и они запускают сигнал в следующей клетке. Известные примеры: дофамин связан с мотивацией и вознаграждением, серотонин — с настроением и сном, а ацетилхолин заставляет мышцы сокращаться. Рассказать подробнее про дофамин?",
+   "audio_key": "ad6fe7aeb783c537616043be6fed814341415127",
+   "card_ref": "enc:0197",
+   "answers_follow_up": "Объяснить, что такое нейромедиаторы?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Нейромедиаторы"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0199.fu_answer",
+   "group": "card.enc:0199.fu_answer",
+   "kind": "followup",
+   "text": "Главное для сердца — движение, хотя бы полчаса быстрой ходьбы в большинство дней недели, отказ от курения, меньше соли и больше овощей, нормальный сон. Полезно знать своё давление: его стоит проверять хотя бы раз в год. А при боли в груди, особенно с одышкой или потом, нужно сразу звонить сто двенадцать. Подсказать, как правильно мерить давление?",
+   "audio_key": "c2d7ae3c47fa293937072337d06f5cfc76a9fc21",
+   "card_ref": "enc:0199",
+   "answers_follow_up": "Рассказать, как поддерживать сердце здоровым?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0200.fu_answer",
+   "group": "card.enc:0200.fu_answer",
+   "kind": "followup",
+   "text": "Несколько проверенных советов. Ложитесь и вставайте в одно время, даже в выходные. За час до сна уберите яркие экраны. В спальне должно быть прохладно, темно и тихо. Кофе лучше не пить после обеда. А если не спится больше двадцати минут, встаньте и займитесь чем-то спокойным, пока не захочется спать. Хотите, расскажу дыхательное упражнение для засыпания?",
+   "audio_key": "322fb341b4f34c1094301b506437b5b81de6806e",
+   "card_ref": "enc:0200",
+   "answers_follow_up": "Дать советы, как быстрее засыпать?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/live-well/sleep-and-tiredness/how-to-get-to-sleep/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0201.fu_answer",
+   "group": "card.enc:0201.fu_answer",
+   "kind": "followup",
+   "text": "Возьмём кортизол, гормон стресса. Утром его уровень выше всего, он помогает проснуться и мобилизоваться. В опасной ситуации кортизол поднимает сахар в крови, чтобы у мышц была энергия. Но если стресс долгий, высокий кортизол мешает сну, иммунитету и настроению. Поэтому отдых — это не лень, а настройка гормонов. Рассказать про другой гормон, например мелатонин?",
+   "audio_key": "c0489b57c5d8f5b8c074a68d160506bfa01a7f7a",
+   "card_ref": "enc:0201",
+   "answers_follow_up": "Рассказать подробнее про какой-то гормон?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Кортизол"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0202.fu_answer",
+   "group": "card.enc:0202.fu_answer",
+   "kind": "followup",
+   "text": "Боль на следующий день после непривычной нагрузки — это крепатура. Её вызывают микроповреждения мышечных волокон и воспаление при их восстановлении, а не молочная кислота, как часто думают: та уходит из мышц за час-два. Боль проходит за несколько дней, помогает лёгкое движение. А вот резкая боль во время упражнения — повод остановиться. Подсказать, как снизить такую боль?",
+   "audio_key": "9eab26ab5feb732f6c25c48d2b540087a93238ee",
+   "card_ref": "enc:0202",
+   "answers_follow_up": "Рассказать, почему после тренировки болят мышцы?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Крепатура"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0203.fu_answer",
+   "group": "card.enc:0203.fu_answer",
+   "kind": "followup",
+   "text": "В сетчатке есть три типа колбочек, они лучше всего реагируют на синий, зелёный и красный свет. Мозг сравнивает их сигналы и получает все оттенки. Жёлтый, например, — это когда сильно возбуждены красные и зелёные колбочки. Если один тип колбочек не работает, человек хуже различает некоторые цвета, это дальтонизм. Рассказать, почему небо голубое?",
+   "audio_key": "7047e875da9b34517d6ba37847e623fed1af30e7",
+   "card_ref": "enc:0203",
+   "answers_follow_up": "Объяснить, почему мы видим цвета?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Цветовое_зрение"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0204.fu_answer",
+   "group": "card.enc:0204.fu_answer",
+   "kind": "followup",
+   "text": "На концерте и в студии работает простое правило: громкость и время. Чем громче, тем меньше безопасное время. Помогут музыкальные беруши: они снижают громкость равномерно, и звук не становится глухим. Стойте подальше от колонок, делайте тихие перерывы, а в студии слушайте на умеренной громкости. Звон в ушах после концерта — сигнал, что слух перегружен. Подсказать, на какой громкости сводить?",
+   "audio_key": "5e5ebdbbaa6e3c0fa28817b81a6d6c12e3e0b27b",
+   "card_ref": "enc:0204",
+   "answers_follow_up": "Рассказать, как защищать слух на концертах и в студии?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0205.fu_answer",
+   "group": "card.enc:0205.fu_answer",
+   "kind": "followup",
+   "text": "Пчела-разведчица, найдя цветы, возвращается в улей и танцует восьмёркой. Направление прямого участка танца относительно вертикали показывает угол к солнцу, а длительность виляния — расстояние. Это открыл Карл фон Фриш и получил за это Нобелевскую премию в 1973 году. Удивительно, что насекомые передают карту, правда?",
+   "audio_key": "eef6e1bb24c21da9ce6ad566fda0062cc5d435b5",
+   "card_ref": "enc:0205",
+   "answers_follow_up": "Рассказать подробнее про танец пчёл?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Танец_пчёл"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0207.fu_answer",
+   "group": "card.enc:0207.fu_answer",
+   "kind": "followup",
+   "text": "Пожалуйста. Полярная крачка каждый год летит из Арктики в Антарктику и обратно, это больше семидесяти тысяч километров. За жизнь она пролетает расстояние, сравнимое с несколькими полётами до Луны и обратно. А стриж может месяцами не садиться на землю и даже спит в полёте. Рассказать ещё один факт?",
+   "audio_key": "d7c967b0462ddde02baeb536cfd9fa7d28b14d04",
+   "card_ref": "enc:0207",
+   "answers_follow_up": "Рассказать ещё какой-нибудь удивительный факт о птицах?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Полярная_крачка",
+    "https://ru.wikipedia.org/wiki/Чёрный_стриж"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0209.fu_answer",
+   "group": "card.enc:0209.fu_answer",
+   "kind": "followup",
+   "text": "Естественный отбор делает природа: выживают и размножаются те, кто лучше приспособлен. Искусственный отбор делает человек: он сам выбирает, кого скрещивать. Так из волка получились все породы собак, а из дикой капусты — и брокколи, и цветная, и кочанная. Механизм тот же, разный только тот, кто выбирает. Понятно?",
+   "audio_key": "fcbc27c10dafc4ce083b913466ff05ead8d31ebb",
+   "card_ref": "enc:0209",
+   "answers_follow_up": "Объяснить разницу между естественным и искусственным отбором?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Искусственный_отбор"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0210.fu_answer",
+   "group": "card.enc:0210.fu_answer",
+   "kind": "followup",
+   "text": "Редкие виды защищают несколькими способами. Создают заповедники и национальные парки, где запрещена охота и вырубка. Ведут Красные книги, чтобы знать, кого спасать. Разводят животных в зоопарках и питомниках и выпускают в природу: так спасли, например, зубра. И ограничивают торговлю редкими видами по международной конвенции. Рассказать историю спасения зубра?",
+   "audio_key": "a527a9c32a03f5d692d4a4e9855526b655931f23",
+   "card_ref": "enc:0210",
+   "answers_follow_up": "Рассказать, как защищают редкие виды?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Зубр",
+    "https://ru.wikipedia.org/wiki/Красная_книга"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0213.fu_answer",
+   "group": "card.enc:0213.fu_answer",
+   "kind": "followup",
+   "text": "Пирамиды были гробницами фараонов. Египтяне верили, что фараон после смерти продолжает жить и помогает стране, поэтому его тело и вещи нужно было сохранить навсегда. Форма пирамиды, возможно, символизировала лучи солнца или первый холм, возникший из вод при сотворении мира. Рассказать, как устроены пирамиды внутри?",
+   "audio_key": "ff7ba07844f09e180c9b95c975dd095c950ad970",
+   "card_ref": "enc:0213",
+   "answers_follow_up": "Рассказать, зачем вообще строили пирамиды?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Египетские_пирамиды"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0214.fu_answer",
+   "group": "card.enc:0214.fu_answer",
+   "kind": "followup",
+   "text": "Трое главных. Сократ ничего не писал, а задавал вопросы, чтобы собеседник сам нашёл противоречия. Его ученик Платон записал эти диалоги и придумал мир идей. А ученик Платона, Аристотель, систематизировал почти все знания своего времени: логику, физику, биологию, политику и был учителем Александра Македонского. Рассказать подробнее про кого-то из них?",
+   "audio_key": "3825205ff2d2c20e5afb5ed553f0d3f48f20a726",
+   "card_ref": "enc:0214",
+   "answers_follow_up": "Рассказать про древнегреческих философов?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Сократ",
+    "https://ru.wikipedia.org/wiki/Платон",
+    "https://ru.wikipedia.org/wiki/Аристотель"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0218.fu_answer",
+   "group": "card.enc:0218.fu_answer",
+   "kind": "followup",
+   "text": "До Гутенберга книгу переписывали месяцами, и в каждой копии появлялись ошибки. Печать дала тысячи одинаковых экземпляров. Учёные в разных странах читали одни и те же таблицы и рисунки и могли проверять друг друга. Работы Коперника и Везалия разошлись по Европе за годы, а не за века. Так знание стало накапливаться быстрее. Рассказать про Коперника?",
+   "audio_key": "ff3fc66e717eb65d1e5d2817a37478c98ceb706e",
+   "card_ref": "enc:0218",
+   "answers_follow_up": "Рассказать, как печатный станок изменил науку?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Книгопечатание"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0221.fu_answer",
+   "group": "card.enc:0221.fu_answer",
+   "kind": "followup",
+   "text": "После телефона появилось радио: Маркони и Попов в конце девятнадцатого века передали сигнал без проводов. Затем телефонные станции стали автоматическими. В 1973 году инженер Motorola Мартин Купер сделал первый звонок с мобильного телефона. А в 1990-х пришли цифровые сети GSM и СМС. Рассказать, как работает мобильная связь?",
+   "audio_key": "0573068b5bfe317071bfec190d5e67b0df5e7314",
+   "card_ref": "enc:0221",
+   "answers_follow_up": "Рассказать, как развивалась связь дальше — до мобильных?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Мобильный_телефон",
+    "https://ru.wikipedia.org/wiki/Купер,_Мартин"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0225.fu_answer",
+   "group": "card.enc:0225.fu_answer",
+   "kind": "followup",
+   "text": "Двенадцатого апреля 1961 года Юрий Гагарин на корабле «Восток» стартовал с Байконура и облетел Землю за сто восемь минут. Перед стартом он сказал знаменитое «Поехали!». Приземлялся он на парашюте, отдельно от спускаемой капсулы, недалеко от Энгельса Саратовской области. Ему было двадцать семь лет. Рассказать, что было дальше в космонавтике?",
+   "audio_key": "79f10cd8eb7aa8bb29a940b85f62ee45a01ad677",
+   "card_ref": "enc:0225",
+   "answers_follow_up": "Рассказать подробнее про полёт Гагарина?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Восток-1"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0226.fu_answer",
+   "group": "card.enc:0226.fu_answer",
+   "kind": "followup",
+   "text": "Двадцатого июля 1969 года экипаж «Аполлона-11» посадил модуль на Луну. Нил Армстронг первым ступил на поверхность и сказал: «Это один маленький шаг для человека, но гигантский скачок для человечества». За ним вышел Базз Олдрин, а Майкл Коллинз ждал на орбите. Всего на Луне побывали двенадцать человек. Рассказать, почему туда давно не летали?",
+   "audio_key": "b6f211617ddb7a6b0823f44d40c2e7bd10fc3d63",
+   "card_ref": "enc:0226",
+   "answers_follow_up": "Рассказать про высадку на Луну?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Аполлон-11"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0227.fu_answer",
+   "group": "card.enc:0227.fu_answer",
+   "kind": "followup",
+   "text": "Крыло устроено так, что поток воздуха под ним и над ним движется по-разному, и крыло отклоняет воздух вниз. В ответ воздух толкает крыло вверх — это подъёмная сила. Чем быстрее самолёт и чем больше угол атаки, тем она больше, до определённого предела. Поэтому самолёт разгоняется перед взлётом. Понятно?",
+   "audio_key": "a8cd492e3eac395fc652a08c5641ca3ab128c501",
+   "card_ref": "enc:0227",
+   "answers_follow_up": "Объяснить, почему самолёт держится в воздухе?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Подъёмная_сила"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0228.fu_answer",
+   "group": "card.enc:0228.fu_answer",
+   "kind": "followup",
+   "text": "Антибиотики убивают бактерии или мешают им размножаться: разрушают их стенку или ломают производство белков. На человеческие клетки они почти не действуют, потому что те устроены иначе. Важно: на вирусы, например простуду и грипп, антибиотики не действуют. А если пить их без нужды или бросать курс, бактерии привыкают. Рассказать, как открыли пенициллин?",
+   "audio_key": "7cbf6c9c15b645c2e3919206218c739ad72720de",
+   "card_ref": "enc:0228",
+   "answers_follow_up": "Рассказать, как работают антибиотики?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Антибиотики"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0230_xx.fu_answer",
+   "group": "card.enc:0230_xx.fu_answer",
+   "kind": "followup",
+   "text": "Выбирайте: электричество в каждом доме, радио и телевидение, автомобиль, самолёт, антибиотики, компьютер или интернет. О каждой могу рассказать, как она изменила жизнь. Что интереснее?",
+   "audio_key": "eaa95a65f336566bfcd3cf539f57f9d8e6dfcef8",
+   "card_ref": "enc:0230_xx",
+   "answers_follow_up": "О какой технологии рассказать подробнее?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/XX_век"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0331.fu_answer",
+   "group": "card.enc:0331.fu_answer",
+   "kind": "followup",
+   "text": "Сначала уточню: для чего монитор в первую очередь — игры, работа с текстом и кодом или фото и видео? Для игр важна частота от ста сорока четырёх герц, для текста — разрешение и размер, для фото — точная цветопередача на IPS-матрице.",
+   "audio_key": "3e59293f36484c1c9f640ba0804de85c55a6572a",
+   "card_ref": "enc:0331",
+   "answers_follow_up": "Подсказать модель под ваши задачи?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Монитор_(компьютер)"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0332_ssd.fu_answer",
+   "group": "card.enc:0332_ssd.fu_answer",
+   "kind": "followup",
+   "text": "Проще всего так: откройте диспетчер устройств или бесплатную программу вроде CPU-Z и посмотрите модель материнской платы. Затем найдите её характеристики на сайте производителя: там написано, есть ли слот M.2 и поддерживает ли он NVMe. Если M.2 нет, подойдёт SSD с разъёмом SATA. Открыть диспетчер устройств?",
+   "audio_key": "a72b9c11c19dd1a538ab507446dd942977dc1e65",
+   "card_ref": "enc:0332_ssd",
+   "answers_follow_up": "Помочь проверить, какой разъём на вашей плате?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/M.2"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0336.fu_answer",
+   "group": "card.enc:0336.fu_answer",
+   "kind": "followup",
+   "text": "Посчитаем просто. Сложите мощность процессора и видеокарты из их характеристик, прибавьте около ста ватт на всё остальное и запас процентов тридцать. Например, процессор сто двадцать пять ватт плюс видеокарта двести двадцать плюс сто — около четырёхсот пятидесяти, с запасом — шестьсот ватт. Какие у вас процессор и видеокарта?",
+   "audio_key": "0d1dff3bc700c3e5e99a68a02fd11e1ae205d664",
+   "card_ref": "enc:0336",
+   "answers_follow_up": "Посчитать мощность для вашей сборки?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Блок_питания_компьютера"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0338.fu_answer",
+   "group": "card.enc:0338.fu_answer",
+   "kind": "followup",
+   "text": "Бесплатная программа CrystalDiskInfo показывает общий статус: «Хорошо», «Тревога» или «Плохо». Из показателей важнее всего переназначенные и нестабильные сектора: если они не ноль и растут, диск пора менять. У SSD смотрите оставшийся ресурс в процентах. И при любой тревоге сначала сделайте резервную копию. Рассказать про резервное копирование?",
+   "audio_key": "ef631b22f16b728c70c556ea781b5c16c0e02e59",
+   "card_ref": "enc:0338",
+   "answers_follow_up": "Подсказать, как прочитать показатели SMART?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/S.M.A.R.T."
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0339.fu_answer",
+   "group": "card.enc:0339.fu_answer",
+   "kind": "followup",
+   "text": "Правило три-два-один: три копии данных, на двух разных носителях, и одна — в другом месте, например в облаке. Самый простой старт — внешний диск и встроенная в Windows «История файлов», которая сама копирует документы каждый час. Плюс облако для самого важного. Есть у вас внешний диск?",
+   "audio_key": "10fe2446d0ca18a8536f1147eeb468b5b92a8cb2",
+   "card_ref": "enc:0339",
+   "answers_follow_up": "Помочь настроить резервное копирование?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Резервное_копирование"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0341.fu_answer",
+   "group": "card.enc:0341.fu_answer",
+   "kind": "followup",
+   "text": "Проверим по шагам. Первое: откройте «Безопасность Windows» и убедитесь, что защита от вирусов включена. Второе: проверьте, что включены обновления системы. Третье: запустите быструю проверку. Четвёртое: в браузере удалите незнакомые расширения. Пятое: не запускайте файлы из писем от незнакомцев. Начнём с первого?",
+   "audio_key": "ede7dfe9e74f6f5f13b0dbd8541790ac85dd2d41",
+   "card_ref": "enc:0341",
+   "answers_follow_up": "Проверить настройки защиты по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Microsoft_Defender"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0343.fu_answer",
+   "group": "card.enc:0343.fu_answer",
+   "kind": "followup",
+   "text": "Общий порядок одинаковый. Первое: установите на телефон приложение-аутентификатор. Второе: в настройках безопасности сервиса найдите «Двухфакторная аутентификация». Третье: отсканируйте показанный QR-код приложением. Четвёртое: введите шестизначный код для проверки. Пятое: обязательно сохраните резервные коды в надёжном месте. Для какого сервиса подключаем?",
+   "audio_key": "a1655f683e9086924a2ba1d18013357edf74cac4",
+   "card_ref": "enc:0343",
+   "answers_follow_up": "Подключить 2FA к какому-то сервису по шагам?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Двухфакторная_аутентификация"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0231.fu_answer",
+   "group": "card.enc:0231.fu_answer",
+   "kind": "followup",
+   "text": "По шагам. Вы вводите адрес. Компьютер спрашивает у DNS-сервера, какой у сайта IP-адрес. Затем устанавливает защищённое соединение с этим сервером. Браузер отправляет запрос: дай страницу. Сервер присылает HTML, а браузер догружает картинки, стили и скрипты и рисует страницу. Всё это обычно занимает доли секунды. Рассказать подробнее про DNS?",
+   "audio_key": "ee2b8cdf4c6f67b645b4a0e2113cd53b2fd0bd6a",
+   "card_ref": "enc:0231",
+   "answers_follow_up": "Объяснить, что происходит, когда вы открываете сайт?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/DNS",
+    "https://ru.wikipedia.org/wiki/HTTP"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0235_https_http.fu_answer",
+   "group": "card.enc:0235_https_http.fu_answer",
+   "kind": "followup",
+   "text": "Представьте сундук с замком, который защёлкивается без ключа. Сайт раздаёт всем такие открытые замки, а ключ держит у себя. Браузер кладёт в сундук секретный код и защёлкивает замок — открыть его может только сайт. Дальше оба пользуются этим кодом и шифруют разговор быстро. Это и есть сочетание открытого и общего ключа. Понятно?",
+   "audio_key": "8f10b66336cc4a11669c32b987a352a87274862b",
+   "card_ref": "enc:0235_https_http",
+   "answers_follow_up": "Объяснить, как работает шифрование простыми словами?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Криптосистема_с_открытым_ключом"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0236_ip.fu_answer",
+   "group": "card.enc:0236_ip.fu_answer",
+   "kind": "followup",
+   "text": "Внутренний адрес в домашней сети можно узнать командой ipconfig в командной строке Windows, строка IPv4. А внешний, под которым вас видит интернет, показывают сайты вроде «2ip» или запрос «мой IP» в поисковике. Обычно это разные адреса: роутер прячет домашние устройства за одним внешним. Открыть командную строку?",
+   "audio_key": "0f155d16003de95563e1f30323c917854b7cdd09",
+   "card_ref": "enc:0236_ip",
+   "answers_follow_up": "Подсказать, как узнать свой IP?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/IP-адрес"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0238_wi_fi.fu_answer",
+   "group": "card.enc:0238_wi_fi.fu_answer",
+   "kind": "followup",
+   "text": "Поставьте роутер повыше и ближе к центру квартиры, не в шкаф и не за телевизор. Используйте диапазон пять гигагерц, если устройство рядом, и два и четыре — для дальних комнат. Перезагрузите роутер и обновите прошивку. А если квартира большая, поможет mesh-система или повторитель. Где сейчас стоит ваш роутер?",
+   "audio_key": "dd4567ae2581f0bab43d38fe91d94fa223b23c6b",
+   "card_ref": "enc:0238_wi_fi",
+   "answers_follow_up": "Подсказать, как улучшить сигнал Wi-Fi дома?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Wi-Fi"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0239_bluetooth.fu_answer",
+   "group": "card.enc:0239_bluetooth.fu_answer",
+   "kind": "followup",
+   "text": "Давайте по шагам. Первое: выключите и снова включите Bluetooth на компьютере. Второе: переведите наушники в режим сопряжения, обычно это долгое нажатие кнопки до мигания. Третье: удалите наушники из списка устройств и подключите заново. Четвёртое: проверьте, не подключены ли они к телефону — многие держат только одно соединение. Начнём с первого?",
+   "audio_key": "b9aef7a3f6d4829d70797063570bfc8398715790",
+   "card_ref": "enc:0239_bluetooth",
+   "answers_follow_up": "Подсказать, что делать, если наушники не подключаются?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Bluetooth"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0240_vpn.fu_answer",
+   "group": "card.enc:0240_vpn.fu_answer",
+   "kind": "followup",
+   "text": "Прокси — это посредник для отдельной программы, чаще всего браузера, и он обычно не шифрует трафик. VPN заворачивает в зашифрованный туннель весь трафик компьютера. Проще: прокси меняет обратный адрес на конверте, а VPN кладёт все письма в закрытый ящик. Для безопасности в публичном Wi-Fi лучше VPN. Понятна разница?",
+   "audio_key": "1b7b0def95245d6a7f5a7e17095e1d35b447f635",
+   "card_ref": "enc:0240_vpn",
+   "answers_follow_up": "Объяснить, чем VPN отличается от прокси?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Прокси-сервер",
+    "https://ru.wikipedia.org/wiki/VPN"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0246_rest_api.fu_answer",
+   "group": "card.enc:0246_rest_api.fu_answer",
+   "kind": "followup",
+   "text": "Пример: сервис погоды. Программа отправляет запрос GET по адресу вроде «api точка сайт, слэш weather, вопрос, город равно Москва». Сервер отвечает текстом в формате JSON: температура, ветер, облачность. Метод GET читает данные, POST создаёт, PUT меняет, DELETE удаляет. Объяснить, что такое JSON?",
+   "audio_key": "43385f4e3b873e74e561fd550a809fc64de3ac2b",
+   "card_ref": "enc:0246_rest_api",
+   "answers_follow_up": "Показать пример запроса?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/REST",
+    "https://ru.wikipedia.org/wiki/JSON"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0247_docker.fu_answer",
+   "group": "card.enc:0247_docker.fu_answer",
+   "kind": "followup",
+   "text": "Виртуальная машина везёт с собой целую операционную систему, поэтому она тяжёлая и долго запускается. Контейнер использует ядро хозяйской системы и упаковывает только программу с её библиотеками. Он запускается за секунды и весит мегабайты, а не гигабайты. Зато виртуальная машина изолирована сильнее. Рассказать, когда что выбирать?",
+   "audio_key": "e6dac29b7b84859e6d40e0ff17574115a04dc6d9",
+   "card_ref": "enc:0247_docker",
+   "answers_follow_up": "Объяснить разницу контейнера и виртуальной машины?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Docker",
+    "https://ru.wikipedia.org/wiki/Виртуальная_машина"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0250_github.fu_answer",
+   "group": "card.enc:0250_github.fu_answer",
+   "kind": "followup",
+   "text": "По шагам. Первое: создаёте отдельную ветку. Второе: вносите в ней изменения и делаете коммиты. Третье: отправляете ветку на GitHub. Четвёртое: открываете pull request — запрос «влейте мои изменения». Пятое: коллеги смотрят код и оставляют замечания. Шестое: после одобрения ветку вливают в основную. Начнём с веток?",
+   "audio_key": "f5caa08b123339c3f7d304cd6748c223be64e3d3",
+   "card_ref": "enc:0250_github",
+   "answers_follow_up": "Объяснить, что такое pull request по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://docs.github.com/ru/pull-requests"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0252_linux_windows.fu_answer",
+   "group": "card.enc:0252_linux_windows.fu_answer",
+   "kind": "followup",
+   "text": "Самый безопасный путь — запустить Linux в виртуальной машине, например в VirtualBox: ваш Windows никак не затронется. Второй вариант — загрузочная флешка в режиме live: систему можно попробовать без установки. А в Windows десять и одиннадцать есть WSL, Linux прямо внутри Windows. Для новичка хорош Ubuntu или Linux Mint. Какой способ интереснее?",
+   "audio_key": "3a0fe6a48b482fc5450fc402dd34c7a93f8ae3fe",
+   "card_ref": "enc:0252_linux_windows",
+   "answers_follow_up": "Подсказать, как попробовать Linux без риска?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Windows_Subsystem_for_Linux",
+    "https://ru.wikipedia.org/wiki/Live_CD"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0254.fu_answer",
+   "group": "card.enc:0254.fu_answer",
+   "kind": "followup",
+   "text": "Ориентир такой. Для браузера и документов хватает восьми гигабайт. Для игр и работы с фото — шестнадцать. Для монтажа видео, музыки с большими библиотеками, виртуальных машин и локальных нейросетей — тридцать два и больше. А какие у вас задачи?",
+   "audio_key": "2e878ac28035e8ed8a1412d25c01966464351fed",
+   "card_ref": "enc:0254",
+   "answers_follow_up": "Подсказать, сколько памяти нужно для ваших задач?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Оперативная_память"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0258_windows.fu_answer",
+   "group": "card.enc:0258_windows.fu_answer",
+   "kind": "followup",
+   "text": "Проверенные шаги. Откройте диспетчер задач, вкладку «Автозагрузка», и отключите лишние программы. Убедитесь, что система стоит на SSD, это даёт больше всего. Обновите драйверы и Windows. И не забывайте перезагружать компьютер, а не только выключать. Открыть диспетчер задач?",
+   "audio_key": "212551a4958765953bfb2e84ceadabd95c708b77",
+   "card_ref": "enc:0258_windows",
+   "answers_follow_up": "Подсказать, как ускорить загрузку?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Загрузка_операционной_системы"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0259.fu_answer",
+   "group": "card.enc:0259.fu_answer",
+   "kind": "followup",
+   "text": "Надёжнее всего брать драйверы с сайта производителя устройства: видеокарты, материнской платы, ноутбука. Многое обновляет и сам Windows через Центр обновления. Видеокарты обновляют своей программой: у NVIDIA, AMD и Intel есть фирменные утилиты. Сторонние сборники драйверов лучше не использовать. Какой драйвер нужно обновить?",
+   "audio_key": "8fa8d4888f15adf12bd8f7ae03b75334197af272",
+   "card_ref": "enc:0259",
+   "answers_follow_up": "Подсказать, как обновить драйвер?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Драйвер"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0260.fu_answer",
+   "group": "card.enc:0260.fu_answer",
+   "kind": "followup",
+   "text": "Проверим по пунктам. Первое: включены ли автоматические обновления? Второе: работает ли антивирус, например встроенный Защитник? Третье: разные ли пароли на важных сервисах? Четвёртое: включена ли двухфакторная защита на почте? Пятое: есть ли резервная копия важных файлов? Начнём с обновлений — включены?",
+   "audio_key": "a77d4d6c0869a0aad250a8aca3e7bd3677bb6e1a",
+   "card_ref": "enc:0260",
+   "answers_follow_up": "Проверить вашу защиту по чек-листу?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Компьютерная_безопасность"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0275_ollama.fu_answer",
+   "group": "card.enc:0275_ollama.fu_answer",
+   "kind": "followup",
+   "text": "Тут всё упирается в видеопамять. С шестью-восемью гигабайтами хорошо идут модели на три-восемь миллиардов параметров в сжатом виде, например Qwen или Gemma. С двенадцатью-шестнадцатью можно брать модели покрупнее, до четырнадцати миллиардов. Без видеокарты тоже работает, но медленнее. Сколько видеопамяти у вашей видеокарты?",
+   "audio_key": "d428c64d3ec17b9a8910634cf495cf86a340a933",
+   "card_ref": "enc:0275_ollama",
+   "answers_follow_up": "Подсказать, какую модель выбрать под ваш компьютер?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ollama.com/library"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0276.fu_answer",
+   "group": "card.enc:0276.fu_answer",
+   "kind": "followup",
+   "text": "Прикинем по простому правилу: модели в сжатом виде нужно примерно столько гигабайт памяти, сколько у неё миллиардов параметров, делённое на полтора-два, плюс запас. Модель на восемь миллиардов займёт около пяти гигабайт. Если всё помещается в видеопамять — будет быстро, если нет — часть уйдёт в оперативную и замедлится. Какая у вас видеокарта?",
+   "audio_key": "0da18e406af7fa64dfbb95c2dc92a3aedb44d562",
+   "card_ref": "enc:0276",
+   "answers_follow_up": "Подсказать, какая модель потянет на вашем ПК?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Квантование_(обработка_сигналов)"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0282_speech_to_text.fu_answer",
+   "group": "card.enc:0282_speech_to_text.fu_answer",
+   "kind": "followup",
+   "text": "Помогает вот что. Говорите на обычной громкости, не слишком близко к микрофону. Уберите фоновые звуки: телевизор и вентилятор мешают сильнее всего. Делайте паузу перед командой. А если микрофон встроенный в ноутбук, хорошая гарнитура даст заметную разницу. Где у вас сейчас стоит микрофон?",
+   "audio_key": "7146a1358e1c9265e220d5caf2a3d1c10579bcef",
+   "card_ref": "enc:0282_speech_to_text",
+   "answers_follow_up": "Подсказать, как улучшить распознавание вашего голоса?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Распознавание_речи"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0285.fu_answer",
+   "group": "card.enc:0285.fu_answer",
+   "kind": "followup",
+   "text": "С удовольствием. Начнём с вопроса: как вы поймёте, что у кого-то есть сознание? У людей мы судим по поведению и по тому, что сами чувствуем похожее. У машины поведение может быть очень похожим, а внутреннего опыта, возможно, нет. Философы называют это трудной проблемой сознания. А по-вашему, если ИИ говорит, что чувствует, это доказательство?",
+   "audio_key": "b6504ac19b1aa53684b54ca6428d58980e41722e",
+   "card_ref": "enc:0285",
+   "answers_follow_up": "Хотите порассуждать на эту тему вместе?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Трудная_проблема_сознания"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0286.fu_answer",
+   "group": "card.enc:0286.fu_answer",
+   "kind": "followup",
+   "text": "Свой ассистент собирается из нескольких частей. Распознавание речи превращает голос в текст. Языковая модель понимает и отвечает. Память хранит историю и факты о вас. Инструменты дают руки: открыть программу, поставить напоминание. И синтез речи отвечает голосом. Собственно, так устроен и я. Рассказать про какую-то часть подробнее?",
+   "audio_key": "e28186e8aeae7991f8bbc0b2207bfc92bef7bbae",
+   "card_ref": "enc:0286",
+   "answers_follow_up": "Рассказать, как сделать своего ассистента?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Голосовой_помощник"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0288_ai.fu_answer",
+   "group": "card.enc:0288_ai.fu_answer",
+   "kind": "followup",
+   "text": "Планировщик получает большую задачу и разбивает её на шаги. Для каждого шага он выбирает исполнителя: агента поиска, агента кода или агента проверки. Потом собирает результаты и решает, всё ли готово или нужен ещё шаг. Важная часть — проверка: отдельный агент смотрит, не ошибся ли исполнитель. Рассказать, как агенты обмениваются данными?",
+   "audio_key": "eae13a71ca15c34c4b63d8e38da28d28590908e3",
+   "card_ref": "enc:0288_ai",
+   "answers_follow_up": "Рассказать подробнее, как работает планировщик?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Многоагентная_система"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0317.fu_answer",
+   "group": "card.enc:0317.fu_answer",
+   "kind": "followup",
+   "text": "По шагам. Первое: выжмите сцепление до конца и включите первую передачу. Второе: плавно отпускайте сцепление, пока машина не начнёт чуть вздрагивать, — это точка схватывания. Третье: задержите педаль в этой точке и мягко добавьте газ. Четвёртое: продолжайте медленно отпускать сцепление, машина тронется. Главное — не бросать педаль резко. Понятно?",
+   "audio_key": "bccd2e54f4b803c53c4bfa2d93307ba6b84092f9",
+   "card_ref": "enc:0317",
+   "answers_follow_up": "Объяснить, как правильно трогаться на механике?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Механическая_коробка_передач"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0321.fu_answer",
+   "group": "card.enc:0321.fu_answer",
+   "kind": "followup",
+   "text": "Несколько советов. Держите заряд примерно между двадцатью и восемьюдесятью процентами, многие телефоны умеют ограничивать заряд сами. Не оставляйте телефон на жаре и не заряжайте под подушкой: батарею больше всего убивает нагрев. Полностью разряжать её не нужно, это вредный миф из прошлого. Рассказать, как включить ограничение заряда?",
+   "audio_key": "03a32b999405ee3629172c54d8e47f49c5eae417",
+   "card_ref": "enc:0321",
+   "answers_follow_up": "Дать советы, как продлить жизнь батареи телефона?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Литий-ионный_аккумулятор"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0322.fu_answer",
+   "group": "card.enc:0322.fu_answer",
+   "kind": "followup",
+   "text": "Пример: батарейка девять вольт и два резистора последовательно, по триста ом. Общее сопротивление — шестьсот ом. Ток — девять делим на шестьсот, это пятнадцать миллиампер. На каждом резисторе падает половина напряжения, по четыре с половиной вольта. Посчитать ваш вариант?",
+   "audio_key": "11c0ec8dec023f514cee5faedd442503f958a8eb",
+   "card_ref": "enc:0322",
+   "answers_follow_up": "Посчитать простую цепь по закону Ома?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Закон_Ома"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0325_arduino.fu_answer",
+   "group": "card.enc:0325_arduino.fu_answer",
+   "kind": "followup",
+   "text": "Arduino — микроконтроллер: он без операционной системы выполняет одну программу, мгновенно включается и хорош для управления моторами, датчиками и светодиодами. Raspberry Pi — полноценный маленький компьютер с Linux: на нём можно запустить браузер, сервер или медиацентр. Проще: Arduino — руки, Raspberry — голова. Какой проект задумали?",
+   "audio_key": "294a70158ad66924a5556ed354db4b618662e672",
+   "card_ref": "enc:0325_arduino",
+   "answers_follow_up": "Рассказать, чем Arduino отличается от Raspberry Pi?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Arduino",
+    "https://ru.wikipedia.org/wiki/Raspberry_Pi"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0326_raspberry_pi.fu_answer",
+   "group": "card.enc:0326_raspberry_pi.fu_answer",
+   "kind": "followup",
+   "text": "Несколько идей. Домашний медиацентр с Kodi. Блокировщик рекламы для всей сети Pi-hole. Метеостанция с датчиками. Ретро-приставка для старых игр. Домашний сервер для файлов или умного дома. Что из этого ближе?",
+   "audio_key": "157d23fadc7fbb0d3caa4c2b3c03d9e215ab0782",
+   "card_ref": "enc:0326_raspberry_pi",
+   "answers_follow_up": "Подсказать идеи проектов на Raspberry Pi?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Raspberry_Pi"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0328.fu_answer",
+   "group": "card.enc:0328.fu_answer",
+   "kind": "followup",
+   "text": "Уточню пару вещей. Что печатаете: в основном документы или фотографии? И сколько: несколько страниц в неделю или много? Для документов надёжнее лазерный, для фото — струйный, а для редкой печати удобен струйный с большими баками для чернил.",
+   "audio_key": "0feef4ad518de13174fcb1499b6130e921d3f430",
+   "card_ref": "enc:0328",
+   "answers_follow_up": "Подсказать, как выбрать принтер?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Принтер"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0052.fu_answer",
+   "group": "card.enc:0052.fu_answer",
+   "kind": "followup",
+   "text": "Проверяют несколько вещей. Серийный номер и даты на деталях: на корпусе потенциометров есть код года выпуска. Следы под звукоснимателями и колками: лишние отверстия выдают замену. Пайка в электронике: заводская выглядит иначе, чем свежая. И лак: перекраску видно в ультрафиолете. Для дорогой покупки лучше пригласить эксперта по винтажу. Подсказать, как проверить электронику?",
+   "audio_key": "8573b3fcf3838b9d0fe13afeda727b70be4c0632",
+   "card_ref": "enc:0052",
+   "answers_follow_up": "Объяснить, как отличить оригинал от переделки?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Винтажная_гитара"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0070.fu_answer",
+   "group": "card.enc:0070.fu_answer",
+   "kind": "followup",
+   "text": "Давайте по шагам. Первое: попробуйте другой кабель и другой усилитель, чаще всего виноват кабель. Второе: выкрутите громкость и тон на максимум и переключите все позиции селектора. Третье: если пропадает звук при шевелении штекера, виноват выходной джек. Четвёртое: снимите крышку и осмотрите пайку — оторванный провод часто видно сразу. Начнём с кабеля?",
+   "audio_key": "62ea24030de953aa21b6b471115fd835301fdc80",
+   "card_ref": "enc:0070",
+   "answers_follow_up": "Разобрать, как проверить электронику, если гитара не звучит?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Электрогитара"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0091.fu_answer",
+   "group": "card.enc:0091.fu_answer",
+   "kind": "followup",
+   "text": "Аналоговый звук — это непрерывное электрическое колебание, как форма самой звуковой волны. Цифровой — та же волна, измеренная много раз в секунду: на компакт-диске сорок четыре тысячи сто раз. При хорошей частоте и разрядности ухо не отличает одно от другого. Различия в «теплоте» обычно дают не цифры, а схемы и преобразователи конкретного устройства. Объяснить, что такое частота дискретизации?",
+   "audio_key": "5cb34761ce324add61682e8f2853836d86cb5abe",
+   "card_ref": "enc:0091",
+   "answers_follow_up": "Сравнить цифровой и аналоговый звук?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Дискретизация",
+    "https://ru.wikipedia.org/wiki/Цифровой_звук"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0111.fu_answer",
+   "group": "card.enc:0111.fu_answer",
+   "kind": "followup",
+   "text": "Оба жанра выросли из метала восьмидесятых. Трэш — быстрый и резкий: Metallica, Slayer, Megadeth. Вокал — крик, но слова разобрать можно. Дэт — тяжелее и мрачнее: ещё более низкий строй, бласт-биты в барабанах и гроулинг, низкий рычащий вокал. Пример — Death и Cannibal Corpse. Рассказать, откуда пошёл блэк-метал?",
+   "audio_key": "c9703e30ca6e5b9f26008012df6b06bb6ff23194",
+   "card_ref": "enc:0111",
+   "answers_follow_up": "Объяснить разницу трэша и дэта?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Трэш-метал",
+    "https://ru.wikipedia.org/wiki/Дэт-метал"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0125.fu_answer",
+   "group": "card.enc:0125.fu_answer",
+   "kind": "followup",
+   "text": "Возьмём типичную поп-песню. Вступление, куплет, предприпев, припев, второй куплет, снова припев, бридж — непохожая часть для контраста — и финальный припев, часто громче. Так построено большинство хитов: припев возвращается, чтобы запомниться, а бридж не даёт заскучать. Попробуйте услышать это в своей любимой песне. Какую песню разберём?",
+   "audio_key": "baf02bfef426760ecb6f2f334ede18b2b9d083fd",
+   "card_ref": "enc:0125",
+   "answers_follow_up": "Разобрать структуру какой-нибудь известной песни?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Куплетно-припевная_форма"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0150.fu_answer",
+   "group": "card.enc:0150.fu_answer",
+   "kind": "followup",
+   "text": "По шагам так. Первое: настройте гитару и проверьте строй перед каждым дублем. Второе: запишите партию дважды, отдельными дублями, а не копией. Третье: разведите дубли по панораме влево и вправо. Четвёртое: срежьте лишний низ примерно до восьмидесяти герц и чуть убавьте область около трёхсот. Пятое: перегруза меньше, чем кажется нужным, — так звук плотнее. Начнём с настройки?",
+   "audio_key": "9d76f6721a70a5dcb3b3b201c9bb6e890d95d710",
+   "card_ref": "enc:0150",
+   "answers_follow_up": "Разобрать запись ритм-гитар по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Даблтрекинг"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:0160.fu_answer",
+   "group": "card.enc:0160.fu_answer",
+   "kind": "followup",
+   "text": "Ставьте громкость входа так, чтобы самые громкие места показывали около минус двенадцати децибел, а индикатор никогда не загорался красным. Попросите сыграть или спеть самую громкую часть и подстройте ручку gain. Запас нужен: в цифре перегруз сразу становится неисправимым треском, а тихую запись в двадцать четыре бита легко поднять. Понятно?",
+   "audio_key": "5bc6da47bdac71e0d3c5f25d26c807a3bdfa4cf4",
+   "card_ref": "enc:0160",
+   "answers_follow_up": "Подсказать, как выставить уровень записи?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Клиппинг"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_fever.fu_answer",
+   "group": "card.enc:new:med_fever.fu_answer",
+   "kind": "followup",
+   "text": "Электронный градусник держите в подмышке до сигнала, а лучше ещё минуту после. Подмышка должна быть сухой, рука плотно прижата. Не мерьте сразу после еды, горячего душа или нагрузки, подождите минут двадцать. Если температура выше тридцати девяти и не снижается, или есть сыпь, спутанность, трудно дышать — сразу к врачу или звоните сто двенадцать. Подсказать, как сбивать температуру?",
+   "audio_key": "10adb9f832a1dfaa713b0e27d87b7568deed91a7",
+   "card_ref": "enc:new:med_fever",
+   "answers_follow_up": "Рассказать, как правильно измерять температуру?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/conditions/fever-in-adults/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_cold.fu_answer",
+   "group": "card.enc:new:med_cold.fu_answer",
+   "kind": "followup",
+   "text": "Самое надёжное — мыть руки с мылом не меньше двадцати секунд, особенно после улицы и перед едой. Реже трогайте лицо, проветривайте комнату, высыпайтесь и двигайтесь. От гриппа защищает ежегодная прививка, её делают осенью. А чудо-средств для иммунитета не существует, кроме сна, питания и движения. Хотите, напомню вымыть руки, когда вернётесь домой?",
+   "audio_key": "00b17b751a87c9f849b1ca23fddd902af2b2e47e",
+   "card_ref": "enc:new:med_cold",
+   "answers_follow_up": "Дать советы, как не заболеть зимой?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/influenza-(seasonal)"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_eyes.fu_answer",
+   "group": "card.enc:new:med_eyes.fu_answer",
+   "kind": "followup",
+   "text": "Монитор ставьте на расстоянии вытянутой руки, верхний край — на уровне глаз или чуть ниже. Яркость подберите под комнату: экран не должен светиться как фонарь в темноте и не быть тусклее белого листа днём. Избегайте бликов от окна. И правило двадцать-двадцать-двадцать: каждые двадцать минут смотрите вдаль двадцать секунд. Поставить напоминание о перерывах?",
+   "audio_key": "d718d8d7d6a950153afad946435ee44970a82167",
+   "card_ref": "enc:new:med_eyes",
+   "answers_follow_up": "Рассказать, как настроить монитор для глаз?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/live-well/healthy-body/eye-health/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_water.fu_answer",
+   "group": "card.enc:new:med_water.fu_answer",
+   "kind": "followup",
+   "text": "Несколько приёмов. Держите бутылку воды на виду, на столе. Выпивайте стакан сразу после пробуждения и перед каждой едой. Привяжите воду к привычному делу: налили кофе — рядом стакан воды. А если вода скучная, добавьте лимон или мяту. Хотите, буду напоминать о воде каждые пару часов?",
+   "audio_key": "59b926eec84967578d93c70f2d861df687017fbe",
+   "card_ref": "enc:new:med_water",
+   "answers_follow_up": "Подсказать, как привыкнуть пить больше воды?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_stress_body.fu_answer",
+   "group": "card.enc:new:med_stress_body.fu_answer",
+   "kind": "followup",
+   "text": "Давайте вместе. Сядьте удобно. Медленно вдохните носом на четыре счёта. Задержите дыхание на четыре. Выдохните ртом на шесть, длиннее, чем вдох. Повторим так пять раз. Длинный выдох включает успокаивающую часть нервной системы. Начинаем? Вдох…",
+   "audio_key": "1891b8d397ee44c6dbc390a21d9af226c4a2741c",
+   "card_ref": "enc:new:med_stress_body",
+   "answers_follow_up": "Показать дыхательное упражнение для снятия напряжения?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_burn.fu_answer",
+   "group": "card.enc:new:med_burn.fu_answer",
+   "kind": "followup",
+   "text": "По шагам. Первое: уберите источник тепла и снимите кольца и часы рядом с ожогом. Второе: охлаждайте ожог прохладной проточной водой двадцать минут, не льдом. Третье: накройте чистой плёнкой или стерильной повязкой. Не мажьте маслом и не прокалывайте пузыри. Если ожог больше ладони, на лице, руках или у ребёнка — звоните сто двенадцать. Начинаем с первого шага?",
+   "audio_key": "cbd3cecaf86648a7c3af64723f052e96f0ea3338",
+   "card_ref": "enc:new:med_burn",
+   "answers_follow_up": "Пройти первую помощь при ожоге по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/conditions/burns-and-scalds/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_nutrition.fu_answer",
+   "group": "card.enc:new:med_nutrition.fu_answer",
+   "kind": "followup",
+   "text": "Пример на день. Завтрак: овсянка с ягодами и йогурт. Обед: суп, гречка с курицей и салат из овощей. Перекус: яблоко и горсть орехов. Ужин: рыба с овощами. Это ориентир для здорового взрослого, а при болезнях или особой диете лучше спросить врача. Подобрать рецепт для чего-то из этого меню?",
+   "audio_key": "4c8ff6225fa3f272413bd9470f93b8a15dc8866f",
+   "card_ref": "enc:new:med_nutrition",
+   "answers_follow_up": "Составить пример меню на день?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/healthy-diet"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_activity.fu_answer",
+   "group": "card.enc:new:med_activity.fu_answer",
+   "kind": "followup",
+   "text": "Простой план. Понедельник, среда и пятница: быстрая ходьба по тридцать минут. Вторник и четверг: пятнадцать минут упражнений с весом тела — приседания, отжимания от стола, планка. Выходные: прогулка или велосипед подольше. Это и есть рекомендованные сто пятьдесят минут в неделю. Поставить напоминания на эти дни?",
+   "audio_key": "55e989cf64ab6929c03d0b49425a08b6ecab01b3",
+   "card_ref": "enc:new:med_activity",
+   "answers_follow_up": "Подобрать простой план на неделю?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/physical-activity"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_allergy.fu_answer",
+   "group": "card.enc:new:med_allergy.fu_answer",
+   "kind": "followup",
+   "text": "Пыль и аллергены дома уменьшают так. Стирайте постельное бельё раз в неделю при шестидесяти градусах. Убирайте пылесосом с фильтром HEPA и протирайте поверхности влажной тряпкой. Меньше ковров, мягких игрушек и открытых полок. Проветривайте, но в сезон цветения — лучше вечером после дождя. Рассказать, как отличить аллергию от простуды?",
+   "audio_key": "4d5c8a856fcb391069ffe1b9cf8c81f9f801b4e2",
+   "card_ref": "enc:new:med_allergy",
+   "answers_follow_up": "Подсказать, как уменьшить пыль и аллергены дома?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.nhs.uk/conditions/allergies/prevention/"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_vaccines.fu_answer",
+   "group": "card.enc:new:med_vaccines.fu_answer",
+   "kind": "followup",
+   "text": "В 1796 году английский врач Эдвард Дженнер заметил, что доярки, переболевшие лёгкой коровьей оспой, не болеют натуральной. Он привил мальчику коровью оспу, а потом показал, что натуральная его не берёт. Отсюда и слово вакцина, от латинского «корова». Через почти двести лет, в 1980 году, оспу на Земле объявили побеждённой. Рассказать, как работает иммунитет?",
+   "audio_key": "9623f780b198d9725179341609f130b238bccfb7",
+   "card_ref": "enc:new:med_vaccines",
+   "answers_follow_up": "Рассказать историю первой вакцины?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Дженнер,_Эдвард",
+    "https://ru.wikipedia.org/wiki/Натуральная_оспа"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:med_hearing.fu_answer",
+   "group": "card.enc:new:med_hearing.fu_answer",
+   "kind": "followup",
+   "text": "Для студии хороший ориентир — около восьмидесяти пяти децибел на месте слушателя, а большую часть времени лучше тише. Сделайте перерыв на десять минут каждый час, уши устают и начинают врать. Громко проверяйте микс коротко, а основную работу ведите на умеренной громкости. Подсказать, как откалибровать уровень мониторов?",
+   "audio_key": "b399ab3c732482a4268023dc812b3ebf7cef78dd",
+   "card_ref": "enc:new:med_hearing",
+   "answers_follow_up": "Подсказать, как безопасно слушать мониторы в студии?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_procrastination.fu_answer",
+   "group": "card.enc:new:psy_procrastination.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Назовите задачу, которую откладываете. Мы найдём самый первый шаг, такой маленький, что его можно сделать за пять минут. Итак, что за задача?",
+   "audio_key": "897d9e4625338d70ecead2ebd2ab0c9e66364109",
+   "card_ref": "enc:new:psy_procrastination",
+   "answers_follow_up": "Разобьём вашу задачу на шаги прямо сейчас?",
+   "expects": "slot",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Прокрастинация"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_motivation.fu_answer",
+   "group": "card.enc:new:psy_motivation.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Цель должна быть маленькой и конкретной, чтобы её точно можно было сделать сегодня. Например, не «заняться спортом», а «десять приседаний после обеда». Какая цель на сегодня?",
+   "audio_key": "ae60f63de35da96cf34e7aace113e266fd59585e",
+   "card_ref": "enc:new:psy_motivation",
+   "answers_follow_up": "Поставим маленькую цель на сегодня?",
+   "expects": "slot",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Мотивация"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_burnout.fu_answer",
+   "group": "card.enc:new:psy_burnout.fu_answer",
+   "kind": "followup",
+   "text": "Давайте поговорим. Что сейчас забирает больше всего сил: работа, отношения, недосып или что-то другое? Можно ответить одним словом. И помните: если тяжело уже давно, стоит поговорить и со специалистом.",
+   "audio_key": "2a1191a373d779c04b9aefc5dfa8089d763c38db",
+   "card_ref": "enc:new:psy_burnout",
+   "answers_follow_up": "Поговорим, что сейчас больше всего истощает?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Профессиональное_выгорание"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_confidence.fu_answer",
+   "group": "card.enc:new:psy_confidence.fu_answer",
+   "kind": "followup",
+   "text": "Давайте выберем вызов чуть за пределами привычного, но не страшный. Например, задать вопрос на встрече, позвонить, а не написать, или сходить куда-то одному. Что из этого для вас сейчас реально?",
+   "audio_key": "eac716281e06c726a22e35f114e30ebc98aabd93",
+   "card_ref": "enc:new:psy_confidence",
+   "answers_follow_up": "Выберем один небольшой вызов на неделю?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Уверенность"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_conflict.fu_answer",
+   "group": "card.enc:new:psy_conflict.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Сначала коротко: с кем конфликт и что произошло? Потом разберём, что важно вам, что, вероятно, важно другому человеку и какой первый шаг поможет поговорить спокойно.",
+   "audio_key": "f4421a884eeb1add34bd7553600a4d61ba5f7303",
+   "card_ref": "enc:new:psy_conflict",
+   "answers_follow_up": "Разобрать вашу ситуацию по шагам?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Конфликт"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_habits.fu_answer",
+   "group": "card.enc:new:psy_habits.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Какую привычку хотите завести? Мы привяжем её к тому, что вы уже делаете каждый день, и сделаем такой маленькой, чтобы не было повода пропустить. Например: после утреннего кофе — одна страница книги.",
+   "audio_key": "eb1bb8f52a343cbd4e073057bf075d21c01ef267",
+   "card_ref": "enc:new:psy_habits",
+   "answers_follow_up": "Придумаем вашу новую привычку?",
+   "expects": "slot",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Привычка"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_loneliness.fu_answer",
+   "group": "card.enc:new:psy_loneliness.fu_answer",
+   "kind": "followup",
+   "text": "Конечно. Я здесь. Расскажите, как прошёл ваш день, или о чём сейчас думаете. А можем просто поболтать о чём-нибудь лёгком, например о кино или музыке.",
+   "audio_key": "5fd6c2075435a52dc58a85f20fb4749f977a4407",
+   "card_ref": "enc:new:psy_loneliness",
+   "answers_follow_up": "Хотите, просто поговорим?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Одиночество"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_emotions.fu_answer",
+   "group": "card.enc:new:psy_emotions.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Попробуйте назвать чувство одним словом: тревога, злость, грусть, усталость, обида? Уже само название чувства немного снижает его силу. И где вы его ощущаете в теле?",
+   "audio_key": "5bc803f0f88f9b30f4f907cd6588f90a0f525ad3",
+   "card_ref": "enc:new:psy_emotions",
+   "answers_follow_up": "Разобрать, что вы сейчас чувствуете?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Эмоция"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_focus.fu_answer",
+   "group": "card.enc:new:psy_focus.fu_answer",
+   "kind": "followup",
+   "text": "Отлично. Уберите телефон подальше и закройте лишние вкладки. Скажите, над какой задачей работаем, и я поставлю напоминание через двадцать пять минут. Потом пять минут отдыха.",
+   "audio_key": "1727bdf3d880f1a44c503742f13f8614d9f901d9",
+   "card_ref": "enc:new:psy_focus",
+   "answers_follow_up": "Запустим фокус-сессию на 25 минут?",
+   "expects": "slot",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Метод_помидора"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:psy_gratitude.fu_answer",
+   "group": "card.enc:new:psy_gratitude.fu_answer",
+   "kind": "followup",
+   "text": "Давайте. Назовите три вещи, даже совсем маленькие: вкусный завтрак, хорошая песня, чей-то звонок. Что было первым?",
+   "audio_key": "c338862a9d58c07c5bae174085250249e158b371",
+   "card_ref": "enc:new:psy_gratitude",
+   "answers_follow_up": "Назовёте три хорошие вещи за сегодня?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Благодарность"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_solar_system.fu_answer",
+   "group": "card.enc:new:space_solar_system.fu_answer",
+   "kind": "followup",
+   "text": "С удовольствием. Какую выберем: раскалённую Венеру, красный Марс, гиганта Юпитера или Сатурн с кольцами? Про Марс и Луну у меня есть подробные рассказы.",
+   "audio_key": "778ef317bdc374afa51eb67e4adff81e330585be",
+   "card_ref": "enc:new:space_solar_system",
+   "answers_follow_up": "Рассказать про какую-нибудь планету?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Солнечная_система"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_mars.fu_answer",
+   "group": "card.enc:new:space_mars.fu_answer",
+   "kind": "followup",
+   "text": "Скорее всего, да, но не завтра. NASA и SpaceX называют тридцатые годы как ориентир, однако сроки уже не раз сдвигались. Главные трудности: полёт в одну сторону длится около шести-девяти месяцев, по пути радиация, а на Марсе нужно добывать воду и кислород на месте. Как думаете, вы бы полетели?",
+   "audio_key": "475ca3ee3841613d6b433fcaea42cd2c5b958e02",
+   "card_ref": "enc:new:space_mars",
+   "answers_follow_up": "Рассказать, полетят ли люди на Марс?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Пилотируемый_полёт_на_Марс"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_moon_phases.fu_answer",
+   "group": "card.enc:new:space_moon_phases.fu_answer",
+   "kind": "followup",
+   "text": "Затмение — это когда Солнце, Земля и Луна выстраиваются в линию. Если Луна проходит между Солнцем и Землёй, её тень падает на Землю — это солнечное затмение. Если Земля заслоняет Луну от Солнца — лунное, и Луна становится красноватой. Затмения бывают не каждый месяц, потому что орбита Луны немного наклонена. Рассказать, почему лунное затмение красное?",
+   "audio_key": "82395235f328deeafd425e8c92bd4d3c8518eede",
+   "card_ref": "enc:new:space_moon_phases",
+   "answers_follow_up": "Объяснить, как происходят затмения?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Затмение"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_aurora.fu_answer",
+   "group": "card.enc:new:space_aurora.fu_answer",
+   "kind": "followup",
+   "text": "Лучше всего — за полярным кругом: в Мурманской области, на севере Норвегии, в Исландии, Финляндии, на Аляске. Сезон с сентября по март, когда ночи тёмные. Нужно чистое небо, подальше от городских огней, и высокая солнечная активность: за ней можно следить по прогнозам магнитных бурь. Рассказать, как сфотографировать сияние?",
+   "audio_key": "72d9f372314eb37b6bc8955ad8fae11aca8d2b11",
+   "card_ref": "enc:new:space_aurora",
+   "answers_follow_up": "Рассказать, где лучше всего наблюдать сияние?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Полярное_сияние"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_light_year.fu_answer",
+   "group": "card.enc:new:space_light_year.fu_answer",
+   "kind": "followup",
+   "text": "Ближайшая к нам звезда после Солнца — Проксима Центавра, около четырёх и двух десятых светового года. Рядом с ней пара звёзд Альфа Центавра. Свет от них идёт к нам больше четырёх лет, а самый быстрый зонд летел бы туда десятки тысяч лет. У Проксимы есть планета в зоне, где возможна жидкая вода. Удивительно, правда?",
+   "audio_key": "ed108e33ceadef17249875ed12b657baa3bda8c9",
+   "card_ref": "enc:new:space_light_year",
+   "answers_follow_up": "Рассказать про ближайшие звёзды?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Проксима_Центавра"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_iss.fu_answer",
+   "group": "card.enc:new:space_iss.fu_answer",
+   "kind": "followup",
+   "text": "МКС видно невооружённым глазом: яркая точка, которая ровно и быстро, за несколько минут, пересекает небо и не мигает. Лучше всего — вскоре после заката или перед рассветом, когда станция ещё освещена Солнцем, а у вас уже темно. Время пролётов для вашего города показывают сайты и приложения слежения за МКС. Без интернета я его не узнаю, но могу напомнить проверить. Напомнить?",
+   "audio_key": "5a1f4be53bd48e756523eb4c972211e4c351863c",
+   "card_ref": "enc:new:space_iss",
+   "answers_follow_up": "Подсказать, как увидеть МКС на небе?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Международная_космическая_станция"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_universe_age.fu_answer",
+   "group": "card.enc:new:space_universe_age.fu_answer",
+   "kind": "followup",
+   "text": "Это зависит от тёмной энергии. Если она останется такой, как сейчас, Вселенная будет расширяться вечно: через триллионы лет звёзды погаснут, и наступит холодная тёмная эпоха. Есть и экзотические варианты — Большой разрыв или сжатие, — но сегодня наблюдения лучше всего согласуются с вечным расширением. Грустно или величественно, как вам кажется?",
+   "audio_key": "9027a680d81fd9a8aaa573e5f3224f746bf8016f",
+   "card_ref": "enc:new:space_universe_age",
+   "answers_follow_up": "Рассказать, что будет со Вселенной в будущем?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Судьба_Вселенной"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_jwst.fu_answer",
+   "group": "card.enc:new:space_jwst.fu_answer",
+   "kind": "followup",
+   "text": "«Хаббл» запустили в 1990 году. Он смотрит в основном в видимом свете и подарил самые знаменитые снимки космоса, например «Столпы творения». А ещё помог уточнить возраст Вселенной. «Уэбб» больше и смотрит в инфракрасном, поэтому видит более далёкие и древние галактики. Они не соперники, а дополняют друг друга. Рассказать, как «Хаббл» чинили в космосе?",
+   "audio_key": "f88f68f28686b1e33a494bec40c9110576318357",
+   "card_ref": "enc:new:space_jwst",
+   "answers_follow_up": "Рассказать про другие телескопы, например «Хаббл»?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Хаббл_(телескоп)"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:space_stargazing.fu_answer",
+   "group": "card.enc:new:space_stargazing.fu_answer",
+   "kind": "followup",
+   "text": "План на первый вечер. Выберите безлунную ночь без облаков. Уезжайте подальше от фонарей. Дайте глазам двадцать минут привыкнуть к темноте и не смотрите в телефон, а если нужно — красный фонарик. Найдите ковш Большой Медведицы, а по двум крайним звёздам — Полярную. Возьмите бинокль, если есть: в него видны кратеры Луны. Хотите, напомню вечером?",
+   "audio_key": "5afdc7a90197bb40229bb49e9b7395141f564ece",
+   "card_ref": "enc:new:space_stargazing",
+   "answers_follow_up": "Составить план первого вечера наблюдений?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Любительская_астрономия"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:mus_chords.fu_answer",
+   "group": "card.enc:new:mus_chords.fu_answer",
+   "kind": "followup",
+   "text": "Самая знаменитая — первая, пятая, шестая, четвёртая ступени: в до мажоре это до, соль, ля минор, фа. На ней построены сотни хитов. Ещё классика: ля минор, фа, до, соль — грустнее. И блюзовая: три аккорда на первой, четвёртой и пятой ступенях. Хотите, разберём одну на гитаре?",
+   "audio_key": "e8eb6c371ca0cee418bb75d93cc3189efe1eb2f1",
+   "card_ref": "enc:new:mus_chords",
+   "answers_follow_up": "Показать популярные последовательности аккордов?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Последовательность_аккордов"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:mus_rhythm.fu_answer",
+   "group": "card.enc:new:mus_rhythm.fu_answer",
+   "kind": "followup",
+   "text": "Семь восьмых — это семь коротких долей в такте, и их обычно делят неравно: два плюс два плюс три. Поэтому ритм кажется прихрамывающим, но затягивает. Такие размеры часто встречаются в балканской музыке, а в роке — в прогрессиве, например у Pink Floyd в «Money» семь четвертей. Посчитаем вместе: раз-два, раз-два, раз-два-три?",
+   "audio_key": "8a4edf27f9cf57161280beba648558c6d08eb5cc",
+   "card_ref": "enc:new:mus_rhythm",
+   "answers_follow_up": "Рассказать про необычные размеры вроде 7/8?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Музыкальный_размер"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:mus_classical.fu_answer",
+   "group": "card.enc:new:mus_classical.fu_answer",
+   "kind": "followup",
+   "text": "Для начала то, что цепляет сразу. Вивальди, «Времена года». Бетховен, Пятая симфония, первая часть. Моцарт, «Маленькая ночная серенада». Чайковский, «Щелкунчик». Григ, «В пещере горного короля». А для спокойного вечера — Дебюсси, «Лунный свет». Под какое настроение подбираем?",
+   "audio_key": "a95a7de677b819774b70bbfb767693d0794c579f",
+   "card_ref": "enc:new:mus_classical",
+   "answers_follow_up": "Посоветовать, что послушать для начала?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Классическая_музыка"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:mus_blues.fu_answer",
+   "group": "card.enc:new:mus_blues.fu_answer",
+   "kind": "followup",
+   "text": "В ля это так. Четыре такта на ля. Два такта на ре. Два такта снова на ля. Один такт на ми. Один такт на ре. Два такта на ля, а последний можно на ми, чтобы вернуться к началу. Вот и все двенадцать тактов. Сыграем медленно?",
+   "audio_key": "4208058725ea10c1de135680dec9fc45b53c3bc9",
+   "card_ref": "enc:new:mus_blues",
+   "answers_follow_up": "Показать двенадцатитактовый блюз по шагам?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Двенадцатитактовый_блюз"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_reading.fu_answer",
+   "group": "card.enc:new:book_reading.fu_answer",
+   "kind": "followup",
+   "text": "Скажите, какое у вас настроение: хочется чего-то лёгкого и смешного, захватывающего сюжета, или задуматься о жизни? Под каждое у меня есть пара идей.",
+   "audio_key": "f00aa6a01aa447d7c935345b097474dcf2d8b929",
+   "card_ref": "enc:new:book_reading",
+   "answers_follow_up": "Посоветовать книгу под ваше настроение?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Литература"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_tolstoy.fu_answer",
+   "group": "card.enc:new:book_tolstoy.fu_answer",
+   "kind": "followup",
+   "text": "Кроме «Войны и мира», у Толстого есть «Анна Каренина» — роман о любви, браке и выборе. «Смерть Ивана Ильича» — короткая повесть о том, что важно, когда жизнь подходит к концу. «Кавказский пленник» и «Хаджи-Мурат» — о Кавказе. А для детей он написал «Азбуку» и много коротких рассказов. Рассказать, о чём «Анна Каренина»?",
+   "audio_key": "2d83538031a4426b3a17067f1f156d73e91fc340",
+   "card_ref": "enc:new:book_tolstoy",
+   "answers_follow_up": "Рассказать про другие книги Толстого?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Толстой,_Лев_Николаевич"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_dostoevsky.fu_answer",
+   "group": "card.enc:new:book_dostoevsky.fu_answer",
+   "kind": "followup",
+   "text": "У Достоевского пять больших романов. «Идиот» — о князе Мышкине, по-настоящему добром человеке среди страстей. «Бесы» — о революционерах и опасных идеях. «Братья Карамазовы» — последний и, по мнению многих, главный роман: о вере, свободе и вине. И «Подросток». Какой интересен?",
+   "audio_key": "0d6189c871685cb7f912f6bb65df7e8316fd6bd4",
+   "card_ref": "enc:new:book_dostoevsky",
+   "answers_follow_up": "Рассказать о других романах Достоевского?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Достоевский,_Фёдор_Михайлович"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_bulgakov.fu_answer",
+   "group": "card.enc:new:book_bulgakov.fu_answer",
+   "kind": "followup",
+   "text": "Кроме Мастера и Маргариты, запоминаются свита Воланда: кот Бегемот, который ходит на задних лапах и любит шутить, Коровьев в треснувшем пенсне, мрачный Азазелло. Есть Понтий Пилат из романа Мастера и Иешуа. И поэт Иван Бездомный, который после встречи с Воландом попадает в клинику. Рассказать про кого-то подробнее?",
+   "audio_key": "493fbf9d859789b80e99d9686d8eda64b9d39fc9",
+   "card_ref": "enc:new:book_bulgakov",
+   "answers_follow_up": "Рассказать про других героев романа?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Мастер_и_Маргарита"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_sf.fu_answer",
+   "group": "card.enc:new:book_sf.fu_answer",
+   "kind": "followup",
+   "text": "Настроение какое: хочется приключений, загадки и научных идей или чего-то смешного? Для приключений — «Марсианин» Энди Вейера. Для загадки — «Пикник на обочине» Стругацких. Для смеха — «Автостопом по галактике» Дугласа Адамса. Рассказать о какой-то из них?",
+   "audio_key": "05c529a44fbd06fdf0b1335234e1998c22c020dd",
+   "card_ref": "enc:new:book_sf",
+   "answers_follow_up": "Подобрать книгу под ваше настроение?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Научная_фантастика"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_selfdev.fu_answer",
+   "group": "card.enc:new:book_selfdev.fu_answer",
+   "kind": "followup",
+   "text": "Главная мысль книги Джеймса Клира: большие перемены складываются из маленьких привычек, улучшенных на процент каждый день. Привычку делают очевидной, привлекательной, лёгкой и приносящей удовольствие. А вредную — наоборот. Ещё совет: думайте не о цели, а о том, каким человеком хотите стать. Придумаем вашу первую маленькую привычку?",
+   "audio_key": "3f42467d18f024ca682a1b4bcc0fd0a58c9003bb",
+   "card_ref": "enc:new:book_selfdev",
+   "answers_follow_up": "Рассказать подробнее про «Атомные привычки»?",
+   "expects": "yes_no",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Атомные_привычки"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_pushkin.fu_answer",
+   "group": "card.enc:new:book_pushkin.fu_answer",
+   "kind": "followup",
+   "text": "Своими словами, из «Сказки о рыбаке и рыбке». Жил старик со старухой у самого синего моря. Закинул старик невод — и поймал золотую рыбку. Попросила рыбка отпустить её и пообещала любой выкуп. Старик отпустил её даром. А вот старуха, узнав, начала требовать: корыто, избу, дворянство, царство. Чем всё кончилось, помните?",
+   "audio_key": "acd348656c341d8f28d91695d8165e00caf919ef",
+   "card_ref": "enc:new:book_pushkin",
+   "answers_follow_up": "Прочитать отрывок из сказки Пушкина своими словами?",
+   "expects": "free",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Сказка_о_рыбаке_и_рыбке"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "card.enc:new:book_audiobooks.fu_answer",
+   "group": "card.enc:new:book_audiobooks.fu_answer",
+   "kind": "followup",
+   "text": "Для дороги хорошо идёт то, где сюжет держит и не нужно сильно сосредотачиваться. Например, «Шерлок Холмс» Конан Дойла — короткие рассказы как раз на поездку. Или «Марсианин» — живо и с юмором. Если едете долго — «Граф Монте-Кристо». Дорога длинная или короткая?",
+   "audio_key": "bce95043c59b48526fca3ac4280c98eb8e8adb3f",
+   "card_ref": "enc:new:book_audiobooks",
+   "answers_follow_up": "Посоветовать аудиокнигу для дороги?",
+   "expects": "choice",
+   "next": {
+    "yes": "llm_or:group:card.followup_pending",
+    "no": "group:interest.anything_else",
+    "default": "llm_or:group:repair.not_understood"
+   },
+   "llm_hint": "Продолжи тему карточки и последнего вопроса Jarvis; если модели нет — запись fallback.",
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Аудиокнига"
+   ],
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ],
+ "branch_overrides": [
+  {
+   "card_ref": "enc:0161",
+   "follow_up": "Рассказать подробнее про специальную или про общую теорию?",
+   "next": {
+    "yes": "group:clarify.enc.rel",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0163",
+   "follow_up": "Хотите узнать, как это проверяли на практике?",
+   "next": {
+    "yes": "node:card.enc:0163.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0164",
+   "follow_up": "Рассказать про парадокс близнецов?",
+   "next": {
+    "yes": "node:card.enc:0164.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0165",
+   "follow_up": "Объяснить на простом примере, что такое суперпозиция?",
+   "next": {
+    "yes": "node:card.enc:0165.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0166",
+   "follow_up": "Рассказать, как это применяют в квантовых компьютерах?",
+   "next": {
+    "yes": "node:card.enc:0166.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0167",
+   "follow_up": "Описать опыт с двумя щелями?",
+   "next": {
+    "yes": "node:card.enc:0167.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0168",
+   "follow_up": "Объяснить, почему из-за энтропии время идёт только вперёд?",
+   "next": {
+    "yes": "node:card.enc:0168.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0170",
+   "follow_up": "Посчитать что-нибудь на примере, скажем, расход чайника?",
+   "next": {
+    "yes": "node:card.enc:0170.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0171",
+   "follow_up": "Рассказать, как работает радиосвязь?",
+   "next": {
+    "yes": "node:card.enc:0171.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0172",
+   "follow_up": "Объяснить, как сделать простой электромагнит?",
+   "next": {
+    "yes": "node:card.enc:0172.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0173",
+   "follow_up": "Посчитать по закону Ома какой-нибудь пример?",
+   "next": {
+    "yes": "node:card.enc:0173.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0174",
+   "follow_up": "Рассказать, почему медь используют в проводах чаще серебра?",
+   "next": {
+    "yes": "node:card.enc:0174.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0176",
+   "follow_up": "Рассказать, как из транзисторов собирают логику процессора?",
+   "next": {
+    "yes": "node:card.enc:0176.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0177",
+   "follow_up": "Рассказать, почему лазерные указки опасны для глаз?",
+   "next": {
+    "yes": "node:card.enc:0177.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0179",
+   "follow_up": "Рассказать про меры безопасности на АЭС?",
+   "next": {
+    "yes": "node:card.enc:0179.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0180",
+   "follow_up": "Объяснить, что такое период полураспада?",
+   "next": {
+    "yes": "node:card.enc:0180.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0181",
+   "follow_up": "Рассказать про какой-нибудь элемент?",
+   "next": {
+    "yes": "node:card.enc:0181.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0182",
+   "follow_up": "Объяснить, что такое изотопы?",
+   "next": {
+    "yes": "node:card.enc:0182.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0183",
+   "follow_up": "Рассказать, как устроены нейтринные детекторы?",
+   "next": {
+    "yes": "node:card.enc:0183.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0184",
+   "follow_up": "Рассказать, как устроен Большой адронный коллайдер?",
+   "next": {
+    "yes": "node:card.enc:0184.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0185",
+   "follow_up": "Объяснить, чем тёмная материя отличается от тёмной энергии?",
+   "next": {
+    "yes": "card:enc:0186",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0186",
+   "follow_up": "Рассказать, как вообще измеряют расширение Вселенной?",
+   "next": {
+    "yes": "node:card.enc:0186.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0187",
+   "follow_up": "Посчитать, сколько вы весили бы на Луне или Марсе?",
+   "next": {
+    "yes": "node:card.enc:0187.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0188",
+   "follow_up": "Рассказать, как образуются чёрные дыры?",
+   "next": {
+    "yes": "node:card.enc:0188.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0190",
+   "follow_up": "Объяснить, что такое нейтронная звезда?",
+   "next": {
+    "yes": "node:card.enc:0190.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0291",
+   "follow_up": "Посчитать какой-нибудь интеграл вместе?",
+   "next": {
+    "yes": "node:card.enc:0291.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0292",
+   "follow_up": "Объяснить, почему громкость в децибелах — это логарифм?",
+   "next": {
+    "yes": "node:card.enc:0292.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0293",
+   "follow_up": "Посчитать сложные проценты на примере вклада?",
+   "next": {
+    "yes": "node:card.enc:0293.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0294",
+   "follow_up": "Разобрать какую-нибудь задачу на вероятность?",
+   "next": {
+    "yes": "node:card.enc:0294.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0295",
+   "follow_up": "Объяснить разницу между средним и медианой?",
+   "next": {
+    "yes": "card:enc:0297",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0299",
+   "follow_up": "Разобрать на примере?",
+   "next": {
+    "yes": "node:card.enc:0299.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0300",
+   "follow_up": "Рассказать, почему бесконечности бывают разными?",
+   "next": {
+    "yes": "node:card.enc:0300.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0301",
+   "follow_up": "Показать таблицу истинности?",
+   "next": {
+    "yes": "node:card.enc:0301.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0303",
+   "follow_up": "Перевести число в hex?",
+   "next": {
+    "yes": "node:card.enc:0303.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0304",
+   "follow_up": "Разобрать какой-нибудь алгоритм по шагам, например бинарный поиск?",
+   "next": {
+    "yes": "node:card.enc:0304.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0305",
+   "follow_up": "Объяснить бинарный поиск по шагам?",
+   "next": {
+    "yes": "node:card.enc:0305.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0306",
+   "follow_up": "Разобрать вычисление факториала по шагам?",
+   "next": {
+    "yes": "node:card.enc:0306.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0307",
+   "follow_up": "Рассказать, чем нейросети отличаются от других методов?",
+   "next": {
+    "yes": "node:card.enc:0307.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0308",
+   "follow_up": "Показать сложение двух двоичных чисел по шагам?",
+   "next": {
+    "yes": "node:card.enc:0308.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0191",
+   "follow_up": "Рассказать, что было дальше — как появились сложные организмы?",
+   "next": {
+    "yes": "node:card.enc:0191.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0192",
+   "follow_up": "Объяснить, как работает естественный отбор на примере?",
+   "next": {
+    "yes": "node:card.enc:0192.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0194",
+   "follow_up": "Объяснить, как гены передаются от родителей детям?",
+   "next": {
+    "yes": "node:card.enc:0194.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0195",
+   "follow_up": "Рассказать подробнее про митохондрии?",
+   "next": {
+    "yes": "node:card.enc:0195.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0197",
+   "follow_up": "Объяснить, что такое нейромедиаторы?",
+   "next": {
+    "yes": "node:card.enc:0197.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0199",
+   "follow_up": "Рассказать, как поддерживать сердце здоровым?",
+   "next": {
+    "yes": "node:card.enc:0199.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0200",
+   "follow_up": "Дать советы, как быстрее засыпать?",
+   "next": {
+    "yes": "node:card.enc:0200.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0201",
+   "follow_up": "Рассказать подробнее про какой-то гормон?",
+   "next": {
+    "yes": "node:card.enc:0201.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0202",
+   "follow_up": "Рассказать, почему после тренировки болят мышцы?",
+   "next": {
+    "yes": "node:card.enc:0202.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0203",
+   "follow_up": "Объяснить, почему мы видим цвета?",
+   "next": {
+    "yes": "node:card.enc:0203.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0204",
+   "follow_up": "Рассказать, как защищать слух на концертах и в студии?",
+   "next": {
+    "yes": "node:card.enc:0204.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0205",
+   "follow_up": "Рассказать подробнее про танец пчёл?",
+   "next": {
+    "yes": "node:card.enc:0205.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0207",
+   "follow_up": "Рассказать ещё какой-нибудь удивительный факт о птицах?",
+   "next": {
+    "yes": "node:card.enc:0207.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0209",
+   "follow_up": "Объяснить разницу между естественным и искусственным отбором?",
+   "next": {
+    "yes": "node:card.enc:0209.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0210",
+   "follow_up": "Рассказать, как защищают редкие виды?",
+   "next": {
+    "yes": "node:card.enc:0210.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0213",
+   "follow_up": "Рассказать, зачем вообще строили пирамиды?",
+   "next": {
+    "yes": "node:card.enc:0213.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0214",
+   "follow_up": "Рассказать про древнегреческих философов?",
+   "next": {
+    "yes": "node:card.enc:0214.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0216",
+   "follow_up": "Рассказать, что было после — как начиналось Средневековье?",
+   "next": {
+    "yes": "card:enc:0217",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0217",
+   "follow_up": "Рассказать про изобретение книгопечатания?",
+   "next": {
+    "yes": "card:enc:0218",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0218",
+   "follow_up": "Рассказать, как печатный станок изменил науку?",
+   "next": {
+    "yes": "node:card.enc:0218.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0221",
+   "follow_up": "Рассказать, как развивалась связь дальше — до мобильных?",
+   "next": {
+    "yes": "node:card.enc:0221.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0224",
+   "follow_up": "Рассказать про историю процессоров Intel?",
+   "next": {
+    "yes": "card:enc:0003_intel_80286_8086",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0225",
+   "follow_up": "Рассказать подробнее про полёт Гагарина?",
+   "next": {
+    "yes": "node:card.enc:0225.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0226",
+   "follow_up": "Рассказать про высадку на Луну?",
+   "next": {
+    "yes": "node:card.enc:0226.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0227",
+   "follow_up": "Объяснить, почему самолёт держится в воздухе?",
+   "next": {
+    "yes": "node:card.enc:0227.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0228",
+   "follow_up": "Рассказать, как работают антибиотики?",
+   "next": {
+    "yes": "node:card.enc:0228.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0230_xx",
+   "follow_up": "О какой технологии рассказать подробнее?",
+   "next": {
+    "yes": "node:card.enc:0230_xx.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0331",
+   "follow_up": "Подсказать модель под ваши задачи?",
+   "next": {
+    "yes": "node:card.enc:0331.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0332_ssd",
+   "follow_up": "Помочь проверить, какой разъём на вашей плате?",
+   "next": {
+    "yes": "node:card.enc:0332_ssd.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0336",
+   "follow_up": "Посчитать мощность для вашей сборки?",
+   "next": {
+    "yes": "node:card.enc:0336.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0338",
+   "follow_up": "Подсказать, как прочитать показатели SMART?",
+   "next": {
+    "yes": "node:card.enc:0338.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0339",
+   "follow_up": "Помочь настроить резервное копирование?",
+   "next": {
+    "yes": "node:card.enc:0339.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0341",
+   "follow_up": "Проверить настройки защиты по шагам?",
+   "next": {
+    "yes": "node:card.enc:0341.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0343",
+   "follow_up": "Подключить 2FA к какому-то сервису по шагам?",
+   "next": {
+    "yes": "node:card.enc:0343.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0231",
+   "follow_up": "Объяснить, что происходит, когда вы открываете сайт?",
+   "next": {
+    "yes": "node:card.enc:0231.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0235_https_http",
+   "follow_up": "Объяснить, как работает шифрование простыми словами?",
+   "next": {
+    "yes": "node:card.enc:0235_https_http.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0236_ip",
+   "follow_up": "Подсказать, как узнать свой IP?",
+   "next": {
+    "yes": "node:card.enc:0236_ip.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0238_wi_fi",
+   "follow_up": "Подсказать, как улучшить сигнал Wi-Fi дома?",
+   "next": {
+    "yes": "node:card.enc:0238_wi_fi.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0239_bluetooth",
+   "follow_up": "Подсказать, что делать, если наушники не подключаются?",
+   "next": {
+    "yes": "node:card.enc:0239_bluetooth.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0240_vpn",
+   "follow_up": "Объяснить, чем VPN отличается от прокси?",
+   "next": {
+    "yes": "node:card.enc:0240_vpn.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0242",
+   "follow_up": "Рассказать про виртуальные машины?",
+   "next": {
+    "yes": "card:enc:0248",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0243",
+   "follow_up": "Объяснить разницу между SQL и NoSQL?",
+   "next": {
+    "yes": "card:enc:0244_sql_nosql",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0246_rest_api",
+   "follow_up": "Показать пример запроса?",
+   "next": {
+    "yes": "node:card.enc:0246_rest_api.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0247_docker",
+   "follow_up": "Объяснить разницу контейнера и виртуальной машины?",
+   "next": {
+    "yes": "node:card.enc:0247_docker.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0250_github",
+   "follow_up": "Объяснить, что такое pull request по шагам?",
+   "next": {
+    "yes": "node:card.enc:0250_github.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0252_linux_windows",
+   "follow_up": "Подсказать, как попробовать Linux без риска?",
+   "next": {
+    "yes": "node:card.enc:0252_linux_windows.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0254",
+   "follow_up": "Подсказать, сколько памяти нужно для ваших задач?",
+   "next": {
+    "yes": "node:card.enc:0254.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0258_windows",
+   "follow_up": "Подсказать, как ускорить загрузку?",
+   "next": {
+    "yes": "node:card.enc:0258_windows.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0259",
+   "follow_up": "Подсказать, как обновить драйвер?",
+   "next": {
+    "yes": "node:card.enc:0259.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0260",
+   "follow_up": "Проверить вашу защиту по чек-листу?",
+   "next": {
+    "yes": "node:card.enc:0260.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0265",
+   "follow_up": "Объяснить, как RAG помогает с этим?",
+   "next": {
+    "yes": "card:enc:0270_rag",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0275_ollama",
+   "follow_up": "Подсказать, какую модель выбрать под ваш компьютер?",
+   "next": {
+    "yes": "node:card.enc:0275_ollama.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0276",
+   "follow_up": "Подсказать, какая модель потянет на вашем ПК?",
+   "next": {
+    "yes": "node:card.enc:0276.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0280",
+   "follow_up": "Объяснить разницу TTS и STT?",
+   "next": {
+    "yes": "card:enc:0282_speech_to_text",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0282_speech_to_text",
+   "follow_up": "Подсказать, как улучшить распознавание вашего голоса?",
+   "next": {
+    "yes": "node:card.enc:0282_speech_to_text.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0285",
+   "follow_up": "Хотите порассуждать на эту тему вместе?",
+   "next": {
+    "yes": "node:card.enc:0285.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0286",
+   "follow_up": "Рассказать, как сделать своего ассистента?",
+   "next": {
+    "yes": "node:card.enc:0286.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0288_ai",
+   "follow_up": "Рассказать подробнее, как работает планировщик?",
+   "next": {
+    "yes": "node:card.enc:0288_ai.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0311",
+   "follow_up": "Рассказать, как работает электрическая цепь?",
+   "next": {
+    "yes": "card:enc:0322",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0317",
+   "follow_up": "Объяснить, как правильно трогаться на механике?",
+   "next": {
+    "yes": "node:card.enc:0317.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0321",
+   "follow_up": "Дать советы, как продлить жизнь батареи телефона?",
+   "next": {
+    "yes": "node:card.enc:0321.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0322",
+   "follow_up": "Посчитать простую цепь по закону Ома?",
+   "next": {
+    "yes": "node:card.enc:0322.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0325_arduino",
+   "follow_up": "Рассказать, чем Arduino отличается от Raspberry Pi?",
+   "next": {
+    "yes": "node:card.enc:0325_arduino.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0326_raspberry_pi",
+   "follow_up": "Подсказать идеи проектов на Raspberry Pi?",
+   "next": {
+    "yes": "node:card.enc:0326_raspberry_pi.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0328",
+   "follow_up": "Подсказать, как выбрать принтер?",
+   "next": {
+    "yes": "node:card.enc:0328.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0013_intel_core_2_duo",
+   "follow_up": "Объяснить, почему это был большой шаг вперёд?",
+   "next": {
+    "yes": "card:enc:0014_core_2_duo",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0017_socket_7",
+   "follow_up": "Рассказать про другие сокеты?",
+   "next": {
+    "yes": "group:clarify.enc.socket",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0019_socket_775",
+   "follow_up": "Рассказать про Socket AM2 от AMD?",
+   "next": {
+    "yes": "card:enc:0020_socket_am2",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0035_3dfx_voodoo",
+   "follow_up": "Рассказать про шину AGP?",
+   "next": {
+    "yes": "card:enc:0036_agp",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0052",
+   "follow_up": "Объяснить, как отличить оригинал от переделки?",
+   "next": {
+    "yes": "node:card.enc:0052.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0054",
+   "follow_up": "Рассказать, чем Strat отличается от Tele?",
+   "next": {
+    "yes": "card:enc:0055_stratocaster_telecaster",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0070",
+   "follow_up": "Разобрать, как проверить электронику, если гитара не звучит?",
+   "next": {
+    "yes": "node:card.enc:0070.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0079",
+   "follow_up": "Объяснить разницу овердрайва и дисторшна?",
+   "next": {
+    "yes": "card:enc:0080_overdrive_distortion",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0080_overdrive_distortion",
+   "follow_up": "Объяснить разницу дисторшна и фуза?",
+   "next": {
+    "yes": "card:enc:0081_distortion_fuzz",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0083_noise_gate",
+   "follow_up": "Рассказать про эффект Chorus?",
+   "next": {
+    "yes": "card:enc:0084_chorus",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0087_delay",
+   "follow_up": "Объяснить разницу реверберации и дилея?",
+   "next": {
+    "yes": "card:enc:0088_reverb_delay",
+    "no": "group:card.details_offer"
+   },
+   "status": "LINKED"
+  },
+  {
+   "card_ref": "enc:0091",
+   "follow_up": "Сравнить цифровой и аналоговый звук?",
+   "next": {
+    "yes": "node:card.enc:0091.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0111",
+   "follow_up": "Объяснить разницу трэша и дэта?",
+   "next": {
+    "yes": "node:card.enc:0111.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0125",
+   "follow_up": "Разобрать структуру какой-нибудь известной песни?",
+   "next": {
+    "yes": "node:card.enc:0125.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0150",
+   "follow_up": "Разобрать запись ритм-гитар по шагам?",
+   "next": {
+    "yes": "node:card.enc:0150.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:0160",
+   "follow_up": "Подсказать, как выставить уровень записи?",
+   "next": {
+    "yes": "node:card.enc:0160.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_fever",
+   "follow_up": "Рассказать, как правильно измерять температуру?",
+   "next": {
+    "yes": "node:card.enc:new:med_fever.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_cold",
+   "follow_up": "Дать советы, как не заболеть зимой?",
+   "next": {
+    "yes": "node:card.enc:new:med_cold.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_eyes",
+   "follow_up": "Рассказать, как настроить монитор для глаз?",
+   "next": {
+    "yes": "node:card.enc:new:med_eyes.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_water",
+   "follow_up": "Подсказать, как привыкнуть пить больше воды?",
+   "next": {
+    "yes": "node:card.enc:new:med_water.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_stress_body",
+   "follow_up": "Показать дыхательное упражнение для снятия напряжения?",
+   "next": {
+    "yes": "node:card.enc:new:med_stress_body.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_burn",
+   "follow_up": "Пройти первую помощь при ожоге по шагам?",
+   "next": {
+    "yes": "node:card.enc:new:med_burn.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_nutrition",
+   "follow_up": "Составить пример меню на день?",
+   "next": {
+    "yes": "node:card.enc:new:med_nutrition.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_activity",
+   "follow_up": "Подобрать простой план на неделю?",
+   "next": {
+    "yes": "node:card.enc:new:med_activity.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_allergy",
+   "follow_up": "Подсказать, как уменьшить пыль и аллергены дома?",
+   "next": {
+    "yes": "node:card.enc:new:med_allergy.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_vaccines",
+   "follow_up": "Рассказать историю первой вакцины?",
+   "next": {
+    "yes": "node:card.enc:new:med_vaccines.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:med_hearing",
+   "follow_up": "Подсказать, как безопасно слушать мониторы в студии?",
+   "next": {
+    "yes": "node:card.enc:new:med_hearing.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_procrastination",
+   "follow_up": "Разобьём вашу задачу на шаги прямо сейчас?",
+   "next": {
+    "yes": "node:card.enc:new:psy_procrastination.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_motivation",
+   "follow_up": "Поставим маленькую цель на сегодня?",
+   "next": {
+    "yes": "node:card.enc:new:psy_motivation.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_burnout",
+   "follow_up": "Поговорим, что сейчас больше всего истощает?",
+   "next": {
+    "yes": "node:card.enc:new:psy_burnout.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_confidence",
+   "follow_up": "Выберем один небольшой вызов на неделю?",
+   "next": {
+    "yes": "node:card.enc:new:psy_confidence.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_conflict",
+   "follow_up": "Разобрать вашу ситуацию по шагам?",
+   "next": {
+    "yes": "node:card.enc:new:psy_conflict.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_habits",
+   "follow_up": "Придумаем вашу новую привычку?",
+   "next": {
+    "yes": "node:card.enc:new:psy_habits.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_loneliness",
+   "follow_up": "Хотите, просто поговорим?",
+   "next": {
+    "yes": "node:card.enc:new:psy_loneliness.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_emotions",
+   "follow_up": "Разобрать, что вы сейчас чувствуете?",
+   "next": {
+    "yes": "node:card.enc:new:psy_emotions.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_focus",
+   "follow_up": "Запустим фокус-сессию на 25 минут?",
+   "next": {
+    "yes": "node:card.enc:new:psy_focus.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:psy_gratitude",
+   "follow_up": "Назовёте три хорошие вещи за сегодня?",
+   "next": {
+    "yes": "node:card.enc:new:psy_gratitude.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_solar_system",
+   "follow_up": "Рассказать про какую-нибудь планету?",
+   "next": {
+    "yes": "node:card.enc:new:space_solar_system.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_mars",
+   "follow_up": "Рассказать, полетят ли люди на Марс?",
+   "next": {
+    "yes": "node:card.enc:new:space_mars.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_moon_phases",
+   "follow_up": "Объяснить, как происходят затмения?",
+   "next": {
+    "yes": "node:card.enc:new:space_moon_phases.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_aurora",
+   "follow_up": "Рассказать, где лучше всего наблюдать сияние?",
+   "next": {
+    "yes": "node:card.enc:new:space_aurora.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_light_year",
+   "follow_up": "Рассказать про ближайшие звёзды?",
+   "next": {
+    "yes": "node:card.enc:new:space_light_year.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_iss",
+   "follow_up": "Подсказать, как увидеть МКС на небе?",
+   "next": {
+    "yes": "node:card.enc:new:space_iss.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_universe_age",
+   "follow_up": "Рассказать, что будет со Вселенной в будущем?",
+   "next": {
+    "yes": "node:card.enc:new:space_universe_age.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_jwst",
+   "follow_up": "Рассказать про другие телескопы, например «Хаббл»?",
+   "next": {
+    "yes": "node:card.enc:new:space_jwst.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:space_stargazing",
+   "follow_up": "Составить план первого вечера наблюдений?",
+   "next": {
+    "yes": "node:card.enc:new:space_stargazing.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:mus_chords",
+   "follow_up": "Показать популярные последовательности аккордов?",
+   "next": {
+    "yes": "node:card.enc:new:mus_chords.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:mus_rhythm",
+   "follow_up": "Рассказать про необычные размеры вроде 7/8?",
+   "next": {
+    "yes": "node:card.enc:new:mus_rhythm.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:mus_classical",
+   "follow_up": "Посоветовать, что послушать для начала?",
+   "next": {
+    "yes": "node:card.enc:new:mus_classical.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:mus_blues",
+   "follow_up": "Показать двенадцатитактовый блюз по шагам?",
+   "next": {
+    "yes": "node:card.enc:new:mus_blues.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_reading",
+   "follow_up": "Посоветовать книгу под ваше настроение?",
+   "next": {
+    "yes": "node:card.enc:new:book_reading.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_tolstoy",
+   "follow_up": "Рассказать про другие книги Толстого?",
+   "next": {
+    "yes": "node:card.enc:new:book_tolstoy.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_dostoevsky",
+   "follow_up": "Рассказать о других романах Достоевского?",
+   "next": {
+    "yes": "node:card.enc:new:book_dostoevsky.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_bulgakov",
+   "follow_up": "Рассказать про других героев романа?",
+   "next": {
+    "yes": "node:card.enc:new:book_bulgakov.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_sf",
+   "follow_up": "Подобрать книгу под ваше настроение?",
+   "next": {
+    "yes": "node:card.enc:new:book_sf.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_selfdev",
+   "follow_up": "Рассказать подробнее про «Атомные привычки»?",
+   "next": {
+    "yes": "node:card.enc:new:book_selfdev.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_pushkin",
+   "follow_up": "Прочитать отрывок из сказки Пушкина своими словами?",
+   "next": {
+    "yes": "node:card.enc:new:book_pushkin.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  },
+  {
+   "card_ref": "enc:new:book_audiobooks",
+   "follow_up": "Посоветовать аудиокнигу для дороги?",
+   "next": {
+    "yes": "node:card.enc:new:book_audiobooks.fu_answer",
+    "no": "group:card.details_offer"
+   },
+   "status": "ANSWERED"
+  }
+ ]
+}

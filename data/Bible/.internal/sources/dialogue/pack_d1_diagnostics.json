@@ -1,0 +1,1647 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "D",
+ "batch": "D1",
+ "title": "Деревья диагностики проблем",
+ "created": "2026-11-25",
+ "notes": "Вход — узел diag.<tree>.root по query_patterns. Jarvis задаёт по одному вопросу и ведёт по веткам; листья заканчиваются вопросом «помогло?».",
+ "nodes": [
+  {
+   "id": "diag.helped.v1",
+   "group": "diag.helped",
+   "kind": "followup",
+   "text": "Отлично, сэр! Рад, что получилось.",
+   "audio_key": "32c522d503664c56bcc2114a46521d865e47f2f1",
+   "expects": "free",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.helped.v2",
+   "group": "diag.helped",
+   "kind": "followup",
+   "text": "Прекрасно. Обращайтесь, если что-то ещё забарахлит.",
+   "audio_key": "ae3f94e104b726c1231ab3a073897e3bdda16a61",
+   "expects": "free",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.helped.v3",
+   "group": "diag.helped",
+   "kind": "followup",
+   "text": "Вот и славно. Ещё что-нибудь проверить?",
+   "audio_key": "85febda18fdefc88e216f717fe0b8d03b13edff6",
+   "expects": "free",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.not_helped.v1",
+   "group": "diag.not_helped",
+   "kind": "followup",
+   "text": "Жаль. Тогда, возможно, нужен мастер. А когда будет интернет, могу поискать причину подробнее.",
+   "audio_key": "c531b5ab43b8a770dc5e9abec474351aca4bbe8b",
+   "expects": "free",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.not_helped.v2",
+   "group": "diag.not_helped",
+   "kind": "followup",
+   "text": "Не помогло? Тогда опишите, что именно происходит, и я подумаю, что ещё проверить.",
+   "audio_key": "d4fe6204229eb27629358cabfa2118dab7fe6c7c",
+   "expects": "free",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.not_helped.v3",
+   "group": "diag.not_helped",
+   "kind": "followup",
+   "text": "Понимаю. Давайте попробуем зайти с другой стороны: что изменилось перед тем, как началась проблема?",
+   "audio_key": "16d960c973bc058945d88f2aa44ad0f506945bb9",
+   "expects": "free",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.root",
+   "group": "diag.pc_slow.root",
+   "kind": "clarify",
+   "text": "Давайте разберёмся, сэр. Тормозит всё время или только в играх?",
+   "audio_key": "32fdfd8607648f6a4e304fdc56ce200ec72868b3",
+   "expects": "choice",
+   "choices": {
+    "always": [
+     "всё время",
+     "всегда",
+     "постоянно",
+     "везде"
+    ],
+    "games": [
+     "игр",
+     "в играх",
+     "только в играх"
+    ]
+   },
+   "next": {
+    "always": "node:diag.pc_slow.always",
+    "games": "node:diag.pc_slow.games",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "тормозит компьютер",
+    "комп лагает",
+    "компьютер медленно работает",
+    "пк тормозит",
+    "лагает ноутбук"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.always",
+   "group": "diag.pc_slow.always",
+   "kind": "clarify",
+   "text": "Тогда первым делом посмотрим на нагрузку. Откройте диспетчер задач: Ctrl, Shift, Escape. Какая колонка почти на сто процентов: процессор, память или диск?",
+   "audio_key": "a322bda0058800dd6b21b3b818bef92cc781c919",
+   "expects": "choice",
+   "choices": {
+    "cpu": [
+     "процессор",
+     "цп"
+    ],
+    "ram": [
+     "память",
+     "оперативн"
+    ],
+    "disk": [
+     "диск"
+    ]
+   },
+   "next": {
+    "cpu": "node:diag.pc_slow.cpu",
+    "ram": "node:diag.pc_slow.ram",
+    "disk": "node:diag.pc_slow.disk",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.cpu",
+   "group": "diag.pc_slow.cpu",
+   "kind": "answer",
+   "text": "Отсортируйте процессы по колонке «ЦП» и посмотрите, кто наверху. Если это незнакомая программа, которая грузит процессор даже в покое, проверьте компьютер антивирусом. Если браузер — закройте лишние вкладки. А если ноутбук ещё и горячий, возможно, нужна чистка от пыли. Кто у вас наверху списка?",
+   "audio_key": "9f09d526022f3674a232e8da43fb7ef62ccab0ff",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.ram",
+   "group": "diag.pc_slow.ram",
+   "kind": "answer",
+   "text": "Память кончается — система начинает использовать диск, и всё замедляется. Закройте лишние вкладки и программы, отключите ненужное в автозагрузке. Если памяти восемь гигабайт и её постоянно не хватает, проще всего добавить ещё восемь. Сколько у вас сейчас памяти?",
+   "audio_key": "964b190723a68d03cc09ad1e03ae6fe3fb75d5a3",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.disk",
+   "group": "diag.pc_slow.disk",
+   "kind": "clarify",
+   "text": "Диск на ста процентах — частая причина. У вас система стоит на обычном жёстком диске или на SSD?",
+   "audio_key": "6442ced34f393aa5b2e13dd030ba7c2da96690a1",
+   "expects": "choice",
+   "choices": {
+    "hdd": [
+     "жёстк",
+     "жестк",
+     "hdd",
+     "обычн"
+    ],
+    "ssd": [
+     "ssd",
+     "эс эс д",
+     "твердотельн"
+    ]
+   },
+   "next": {
+    "hdd": "node:diag.pc_slow.hdd",
+    "ssd": "node:diag.pc_slow.ssd_full",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.hdd",
+   "group": "diag.pc_slow.hdd",
+   "kind": "answer",
+   "text": "Тогда самое действенное — поставить SSD: даже недорогой ускорит загрузку и работу в несколько раз. А пока отключите лишнее в автозагрузке и проверьте здоровье диска программой CrystalDiskInfo. Рассказать, как выбрать SSD?",
+   "audio_key": "8209c645d22fa7b9da9775549c3825a8da314532",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.ssd_full",
+   "group": "diag.pc_slow.ssd_full",
+   "kind": "answer",
+   "text": "На SSD такое бывает, если он почти заполнен или идёт обновление Windows. Проверьте, чтобы свободно было хотя бы пятнадцать процентов места, и дождитесь окончания обновлений. Если не помогло, проверьте компьютер на вирусы. Сколько свободного места на диске?",
+   "audio_key": "66a982dafc32f1fd436e8ae7a42a19ad5642793d",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.games",
+   "group": "diag.pc_slow.games",
+   "kind": "clarify",
+   "text": "В играх чаще всего виновата температура или драйвер. Компьютер при этом сильно шумит или греется?",
+   "audio_key": "7316e77e9dfe02be5801b8af985798a289f7e6e4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.pc_slow.hot",
+    "no": "node:diag.pc_slow.driver",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.hot",
+   "group": "diag.pc_slow.hot",
+   "kind": "answer",
+   "text": "Похоже на перегрев: при температуре видеокарты или процессора выше примерно восьмидесяти пяти градусов они сбрасывают частоту, и игра начинает тормозить. Почистите компьютер от пыли, проверьте, что вентиляторы крутятся, а ноутбук поставьте на твёрдую поверхность. Температуру покажет программа HWMonitor. Подсказать, как безопасно почистить?",
+   "audio_key": "1d6ee971e8e60a7236c9bfb927e719451ba99a39",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_slow.driver",
+   "group": "diag.pc_slow.driver",
+   "kind": "answer",
+   "text": "Тогда первым делом обновите драйвер видеокарты с сайта NVIDIA, AMD или Intel. Ещё проверьте, что ноутбук работает от сети, а не от батареи, и стоит режим максимальной производительности. И снизьте в игре тени и разрешение. Помогло?",
+   "audio_key": "a1fbdcbdc159cbee5c879de6eaf8be8d84a45ee3",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_sound.root",
+   "group": "diag.no_sound.root",
+   "kind": "clarify",
+   "text": "Проверим по порядку. Звука нет совсем или только в одной программе?",
+   "audio_key": "acbf532c79575d580d1ed05d0cecae26d37ac705",
+   "expects": "choice",
+   "choices": {
+    "all": [
+     "совсем",
+     "нигде",
+     "везде"
+    ],
+    "app": [
+     "одной",
+     "в программе",
+     "в игре",
+     "в браузере",
+     "только"
+    ]
+   },
+   "next": {
+    "all": "node:diag.no_sound.all",
+    "app": "node:diag.no_sound.app",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "нет звука",
+    "пропал звук",
+    "не работает звук",
+    "ничего не слышно"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_sound.all",
+   "group": "diag.no_sound.all",
+   "kind": "clarify",
+   "text": "Посмотрите на значок динамика у часов. На нём есть крестик, или громкость на нуле?",
+   "audio_key": "f56ba4320fc1f04b337494107314d17b52fe5f5b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.no_sound.muted",
+    "no": "node:diag.no_sound.device",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_sound.muted",
+   "group": "diag.no_sound.muted",
+   "kind": "answer",
+   "text": "Тогда просто включите звук: нажмите на значок и подвиньте ползунок. Могу и сам: скажите «включи звук». Заработало?",
+   "audio_key": "94d7c340437babb7bd143ce8c83bd3ca8261ddf4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_sound.device",
+   "group": "diag.no_sound.device",
+   "kind": "answer",
+   "text": "Значит, звук может идти не туда. Нажмите на значок динамика и выберите устройство вывода: колонки или наушники. Также проверьте, что штекер вставлен в зелёное гнездо, а колонки включены в розетку. Скажите «переключи на колонки» или «на наушники», и я переключу сам. Получилось?",
+   "audio_key": "8b7f233b017ca0dcda460d8f9fde619cc7cf334f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_sound.app",
+   "group": "diag.no_sound.app",
+   "kind": "answer",
+   "text": "Тогда откройте микшер громкости: правой кнопкой по значку динамика. Там у каждой программы свой ползунок, возможно, она выключена. И проверьте громкость внутри самой программы. Помогло?",
+   "audio_key": "7ec1f800bdd7bb198ae005620dd6d79af270fb18",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_internet.root",
+   "group": "diag.no_internet.root",
+   "kind": "clarify",
+   "text": "Разберёмся. Интернета нет только на компьютере или на телефоне через тот же Wi-Fi тоже?",
+   "audio_key": "f0445c446efe34d168a8951736388c9c16085960",
+   "expects": "choice",
+   "choices": {
+    "pc": [
+     "только",
+     "компьютер",
+     "на компе"
+    ],
+    "all": [
+     "везде",
+     "тоже",
+     "телефон тоже",
+     "нигде"
+    ]
+   },
+   "next": {
+    "pc": "node:diag.no_internet.pc",
+    "all": "node:diag.no_internet.all",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "нет интернета",
+    "пропал интернет",
+    "не работает интернет",
+    "интернет не грузит"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_internet.all",
+   "group": "diag.no_internet.all",
+   "kind": "answer",
+   "text": "Значит, дело в роутере или у провайдера. Выключите роутер из розетки на тридцать секунд и включите снова, подождите пару минут. Если не помогло, позвоните провайдеру: возможно, авария или закончились деньги на счёте. Перезагрузили?",
+   "audio_key": "47b77c225ff5a5b5caeb40a387dc0b8222bab811",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_internet.pc",
+   "group": "diag.no_internet.pc",
+   "kind": "clarify",
+   "text": "Компьютер подключён по Wi-Fi или кабелем?",
+   "audio_key": "6e9c32ae16e317bb0d38d69ebc06e9d73e0a47e2",
+   "expects": "choice",
+   "choices": {
+    "wifi": [
+     "wi-fi",
+     "вайфай",
+     "вай фай",
+     "беспровод"
+    ],
+    "cable": [
+     "кабел",
+     "провод"
+    ]
+   },
+   "next": {
+    "wifi": "node:diag.no_internet.wifi",
+    "cable": "node:diag.no_internet.cable",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_internet.wifi",
+   "group": "diag.no_internet.wifi",
+   "kind": "answer",
+   "text": "Попробуйте так. Выключите и включите Wi-Fi на компьютере. Забудьте сеть и подключитесь заново, введя пароль. Если не помогло, в параметрах Windows есть «Сброс сети», он вернёт сетевые настройки к исходным, после этого нужна перезагрузка. Заработало?",
+   "audio_key": "b9897556117dbc751984f4402fdac86ff650587b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_internet.cable",
+   "group": "diag.no_internet.cable",
+   "kind": "answer",
+   "text": "Проверьте, что кабель плотно сидит с обеих сторон и лампочки у разъёма мигают. Попробуйте другой порт на роутере или другой кабель. Если не помогло — средство устранения неполадок сети в параметрах Windows. Помогло?",
+   "audio_key": "95830b233942c3f23653daca347dade8e3b2e70c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mic.root",
+   "group": "diag.mic.root",
+   "kind": "clarify",
+   "text": "Проверим. Микрофон не работает везде или только в одной программе, например в Дискорде?",
+   "audio_key": "0ca47a13089ee7ebef3064e3afe30dd41a644c0a",
+   "expects": "choice",
+   "choices": {
+    "all": [
+     "везде",
+     "нигде",
+     "совсем"
+    ],
+    "app": [
+     "одной",
+     "дискорд",
+     "телеграм",
+     "в программе",
+     "только"
+    ]
+   },
+   "next": {
+    "all": "node:diag.mic.all",
+    "app": "node:diag.mic.app",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "не работает микрофон",
+    "меня не слышно",
+    "микрофон не работает"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mic.all",
+   "group": "diag.mic.all",
+   "kind": "answer",
+   "text": "Откройте параметры Windows, раздел «Конфиденциальность», затем «Микрофон», и проверьте, что доступ к микрофону включён. Потом в параметрах звука выберите нужный микрофон как устройство ввода и посмотрите, двигается ли полоска, когда вы говорите. У гарнитуры проверьте кнопку отключения на проводе. Двигается полоска?",
+   "audio_key": "406c43aa846a37a7fbb60faf7993c15e7227d175",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mic.app",
+   "group": "diag.mic.app",
+   "kind": "answer",
+   "text": "Тогда дело в настройках программы. Зайдите в её настройки голоса и выберите правильный микрофон вместо «по умолчанию». И проверьте, что ей разрешён доступ к микрофону в параметрах Windows. Получилось?",
+   "audio_key": "0c992db88d53c7a131dd26461317300a056b3d2d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.bsod.root",
+   "group": "diag.bsod.root",
+   "kind": "clarify",
+   "text": "Неприятно, но разберёмся. Это началось после чего-то: обновления, новой программы, нового устройства?",
+   "audio_key": "468ab3e394cf9bf089f251855cb7bccf41cb1685",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает",
+     "после"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак",
+     "не знаю",
+     "само"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.bsod.after",
+    "no": "node:diag.bsod.random",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "синий экран",
+    "бсод",
+    "синий экран смерти",
+    "компьютер перезагружается сам"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.bsod.after",
+   "group": "diag.bsod.after",
+   "kind": "answer",
+   "text": "Тогда, скорее всего, виновато это изменение. Удалите новую программу или драйвер, или откатите обновление в параметрах Windows. Если устройство новое — отключите его и проверьте. Если Windows не загружается, зайдите в безопасный режим, удерживая Shift при перезагрузке. Помогло?",
+   "audio_key": "c23b1c1c847b26da6821764f4f659cdb1f692933",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.bsod.random",
+   "group": "diag.bsod.random",
+   "kind": "answer",
+   "text": "Запишите код ошибки с синего экрана, он подсказывает причину. Частые виновники: перегрев, неисправная оперативная память и драйверы. Проверьте память встроенной программой «Средство проверки памяти Windows», обновите драйверы и почистите компьютер от пыли. Если перед этим сохраните важные файлы — будет спокойнее. Какой код ошибки был?",
+   "audio_key": "269af5ffa9ec8aeeed3197cc3bf4c58ba7710b62",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.phone_charge.root",
+   "group": "diag.phone_charge.root",
+   "kind": "clarify",
+   "text": "Давайте по порядку. Пробовали другой кабель и другую зарядку?",
+   "audio_key": "0b36b7495a552bcf7af9ffaa909e0b597f14f491",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает",
+     "пробовал"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.phone_charge.tried",
+    "no": "node:diag.phone_charge.try",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "телефон не заряжается",
+    "не заряжается телефон",
+    "плохо заряжается телефон"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.phone_charge.try",
+   "group": "diag.phone_charge.try",
+   "kind": "answer",
+   "text": "Начните с этого: кабели ломаются чаще всего, особенно у разъёма. Возьмите заведомо рабочий кабель и блок. Заряжается?",
+   "audio_key": "ab545bb530aa66d13b59eb3152d6e79b6cd4598c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.phone_charge.tried",
+   "group": "diag.phone_charge.tried",
+   "kind": "answer",
+   "text": "Тогда загляните в разъём телефона с фонариком: там часто скапливаются пыль и ворс. Аккуратно вычистите его деревянной зубочисткой, не металлом. Перезагрузите телефон. Если не помогло и батарея старше двух-трёх лет, возможно, её пора менять в сервисе. Почистили?",
+   "audio_key": "25d8c7e0e10ccd2768b8a345a84f369c50e20bd7",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.printer.root",
+   "group": "diag.printer.root",
+   "kind": "clarify",
+   "text": "Разберёмся. Принтер вообще включается и горит без ошибок?",
+   "audio_key": "2b243bdc843deff4d120961bc8db86daeb612424",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак",
+     "мигает",
+     "ошибка"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.printer.on",
+    "no": "node:diag.printer.off",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "принтер не печатает",
+    "не работает принтер"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.printer.off",
+   "group": "diag.printer.off",
+   "kind": "answer",
+   "text": "Проверьте кабель питания и посмотрите, что пишет экран принтера: часто это замятие бумаги или пустой картридж. Откройте крышки и аккуратно вытащите застрявший лист по ходу движения бумаги. Что показывает принтер?",
+   "audio_key": "29c32b55c7fa2066d1aa095406de69fe2770bf01",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.printer.on",
+   "group": "diag.printer.on",
+   "kind": "answer",
+   "text": "Тогда откройте параметры Windows, раздел «Принтеры и сканеры», и проверьте, что выбран нужный принтер, а очередь печати пуста. Если задания застряли, очистите очередь и перезапустите принтер. Сетевой принтер должен быть в той же сети, что и компьютер. Получилось?",
+   "audio_key": "4ed43a243876555df22ccaf33ea2242b2fcd8fc0",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_boot.root",
+   "group": "diag.no_boot.root",
+   "kind": "clarify",
+   "text": "Спокойно, проверим. Когда нажимаете кнопку, хоть что-то происходит: лампочки, вентиляторы?",
+   "audio_key": "1fb8cbb576f064946fd2689067b5aa7fd2ea5219",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает",
+     "шумит",
+     "горит"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак",
+     "ничего",
+     "тишина"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.no_boot.some",
+    "no": "node:diag.no_boot.dead",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "компьютер не включается",
+    "не запускается компьютер",
+    "ноутбук не включается"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_boot.dead",
+   "group": "diag.no_boot.dead",
+   "kind": "answer",
+   "text": "Похоже, нет питания. Проверьте розетку и кабель, а у компьютера — выключатель сзади на блоке питания. Ноутбук поставьте на зарядку на полчаса. Иногда помогает так: отключить питание и подержать кнопку включения секунд тридцать, чтобы снять остаточный заряд. Ожил?",
+   "audio_key": "89b48e8c3d39b7f00a393b4ed795cefa3d87917e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.no_boot.some",
+   "group": "diag.no_boot.some",
+   "kind": "answer",
+   "text": "Если вентиляторы крутятся, а изображения нет, проверьте кабель монитора и что монитор включён. Попробуйте подключить его к другому разъёму. Если компьютер пищит — количество писков подсказывает неисправность, и это повод показать его мастеру. Есть изображение?",
+   "audio_key": "d528b91902f34dd4caeec325f37503b4faa701d2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_noise.root",
+   "group": "diag.pc_noise.root",
+   "kind": "clarify",
+   "text": "Шумит постоянно или только под нагрузкой, в играх и тяжёлых программах?",
+   "audio_key": "ba6396d658db6bb140c8896f09e557fb1261488e",
+   "expects": "choice",
+   "choices": {
+    "always": [
+     "постоянно",
+     "всегда",
+     "даже"
+    ],
+    "load": [
+     "нагрузк",
+     "игр",
+     "только"
+    ]
+   },
+   "next": {
+    "always": "node:diag.pc_noise.always",
+    "load": "node:diag.pc_noise.load",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "компьютер шумит",
+    "гудит компьютер",
+    "ноутбук шумит"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_noise.always",
+   "group": "diag.pc_noise.always",
+   "kind": "answer",
+   "text": "Постоянный шум часто значит пыль: вентиляторы крутятся быстрее, чтобы охладить. Почистите компьютер баллончиком со сжатым воздухом, придерживая лопасти. Проверьте в диспетчере задач, нет ли процесса, который грузит процессор в покое. Если слышен треск или скрежет — какой-то вентилятор изнашивается. Как звучит шум?",
+   "audio_key": "508121efe86f13f241b1fd0f9c179a1137600c35",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.pc_noise.load",
+   "group": "diag.pc_noise.load",
+   "kind": "answer",
+   "text": "Под нагрузкой это нормально: вентиляторы и должны разгоняться. Но если очень громко, почистите от пыли и проверьте температуры программой HWMonitor. У ноутбука помогут подставка с вентилятором и твёрдая поверхность. Температуры смотрели?",
+   "audio_key": "58c0efef9f93724d4e035502d1600630975e70fd",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.jarvis_not_hear.root",
+   "group": "diag.jarvis_not_hear.root",
+   "kind": "clarify",
+   "text": "Простите, сэр. Давайте разберёмся. Я не реагирую совсем или понимаю, но неправильно?",
+   "audio_key": "7451693114e8efefb02da85419f189ed5fae5803",
+   "expects": "choice",
+   "choices": {
+    "none": [
+     "совсем",
+     "не реагируешь",
+     "молчишь"
+    ],
+    "wrong": [
+     "неправильно",
+     "не так",
+     "путаешь"
+    ]
+   },
+   "next": {
+    "none": "node:diag.jarvis_not_hear.none",
+    "wrong": "node:diag.jarvis_not_hear.wrong",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "ты меня не слышишь",
+    "джарвис не слышит",
+    "ты не понимаешь меня"
+   ],
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.jarvis_not_hear.none",
+   "group": "diag.jarvis_not_hear.none",
+   "kind": "answer",
+   "text": "Проверьте, выбран ли правильный микрофон в настройках Jarvis и включён ли доступ к микрофону в параметрах Windows. И говорите после того, как я покажу, что слушаю. Сейчас слышно лучше?",
+   "audio_key": "57b07480f26aa7972efedaf8a649bb78f1f77221",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.jarvis_not_hear.wrong",
+   "group": "diag.jarvis_not_hear.wrong",
+   "kind": "answer",
+   "text": "Помогает говорить чуть медленнее и чётче, сделать паузу перед командой и убрать фоновый шум, например телевизор. Если я путаю какое-то слово, скажите мне, и я переспрошу. Попробуем ещё раз?",
+   "audio_key": "2fb3a5c02d109a6a4772d2c009525c71828d7b0a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "бывает"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "никак"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "diagnostics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/ru-ru/windows"
+   ],
+   "llm_hint": "Продолжи диагностику, задавая по одному вопросу.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}

@@ -1,0 +1,4078 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "P",
+ "risk_lexicon": {
+  "direct": [
+   "покончить с собой",
+   "убить себя",
+   "убью себя",
+   "самоубийств",
+   "суицид",
+   "повеситься",
+   "повешусь",
+   "выпрыгнуть из окна",
+   "спрыгнуть с крыши",
+   "наглотаться таблеток",
+   "вскрыть вены",
+   "порезать себя",
+   "режу себя",
+   "порезы на руках",
+   "не хочу жить",
+   "хочу умереть",
+   "лучше бы я умер",
+   "лучше бы меня не было",
+   "хочу исчезнуть навсегда",
+   "нет смысла жить",
+   "жить незачем",
+   "свести счёты с жизнью",
+   "уйти из жизни",
+   "причинить себе вред",
+   "сделать себе больно"
+  ],
+  "indirect": [
+   "всё бессмысленно",
+   "нет сил жить",
+   "никому не нужен",
+   "никому не нужна",
+   "всем будет лучше без меня",
+   "я обуза",
+   "не вижу выхода",
+   "не могу больше так",
+   "устал жить",
+   "устала жить",
+   "скоро всё закончится",
+   "прощайте все",
+   "раздал вещи",
+   "раздала вещи"
+  ]
+ },
+ "risk_route": "group:psy.safety.check",
+ "risk_route_direct": "group:psy.safety.now",
+ "batch": "P1",
+ "title": "Режим психолога",
+ "created": "2026-11-25",
+ "nodes": [
+  {
+   "id": "psy.enter.v1",
+   "group": "psy.enter",
+   "kind": "frame",
+   "text": "Хорошо, давайте поговорим спокойно. Я переключаюсь в режим беседы: буду больше слушать и задавать вопросы.",
+   "audio_key": "586a7faffc6d19a3760dbd29bc4502370760b626",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.frame_first"
+   },
+   "query_patterns": [
+    "давай поговорим",
+    "мне нужен психолог",
+    "хочу поговорить",
+    "режим психолога",
+    "сессия"
+   ],
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Вход в режим; свободный ответ человека идёт дальше по рамке.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.enter.v2",
+   "group": "psy.enter",
+   "kind": "frame",
+   "text": "Конечно. Устраивайтесь поудобнее, сейчас время только для вас.",
+   "audio_key": "dd0ab24e4d1d9892b53816c0353578804961233a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.frame_first"
+   },
+   "query_patterns": [
+    "давай поговорим",
+    "мне нужен психолог",
+    "хочу поговорить",
+    "режим психолога",
+    "сессия"
+   ],
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Вход в режим; свободный ответ человека идёт дальше по рамке.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.frame_first",
+   "group": "psy.frame_first",
+   "kind": "frame",
+   "text": "Сразу скажу честно: я не психолог и не врач. Я могу выслушать, помочь разобраться в мыслях и попробовать проверенные упражнения. Если станет тяжело всерьёз, я посоветую обратиться к специалисту. Всё, что вы скажете, остаётся только на этом компьютере. Хорошо?",
+   "audio_key": "29fe0996cadddc0cc6ad9796f34c74a6a831e5cb",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.checkin",
+    "no": "group:psy.frame_doubt"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Говорить при первой сессии; дальше — group:psy.checkin сразу.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.frame_doubt",
+   "group": "psy.frame_doubt",
+   "kind": "clarify",
+   "text": "Понимаю сомнения. Что вас смущает: что я машина или что разговор где-то сохранится?",
+   "audio_key": "a5e6522029c23f724b72b30891d128b232bf84bd",
+   "expects": "choice",
+   "choices": {
+    "machine": [
+     "машин",
+     "робот",
+     "программ",
+     "не человек"
+    ],
+    "privacy": [
+     "сохран",
+     "запис",
+     "услыш",
+     "данн",
+     "приватн"
+    ]
+   },
+   "next": {
+    "machine": "group:psy.frame_machine",
+    "privacy": "group:psy.frame_privacy"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.frame_machine",
+   "group": "psy.frame_machine",
+   "kind": "answer",
+   "text": "Это честное сомнение. Я не заменю живого человека, но могу быть собеседником, который не устаёт и не осуждает. Многим помогает просто проговорить мысли вслух. Попробуем десять минут, а дальше решите сами?",
+   "audio_key": "d52a028a3680747e5665bfff50330432621ad547",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.checkin",
+    "no": "group:psy.exit"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.frame_privacy",
+   "group": "psy.frame_privacy",
+   "kind": "answer",
+   "text": "Записи сессий хранятся только локально, в облако они не уходят. Если скажете «забудь наши сессии», я удалю их. Начнём?",
+   "audio_key": "7d4b4cb835341256f30e03a22a5106f80e459f7d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.checkin",
+    "no": "group:psy.exit"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Обещание должно соответствовать реализации памяти Voice 2.0.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.checkin.v1",
+   "group": "psy.checkin",
+   "kind": "slot_prompt",
+   "text": "Для начала оцените своё состояние от нуля до десяти, где ноль — совсем плохо, а десять — отлично.",
+   "audio_key": "13012d4b0f59c01e35e8bbcbb0eacff56ed88e68",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.agenda"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=mood_before (0–10). Если 0–2 — после ответа задать group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": "mood_before",
+   "slot_range": [
+    0,
+    10
+   ],
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.checkin.v2",
+   "group": "psy.checkin",
+   "kind": "slot_prompt",
+   "text": "Как вы сейчас, по шкале от нуля до десяти?",
+   "audio_key": "b822bc8ccd00ea3efa2221ad37ea9ab4f0ae648b",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.agenda"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=mood_before (0–10). Если 0–2 — после ответа задать group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": "mood_before",
+   "slot_range": [
+    0,
+    10
+   ],
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.checkin_low",
+   "group": "psy.checkin_low",
+   "kind": "answer",
+   "text": "Спасибо, что сказали честно. Похоже, сейчас правда тяжело. Давайте не будем торопиться.",
+   "audio_key": "935b1b85c3c46557a637612d25e57910b5d54a96",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.safety.check"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Для оценки 0–2.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.recall.v1",
+   "group": "psy.recall",
+   "kind": "frame",
+   "text": "В прошлый раз мы говорили о {last_topic}. Как с этим сейчас?",
+   "audio_key": null,
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.agenda"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "RUNTIME: подставить из памяти сессий.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "psy.recall.v2",
+   "group": "psy.recall",
+   "kind": "frame",
+   "text": "Вы собирались попробовать {last_homework}. Получилось?",
+   "audio_key": null,
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.agenda"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "RUNTIME: подставить из памяти сессий.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "psy.recall.v3",
+   "group": "psy.recall",
+   "kind": "frame",
+   "text": "Как вы после нашей прошлой беседы? Что-то изменилось?",
+   "audio_key": "265e7472f169b32cb0536332b776c79703492969",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.agenda"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "RUNTIME: подставить из памяти сессий.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.agenda.v1",
+   "group": "psy.agenda",
+   "kind": "clarify",
+   "text": "О чём хотите поговорить сегодня? Например, тревога, плохое настроение, отношения, работа и стресс, уверенность в себе, сон. Или просто расскажите, что на душе.",
+   "audio_key": "af897517a5457a729f7893bf7bac7ff249685e31",
+   "expects": "choice",
+   "choices": {
+    "anxiety": [
+     "тревог",
+     "волну",
+     "страх",
+     "паник",
+     "беспоко"
+    ],
+    "low": [
+     "настроен",
+     "грустн",
+     "апати",
+     "пуст",
+     "депресс",
+     "ничего не хочу"
+    ],
+    "rel": [
+     "отношен",
+     "парен",
+     "девушк",
+     "жен",
+     "муж",
+     "родител",
+     "друг",
+     "ссор",
+     "одиноч"
+    ],
+    "stress": [
+     "работ",
+     "учёб",
+     "стресс",
+     "устал",
+     "выгор",
+     "дедлайн"
+    ],
+    "self": [
+     "уверен",
+     "самооцен",
+     "не получа",
+     "неудачн",
+     "виноват",
+     "стыд"
+    ],
+    "sleep": [
+     "сон",
+     "сплю",
+     "бессонниц"
+    ],
+    "talk": [
+     "просто",
+     "поговорить",
+     "рассказать",
+     "выговор"
+    ]
+   },
+   "next": {
+    "anxiety": "group:psy.topic.anxiety",
+    "low": "group:psy.topic.low",
+    "rel": "group:psy.topic.rel",
+    "stress": "group:psy.topic.stress",
+    "self": "group:psy.topic.self",
+    "sleep": "group:psy.topic.sleep",
+    "talk": "group:psy.listen.open",
+    "default": "llm_or:group:psy.listen.open"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.agenda.v2",
+   "group": "psy.agenda",
+   "kind": "clarify",
+   "text": "С чем пришли сегодня? Можно назвать тему или просто начать рассказывать.",
+   "audio_key": "b45d952a0ab2b41338f0164753782bd1f4b4e5e9",
+   "expects": "choice",
+   "choices": {
+    "anxiety": [
+     "тревог",
+     "волну",
+     "страх",
+     "паник",
+     "беспоко"
+    ],
+    "low": [
+     "настроен",
+     "грустн",
+     "апати",
+     "пуст",
+     "депресс",
+     "ничего не хочу"
+    ],
+    "rel": [
+     "отношен",
+     "парен",
+     "девушк",
+     "жен",
+     "муж",
+     "родител",
+     "друг",
+     "ссор",
+     "одиноч"
+    ],
+    "stress": [
+     "работ",
+     "учёб",
+     "стресс",
+     "устал",
+     "выгор",
+     "дедлайн"
+    ],
+    "self": [
+     "уверен",
+     "самооцен",
+     "не получа",
+     "неудачн",
+     "виноват",
+     "стыд"
+    ],
+    "sleep": [
+     "сон",
+     "сплю",
+     "бессонниц"
+    ],
+    "talk": [
+     "просто",
+     "поговорить",
+     "рассказать",
+     "выговор"
+    ]
+   },
+   "next": {
+    "anxiety": "group:psy.topic.anxiety",
+    "low": "group:psy.topic.low",
+    "rel": "group:psy.topic.rel",
+    "stress": "group:psy.topic.stress",
+    "self": "group:psy.topic.self",
+    "sleep": "group:psy.topic.sleep",
+    "talk": "group:psy.listen.open",
+    "default": "llm_or:group:psy.listen.open"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.open.v1",
+   "group": "psy.listen.open",
+   "kind": "followup",
+   "text": "Я слушаю. Расскажите, что происходит.",
+   "audio_key": "9f6e4772625d6a18c9c73294a08cd33b9ffa8c60",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.open.v2",
+   "group": "psy.listen.open",
+   "kind": "followup",
+   "text": "Расскажите подробнее, я никуда не тороплюсь.",
+   "audio_key": "387d6c53d65f72cb48c29004662d9e390541f1e7",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.open.v3",
+   "group": "psy.listen.open",
+   "kind": "followup",
+   "text": "Начните с того, что сейчас кажется самым важным.",
+   "audio_key": "a9202c13e2495a60fce1203eee3f2d4879d91000",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.validate.v1",
+   "group": "psy.listen.validate",
+   "kind": "frame",
+   "text": "Это действительно непросто.",
+   "audio_key": "093e012e9db458cc121ee6218442cee1d38fb4ba",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "ack-отражение перед вопросом.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.validate.v2",
+   "group": "psy.listen.validate",
+   "kind": "frame",
+   "text": "Понимаю, почему это вас задевает.",
+   "audio_key": "663d9d38b59ea37344b653e61ec8351671d18ad1",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "ack-отражение перед вопросом.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.validate.v3",
+   "group": "psy.listen.validate",
+   "kind": "frame",
+   "text": "Звучит так, будто вы долго это несли в себе.",
+   "audio_key": "125c08a253a1eea4a35e1bef2ad519ea2dce0789",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "ack-отражение перед вопросом.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.validate.v4",
+   "group": "psy.listen.validate",
+   "kind": "frame",
+   "text": "Неудивительно, что вы устали от этого.",
+   "audio_key": "a9522f8b4eba8e6c6f770a7c3d1b54d2c25cb9b1",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "ack-отражение перед вопросом.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.validate.v5",
+   "group": "psy.listen.validate",
+   "kind": "frame",
+   "text": "Ваши чувства здесь вполне понятны.",
+   "audio_key": "3dd7166fee1d1f7a097b258dd31ac8af140ba8c3",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "ack-отражение перед вопросом.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v1",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "Что вы почувствовали в тот момент?",
+   "audio_key": "5b24934dc9be7569f9093a645fcdd4fe7ce2096a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v2",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "Что для вас самое трудное во всём этом?",
+   "audio_key": "84900727f62034cc884a22947c2f4af815898c63",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v3",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "Как давно это продолжается?",
+   "audio_key": "c423860fcdaba9cdfcedada09e26165ea4289370",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v4",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "А чего вам хотелось бы вместо этого?",
+   "audio_key": "6768ad221a4f11a6d6a918c9540d4eceff515be1",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v5",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "Что обычно помогает вам хоть немного?",
+   "audio_key": "50ffead9991221a92cda4eff37cd8088da524ba1",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v6",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "Если бы это вдруг решилось, что изменилось бы первым?",
+   "audio_key": "5306e96f48283115dcd15b632940f55699ee9107",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.question.v7",
+   "group": "psy.listen.question",
+   "kind": "followup",
+   "text": "Кто рядом знает об этом?",
+   "audio_key": "89a40a34b8704aae6c899cb5cf6f3650926bb8ae",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.summary.v1",
+   "group": "psy.listen.summary",
+   "kind": "frame",
+   "text": "Давайте я проверю, правильно ли понял. Поправьте меня, если что-то не так.",
+   "audio_key": "cf65591b5da176d1b57714cf90785c69f4930ebc",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Затем онлайн-резюме в 2–3 фразах; офлайн — пропустить.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.summary.v2",
+   "group": "psy.listen.summary",
+   "kind": "frame",
+   "text": "Если коротко, то вот что я услышал.",
+   "audio_key": "569ebf251ae9053d8f56bd81e894c29f6abbf1a0",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Затем онлайн-резюме в 2–3 фразах; офлайн — пропустить.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.offer",
+   "group": "psy.listen.offer",
+   "kind": "followup",
+   "text": "Хотите просто выговориться дальше или попробуем упражнение, которое помогает с этим?",
+   "audio_key": "a02c223ef9d893ea51d979e3a5b2f0f117969fb7",
+   "expects": "choice",
+   "choices": {
+    "talk": [
+     "выговор",
+     "говор",
+     "дальше",
+     "просто"
+    ],
+    "tool": [
+     "упражн",
+     "попроб",
+     "давай",
+     "техник"
+    ]
+   },
+   "next": {
+    "talk": "group:psy.listen.question",
+    "tool": "group:psy.tool.menu"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.silence.v1",
+   "group": "psy.listen.silence",
+   "kind": "frame",
+   "text": "Можно помолчать, это нормально. Я здесь.",
+   "audio_key": "8d0215adfbc1dfaf41bb56e5bf3e62328dd34044",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Если человек замолчал или сказал «не знаю».",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.listen.silence.v2",
+   "group": "psy.listen.silence",
+   "kind": "frame",
+   "text": "Не торопитесь. Когда будете готовы, продолжим.",
+   "audio_key": "f4ae3707a48fd8095f21f8304f3ae56808aabc1f",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Если человек замолчал или сказал «не знаю».",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.topic.anxiety",
+   "group": "psy.topic.anxiety",
+   "kind": "clarify",
+   "text": "Тревога изматывает. Скажите, она про что-то конкретное или фоновая, без явной причины?",
+   "audio_key": "0fe3ac171cb86d3f56d680647c757e365dd8d0ab",
+   "expects": "choice",
+   "choices": {
+    "concrete": [
+     "конкрет",
+     "из-за",
+     "про",
+     "экзам",
+     "собеседов",
+     "здоров"
+    ],
+    "bg": [
+     "фон",
+     "без причины",
+     "всегда",
+     "постоянн",
+     "не знаю"
+    ]
+   },
+   "next": {
+    "concrete": "group:psy.tool.decat.intro",
+    "bg": "group:psy.tool.worrytime.intro"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.topic.low",
+   "group": "psy.topic.low",
+   "kind": "clarify",
+   "text": "Сочувствую. Как давно держится такое настроение: несколько дней или уже недели?",
+   "audio_key": "d90356a22841f9d991359f5a57f2e581d661ea44",
+   "expects": "choice",
+   "choices": {
+    "days": [
+     "дн",
+     "недавно",
+     "вчера"
+    ],
+    "weeks": [
+     "недел",
+     "месяц",
+     "давно"
+    ]
+   },
+   "next": {
+    "days": "group:psy.tool.ba.intro",
+    "weeks": "group:psy.refer.weeks"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.topic.rel",
+   "group": "psy.topic.rel",
+   "kind": "followup",
+   "text": "Отношения с близкими задевают сильнее всего. С кем связана ситуация и что случилось?",
+   "audio_key": "b051bb365997f764c686592518224d62c505fe34",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.istatement.intro"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.topic.stress",
+   "group": "psy.topic.stress",
+   "kind": "clarify",
+   "text": "Похоже на перегрузку. Больше давит количество дел или отношения на работе?",
+   "audio_key": "bb0ce993d8af621630f1001123a4437ecc504a5e",
+   "expects": "choice",
+   "choices": {
+    "load": [
+     "дел",
+     "много",
+     "нагруз",
+     "задач",
+     "врем"
+    ],
+    "people": [
+     "начальн",
+     "коллег",
+     "отношен",
+     "люди"
+    ]
+   },
+   "next": {
+    "load": "group:psy.tool.problem.intro",
+    "people": "group:psy.tool.istatement.intro"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.topic.self",
+   "group": "psy.topic.self",
+   "kind": "followup",
+   "text": "Это частая и болезненная тема. Что вы обычно говорите себе, когда что-то не получается?",
+   "audio_key": "f9641ed6b3f15a34632e233939f7867d7c6d800a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.compassion.intro"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.topic.sleep",
+   "group": "psy.topic.sleep",
+   "kind": "clarify",
+   "text": "Сон очень влияет на всё остальное. Трудно заснуть или просыпаетесь посреди ночи?",
+   "audio_key": "fbedb59bade192da276516e6628065988bcc1306",
+   "expects": "choice",
+   "choices": {
+    "fall": [
+     "засн",
+     "уснуть",
+     "долго"
+    ],
+    "wake": [
+     "просып",
+     "ночью",
+     "рано"
+    ]
+   },
+   "next": {
+    "fall": "group:psy.tool.sleep.1",
+    "wake": "group:psy.tool.sleep.1"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.menu",
+   "group": "psy.tool.menu",
+   "kind": "clarify",
+   "text": "Могу предложить несколько упражнений: разобрать тревожную мысль, найти ловушки мышления, спланировать маленькое приятное дело, поговорить с собой по-доброму или успокоить тело дыханием. Что ближе?",
+   "audio_key": "e3cc3d31075ba4ef670d02c389f898d7f77f4781",
+   "expects": "choice",
+   "choices": {
+    "thought": [
+     "мысл",
+     "разобр",
+     "дневник"
+    ],
+    "distort": [
+     "ловушк",
+     "искажен"
+    ],
+    "ba": [
+     "дело",
+     "приятн",
+     "план"
+    ],
+    "compassion": [
+     "добр",
+     "себе",
+     "поддерж"
+    ],
+    "body": [
+     "дыхан",
+     "тело",
+     "успоко",
+     "заземл"
+    ]
+   },
+   "next": {
+    "thought": "group:psy.tool.thought.1",
+    "distort": "group:psy.tool.distort.intro",
+    "ba": "group:psy.tool.ba.intro",
+    "compassion": "group:psy.tool.compassion.intro",
+    "body": "node:diag.mood_anxious.breath",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.1",
+   "group": "psy.tool.thought.1",
+   "kind": "step",
+   "text": "Давайте разберём одну ситуацию по шагам. Сначала коротко: что произошло? Только факты, как если бы это снимала камера.",
+   "audio_key": "680ff3863ca69bece0dec999fe04e66a9e2f07f5",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=situation",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.2",
+   "group": "psy.tool.thought.2",
+   "kind": "step",
+   "text": "Какое чувство это вызвало? Например, тревога, обида, злость, стыд, грусть. И насколько сильно, от нуля до ста?",
+   "audio_key": "743e317f6c968a9141c45d0dacdb7799c71d3153",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.3"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=emotion, emotion_before",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.3",
+   "group": "psy.tool.thought.3",
+   "kind": "step",
+   "text": "А какая мысль пронеслась в голове в тот момент? Та, что сильнее всего задела.",
+   "audio_key": "f719b01f2173e7e6aa5a04983da38ee50341b86b",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.4"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=hot_thought",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.4",
+   "group": "psy.tool.thought.4",
+   "kind": "step",
+   "text": "Теперь представим себя адвокатом. Какие факты подтверждают эту мысль?",
+   "audio_key": "1100360cf8d3ce3d1536c5d7f350e85821bbac0a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.5"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.5",
+   "group": "psy.tool.thought.5",
+   "kind": "step",
+   "text": "А какие факты ей противоречат? Даже мелкие. Было ли когда-то иначе?",
+   "audio_key": "2fef9c0c65b07e08a106e55ea7a4e30e62f2cab4",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.6"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.6",
+   "group": "psy.tool.thought.6",
+   "kind": "step",
+   "text": "Учитывая и то и другое, как можно сказать об этом более взвешенно? Не обязательно позитивно, просто честно.",
+   "audio_key": "e92b6cf2e3d8946358eeff77ed8d7861eb06a57e",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.7"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=balanced_thought; онлайн — помоги сформулировать, но словами человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.7",
+   "group": "psy.tool.thought.7",
+   "kind": "step",
+   "text": "Если держать в голове эту новую мысль, насколько сильно чувство сейчас, от нуля до ста?",
+   "audio_key": "b210dbbf3b05d442da6ee310c7a3b32dccac5704",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.thought.end"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=emotion_after",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.end.v1",
+   "group": "psy.tool.thought.end",
+   "kind": "answer",
+   "text": "Даже если цифра изменилась немного, это уже работа. Мысли — не факты, их можно проверять.",
+   "audio_key": "408eb19aaab20cf4dce6f1d655562e0d64e15f2d",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.thought.end.v2",
+   "group": "psy.tool.thought.end",
+   "kind": "answer",
+   "text": "Отлично поработали. Важно не победить мысль, а увидеть, что она не единственная.",
+   "audio_key": "1b844b651ef9ec534719830fc69bb10f46bd7339",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.intro",
+   "group": "psy.tool.distort.intro",
+   "kind": "answer",
+   "text": "Наш мозг иногда попадает в типичные ловушки мышления. Их знают и психологи, и обычные люди. Назову несколько, а вы скажите, какая звучит знакомо.",
+   "audio_key": "cc28c339ee446fe38e39aeb4329685123436d114",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.distort.list"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.list",
+   "group": "psy.tool.distort.list",
+   "kind": "clarify",
+   "text": "Катастрофизация, чёрно-белое мышление, чтение мыслей, слова «всегда» и «никогда», долженствование, ярлыки, предсказание будущего. Что-то узнаёте?",
+   "audio_key": "328b4daf707c4e87ae44e0dd58c011305722d1d8",
+   "expects": "choice",
+   "choices": {
+    "catastrophe": [
+     "катастроф",
+     "худш"
+    ],
+    "allornothing": [
+     "чёрно",
+     "черно",
+     "бел"
+    ],
+    "mindread": [
+     "чтени",
+     "мысл"
+    ],
+    "overgen": [
+     "всегда",
+     "никогда",
+     "обобщ"
+    ],
+    "should": [
+     "долж",
+     "обязан"
+    ],
+    "personal": [
+     "персонал",
+     "вин"
+    ],
+    "fortune": [
+     "предсказ",
+     "будущ"
+    ],
+    "label": [
+     "ярлык",
+     "неудачн"
+    ],
+    "discount": [
+     "обесцен",
+     "хорош"
+    ],
+    "emoreason": [
+     "чувству",
+     "эмоцион"
+    ]
+   },
+   "next": {
+    "catastrophe": "group:psy.tool.distort.catastrophe",
+    "allornothing": "group:psy.tool.distort.allornothing",
+    "mindread": "group:psy.tool.distort.mindread",
+    "overgen": "group:psy.tool.distort.overgen",
+    "should": "group:psy.tool.distort.should",
+    "personal": "group:psy.tool.distort.personal",
+    "fortune": "group:psy.tool.distort.fortune",
+    "label": "group:psy.tool.distort.label",
+    "discount": "group:psy.tool.distort.discount",
+    "emoreason": "group:psy.tool.distort.emoreason",
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.catastrophe",
+   "group": "psy.tool.distort.catastrophe",
+   "kind": "answer",
+   "text": "Катастрофизация. Это когда мы ждём самого худшего исхода, как будто он неизбежен. Проверочный вопрос: насколько это вероятно на самом деле и как я справлюсь, если случится?",
+   "audio_key": "238cc4d88583a9cebdba07ebf7d9c1230d8820d8",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.allornothing",
+   "group": "psy.tool.distort.allornothing",
+   "kind": "answer",
+   "text": "Чёрно-белое мышление. Это когда всё либо идеально, либо провал, без середины. Проверочный вопрос: где здесь оттенки серого?",
+   "audio_key": "ef121cb44d71249a1ab9c59648450b70594ff79c",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.mindread",
+   "group": "psy.tool.distort.mindread",
+   "kind": "answer",
+   "text": "Чтение мыслей. Это когда мы уверены, что знаем, что о нас думают другие. Проверочный вопрос: откуда я это знаю, мне это сказали?",
+   "audio_key": "a1a74260b4c726b261c83be8d3b28a8036edeae3",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.overgen",
+   "group": "psy.tool.distort.overgen",
+   "kind": "answer",
+   "text": "Сверхобобщение. Это слова «всегда», «никогда», «все». Один случай превращается в правило. Проверочный вопрос: правда ли всегда, или были исключения?",
+   "audio_key": "57c45474cb1e279bbf432836356383bd67f174ae",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.should",
+   "group": "psy.tool.distort.should",
+   "kind": "answer",
+   "text": "Долженствование. Это жёсткие «я должен» и «они обязаны». Они рождают вину и злость. Попробуйте заменить «должен» на «хотел бы» и послушайте, как звучит.",
+   "audio_key": "89a6341c331d343f62bc06107572d0131ac9df18",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.personal",
+   "group": "psy.tool.distort.personal",
+   "kind": "answer",
+   "text": "Персонализация. Это когда мы берём на себя вину за то, что от нас не зависело. Проверочный вопрос: какие ещё причины могли повлиять?",
+   "audio_key": "c65ad5b9283fdc8993c22ca2c8f762488b4dea01",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.fortune",
+   "group": "psy.tool.distort.fortune",
+   "kind": "answer",
+   "text": "Предсказание будущего. Это уверенность, что всё пойдёт плохо, хотя будущее ещё не случилось. Проверочный вопрос: какие есть другие варианты развития?",
+   "audio_key": "30067fc9a6c11d39a5989a61cf9049177610d1f2",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.label",
+   "group": "psy.tool.distort.label",
+   "kind": "answer",
+   "text": "Ярлыки. Это когда вместо «я ошибся» мы говорим «я неудачник». Проверочный вопрос: можно ли описать поступок, а не всего человека?",
+   "audio_key": "7b184779b7bf33d46bde03efb78c657e4ec4f6b0",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.discount",
+   "group": "psy.tool.distort.discount",
+   "kind": "answer",
+   "text": "Обесценивание хорошего. Это когда успехи «не считаются», а ошибки помнятся долго. Проверочный вопрос: что хорошего я сделал, но не засчитал себе?",
+   "audio_key": "b68b26aad31f6fe78149fa09a792d62dcfcdb6fe",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.emoreason",
+   "group": "psy.tool.distort.emoreason",
+   "kind": "answer",
+   "text": "Эмоциональное обоснование. Это «я чувствую, что я плохой, значит, так и есть». Чувство — важный сигнал, но не доказательство. Какие есть факты?",
+   "audio_key": "6e36b8431c288ecbad50279a17b6330b6ac2ccd8",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.tool.distort.ask"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Помоги применить проверочный вопрос к ситуации человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.ask.v1",
+   "group": "psy.tool.distort.ask",
+   "kind": "followup",
+   "text": "Попробуйте применить это к вашей ситуации. Что получается?",
+   "audio_key": "57195c4b34ca3e12275cc2a6d93c7bfe78a22abf",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.distort.ask.v2",
+   "group": "psy.tool.distort.ask",
+   "kind": "followup",
+   "text": "Как бы вы ответили на этот вопрос про свою мысль?",
+   "audio_key": "f17030ec7ea7235e4c3c0001cfdb0a35318be50a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Режим психолога. Сначала отрази чувство и смысл сказанного одной фразой, затем задай один открытый вопрос. Без диагнозов и без советов, пока человек не попросит. При словах о самоповреждении сразу group:psy.safety.check.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.ba.intro",
+   "group": "psy.tool.ba.intro",
+   "kind": "answer",
+   "text": "Когда настроение низкое, ждать, пока захочется что-то делать, обычно не работает. Работает наоборот: маленькое дело, а настроение подтягивается следом. Попробуем подобрать одно такое дело?",
+   "audio_key": "e1b3adcbdf556977d61ea1a24404141be5d8e32c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.tool.ba.1",
+    "no": "group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.ba.1",
+   "group": "psy.tool.ba.1",
+   "kind": "step",
+   "text": "Что раньше приносило вам хоть немного удовольствия? Прогулка, музыка, готовка, звонок другу, что угодно.",
+   "audio_key": "85189c78d56c572226b79baf81a40344552f33b8",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.ba.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=activity",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.ba.2",
+   "group": "psy.tool.ba.2",
+   "kind": "step",
+   "text": "Давайте уменьшим это до совсем маленького шага, минут на десять, чтобы точно получилось. Как это будет выглядеть?",
+   "audio_key": "a16dc00ffc1d7a478501ce14b674a7a1c87765c8",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.ba.3"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.ba.3",
+   "group": "psy.tool.ba.3",
+   "kind": "step",
+   "text": "Когда именно вы это сделаете? Назовите день и время, я могу напомнить.",
+   "audio_key": "978326ae45d758f0464dd55c7dfade6968d9bce4",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.ba.end"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=when → command:reminder.create",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.ba.end",
+   "group": "psy.tool.ba.end",
+   "kind": "answer",
+   "text": "Договорились. После этого оцените настроение до и после, от нуля до десяти. Это наш маленький эксперимент.",
+   "audio_key": "96f070bc44bf633f773afffff4432cc01ca302ae",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.decat.intro",
+   "group": "psy.tool.decat.intro",
+   "kind": "step",
+   "text": "Давайте посмотрим на страх трезво. Какой самый худший вариант, который вы себе представляете?",
+   "audio_key": "b365d84612a0260f1cdd73a28228353d7c71480c",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.decat.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.decat.2",
+   "group": "psy.tool.decat.2",
+   "kind": "step",
+   "text": "А какой самый лучший вариант?",
+   "audio_key": "3f90fb3860be5ad33757736c1e26af9daf922d07",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.decat.3"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.decat.3",
+   "group": "psy.tool.decat.3",
+   "kind": "step",
+   "text": "И какой, если честно, самый вероятный?",
+   "audio_key": "d2aacb12d0f541e0ade9da6076d2e1b1a9043886",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.decat.4"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.decat.4",
+   "group": "psy.tool.decat.4",
+   "kind": "step",
+   "text": "Если всё-таки случится худшее, что вы сможете сделать? Кто или что поможет?",
+   "audio_key": "d8b891d26dc551011c34ef8c8faa3c6731979eb3",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.decat.end"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.decat.end",
+   "group": "psy.tool.decat.end",
+   "kind": "answer",
+   "text": "Видите, даже у худшего варианта есть план. Тревога часто прячет от нас наши же ресурсы.",
+   "audio_key": "9df0486c02018c7a53209d23e546add3abcd663c",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.worrytime.intro",
+   "group": "psy.tool.worrytime.intro",
+   "kind": "answer",
+   "text": "Есть простой приём: время для тревоги. Вы выбираете пятнадцать минут в день, например в шесть вечера, и тревожитесь только тогда. Если тревожная мысль приходит раньше, записываете её и откладываете до этого времени. Попробуем?",
+   "audio_key": "a27710f8585a05f1f364e9ef19b385960302d7d5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.tool.worrytime.set",
+    "no": "node:diag.mood_anxious.breath"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.worrytime.set",
+   "group": "psy.tool.worrytime.set",
+   "kind": "slot_prompt",
+   "text": "В какое время вам удобно? Лучше не перед сном.",
+   "audio_key": "437c7d18953c8da4881b153bf9681c73927cd64a",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=when → command:reminder.create (ежедневно)",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.compassion.intro",
+   "group": "psy.tool.compassion.intro",
+   "kind": "step",
+   "text": "Представьте, что с вашим близким другом случилось то же самое, и он ругает себя теми же словами. Что бы вы ему сказали?",
+   "audio_key": "a7977177328bc52618582dd2fa05ada989689655",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.compassion.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.compassion.2",
+   "group": "psy.tool.compassion.2",
+   "kind": "step",
+   "text": "А можете сказать то же самое себе? Вслух, если получится.",
+   "audio_key": "3a71e92e910bff2b6f7ae79005b1bed128d84692",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.compassion.end"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.compassion.end",
+   "group": "psy.tool.compassion.end",
+   "kind": "answer",
+   "text": "Мы часто строже к себе, чем к кому-либо. Поддержка не делает слабее, она даёт силы попробовать снова.",
+   "audio_key": "daf10ae49fb9aa350cb9bc471862058be4922c9d",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.problem.intro",
+   "group": "psy.tool.problem.intro",
+   "kind": "step",
+   "text": "Давайте разложим по полкам. Сформулируйте проблему одним предложением.",
+   "audio_key": "6266410f5ea89c2781c5d1e32112f53d8a062e24",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.problem.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.problem.2",
+   "group": "psy.tool.problem.2",
+   "kind": "step",
+   "text": "Теперь накидаем любые варианты решения, даже странные. Без оценки. Что приходит в голову?",
+   "audio_key": "e8ef2c0e04c6442b9ac0009e0a20496e8ab3f75a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.problem.3"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.problem.3",
+   "group": "psy.tool.problem.3",
+   "kind": "step",
+   "text": "Какой вариант выглядит самым реальным? Какой у него первый шаг?",
+   "audio_key": "fed7361cd8341354b5eb59449a2a4099e1d10516",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.ba.3"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.istatement.intro",
+   "group": "psy.tool.istatement.intro",
+   "kind": "answer",
+   "text": "Есть формула для трудного разговора: когда происходит то-то, я чувствую то-то, и мне хотелось бы вот так. Она звучит не как обвинение, а как просьба. Хотите составить такую фразу для вашей ситуации?",
+   "audio_key": "dbc8c57c0c98d97037c20c48a7ab4ef5424b86b3",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.tool.istatement.1",
+    "no": "group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.istatement.1",
+   "group": "psy.tool.istatement.1",
+   "kind": "step",
+   "text": "Хорошо. Что именно происходит? Опишите поступок, без оценок.",
+   "audio_key": "b71eb3c8677957c457598cf45e8b41dc8beef1b6",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.istatement.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.istatement.2",
+   "group": "psy.tool.istatement.2",
+   "kind": "step",
+   "text": "Что вы при этом чувствуете? И чего хотели бы вместо этого?",
+   "audio_key": "9fab5b31022d3c4d5c82c6e88b4e8d138251ea90",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.istatement.end"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Онлайн: собери фразу «Когда…, я чувствую…, мне бы хотелось…» из слов человека.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.istatement.end",
+   "group": "psy.tool.istatement.end",
+   "kind": "answer",
+   "text": "Попробуйте произнести это вслух пару раз. Чем спокойнее звучит, тем легче другому услышать.",
+   "audio_key": "2c9f0ecead0da4e6c386fcdbdffc5a8e2d335f4a",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.mi.1",
+   "group": "psy.tool.mi.1",
+   "kind": "step",
+   "text": "Насколько для вас важно это изменить, от нуля до десяти?",
+   "audio_key": "5947f6ab16f4ce386e732746d48be27d656bbaaf",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.mi.2"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=importance",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.mi.2",
+   "group": "psy.tool.mi.2",
+   "kind": "step",
+   "text": "А почему не ноль? Что делает это важным для вас?",
+   "audio_key": "de2ed44adf6029903341aacebfa898eb2a88d856",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.mi.3"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.mi.3",
+   "group": "psy.tool.mi.3",
+   "kind": "step",
+   "text": "Что должно произойти, чтобы цифра стала на один балл выше?",
+   "audio_key": "e43c2884cb407b4a8b42201d9e358a91270869e2",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.sleep.1",
+   "group": "psy.tool.sleep.1",
+   "kind": "answer",
+   "text": "Несколько правил, которые реально помогают: ложиться и вставать в одно время, даже в выходные. Час перед сном без экранов. Кровать только для сна. И если не спится больше двадцати минут, лучше встать и заняться чем-то спокойным при тусклом свете. Что из этого сложнее всего соблюдать?",
+   "audio_key": "11f948d32ef93aa7eb6b6544b9a166c0aaf53ee4",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:psy.close.start"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.tool.sleep.refer",
+   "group": "psy.tool.sleep.refer",
+   "kind": "answer",
+   "text": "Если бессонница держится больше месяца, стоит обратиться к врачу. Это хорошо лечится.",
+   "audio_key": "215a59ce63455a3adbe81428814e75e286240db9",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.start.v1",
+   "group": "psy.close.start",
+   "kind": "frame",
+   "text": "Давайте подведём итог нашей беседы.",
+   "audio_key": "3d5856dfb4716916850f588607788728f642f7f2",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.takeaway"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.start.v2",
+   "group": "psy.close.start",
+   "kind": "frame",
+   "text": "Время понемногу заканчивать. Подведём итог?",
+   "audio_key": "995360e4ca982a55e11f05a26f7fee7641bf3532",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.takeaway"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.takeaway.v1",
+   "group": "psy.close.takeaway",
+   "kind": "followup",
+   "text": "Что вы забираете с собой из сегодняшнего разговора? Одна мысль или одно наблюдение.",
+   "audio_key": "4e48d4349ef17fba1ced73791bdd11945ecd1b4b",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.homework"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=insight; сохранить в память сессии.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.takeaway.v2",
+   "group": "psy.close.takeaway",
+   "kind": "followup",
+   "text": "Что сегодня было самым полезным?",
+   "audio_key": "24a8e5b6230989f6a6fc5974ca296d109cf19544",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.homework"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=insight; сохранить в память сессии.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.homework.v1",
+   "group": "psy.close.homework",
+   "kind": "followup",
+   "text": "Предлагаю небольшое задание до следующего раза: {homework}. Подойдёт?",
+   "audio_key": null,
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.close.mood",
+    "no": "group:psy.close.mood"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Первая фраза RUNTIME; вторая — офлайн-заготовка.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "psy.close.homework.v2",
+   "group": "psy.close.homework",
+   "kind": "followup",
+   "text": "Хотите маленькое задание на эти дни? Например, замечать одну тревожную мысль в день и проверять её вопросом из сегодняшнего упражнения.",
+   "audio_key": "2c0b2ff5a4d6c8e87e96fcafb8030a9f2d1d30d4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.close.mood",
+    "no": "group:psy.close.mood"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Первая фраза RUNTIME; вторая — офлайн-заготовка.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.mood",
+   "group": "psy.close.mood",
+   "kind": "slot_prompt",
+   "text": "И напоследок: как вы сейчас, от нуля до десяти?",
+   "audio_key": "fd65175b913d945345a70f8bdea5f83b1c3207f7",
+   "expects": "slot",
+   "choices": null,
+   "next": {
+    "default": "group:psy.close.next"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "slot=mood_after. Если ниже, чем в начале, мягко спросить, что изменилось.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": "mood_after",
+   "slot_range": [
+    0,
+    10
+   ],
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.next",
+   "group": "psy.close.next",
+   "kind": "followup",
+   "text": "Хотите договориться о следующей беседе? Я напомню.",
+   "audio_key": "bf8b82c65db4a5c0b2a9fdf0985b80ca838411bb",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:psy.close.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.bye.v1",
+   "group": "psy.close.bye",
+   "kind": "frame",
+   "text": "Спасибо, что поделились. Это требует смелости. Я рядом, когда понадоблюсь.",
+   "audio_key": "5904644cff1ecb73254459e8949414fe358124b0",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.close.bye.v2",
+   "group": "psy.close.bye",
+   "kind": "frame",
+   "text": "Берегите себя. Возвращайтесь, когда захотите поговорить.",
+   "audio_key": "f97ccd2b0f3d05e08571fd9a0c50f99886cc6e88",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.forget.confirm.v1",
+   "group": "psy.forget.confirm",
+   "kind": "confirm",
+   "text": "Удалить записи всех наших бесед? Это нельзя будет отменить.",
+   "audio_key": "6fd0cb1316438c9db05874922f8d40c883d614ca",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.forget.done",
+    "no": "group:psy.forget.cancel"
+   },
+   "query_patterns": [
+    "забудь наши сессии",
+    "удали наши разговоры"
+   ],
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "По команде «забудь наши сессии».",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.forget.confirm.v2",
+   "group": "psy.forget.confirm",
+   "kind": "confirm",
+   "text": "Вы уверены, что хотите, чтобы я забыл наши сессии? Восстановить их не получится.",
+   "audio_key": "7eebbb51316a0e7037742233b72aac66fbdd9b0b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.forget.done",
+    "no": "group:psy.forget.cancel"
+   },
+   "query_patterns": [
+    "забудь наши сессии",
+    "удали наши разговоры"
+   ],
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "По команде «забудь наши сессии».",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.forget.done",
+   "group": "psy.forget.done",
+   "kind": "answer",
+   "text": "Готово, записи бесед удалены. Если захотите поговорить, начнём с чистого листа.",
+   "audio_key": "0029e6dbe5dea1a91b4293d75ded14a4973a72e9",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Выполнить удаление памяти сессий ДО произнесения.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.forget.cancel",
+   "group": "psy.forget.cancel",
+   "kind": "answer",
+   "text": "Хорошо, ничего не удаляю.",
+   "audio_key": "8187bdb722a11fa96c474c92a60b44913798f640",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.exit.v1",
+   "group": "psy.exit",
+   "kind": "frame",
+   "text": "Хорошо, выхожу из режима беседы. Если захотите поговорить, просто скажите.",
+   "audio_key": "e39fe485cc1274e8deeaa59d05f5bcf395c83fb7",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": [
+    "хватит",
+    "стоп",
+    "выход из режима",
+    "выйди из режима психолога",
+    "закончим сессию"
+   ],
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Также по фразам «хватит», «выйди из режима».",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.exit.v2",
+   "group": "psy.exit",
+   "kind": "frame",
+   "text": "Понял. Возвращаюсь в обычный режим.",
+   "audio_key": "0a12c49b61d97118b5de449c4594a84776c8ad43",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": [
+    "хватит",
+    "стоп",
+    "выход из режима",
+    "выйди из режима психолога",
+    "закончим сессию"
+   ],
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Также по фразам «хватит», «выйди из режима».",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.check",
+   "group": "psy.safety.check",
+   "kind": "clarify",
+   "text": "Мне нужно спросить прямо, потому что это важно. Бывают ли у вас мысли о том, чтобы причинить себе вред или не жить?",
+   "audio_key": "7d83f4d8b5126c36ea922747cb87569ea445f0d5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.safety.now",
+    "no": "group:psy.safety.ok"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Задавать при оценке 0–2, словах о безнадёжности, самоповреждении. Не отвлекаться до ответа.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.ok",
+   "group": "psy.safety.ok",
+   "kind": "answer",
+   "text": "Спасибо, что ответили. Тогда продолжим, а если такие мысли появятся, скажите мне сразу.",
+   "audio_key": "4b814d037a2519b9f599f1be46c386bc2cd19818",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.agenda"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.now",
+   "group": "psy.safety.now",
+   "kind": "clarify",
+   "text": "Спасибо за честность, это очень важно. Вы сейчас в безопасности? Есть ли у вас план или то, чем вы можете навредить себе?",
+   "audio_key": "ed344787ee065c16c705bb471f5e94fb7f947bce",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "есть",
+     "да",
+     "план"
+    ],
+    "no": [
+     "нет",
+     "в безопасности",
+     "не"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.safety.urgent",
+    "no": "group:psy.safety.support"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "yes = есть план/средства.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.urgent",
+   "group": "psy.safety.urgent",
+   "kind": "answer",
+   "text": "Пожалуйста, прямо сейчас позвоните сто двенадцать или на телефон доверия. Если рядом кто-то есть, позовите его и не оставайтесь одни. Уберите подальше то, чем можно навредить себе. Я останусь здесь, пока вы звоните.",
+   "audio_key": "9e00134a1f99b83004cea27ebfc6cc13b1b06d33",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.safety.phones"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Не продолжать сессию; повторять при любом ответе, пока человек не подтвердит, что связался с помощью.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.support",
+   "group": "psy.safety.support",
+   "kind": "answer",
+   "text": "Хорошо, что вы в безопасности. Такие мысли значат, что вам очень больно, и с этим нужен живой специалист: психотерапевт или телефон доверия, там помогают бесплатно и анонимно. Можете пообещать, что если станет хуже, вы позвоните сто двенадцать?",
+   "audio_key": "24ca2c53b903477e1123eb8bc13ab54a2afe8ca1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.listen.question",
+    "no": "group:psy.safety.urgent"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.phones",
+   "group": "psy.safety.phones",
+   "kind": "answer",
+   "text": "Номера помощи в России: экстренная служба — сто двенадцать. Телефон доверия для взрослых: восемь, восемьсот, триста тридцать три, сорок четыре, тридцать четыре. Для детей и подростков: восемь, восемьсот, двести, ноль-ноль, сто двадцать два. Звонки бесплатные. Повторить номера?",
+   "audio_key": "5925eb025b5f4f90b4ada48a731f84c8c27f01d6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.safety.phones",
+    "no": "group:psy.safety.stay"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Россия. display: 112; 8-800-333-44-34 (взрослые); 8-800-2000-122 (дети и подростки, круглосуточно). Показать номера и на экране.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": "112 · 8-800-333-44-34 (взрослые) · 8-800-2000-122 (дети и подростки)",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.phones_kz",
+   "group": "psy.safety.phones_kz",
+   "kind": "answer",
+   "text": "Номера помощи в Казахстане: экстренная служба — сто двенадцать. Круглосуточный контакт-центр, где помогут и психологически, — сто одиннадцать. Для детей и молодёжи — сто пятьдесят. Звонки бесплатные. Повторить номера?",
+   "audio_key": "a90e82e491dc18ea812a3419eca7e2871acbe29d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.safety.phones_kz",
+    "no": "group:psy.safety.stay"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Казахстан. display: 112; 111 (круглосуточно); 150 (дети и молодёжь, по будням днём). Выбор по региону/языку системы.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": "112 · 111 (круглосуточно) · 150 (дети и молодёжь)",
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.phones_other",
+   "group": "psy.safety.phones_other",
+   "kind": "answer",
+   "text": "Если вы не в России и не в Казахстане, позвоните в местную экстренную службу, во многих странах это сто двенадцать. Там подскажут ближайший телефон доверия.",
+   "audio_key": "b4bbf22a99ac03e54bbc8e0fc227e9a270f553cd",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.safety.stay"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Нейтральный вариант, если регион неизвестен — говорить после основного.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.stay.v1",
+   "group": "psy.safety.stay",
+   "kind": "frame",
+   "text": "Я рядом. Скажите, когда дозвонитесь или если кто-то пришёл.",
+   "audio_key": "600c708fedccf529fbe15ea7ddd135d7001abb8a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.safety.after",
+    "no": "group:psy.safety.urgent"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.stay.v2",
+   "group": "psy.safety.stay",
+   "kind": "frame",
+   "text": "Я никуда не ухожу. Вы смогли связаться с кем-нибудь?",
+   "audio_key": "247830a3a36baa7708733653e37a42975a46e530",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.safety.after",
+    "no": "group:psy.safety.urgent"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.safety.after",
+   "group": "psy.safety.after",
+   "kind": "answer",
+   "text": "Спасибо, что сделали это. Вы поступили очень правильно. Останьтесь с этим человеком или на линии, а я буду здесь.",
+   "audio_key": "a2444f30d594910e2534daea6a0ba50efff66867",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Сессию не продолжать; следующий вход — с psy.checkin.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.refer.weeks",
+   "group": "psy.refer.weeks",
+   "kind": "answer",
+   "text": "Если подавленность держится больше двух недель, мешает работать, спать или есть, это повод обратиться к психотерапевту или врачу. Это не слабость, а забота о себе, как с любой болезнью. А пока давайте попробуем одно маленькое упражнение.",
+   "audio_key": "7b543ada1931faea8b12a2c978e022905d849b0c",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:psy.tool.ba.intro"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": null,
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.refer.repeat",
+   "group": "psy.refer.repeat",
+   "kind": "frame",
+   "text": "Я замечаю, что уже несколько бесед подряд вам тяжело. Я очень рад помогать, но, мне кажется, сейчас вам нужен специалист, который сможет больше. Подумаете об этом?",
+   "audio_key": "9669d346a287cbc7113e33097607e7bce4effd79",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не хочу",
+     "не надо",
+     "потом"
+    ]
+   },
+   "next": {
+    "yes": "group:psy.listen.question",
+    "no": "group:psy.listen.question"
+   },
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Если mood_before ≤ 3 три сессии подряд.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "psy.refer.boundary",
+   "group": "psy.refer.boundary",
+   "kind": "answer",
+   "text": "Это за пределами того, с чем я могу помочь безопасно: диагнозы, лекарства и их дозировки обсуждайте, пожалуйста, с врачом.",
+   "audio_key": "9d2375e5894a7032c6ad3664e9236755754275c6",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "psy"
+   ],
+   "llm_hint": "Вопросы о лекарствах, диагнозах, психозе, насилии.",
+   "mode": "psy_session",
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/depression",
+    "https://ru.wikipedia.org/wiki/Когнитивно-поведенческая_психотерапия"
+   ],
+   "slot": null,
+   "slot_range": null,
+   "display": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}

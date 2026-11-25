@@ -1,0 +1,3990 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "E",
+ "batch": "E1",
+ "title": "Офлайн-игры",
+ "created": "2026-11-25",
+ "nodes": [
+  {
+   "id": "game.menu.v1",
+   "group": "game.menu",
+   "kind": "clarify",
+   "text": "Давайте поиграем! Могу загадать загадку, устроить викторину, сыграть в города, в «угадай число» или в «что бы вы выбрали». Во что играем?",
+   "audio_key": "8962c0c88cbc6ef63831ae24f1d339eb61b075fd",
+   "expects": "choice",
+   "choices": {
+    "riddle": [
+     "загад"
+    ],
+    "quiz": [
+     "виктор",
+     "вопрос"
+    ],
+    "cities": [
+     "город"
+    ],
+    "number": [
+     "числ",
+     "угада"
+    ],
+    "wyr": [
+     "выбрал",
+     "выбор"
+    ]
+   },
+   "next": {
+    "riddle": "group:game.riddle.any",
+    "quiz": "group:game.quiz.any",
+    "cities": "command:game.cities",
+    "number": "command:game.guess_number",
+    "wyr": "group:game.wyr.any",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "давай поиграем",
+    "поиграй со мной",
+    "мне скучно",
+    "во что поиграем",
+    "сыграем"
+   ],
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.menu.v2",
+   "group": "game.menu",
+   "kind": "clarify",
+   "text": "С удовольствием, сэр. На выбор: загадки, викторина, города, угадай число или «что бы вы выбрали». Что больше нравится?",
+   "audio_key": "9cc2d99351097d8e870fb5eb859ae1e95f2b7051",
+   "expects": "choice",
+   "choices": {
+    "riddle": [
+     "загад"
+    ],
+    "quiz": [
+     "виктор",
+     "вопрос"
+    ],
+    "cities": [
+     "город"
+    ],
+    "number": [
+     "числ",
+     "угада"
+    ],
+    "wyr": [
+     "выбрал",
+     "выбор"
+    ]
+   },
+   "next": {
+    "riddle": "group:game.riddle.any",
+    "quiz": "group:game.quiz.any",
+    "cities": "command:game.cities",
+    "number": "command:game.guess_number",
+    "wyr": "group:game.wyr.any",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "давай поиграем",
+    "поиграй со мной",
+    "мне скучно",
+    "во что поиграем",
+    "сыграем"
+   ],
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.correct.v1",
+   "group": "game.correct",
+   "kind": "frame",
+   "text": "Верно, сэр!",
+   "audio_key": "be09451ff679d52ceb6506f16263a091493793dc",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.correct.v2",
+   "group": "game.correct",
+   "kind": "frame",
+   "text": "Абсолютно точно.",
+   "audio_key": "9bd9f0e7bd415e8f2da878f2a627f1c7f525a030",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.correct.v3",
+   "group": "game.correct",
+   "kind": "frame",
+   "text": "Правильно! Впечатляет.",
+   "audio_key": "5d21334b0f5de653fe7db46d918d76662087f6e0",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.correct.v4",
+   "group": "game.correct",
+   "kind": "frame",
+   "text": "В точку.",
+   "audio_key": "753b66adb910cb6c466c3d771ff9276ebdb39a0b",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wrong.v1",
+   "group": "game.wrong",
+   "kind": "frame",
+   "text": "Не совсем. Даю подсказку.",
+   "audio_key": "a6ee3178eff04f2b15a6b8f5ad769f6851393b8c",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wrong.v2",
+   "group": "game.wrong",
+   "kind": "frame",
+   "text": "Мимо, но близко. Подсказка.",
+   "audio_key": "a81bfed95eaebc51ced2acfe406b83632c5c4fe5",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wrong.v3",
+   "group": "game.wrong",
+   "kind": "frame",
+   "text": "Не угадали. Вот подсказка.",
+   "audio_key": "cab99d41f766273552bba212b4a764b17d05a117",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.more.v1",
+   "group": "game.more",
+   "kind": "followup",
+   "text": "Ещё одну?",
+   "audio_key": "c86fa0b2d5ffc017306ea883e4f29894066d5747",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.more.v2",
+   "group": "game.more",
+   "kind": "followup",
+   "text": "Продолжим?",
+   "audio_key": "2ce51e72e013a99e77c76fdd6431b786372ffb32",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.more.v3",
+   "group": "game.more",
+   "kind": "followup",
+   "text": "Ещё разок?",
+   "audio_key": "f36a97e9c76f0aa05c7014756bf87e76160e44fb",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.giveup.v1",
+   "group": "game.giveup",
+   "kind": "frame",
+   "text": "Сдаётесь? Тогда скажу ответ.",
+   "audio_key": "3a9a41c71aa5d651c8a2e6662337a4104a5ceb22",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.giveup.v2",
+   "group": "game.giveup",
+   "kind": "frame",
+   "text": "Ничего страшного, открываю ответ.",
+   "audio_key": "ed71eb5264df5310d819cb7227118e078e37d5ba",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.bye.v1",
+   "group": "game.bye",
+   "kind": "frame",
+   "text": "Хорошая была игра, сэр. Зовите, когда захотите ещё.",
+   "audio_key": "80f0d66581d34c80d47f60af55ebf25ee6bdbdec",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.bye.v2",
+   "group": "game.bye",
+   "kind": "frame",
+   "text": "Спасибо за игру! Было весело.",
+   "audio_key": "f1f58e1e1bb0abb233d0ca909a0cf90506d07e1a",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.score.v1",
+   "group": "game.score",
+   "kind": "frame",
+   "text": "Вы ответили правильно на {right} из {total}.",
+   "audio_key": null,
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "Подставь счёт текущей игры.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "game.score.v2",
+   "group": "game.score",
+   "kind": "frame",
+   "text": "Итог: {right} из {total}. Достойно, сэр.",
+   "audio_key": null,
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "Подставь счёт текущей игры.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "game.riddle.01.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Зимой и летом одним цветом.",
+   "audio_key": "be55387e828b465ccb183fb03191d35a516613e0",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ёлк",
+     "ель",
+     "сосн"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.01.hint"
+   },
+   "query_patterns": [
+    "загадай загадку",
+    "загадка"
+   ],
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.01.hint",
+   "group": "game.riddle.01.hint",
+   "kind": "step",
+   "text": "Это дерево, и его наряжают на Новый год.",
+   "audio_key": "0ba19f6b6145b0010f0918be79272947aa33dc95",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ёлк",
+     "ель",
+     "сосн"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.01.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.01.reveal",
+   "group": "game.riddle.01.reveal",
+   "kind": "answer",
+   "text": "Это ёлка. Ещё загадку?",
+   "audio_key": "19bf8d82424392e2c4d63d183d49a4fb6eb954cc",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.02.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Не лает, не кусает, а в дом не пускает.",
+   "audio_key": "7e01c9391371851fb455ca7717c32ba9b22f1b3a",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "замок",
+     "замк"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.02.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.02.hint",
+   "group": "game.riddle.02.hint",
+   "kind": "step",
+   "text": "Он висит на двери, а открывается ключом.",
+   "audio_key": "50e44e44a148d119729546002f894cb06cfb3268",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "замок",
+     "замк"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.02.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.02.reveal",
+   "group": "game.riddle.02.reveal",
+   "kind": "answer",
+   "text": "Это замок. Ещё загадку?",
+   "audio_key": "60af9f50ace24774b0044df8911925ac892bcd5f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.03.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Сидит дед, во сто шуб одет. Кто его раздевает, тот слёзы проливает.",
+   "audio_key": "58989b0f713f441d721b215c24f6ed30dd140cf0",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "лук"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.03.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.03.hint",
+   "group": "game.riddle.03.hint",
+   "kind": "step",
+   "text": "Это овощ, и он щиплет глаза.",
+   "audio_key": "be27c1f0334bb7ee61c959186cc0b0acf545ba1a",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "лук"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.03.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.03.reveal",
+   "group": "game.riddle.03.reveal",
+   "kind": "answer",
+   "text": "Это лук. Ещё загадку?",
+   "audio_key": "a368d8d0d777d2bd5d5a893fbb643eb3cfef5e61",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.04.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Без окон, без дверей, полна горница людей.",
+   "audio_key": "1a871f542c060e657e296950ee27153458c40ec3",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "огур"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.04.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.04.hint",
+   "group": "game.riddle.04.hint",
+   "kind": "step",
+   "text": "Он зелёный и растёт на грядке.",
+   "audio_key": "fed9afd506b9c77978dcd0c2e7ac92cd220aec47",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "огур"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.04.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.04.reveal",
+   "group": "game.riddle.04.reveal",
+   "kind": "answer",
+   "text": "Это огурец. Ещё загадку?",
+   "audio_key": "4fe42cb85de10de53da4ab61b9d0c299eed56736",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.05.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что можно увидеть с закрытыми глазами?",
+   "audio_key": "f59dd874da9e025b313c44b8f6e230858080f191",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "сон",
+     "сны"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.05.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.05.hint",
+   "group": "game.riddle.05.hint",
+   "kind": "step",
+   "text": "Это бывает ночью.",
+   "audio_key": "704d70fc147235c8825bdb2fa4ef1c2264f13e41",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "сон",
+     "сны"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.05.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.05.reveal",
+   "group": "game.riddle.05.reveal",
+   "kind": "answer",
+   "text": "Сон. Ещё загадку?",
+   "audio_key": "c7644265be092e74ff445a9ece2877830781e760",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.06.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Чем больше из неё берёшь, тем больше она становится.",
+   "audio_key": "e25ba6258b152e41efb1facd6d1f71ae5c4cef96",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ям"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.06.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.06.hint",
+   "group": "game.riddle.06.hint",
+   "kind": "step",
+   "text": "Её копают лопатой.",
+   "audio_key": "d5515b8b6cc4b94346e7fea688e1024271085254",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ям"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.06.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.06.reveal",
+   "group": "game.riddle.06.reveal",
+   "kind": "answer",
+   "text": "Яма. Ещё загадку?",
+   "audio_key": "577fa98291de447994168b92945405ca3f658a43",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.07.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что принадлежит вам, но другие пользуются этим чаще?",
+   "audio_key": "33a8438684788cc8df1c474c147e2f61b352d7ba",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "им",
+     "имя"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.07.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.07.hint",
+   "group": "game.riddle.07.hint",
+   "kind": "step",
+   "text": "Вас так зовут.",
+   "audio_key": "e50d43c18ee31008465c49e0f1b03269ab86512a",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "им",
+     "имя"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.07.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.07.reveal",
+   "group": "game.riddle.07.reveal",
+   "kind": "answer",
+   "text": "Ваше имя. Ещё загадку?",
+   "audio_key": "2f41058aa7f3a83fae8d431c6ab31e7f32c46949",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.08.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что всегда идёт, но никогда не приходит?",
+   "audio_key": "d8679951a32272bf96948e16f449ac37fe77408c",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "завтра",
+     "врем"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.08.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.08.hint",
+   "group": "game.riddle.08.hint",
+   "kind": "step",
+   "text": "Наступает каждый день, но сегодня его нет.",
+   "audio_key": "50e84f46ef8a6537ae0a6612bf27c7b61fc0c084",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "завтра",
+     "врем"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.08.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.08.reveal",
+   "group": "game.riddle.08.reveal",
+   "kind": "answer",
+   "text": "Завтра. Ещё загадку?",
+   "audio_key": "96c64d804b78ee6f84f402a6edb3c88cc903652d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.09.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Летит без крыльев, плачет без глаз.",
+   "audio_key": "0fabc8a000c3d39bedbad17ca27a085849718018",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "туч",
+     "облак",
+     "дожд"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.09.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.09.hint",
+   "group": "game.riddle.09.hint",
+   "kind": "step",
+   "text": "Она серая и бывает перед дождём.",
+   "audio_key": "94a69842ac0299b91bba7bacf336bfdcd861204e",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "туч",
+     "облак",
+     "дожд"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.09.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.09.reveal",
+   "group": "game.riddle.09.reveal",
+   "kind": "answer",
+   "text": "Это туча. Ещё загадку?",
+   "audio_key": "95a0d5d1ca5838b62166c593764d1f914e42794f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.10.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Какой рукой лучше размешивать чай?",
+   "audio_key": "3021f17ca6e721ed01a47feacd710ae8aa869309",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ложк"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.10.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.10.hint",
+   "group": "game.riddle.10.hint",
+   "kind": "step",
+   "text": "Подумайте, чем вообще размешивают чай.",
+   "audio_key": "678bc0f87edfb83f05595e006ed17c652fbc1e54",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ложк"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.10.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.10.reveal",
+   "group": "game.riddle.10.reveal",
+   "kind": "answer",
+   "text": "Лучше ложкой, сэр. Ещё загадку?",
+   "audio_key": "86f904bfcea56ad98a5e11fda440383be4a236cd",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.11.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что становится мокрым, когда сушит?",
+   "audio_key": "4197efb8b4e32489b469cd3061e6f6f98ed74b03",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "полотен"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.11.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.11.hint",
+   "group": "game.riddle.11.hint",
+   "kind": "step",
+   "text": "Им вытираются после душа.",
+   "audio_key": "183e47b7dcabeaa857a811f5b5acb0f1ebbd5329",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "полотен"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.11.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.11.reveal",
+   "group": "game.riddle.11.reveal",
+   "kind": "answer",
+   "text": "Полотенце. Ещё загадку?",
+   "audio_key": "2307166651258bd18c92d59d0eb54349914f0a77",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.12.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "У чего есть шея, но нет головы?",
+   "audio_key": "a2a0fe83e8e4af757cc6bd2f5afeab224cee6bec",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "бутыл"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.12.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.12.hint",
+   "group": "game.riddle.12.hint",
+   "kind": "step",
+   "text": "Из неё наливают воду или лимонад.",
+   "audio_key": "301d8a4e4a1df48aae99d14ac306331b0879a9dc",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "бутыл"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.12.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.12.reveal",
+   "group": "game.riddle.12.reveal",
+   "kind": "answer",
+   "text": "У бутылки. Ещё загадку?",
+   "audio_key": "9a4580df48b02674d76e5c548b69923ffcced331",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.13.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что можно сломать, даже не прикасаясь?",
+   "audio_key": "d774c0a0c7d07502893d4dafdafb9984d4201619",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "обещан",
+     "слов",
+     "тишин"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.13.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.13.hint",
+   "group": "game.riddle.13.hint",
+   "kind": "step",
+   "text": "Его дают, когда клянутся что-то сделать.",
+   "audio_key": "8ca74db8f58ddab65eef97ed07b7ea71a889ed06",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "обещан",
+     "слов",
+     "тишин"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.13.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.13.reveal",
+   "group": "game.riddle.13.reveal",
+   "kind": "answer",
+   "text": "Обещание. Тишину, кстати, тоже. Ещё загадку?",
+   "audio_key": "12760f3faaf418f8635641821d7404bd8cce406b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.14.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Сколько месяцев в году имеют двадцать восемь дней?",
+   "audio_key": "281e1ee4ea56e100828a73df04dec52310153193",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "все",
+     "двенадцат",
+     "12"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.14.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.14.hint",
+   "group": "game.riddle.14.hint",
+   "kind": "step",
+   "text": "Подумайте: а в каком месяце нет двадцать восьмого числа?",
+   "audio_key": "67bf277c9ed28b5fe6300d44be113384e6cac3af",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "все",
+     "двенадцат",
+     "12"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.14.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.14.reveal",
+   "group": "game.riddle.14.reveal",
+   "kind": "answer",
+   "text": "Все двенадцать, сэр. Ещё загадку?",
+   "audio_key": "d6e6fb76045611e9ca9a8d41be0a661b7b21ef1e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.15.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что поднимается, но никогда не опускается?",
+   "audio_key": "c2d5bfe10decf73e05e1e6bd3e7c845360c7e904",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "возраст"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.15.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.15.hint",
+   "group": "game.riddle.15.hint",
+   "kind": "step",
+   "text": "Он растёт с каждым днём рождения.",
+   "audio_key": "3ee0a324a3b977bbedd14ad4cdd3b3f0eff83165",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "возраст"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.15.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.15.reveal",
+   "group": "game.riddle.15.reveal",
+   "kind": "answer",
+   "text": "Возраст. Ещё загадку?",
+   "audio_key": "47cd875d452c3764824b0cb8ff0e15dd06d128f0",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.16.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Какое слово всегда пишется неправильно?",
+   "audio_key": "67f66ce381b5957c02729c7be048835709b5829a",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "неправильно"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.16.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.16.hint",
+   "group": "game.riddle.16.hint",
+   "kind": "step",
+   "text": "Ответ спрятан в самом вопросе.",
+   "audio_key": "2a4f29b1e7ff6421afa71a81ee519fa348b65b68",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "неправильно"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.16.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.16.reveal",
+   "group": "game.riddle.16.reveal",
+   "kind": "answer",
+   "text": "Слово «неправильно». Ещё загадку?",
+   "audio_key": "cc628a53e00899e5be74833ca8c979dfa74b3fba",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.17.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что тяжелее: килограмм ваты или килограмм железа?",
+   "audio_key": "fbcb42efb3cfdb2874738ec59b910eb7d41ab23e",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "одинаков",
+     "поровну",
+     "равн",
+     "никто",
+     "ничего"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.17.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.17.hint",
+   "group": "game.riddle.17.hint",
+   "kind": "step",
+   "text": "Сравните сами числа.",
+   "audio_key": "49df58d4bb388080e1bf747988c2f64cd496480f",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "одинаков",
+     "поровну",
+     "равн",
+     "никто",
+     "ничего"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.17.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.17.reveal",
+   "group": "game.riddle.17.reveal",
+   "kind": "answer",
+   "text": "Одинаково, сэр, оба по килограмму. Ещё загадку?",
+   "audio_key": "5695cd892722383bac61b6574ffae582153b3d28",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.18.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Что есть у человека, у кошки и у рояля?",
+   "audio_key": "d0152f59d79c930f01acf3bf4d6a9744ce2cd2aa",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "лап",
+     "клавиш",
+     "хвост",
+     "ножк",
+     "ног"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.18.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.18.hint",
+   "group": "game.riddle.18.hint",
+   "kind": "step",
+   "text": "У рояля их три, на них он стоит.",
+   "audio_key": "a15245ad009522fb37ed1260af93f0abcb403e72",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "лап",
+     "клавиш",
+     "хвост",
+     "ножк",
+     "ног"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.18.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.18.reveal",
+   "group": "game.riddle.18.reveal",
+   "kind": "answer",
+   "text": "Ножки. Ну, у человека ноги, но суть понятна. Ещё загадку?",
+   "audio_key": "5aa0a68171dbd6d0e76e5c93ee6258c3e0a89a40",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.19.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Голубой платок, алый колобок по платку катается, людям улыбается.",
+   "audio_key": "f1336ca63ef46225897d6101f144857f00baf072",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "солнц",
+     "неб"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.19.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.19.hint",
+   "group": "game.riddle.19.hint",
+   "kind": "step",
+   "text": "Колобок светит днём.",
+   "audio_key": "d299f6e56f960c92b30daf69c246cef5179a8313",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "солнц",
+     "неб"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.19.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.19.reveal",
+   "group": "game.riddle.19.reveal",
+   "kind": "answer",
+   "text": "Это небо и солнце. Ещё загадку?",
+   "audio_key": "8a4d2dd42977799cb71f4bc8f1154705bce175e1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.20.q",
+   "group": "game.riddle.any",
+   "kind": "step",
+   "text": "Два кольца, два конца, посередине гвоздик.",
+   "audio_key": "6bacf37b19aceeafca753b149b86617d6f63d608",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ножниц"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.20.hint"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.20.hint",
+   "group": "game.riddle.20.hint",
+   "kind": "step",
+   "text": "Ими режут бумагу.",
+   "audio_key": "d3615a492917b6f0cbf5ce6d63234c2c8e1c04f9",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "ножниц"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "default": "node:game.riddle.20.reveal"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.riddle.20.reveal",
+   "group": "game.riddle.20.reveal",
+   "kind": "answer",
+   "text": "Ножницы. Ещё загадку?",
+   "audio_key": "0643e1256250bf7c061dd0bc484cbceefe6a1fa7",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.riddle.any",
+    "no": "group:game.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "riddle"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.01.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Какая планета самая большая в Солнечной системе: Марс, Юпитер или Сатурн?",
+   "audio_key": "c45e8069c21f23c511f02682bee240960a5c7094",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "юпитер"
+    ],
+    "w1": [
+     "марс"
+    ],
+    "w2": [
+     "сатурн"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.01.explain",
+    "w2": "node:game.quiz.01.explain",
+    "default": "node:game.quiz.01.explain"
+   },
+   "query_patterns": [
+    "викторина",
+    "задай вопрос",
+    "проверь мои знания"
+   ],
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.01.explain",
+   "group": "game.quiz.01.explain",
+   "kind": "answer",
+   "text": "Юпитер. Он больше всех остальных планет вместе взятых. Следующий вопрос?",
+   "audio_key": "477044f152347af6bc96356deafb9399c6eeaaff",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.02.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Сколько струн у обычной гитары: шесть, семь или двенадцать?",
+   "audio_key": "8858ed4543f4dc16249bc42fd00b903ea4870c79",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "шест",
+     "6"
+    ],
+    "w1": [
+     "сем",
+     "7"
+    ],
+    "w2": [
+     "двенадц",
+     "12"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.02.explain",
+    "w2": "node:game.quiz.02.explain",
+    "default": "node:game.quiz.02.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.02.explain",
+   "group": "game.quiz.02.explain",
+   "kind": "answer",
+   "text": "Шесть. Хотя бывают и семиструнные, и двенадцатиструнные. Следующий вопрос?",
+   "audio_key": "8ad3b70b2699e509d7eb43490acfd4abe39a45f9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.03.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Какое животное самое быстрое на суше: лев, гепард или антилопа?",
+   "audio_key": "f2ed5bf8c900fbace2913f258321f4d3a0033ac3",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "гепард"
+    ],
+    "w1": [
+     "лев"
+    ],
+    "w2": [
+     "антилоп"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.03.explain",
+    "w2": "node:game.quiz.03.explain",
+    "default": "node:game.quiz.03.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.03.explain",
+   "group": "game.quiz.03.explain",
+   "kind": "answer",
+   "text": "Гепард, до ста с лишним километров в час на коротком рывке. Следующий вопрос?",
+   "audio_key": "2f86c94869d56cd93a79bc13942f6146333f7d2d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.04.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Кто написал «Войну и мир»: Толстой, Достоевский или Пушкин?",
+   "audio_key": "0ea2cbb073a907e39780fb626a18f98eb4cf70b6",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "толст"
+    ],
+    "w1": [
+     "достоев"
+    ],
+    "w2": [
+     "пушкин"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.04.explain",
+    "w2": "node:game.quiz.04.explain",
+    "default": "node:game.quiz.04.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.04.explain",
+   "group": "game.quiz.04.explain",
+   "kind": "answer",
+   "text": "Лев Толстой. Следующий вопрос?",
+   "audio_key": "1ab8502c7c9ccdfc92b6ec80068437d8eaa7c743",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.05.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Какой газ мы выдыхаем больше, чем вдыхаем: кислород, азот или углекислый газ?",
+   "audio_key": "2dfbd5bc1eed2e338f417314ba2d0163cd5d7227",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "углекисл"
+    ],
+    "w1": [
+     "кислород"
+    ],
+    "w2": [
+     "азот"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.05.explain",
+    "w2": "node:game.quiz.05.explain",
+    "default": "node:game.quiz.05.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.05.explain",
+   "group": "game.quiz.05.explain",
+   "kind": "answer",
+   "text": "Углекислый газ. Следующий вопрос?",
+   "audio_key": "3ffdb01f6ac5a939bf7f75c327a2da45d8bfd135",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.06.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Сколько континентов на Земле: пять, шесть или семь?",
+   "audio_key": "97c7e23c15a65d63c47b66a3286bb40b8cee6a11",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "шест",
+     "6",
+     "сем",
+     "7"
+    ],
+    "w1": [
+     "пят",
+     "5"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.06.explain",
+    "default": "node:game.quiz.06.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.06.explain",
+   "group": "game.quiz.06.explain",
+   "kind": "answer",
+   "text": "Зависит от школы: обычно считают шесть материков, а частей света — шесть или семь. Засчитываю. Следующий вопрос?",
+   "audio_key": "19682203d49f670366a1a9cc95a94f9ede68fd7b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.07.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Какой самый большой океан: Атлантический, Индийский или Тихий?",
+   "audio_key": "82beeec41597c3c0d63edaa0d084a4c999d74b99",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "тих"
+    ],
+    "w1": [
+     "атлант"
+    ],
+    "w2": [
+     "индий"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.07.explain",
+    "w2": "node:game.quiz.07.explain",
+    "default": "node:game.quiz.07.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.07.explain",
+   "group": "game.quiz.07.explain",
+   "kind": "answer",
+   "text": "Тихий. Он занимает почти треть поверхности планеты. Следующий вопрос?",
+   "audio_key": "6c416a09c547b8879266f9f0638f07190f58b01e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.08.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "В каком году человек впервые полетел в космос: в тысяча девятьсот пятьдесят седьмом, шестьдесят первом или шестьдесят девятом?",
+   "audio_key": "58b3b47dfbc91d3afae17110dcefd9c02a75799e",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "61",
+     "шестьдесят перв"
+    ],
+    "w1": [
+     "57",
+     "пятьдесят"
+    ],
+    "w2": [
+     "69",
+     "девят"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.08.explain",
+    "w2": "node:game.quiz.08.explain",
+    "default": "node:game.quiz.08.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.08.explain",
+   "group": "game.quiz.08.explain",
+   "kind": "answer",
+   "text": "В шестьдесят первом, сэр. Юрий Гагарин, двенадцатое апреля. Следующий вопрос?",
+   "audio_key": "aa5f55614ca02dd1e2d70184ee384d96bc340eca",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.09.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Сколько нот в октаве, если считать только белые клавиши: пять, семь или двенадцать?",
+   "audio_key": "f4ac4617bba4b78cb6166f6bbf04f9748d4fc53e",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "сем",
+     "7"
+    ],
+    "w1": [
+     "пят",
+     "5"
+    ],
+    "w2": [
+     "двенадц",
+     "12"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.09.explain",
+    "w2": "node:game.quiz.09.explain",
+    "default": "node:game.quiz.09.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.09.explain",
+   "group": "game.quiz.09.explain",
+   "kind": "answer",
+   "text": "Семь: до, ре, ми, фа, соль, ля, си. Следующий вопрос?",
+   "audio_key": "444a1b12530bde8671f78ed9cc914a4124a382d0",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.10.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Какой металл жидкий при комнатной температуре: ртуть, олово или свинец?",
+   "audio_key": "bcf4eb078ab3c3a18034e10ff0f1ce6110f35164",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "рту"
+    ],
+    "w1": [
+     "олов"
+    ],
+    "w2": [
+     "свин"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.10.explain",
+    "w2": "node:game.quiz.10.explain",
+    "default": "node:game.quiz.10.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.10.explain",
+   "group": "game.quiz.10.explain",
+   "kind": "answer",
+   "text": "Ртуть. Следующий вопрос?",
+   "audio_key": "20b9cf607611f9e041c3200e72de7b5d5b74da77",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.11.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Какая самая длинная река в мире: Нил, Амазонка или Волга?",
+   "audio_key": "1c42553818a6c3bff250ee7dd054b5942c4e1990",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "нил",
+     "амазон"
+    ],
+    "w1": [
+     "волг"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.11.explain",
+    "default": "node:game.quiz.11.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.11.explain",
+   "group": "game.quiz.11.explain",
+   "kind": "answer",
+   "text": "Спорный вопрос: обычно называют Нил, но по некоторым измерениям длиннее Амазонка. Засчитываю. Следующий вопрос?",
+   "audio_key": "5248eb938dbe23e0d9e2a0529ef778e7a9f32f17",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.12.q",
+   "group": "game.quiz.any",
+   "kind": "step",
+   "text": "Сколько костей у взрослого человека: около ста, двухсот или трёхсот?",
+   "audio_key": "3f1841130e4405c8218617c1a158bca918aa9002",
+   "expects": "choice",
+   "choices": {
+    "right": [
+     "двест",
+     "200"
+    ],
+    "w1": [
+     "сто",
+     "100"
+    ],
+    "w2": [
+     "трист",
+     "300"
+    ]
+   },
+   "next": {
+    "right": "group:game.correct",
+    "w1": "node:game.quiz.12.explain",
+    "w2": "node:game.quiz.12.explain",
+    "default": "node:game.quiz.12.explain"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": "После верного ответа произнеси и пояснение.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.quiz.12.explain",
+   "group": "game.quiz.12.explain",
+   "kind": "answer",
+   "text": "Около двухсот шести. Следующий вопрос?",
+   "audio_key": "1c7c7f55e9aa6a7bbda063ff72a4fed0f064a488",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "ещё",
+     "хочу",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "хватит",
+     "не",
+     "стоп",
+     "надоело"
+    ]
+   },
+   "next": {
+    "yes": "group:game.quiz.any",
+    "no": "group:game.score"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "quiz"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.01",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Что бы вы выбрали: уметь летать или быть невидимым?",
+   "audio_key": "a1eb53ea4d9ca703fafb3f71382c13802df509c2",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": [
+    "что бы ты выбрал",
+    "давай дилемму"
+   ],
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.02",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Что лучше: жить без музыки или без кино?",
+   "audio_key": "9e4bf8f655c03eca28b9d94e4cd5b17a5d24c1bf",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.03",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Вы бы предпочли знать все языки мира или играть на любом инструменте?",
+   "audio_key": "c2cab7090d873832756964a7d534939ac7522ad7",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.04",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Что бы вы выбрали: всегда лето или всегда зима?",
+   "audio_key": "65841f783c08fce56b1b912980e9277ba62f28a0",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.05",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Вы бы предпочли путешествовать в прошлое или в будущее?",
+   "audio_key": "718d5c4fcbe1b4d40d308a31d4c6e3d4c15a4857",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.06",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Что лучше: десять лишних лет жизни или десять миллионов прямо сейчас?",
+   "audio_key": "cfe5a316f4afafa073312f0362ee8943b94e24c0",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.07",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Вы бы предпочли жить в большом городе или в доме у леса?",
+   "audio_key": "9fbe96dcdbae604c5bebfc48923ccda84ffd5941",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.08",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Что бы вы выбрали: читать мысли или видеть будущее на минуту вперёд?",
+   "audio_key": "3d3082c081680544e891adab63a23248b3dcbb64",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.09",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Вы бы предпочли никогда не спать или никогда не есть?",
+   "audio_key": "d57faae1df1d3ba139e66ba3431864b4cb97aaef",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.10",
+   "group": "game.wyr.any",
+   "kind": "step",
+   "text": "Что лучше: личный робот-повар или личный водитель?",
+   "audio_key": "3e497bf94cd52c6ead46abe820561dfa55a9c12d",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:game.wyr.react"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game",
+    "wyr"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.react.v1",
+   "group": "game.wyr.react",
+   "kind": "followup",
+   "text": "Интересный выбор, сэр. А почему именно так?",
+   "audio_key": "19b0f2933a57b5570aae8423113dac448a0c12bd",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:game.wyr.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.react.v2",
+   "group": "game.wyr.react",
+   "kind": "followup",
+   "text": "Смело. Я бы, пожалуй, выбрал так же. Следующий вопрос?",
+   "audio_key": "11a12c808623092ffc4f2f2979e1a698188951ac",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:game.wyr.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.wyr.react.v3",
+   "group": "game.wyr.react",
+   "kind": "followup",
+   "text": "Неожиданно! Продолжим?",
+   "audio_key": "1c10d91d65c1edcaa2853124bceed7145c074dc5",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "group:game.wyr.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.start.v1",
+   "group": "game.number.start",
+   "kind": "step",
+   "text": "Я загадал число от одного до ста. Попробуйте угадать.",
+   "audio_key": "e3587bc9df5bc3b833ed0d8f031dbf5c7be98eb6",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "command:game.guess_number",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.start.v2",
+   "group": "game.number.start",
+   "kind": "step",
+   "text": "Число загадано, от одного до ста. Ваша версия?",
+   "audio_key": "834043326bf825d0b3de6210887347112194e736",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "command:game.guess_number",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.higher.v1",
+   "group": "game.number.higher",
+   "kind": "frame",
+   "text": "Больше.",
+   "audio_key": "98a091908fcafb386d6755492096cfd73590ba99",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.higher.v2",
+   "group": "game.number.higher",
+   "kind": "frame",
+   "text": "Моё число больше.",
+   "audio_key": "17d7d4130cfedeebfb4724cfc10e9cc1bc6d00f1",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.lower.v1",
+   "group": "game.number.lower",
+   "kind": "frame",
+   "text": "Меньше.",
+   "audio_key": "9c7398d992ecf3d411f95b7dded24df66bca44fc",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.lower.v2",
+   "group": "game.number.lower",
+   "kind": "frame",
+   "text": "Моё число меньше.",
+   "audio_key": "83df51891513a8d04343ef753883cca295c526ad",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.number.win.v1",
+   "group": "game.number.win",
+   "kind": "frame",
+   "text": "Угадали! С {tries} попытки.",
+   "audio_key": null,
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "Подставь число попыток.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "game.number.win.v2",
+   "group": "game.number.win",
+   "kind": "frame",
+   "text": "Точно! Вам понадобилось {tries} попыток.",
+   "audio_key": null,
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "Подставь число попыток.",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "RUNTIME_TTS"
+  },
+  {
+   "id": "game.cities.start.v1",
+   "group": "game.cities.start",
+   "kind": "step",
+   "text": "Играем в города. Я начинаю: Москва. Вам на «А».",
+   "audio_key": "3993c4e3157af644aa5cb729e93ff939a54ca3ef",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "command:game.cities",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.start.v2",
+   "group": "game.cities.start",
+   "kind": "step",
+   "text": "Начнём. Минск. Вам на букву «К».",
+   "audio_key": "cb83872c6c108468b630c8b7def8ee67b4e31718",
+   "expects": "slot",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": "command:game.cities",
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.used.v1",
+   "group": "game.cities.used",
+   "kind": "frame",
+   "text": "Этот город уже был, сэр. Другой?",
+   "audio_key": "390a4b64816ce37ed2891493a70367b5edb16929",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.used.v2",
+   "group": "game.cities.used",
+   "kind": "frame",
+   "text": "Повтор! Назовите другой город.",
+   "audio_key": "93db8a2c12dc81b89799fa87c12449125f045f92",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.unknown.v1",
+   "group": "game.cities.unknown",
+   "kind": "frame",
+   "text": "Не знаю такого города. Попробуйте ещё.",
+   "audio_key": "682518b7a1ad4144b576e78a5963b811ee7378d6",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.unknown.v2",
+   "group": "game.cities.unknown",
+   "kind": "frame",
+   "text": "Хм, такого города у меня нет. Другой вариант?",
+   "audio_key": "84e1d3b803d4a8c39cf764a8ec1f7f921ee26866",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": true,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.giveup.v1",
+   "group": "game.cities.giveup",
+   "kind": "frame",
+   "text": "Сдаюсь, сэр, вы победили!",
+   "audio_key": "7f912551268f48e7c08a843d9464064ed32f663d",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "game.cities.giveup.v2",
+   "group": "game.cities.giveup",
+   "kind": "frame",
+   "text": "У меня закончились города на эту букву. Ваша победа.",
+   "audio_key": "fa1e5242baaa44baf952a93f7f0041b417dc3b3b",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "game"
+   ],
+   "llm_hint": null,
+   "ack": null,
+   "sources": null,
+   "lite": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}

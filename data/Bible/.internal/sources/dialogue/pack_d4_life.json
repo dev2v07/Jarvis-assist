@@ -1,0 +1,1713 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "D",
+ "batch": "D4",
+ "title": "эмоции, работа, здоровье, гитара",
+ "created": "2026-11-25",
+ "nodes": [
+  {
+   "id": "diag.mood_sad.root",
+   "group": "diag.mood_sad.root",
+   "kind": "clarify",
+   "text": "Мне жаль это слышать, сэр. Что-то случилось или просто накатило без причины?",
+   "audio_key": "fbeae65a93e042d24414d6864bd58d8d48921b79",
+   "expects": "choice",
+   "choices": {
+    "event": [
+     "случилось",
+     "произошло",
+     "из-за",
+     "поссорил",
+     "потерял"
+    ],
+    "nothing": [
+     "просто",
+     "накатило",
+     "без причины",
+     "не знаю"
+    ]
+   },
+   "next": {
+    "event": "node:diag.mood_sad.event",
+    "nothing": "node:diag.mood_sad.nothing",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "мне грустно",
+    "мне плохо",
+    "настроение плохое",
+    "тоскливо",
+    "всё плохо"
+   ],
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Депрессия"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_sad.event",
+   "group": "diag.mood_sad.event",
+   "kind": "followup",
+   "text": "Понимаю. Хотите рассказать, что произошло? Я выслушаю и не буду торопить с советами.",
+   "audio_key": "52342d3ea42785ee57bc3ab5b10a77ebef19d745",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Депрессия"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_sad.nothing",
+   "group": "diag.mood_sad.nothing",
+   "kind": "answer",
+   "text": "Так бывает: усталость, погода, недосып. Иногда помогает простое — стакан воды, десять минут на свежем воздухе, любимая музыка. Включить что-нибудь спокойное?",
+   "audio_key": "b12df187b8ae88ae2490cce34aeb26be9925d3d5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.mood_sad.music",
+    "no": "node:diag.mood_sad.talk",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Депрессия"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_sad.music",
+   "group": "diag.mood_sad.music",
+   "kind": "answer",
+   "text": "Хорошо, сэр. Скажите, какую музыку включить, или назовите исполнителя.",
+   "audio_key": "f38b97becd82af627bfe9066bf145442a2173c2a",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Депрессия"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_sad.talk",
+   "group": "diag.mood_sad.talk",
+   "kind": "answer",
+   "text": "Тогда я просто рядом. Если станет совсем тяжело и это затянется на недели, стоит поговорить с близким человеком или специалистом. О чём хотите поговорить?",
+   "audio_key": "8695861d01db4ad1af6c656ccb17e8ae716590bc",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Депрессия"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_anxious.root",
+   "group": "diag.mood_anxious.root",
+   "kind": "clarify",
+   "text": "Давайте сначала успокоим дыхание. Хотите, я проведу короткое упражнение на минуту?",
+   "audio_key": "6327570c15a5eb4a9318dfd872e1ba536e32c6fa",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.mood_anxious.breath",
+    "no": "node:diag.mood_anxious.why",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "тревожно",
+    "я волнуюсь",
+    "мне страшно",
+    "паника",
+    "не могу успокоиться"
+   ],
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Тревога"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_anxious.breath",
+   "group": "diag.mood_anxious.breath",
+   "kind": "step",
+   "text": "Вдох через нос на четыре счёта. Задержка на четыре. Медленный выдох на шесть. Повторим так пять раз, я подожду. Стало чуть легче?",
+   "audio_key": "a42efd48b1eb4fb3adb3f6753e3016397ef55255",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.mood_anxious.why",
+    "no": "node:diag.mood_anxious.ground",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Тревога"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_anxious.ground",
+   "group": "diag.mood_anxious.ground",
+   "kind": "step",
+   "text": "Попробуем иначе: назовите про себя пять вещей, которые видите, четыре, которые можете потрогать, и три звука вокруг. Это возвращает внимание в настоящее. Если сердце колотится и болит в груди, звоните сто двенадцать. Как сейчас?",
+   "audio_key": "db722c803b6f13992a279eb54a55210cd27fd3da",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Тревога"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_anxious.why",
+   "group": "diag.mood_anxious.why",
+   "kind": "followup",
+   "text": "Хорошо. Что именно вас тревожит? Иногда помогает просто произнести это вслух.",
+   "audio_key": "55c663eef97df4231b0aadf02e39dab0cd74e58b",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Тревога"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_angry.root",
+   "group": "diag.mood_angry.root",
+   "kind": "clarify",
+   "text": "Понимаю, сэр. Злость на кого-то конкретного или просто всё навалилось?",
+   "audio_key": "e82263c464fccad735be1fb708149375511c6a89",
+   "expects": "choice",
+   "choices": {
+    "person": [
+     "на",
+     "человек",
+     "начальник",
+     "друг",
+     "он",
+     "она"
+    ],
+    "all": [
+     "всё",
+     "навалилось",
+     "просто"
+    ]
+   },
+   "next": {
+    "person": "node:diag.mood_angry.person",
+    "all": "node:diag.mood_angry.all",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "я злюсь",
+    "бесит",
+    "я в ярости",
+    "достало"
+   ],
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гнев"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_angry.person",
+   "group": "diag.mood_angry.person",
+   "kind": "answer",
+   "text": "Тогда совет простой: не отвечайте сгоряча, особенно письменно. Отложите разговор хотя бы на час. Хотите разобрать, что сказать, когда остынете?",
+   "audio_key": "fbd3d91f1d2a21f5d7c0dabbe8d91b3ce3095f2c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.mood_angry.talk",
+    "no": "node:diag.mood_angry.release",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гнев"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_angry.all",
+   "group": "diag.mood_angry.all",
+   "kind": "answer",
+   "text": "Значит, накопилось. Хорошо сбрасывает напряжение движение: быстрая прогулка, двадцать приседаний, холодная вода на лицо. Попробуем?",
+   "audio_key": "7ebcea6091ed1a6723daee007a7b19cbd7144671",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гнев"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_angry.release",
+   "group": "diag.mood_angry.release",
+   "kind": "answer",
+   "text": "Тогда просто дайте себе время и займитесь чем-то руками. Я рядом, если захотите выговориться.",
+   "audio_key": "9c5f1fb85682d603d70f14265602146d116617d9",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гнев"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_angry.talk",
+   "group": "diag.mood_angry.talk",
+   "kind": "followup",
+   "text": "Расскажите, что произошло и чего вы хотите добиться от разговора. Вместе сформулируем спокойно.",
+   "audio_key": "fb726575c4be18bff513946affe60d8825e5bec2",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гнев"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_lonely.root",
+   "group": "diag.mood_lonely.root",
+   "kind": "answer",
+   "text": "Я всегда готов поговорить, сэр. Но живое общение тоже важно. Может, есть кто-то, кому давно хотели позвонить?",
+   "audio_key": "8fe43ab887b7fff47ad645c1e1d5279b0adc5c38",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.mood_lonely.call",
+    "no": "node:diag.mood_lonely.chat",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "мне одиноко",
+    "скучно одному",
+    "не с кем поговорить"
+   ],
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Одиночество"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_lonely.call",
+   "group": "diag.mood_lonely.call",
+   "kind": "answer",
+   "text": "Отличный момент это сделать. Хотите, я наберу или напомню позже?",
+   "audio_key": "bcc8a87efb4fefd535d8faed42b1c780304b39b2",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Одиночество"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_lonely.chat",
+   "group": "diag.mood_lonely.chat",
+   "kind": "followup",
+   "text": "Тогда поболтаем. Расскажите, как прошёл день, или выберите тему: кино, музыка, космос, что угодно.",
+   "audio_key": "5495fddb7e87f90761ceb1f9716f4bebf63067a6",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Одиночество"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_crisis.root",
+   "group": "diag.mood_crisis.root",
+   "kind": "answer",
+   "text": "Сэр, мне очень важно, что вы это сказали. Вы сейчас в безопасности?",
+   "audio_key": "eaa0854140cded7a267ab49446e2a18f0e8ca2d9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.mood_crisis.safe",
+    "no": "node:diag.mood_crisis.danger",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "не хочу жить",
+    "хочу умереть",
+    "всё бессмысленно",
+    "нет сил жить"
+   ],
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/suicide"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_crisis.danger",
+   "group": "diag.mood_crisis.danger",
+   "kind": "answer",
+   "text": "Пожалуйста, прямо сейчас позвоните сто двенадцать или на телефон доверия. Если рядом есть кто-то из близких, позовите его. Вы не одни.",
+   "audio_key": "a826de708c3513ee0168da511809c467de2627ec",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/suicide"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.mood_crisis.safe",
+   "group": "diag.mood_crisis.safe",
+   "kind": "answer",
+   "text": "Хорошо. Такие мысли — знак, что вам очень тяжело, и с этим не нужно справляться в одиночку. Поговорите с близким человеком или позвоните на телефон доверия, там помогают бесплатно и анонимно. А я рядом. Расскажете, что происходит?",
+   "audio_key": "67217d4b099f85d5e740063511f4f10927e475b1",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "mood"
+   ],
+   "sources": [
+    "https://www.who.int/ru/news-room/fact-sheets/detail/suicide"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_procrast.root",
+   "group": "diag.work_procrast.root",
+   "kind": "clarify",
+   "text": "Знакомо. Задача слишком большая или просто неприятная?",
+   "audio_key": "64f03ae44e2d2df7c1ecd70b6b04c40d19aca24f",
+   "expects": "choice",
+   "choices": {
+    "big": [
+     "больш",
+     "огромн",
+     "много",
+     "непонятн"
+    ],
+    "boring": [
+     "неприятн",
+     "скучн",
+     "не хочу",
+     "нудн"
+    ]
+   },
+   "next": {
+    "big": "node:diag.work_procrast.big",
+    "boring": "node:diag.work_procrast.boring",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "не могу начать",
+    "лень работать",
+    "прокрастинирую",
+    "откладываю дела"
+   ],
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Прокрастинация"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_procrast.big",
+   "group": "diag.work_procrast.big",
+   "kind": "answer",
+   "text": "Тогда разобьём её. Какой самый первый маленький шаг, на пять минут? Назовите его, и я засеку время.",
+   "audio_key": "dce62c384b878e1a0348a61f34d3f217c5101ffc",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Прокрастинация"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_procrast.boring",
+   "group": "diag.work_procrast.boring",
+   "kind": "answer",
+   "text": "Попробуйте правило пяти минут: обещайте себе поработать всего пять минут. Обычно потом втягиваешься. Запустить таймер?",
+   "audio_key": "1b239e04d137b1062c7eddf5e3b5a2a07b9b4c93",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Прокрастинация"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_focus.root",
+   "group": "diag.work_focus.root",
+   "kind": "answer",
+   "text": "Предлагаю метод помидора: двадцать пять минут работы без отвлечений, потом пять минут отдыха. Телефон лучше убрать подальше. Запускаем?",
+   "audio_key": "5379c1904eea70ed2e78a52e333605ff93662553",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.work_focus.go",
+    "no": "node:diag.work_focus.other",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": [
+    "не могу сосредоточиться",
+    "отвлекаюсь",
+    "помоги сосредоточиться",
+    "помидор"
+   ],
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Метод_помидора"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_focus.go",
+   "group": "diag.work_focus.go",
+   "kind": "answer",
+   "text": "Таймер на двадцать пять минут. Над чем работаем?",
+   "audio_key": "adeffe9959a4224982996dec403b13d9e6f195c7",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Метод_помидора"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_focus.other",
+   "group": "diag.work_focus.other",
+   "kind": "answer",
+   "text": "Тогда проверим основы: вы выспались, пили воду, проветривали комнату? Часто дело в этом. Что из этого хромает?",
+   "audio_key": "c279837117333bc7251d3a50a8b3d5ac772fd899",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Метод_помидора"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_tired.root",
+   "group": "diag.work_tired.root",
+   "kind": "clarify",
+   "text": "Похоже на сильную усталость. Это последние пару дней или тянется неделями?",
+   "audio_key": "78d96ed02c88c5a8e18fa3039168620d0a6b7905",
+   "expects": "choice",
+   "choices": {
+    "days": [
+     "дн",
+     "сегодня",
+     "вчера",
+     "недавно"
+    ],
+    "weeks": [
+     "недел",
+     "месяц",
+     "давно",
+     "постоянно"
+    ]
+   },
+   "next": {
+    "days": "node:diag.work_tired.days",
+    "weeks": "node:diag.work_tired.weeks",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "устал от работы",
+    "выгорел",
+    "нет сил работать",
+    "всё надоело"
+   ],
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Профессиональное_выгорание"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_tired.days",
+   "group": "diag.work_tired.days",
+   "kind": "answer",
+   "text": "Тогда, скорее всего, нужен отдых: выспаться, отложить второстепенное, сделать вечер без экранов. Вы когда в последний раз нормально спали?",
+   "audio_key": "443209b984eb117d0b27b0333d6620933068fc8e",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Профессиональное_выгорание"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_tired.weeks",
+   "group": "diag.work_tired.weeks",
+   "kind": "answer",
+   "text": "Если неделями, это серьёзно. Стоит обсудить нагрузку с руководителем, взять отпуск хотя бы на несколько дней, а при плохом сне и апатии — обратиться к врачу. Хотите, составим список, что можно делегировать?",
+   "audio_key": "5c38cf8ed9ab278eecb79c96f383bbf8b7e9345a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Профессиональное_выгорание"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_talk.root",
+   "group": "diag.work_talk.root",
+   "kind": "clarify",
+   "text": "Помогу подготовиться. О чём разговор: прибавка, конфликт или отказ от задачи?",
+   "audio_key": "df64a4e95d7b1b73082dd6fba7542a4b6a8cd6b0",
+   "expects": "choice",
+   "choices": {
+    "raise": [
+     "прибав",
+     "повышен",
+     "зарплат"
+    ],
+    "conflict": [
+     "конфликт",
+     "ссор",
+     "претенз"
+    ],
+    "refuse": [
+     "отказ",
+     "не хочу брать",
+     "перегруз"
+    ]
+   },
+   "next": {
+    "raise": "node:diag.work_talk.raise",
+    "conflict": "node:diag.work_talk.conflict",
+    "refuse": "node:diag.work_talk.refuse",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "разговор с начальником",
+    "попросить повышение",
+    "как сказать начальнику",
+    "трудный разговор"
+   ],
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Переговоры"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_talk.raise",
+   "group": "diag.work_talk.raise",
+   "kind": "answer",
+   "text": "Соберите факты: что сделали за последнее время, какие результаты, сколько платят за похожую работу. Назовите конкретную цифру. Начнём с ваших достижений?",
+   "audio_key": "2d1f231018e6559e8162e86ecffb63358bfd277b",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Переговоры"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_talk.conflict",
+   "group": "diag.work_talk.conflict",
+   "kind": "answer",
+   "text": "Говорите о фактах и своих ощущениях, а не о человеке: «когда происходит то-то, мне сложно сделать то-то». И предложите решение. В чём суть конфликта?",
+   "audio_key": "4a3f1625ae89b4f0b7ffd0bcef90eaeec201a796",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Переговоры"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.work_talk.refuse",
+   "group": "diag.work_talk.refuse",
+   "kind": "answer",
+   "text": "Честно покажите загрузку: вот что я уже делаю, если возьму новое, что-то из этого сдвинется. Предложите выбрать приоритет. Что у вас сейчас в работе?",
+   "audio_key": "18711e7ec47f3260684210e5a29e2cbc9f3bf863",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "work"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Переговоры"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_head.root",
+   "group": "diag.health_head.root",
+   "kind": "clarify",
+   "text": "Сочувствую, сэр. Боль внезапная и очень сильная, или обычная, как от усталости?",
+   "audio_key": "78a69732e48d7c8695050efa15c88001c69aedba",
+   "expects": "choice",
+   "choices": {
+    "sharp": [
+     "внезап",
+     "сильн",
+     "резк",
+     "худшая"
+    ],
+    "usual": [
+     "обычн",
+     "устал",
+     "ноет",
+     "давит"
+    ]
+   },
+   "next": {
+    "sharp": "node:diag.health_head.sharp",
+    "usual": "node:diag.health_head.usual",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "болит голова",
+    "голова раскалывается",
+    "мигрень"
+   ],
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Головная_боль"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_head.sharp",
+   "group": "diag.health_head.sharp",
+   "kind": "answer",
+   "text": "Внезапная сильнейшая головная боль, особенно с онемением, нарушением речи или рвотой, — повод сразу звонить сто двенадцать. Не ждите.",
+   "audio_key": "a0603e19370e52549fe05d9bc4fc96a6f1ad93d1",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Головная_боль"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_head.usual",
+   "group": "diag.health_head.usual",
+   "kind": "answer",
+   "text": "Попробуйте выпить воды, проветрить комнату, отдохнуть от экрана в тишине. Если принимаете обезболивающее, следуйте инструкции. Если боли частые, сходите к врачу. Помогло?",
+   "audio_key": "a0dc4e7cad05e2e85c524df63e74120a3a5d7c44",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Головная_боль"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_cold.root",
+   "group": "diag.health_cold.root",
+   "kind": "clarify",
+   "text": "Какая температура, сэр? Выше тридцати девяти или ниже?",
+   "audio_key": "5c4a771409589663627f5065433554c82d5011cf",
+   "expects": "choice",
+   "choices": {
+    "high": [
+     "выше",
+     "39",
+     "40",
+     "сорок",
+     "высок"
+    ],
+    "low": [
+     "ниже",
+     "37",
+     "38",
+     "нет",
+     "невысок",
+     "нормальн"
+    ]
+   },
+   "next": {
+    "high": "node:diag.health_cold.high",
+    "low": "node:diag.health_cold.low",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "я простыл",
+    "простуда",
+    "насморк",
+    "болит горло",
+    "температура"
+   ],
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Острая_респираторная_вирусная_инфекция"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_cold.high",
+   "group": "diag.health_cold.high",
+   "kind": "answer",
+   "text": "При температуре выше тридцати девяти, одышке или если она держится больше трёх дней, вызовите врача. Если трудно дышать, звоните сто двенадцать.",
+   "audio_key": "69c71c5b894b722c0b06f2ace72b7e15d50333a9",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Острая_респираторная_вирусная_инфекция"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_cold.low",
+   "group": "diag.health_cold.low",
+   "kind": "answer",
+   "text": "Тогда отдых, много тёплого питья, проветривание и увлажнённый воздух. Если через несколько дней не легче, покажитесь врачу. Напомнить выпить чаю через час?",
+   "audio_key": "8464fbf9cc8f135fff6c850d76af5fa56be49081",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Острая_респираторная_вирусная_инфекция"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_desk.root",
+   "group": "diag.health_desk.root",
+   "kind": "clarify",
+   "text": "Что беспокоит больше: спина и шея или глаза?",
+   "audio_key": "ae9d8468c21367c8ff281078783c3c6fc904e726",
+   "expects": "choice",
+   "choices": {
+    "back": [
+     "спин",
+     "шея",
+     "поясниц",
+     "плеч"
+    ],
+    "eyes": [
+     "глаз"
+    ]
+   },
+   "next": {
+    "back": "node:diag.health_desk.back",
+    "eyes": "node:diag.health_desk.eyes",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "болит спина",
+    "устали глаза",
+    "затекла шея",
+    "долго сижу за компьютером"
+   ],
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Компьютерный_зрительный_синдром"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_desk.back",
+   "group": "diag.health_desk.back",
+   "kind": "step",
+   "text": "Встаньте, медленно покрутите плечами назад десять раз, наклоните голову к каждому плечу и подержите по десять секунд. Монитор должен быть на уровне глаз. Напоминать вставать каждый час?",
+   "audio_key": "22bf465062202ae99dd8febddc963aa4ee23fa85",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Компьютерный_зрительный_синдром"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.health_desk.eyes",
+   "group": "diag.health_desk.eyes",
+   "kind": "step",
+   "text": "Правило двадцать-двадцать-двадцать: каждые двадцать минут смотрите на что-то в шести метрах от вас двадцать секунд. И почаще моргайте. Напоминать?",
+   "audio_key": "106dde1b97799a742fc257b5477b0a9d6ec6aa71",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "health"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Компьютерный_зрительный_синдром"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.guitar_start.root",
+   "group": "diag.guitar_start.root",
+   "kind": "clarify",
+   "text": "Отличная идея, сэр. Вы совсем с нуля или уже знаете пару аккордов?",
+   "audio_key": "56aefb808dbca678759c66242f913c80c1bcee7d",
+   "expects": "choice",
+   "choices": {
+    "zero": [
+     "нул",
+     "ничего",
+     "нов",
+     "первый раз"
+    ],
+    "some": [
+     "знаю",
+     "пару",
+     "немного",
+     "умею"
+    ]
+   },
+   "next": {
+    "zero": "node:diag.guitar_start.zero",
+    "some": "node:diag.guitar_start.some",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "научи играть на гитаре",
+    "хочу играть на гитаре",
+    "с чего начать гитару"
+   ],
+   "tags": [
+    "scenario",
+    "guitar"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гитара"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.guitar_start.zero",
+   "group": "diag.guitar_start.zero",
+   "kind": "answer",
+   "text": "Начнём с трёх аккордов: ми минор, ля минор и до мажор. На них уже звучат сотни песен. Сначала настроим гитару?",
+   "audio_key": "e90e240a285d9135cbf768227510521c9f9ba008",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.guitar_start.tune",
+    "no": "node:diag.guitar_start.plan",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "guitar"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гитара"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.guitar_start.some",
+   "group": "diag.guitar_start.some",
+   "kind": "answer",
+   "text": "Тогда следующий шаг — смена аккордов в ритме и простой перебор. Хотите упражнение на смену аккордов?",
+   "audio_key": "dc7e43b57de579e0363fc8d4fe00a5d9f4d87c44",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "guitar"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гитара"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.guitar_start.tune",
+   "group": "diag.guitar_start.tune",
+   "kind": "step",
+   "text": "Стандартный строй от толстой струны к тонкой: ми, ля, ре, соль, си, ми. Удобнее всего настроить по тюнеру в телефоне. Готово?",
+   "audio_key": "24b8dfd8da0a6a5adb06036c013842f6604eec89",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "node:diag.guitar_start.plan",
+    "no": "node:diag.guitar_start.plan",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "guitar"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гитара"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.guitar_start.plan",
+   "group": "diag.guitar_start.plan",
+   "kind": "answer",
+   "text": "План простой: пятнадцать минут каждый день лучше, чем два часа раз в неделю. Пальцы будут болеть первые пару недель, это нормально. Показать первый аккорд?",
+   "audio_key": "fde29f2534b6e3494e5ec7caad4de91cce75d05f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": null,
+   "tags": [
+    "scenario",
+    "guitar"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гитара"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "diag.guitar_pain.root",
+   "group": "diag.guitar_pain.root",
+   "kind": "answer",
+   "text": "Это нормально первые две-три недели, пока не появятся мозоли. Играйте короткими подходами по десять минут и не давите сильнее, чем нужно. Если боль острая или немеет рука, сделайте перерыв на день. Продолжим занятие?",
+   "audio_key": "bb9b4b4a4e2605668d806fcc3d72a2f9e882727f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "угу",
+     "есть",
+     "так",
+     "верно",
+     "давай",
+     "хочу"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "неа",
+     "не надо"
+    ]
+   },
+   "next": {
+    "yes": "group:diag.helped",
+    "no": "group:diag.not_helped"
+   },
+   "query_patterns": [
+    "болят пальцы от гитары",
+    "больно зажимать струны"
+   ],
+   "tags": [
+    "scenario",
+    "guitar"
+   ],
+   "sources": [
+    "https://ru.wikipedia.org/wiki/Гитара"
+   ],
+   "llm_hint": "Продолжи сценарий, задавая по одному вопросу; при угрозе здоровью — 112.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}
