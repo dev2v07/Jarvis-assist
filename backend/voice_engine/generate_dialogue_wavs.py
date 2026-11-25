@@ -38,9 +38,39 @@ def load(path: Path) -> dict:
 
 
 def save_dialogue_index(index: dict) -> None:
-    tmp = DIALOGUE_INDEX.with_suffix(".tmp")
-    tmp.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(DIALOGUE_INDEX)
+    """Merge-on-save: several runs (e.g. --pack B and --pack BIBLE) may write this
+    index at the same time. Re-read the file under a lock and keep entries that
+    other runs added, so no run erases another run's phrases."""
+    import os
+    import time
+    lock = DIALOGUE_INDEX.with_suffix(".lock")
+    deadline = time.time() + 30
+    fd = None
+    while fd is None:
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            if time.time() > deadline:  # stale lock from a killed run
+                try:
+                    lock.unlink()
+                except OSError:
+                    pass
+                deadline = time.time() + 30
+            time.sleep(0.2)
+    try:
+        on_disk = load(DIALOGUE_INDEX).get("phrases", {})
+        merged = dict(on_disk)
+        merged.update(index.get("phrases", {}))
+        index["phrases"] = merged
+        tmp = DIALOGUE_INDEX.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(DIALOGUE_INDEX)
+    finally:
+        os.close(fd)
+        try:
+            lock.unlink()
+        except OSError:
+            pass
 
 
 def collect(pack: str | None) -> list[str]:
