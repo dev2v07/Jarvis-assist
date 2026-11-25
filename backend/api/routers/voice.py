@@ -27,6 +27,14 @@ class VoiceBehaviourRequest(BaseModel):
     barge_in: str | None = None
     # "sentences": one TTS request per sentence; "off": one request per answer.
     tts_streaming: str | None = None
+    # Voice 2.0: "auto" | "online" | "local" | a provider id.
+    intelligence_mode: str | None = None
+    # "on": Fish audio starts while it is generated; "off": whole file.
+    fish_stream: str | None = None
+    # "gigaam": GigaAM v3 final transcript; "off": Vosk only.
+    stt_final: str | None = None
+    # The user's own NVIDIA API key (stored locally, never returned).
+    nvidia_api_key: str | None = None
 
 
 def create_voice_router(
@@ -123,6 +131,28 @@ def create_voice_router(
             if value not in {"sentences", "off"}:
                 raise HTTPException(status_code=400, detail="tts_streaming must be sentences or off")
             updates["JARVIS_VOICE_TTS_STREAMING"] = value
+        if req.intelligence_mode is not None:
+            value = str(req.intelligence_mode).strip().lower()
+            from services.provider_adapters import SUPPORTED_PROVIDERS
+
+            if value not in {"auto", "online", "local", "legacy"} and value not in SUPPORTED_PROVIDERS:
+                raise HTTPException(status_code=400, detail="unknown intelligence mode")
+            updates["HEL_INTELLIGENCE_MODE"] = value
+        if req.fish_stream is not None:
+            value = str(req.fish_stream).strip().lower()
+            if value not in {"on", "off"}:
+                raise HTTPException(status_code=400, detail="fish_stream must be on or off")
+            updates["JARVIS_FISH_STREAM"] = value
+        if req.stt_final is not None:
+            value = str(req.stt_final).strip().lower()
+            if value not in {"gigaam", "off"}:
+                raise HTTPException(status_code=400, detail="stt_final must be gigaam or off")
+            updates["JARVIS_STT_FINAL"] = "" if value == "off" else value
+        if req.nvidia_api_key is not None:
+            key = str(req.nvidia_api_key).strip()
+            if key and (len(key) > 200 or any(ch.isspace() for ch in key)):
+                raise HTTPException(status_code=400, detail="invalid key")
+            updates["HEL_NVIDIA_API_KEY"] = key
         if updates:
             update_runtime_config(updates)
         return voice_runtime.voice_settings()

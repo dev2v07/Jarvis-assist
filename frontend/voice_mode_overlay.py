@@ -197,14 +197,15 @@ class _VoiceWaveform(QWidget):
 
 
 class _GlowRing(QWidget):
-    """The glowing accent ring from the first-run tour, used as the Voice Mode visual.
+    """HUD-style Voice Mode visual: a glowing core and rotating orbits.
 
-    Same drawing as the onboarding highlight (three concentric strokes of
-    #00aaff with 50/110/255 alpha), sized to the stage and animated by the
+    Concentric guide rings, bright arc segments on three orbits turning at
+    different speeds and directions, a dotted outer ring with orbit markers
+    and a white-hot core (owner's reference, 2026-11-25).  Animated by the
     real voice state:
-      * waiting    - slow breathing;
-      * processing - a bright arc runs around the ring;
-      * speaking   - the ring swells with the actual audio level.
+      * waiting    - slow drift;
+      * processing - faster orbits and a comet on the outer ring;
+      * speaking   - the core and segments swell with the audio level.
     """
 
     def __init__(self, parent: QWidget | None = None):
@@ -245,9 +246,44 @@ class _GlowRing(QWidget):
 
     def _tick(self) -> None:
         self._level += (self._target_level - self._level) * 0.28
-        speed = {"processing": 5.5, "speaking": 1.2}.get(self._state, 0.6)
+        # Each orbit has its own speed and direction (HUD look, owner request
+        # 2026-11-25); the state scales them: idle drift, fast while thinking.
+        speed = {"processing": 3.2, "speaking": 1.5}.get(self._state, 0.55)
         self._angle = (self._angle + speed) % 360.0
+        self._phase = (getattr(self, "_phase", 0.0) + 0.21) % 6.2832
         self.update()
+
+    def _core_pulse(self) -> float:
+        """0..1 drive of the core: the real voice level while speaking,
+        plus a visible beat so a quiet passage never looks frozen."""
+        import math
+
+        if self._state == "speaking":
+            beat = 0.5 + 0.5 * math.sin(getattr(self, "_phase", 0.0) * 1.6)
+            return min(1.0, 0.25 + 0.75 * max(self._level, 0.35 * beat))
+        if self._state == "processing":
+            return 0.18 + 0.12 * (0.5 + 0.5 * math.sin(getattr(self, "_phase", 0.0) * 2.4))
+        return 0.08 * (0.5 + 0.5 * math.sin(getattr(self, "_phase", 0.0) * 0.6))
+
+    @staticmethod
+    def _arc(painter: QPainter, center: QPointF, radius: float, start: float, span: float,
+             color: QColor, width: float) -> None:
+        pen = QPen(color)
+        pen.setWidthF(width)
+        pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        painter.setPen(pen)
+        rect = QRectF(center.x() - radius, center.y() - radius, radius * 2, radius * 2)
+        painter.drawArc(rect, int(start * 16), int(span * 16))
+
+    @staticmethod
+    def _dot(painter: QPainter, center: QPointF, radius: float, angle: float, size: float, color: QColor) -> None:
+        import math
+
+        rad = math.radians(angle)
+        point = QPointF(center.x() + radius * math.cos(rad), center.y() - radius * math.sin(rad))
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(color)
+        painter.drawEllipse(point, size, size)
 
     def paintEvent(self, event) -> None:
         if self.width() <= 0 or self.height() <= 0:
@@ -256,33 +292,82 @@ class _GlowRing(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         side = min(self.width(), self.height())
         center = QPointF(self.width() / 2.0, self.height() / 2.0)
-        swell = self._level * 0.06 if self._state == "speaking" else 0.0
-        radius = side * 0.34 * self._scale * (1.0 + swell)
-        unit = max(1.0, side / 160.0)
-        boost = 0.55 + 0.45 * self._glow + (0.5 * self._level if self._state == "speaking" else 0.0)
-        # Soft halo outside the ring, like the tour highlight on a dark
-        # window; kept inside the widget so it never shows a square edge.
-        halo_radius = min(radius * 1.4, side * 0.49)
-        halo = QRadialGradient(center, halo_radius)
-        halo.setColorAt(min(0.95, radius * 0.78 / halo_radius), QColor(0, 170, 255, 0))
-        halo.setColorAt(min(0.97, radius / halo_radius), QColor(0, 170, 255, int(min(70, 38 * boost))))
-        halo.setColorAt(1.0, QColor(0, 170, 255, 0))
+        unit = max(1.0, side / 320.0)
+        speaking = self._state == "speaking"
+        level = self._level if speaking else 0.0
+        base = side * 0.47 * self._scale
+        boost = 0.6 + 0.4 * self._glow + 0.6 * level
+        blue = lambda alpha: QColor(0, 180, 255, int(max(0, min(255, alpha))))  # noqa: E731
+        a = self._angle
+
+        # Glowing core: a soft blue halo and a large white-hot centre that
+        # visibly pulses and grows with the voice while Jarvis speaks.
+        pulse = self._core_pulse()
+        halo_r = base * (0.62 + 0.18 * pulse)
+        halo = QRadialGradient(center, halo_r)
+        halo.setColorAt(0.0, QColor(30, 130, 255, int(min(170, 120 * boost))))
+        halo.setColorAt(0.25, QColor(0, 100, 230, int(min(90, 55 * boost))))
+        halo.setColorAt(1.0, QColor(0, 60, 160, 0))
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(halo)
-        painter.drawEllipse(center, halo_radius, halo_radius)
+        painter.drawEllipse(center, halo_r, halo_r)
+        core_r = side * 0.075 * self._scale * (1.0 + 0.55 * pulse)
+        core = QRadialGradient(center, core_r * 2.2)
+        core.setColorAt(0.0, QColor(255, 255, 255, 255))
+        core.setColorAt(0.18, QColor(225, 245, 255, 250))
+        core.setColorAt(0.42, QColor(90, 190, 255, int(170 + 70 * pulse)))
+        core.setColorAt(1.0, QColor(0, 140, 255, 0))
+        painter.setBrush(core)
+        painter.drawEllipse(center, core_r * 2.2, core_r * 2.2)
+        if pulse > 0.3:
+            # A thin shock ring around the core on loud syllables.
+            shock = QPen(QColor(150, 220, 255, int(200 * (pulse - 0.3) / 0.7)))
+            shock.setWidthF(2.0 * unit)
+            painter.setPen(shock)
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            ring_r = min(base * 0.6, core_r * (1.5 + 0.5 * pulse))
+            painter.drawEllipse(center, ring_r, ring_r)
+            painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(Qt.BrushStyle.NoBrush)
-        rect = QRectF(center.x() - radius, center.y() - radius, radius * 2, radius * 2)
-        for width, alpha in ((9, 50), (5, 110), (2, 255)):
-            pen = QPen(QColor(0, 170, 255, int(min(255, alpha * min(1.0, boost)))))
-            pen.setWidthF(width * unit * (1.0 + (self._level * 0.8 if self._state == "speaking" else 0.0)))
+
+        # Static faint guide rings.
+        for factor, alpha in ((0.66, 45), (0.76, 55), (0.84, 35)):
+            pen = QPen(blue(alpha * boost))
+            pen.setWidthF(1.0 * unit)
             painter.setPen(pen)
-            painter.drawEllipse(rect)
+            painter.drawEllipse(center, base * factor, base * factor)
+        # Dotted outer ring, slowly turning.
+        dotted = QPen(blue(90 * boost))
+        dotted.setWidthF(1.2 * unit)
+        dotted.setStyle(Qt.PenStyle.DotLine)
+        painter.setPen(dotted)
+        painter.save()
+        painter.translate(center)
+        painter.rotate(a * 0.3)
+        painter.drawEllipse(QPointF(0, 0), base, base)
+        painter.restore()
+
+        bright = blue(235 * min(1.0, boost))
+        mid = blue(170 * min(1.0, boost))
+        width = 2.6 * unit * (1.0 + 0.6 * level)
+        # Outer segments: clockwise.
+        for start, span in ((95, 52), (-12, 38), (215, 30)):
+            self._arc(painter, center, base * 0.92, start - a, span, bright, width)
+        # Middle segments: counter-clockwise, faster.
+        for start, span in ((330, 46), (160, 34)):
+            self._arc(painter, center, base * 0.80, start + a * 1.6, span, mid, width * 0.85)
+        # Inner segment: clockwise, slow.
+        self._arc(painter, center, base * 0.70, 40 - a * 0.7, 28, blue(120 * boost), width * 0.7)
         if self._state == "processing":
-            arc = QPen(QColor(150, 225, 255, 235))
-            arc.setWidthF(3.2 * unit)
-            arc.setCapStyle(Qt.PenCapStyle.RoundCap)
-            painter.setPen(arc)
-            painter.drawArc(rect, int(-self._angle * 16), 70 * 16)
+            # Thinking: a fast comet on the outer orbit.
+            self._arc(painter, center, base * 0.96, -a * 3.0, 24, QColor(190, 240, 255, 240), width * 1.1)
+
+        # Orbit markers.
+        dot = 3.2 * unit
+        for angle in (90, 0, 270):
+            self._dot(painter, center, base, angle + a * 0.3, dot, bright)
+        for angle in (120, 210, 315):
+            self._dot(painter, center, base * 0.80, angle + a * 1.6, dot * 0.7, blue(150 * boost))
         painter.end()
 
 

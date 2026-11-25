@@ -219,6 +219,55 @@ class VoiceModelManager:
                 self._fish_verified[profile] = False
             raise RuntimeError(f"Fish Audio synthesis failed: {error}") from error
 
+    def stream_fish_pcm(self, text: str, profile: str = "jarvis", sample_rate: int = 44100):
+        """Yield raw 16-bit mono PCM chunks from Fish as they are generated.
+
+        Voice 2.0 stage 6: the first audio arrives after ~1.3 s instead of
+        after the whole file (2.5-9 s).  Same voice profile and key as
+        ``synthesize_fish``; errors before the first chunk are raised so the
+        caller can fall back.
+        """
+        api_key, reference_id, model = self._fish_config(profile)
+        ready, error = self._fish_availability(profile)
+        if not ready:
+            with self._lock:
+                self._fish_error[profile] = error
+            raise RuntimeError(error)
+        import requests
+
+        try:
+            fish_timeout = max(5, min(90, int(os.getenv("JARVIS_FISH_TTS_TIMEOUT", "20"))))
+        except (TypeError, ValueError):
+            fish_timeout = 20
+        response = None
+        try:
+            response = requests.post(
+                "https://api.fish.audio/v1/tts",
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "model": model},
+                json={"text": str(text), "reference_id": reference_id, "format": "pcm",
+                      "sample_rate": int(sample_rate), "latency": os.getenv("JARVIS_FISH_LATENCY", "balanced")},
+                timeout=(8, fish_timeout), stream=True,
+            )
+            response.raise_for_status()
+            got = False
+            for chunk in response.iter_content(chunk_size=8192):
+                if chunk:
+                    got = True
+                    yield chunk
+            if not got:
+                raise RuntimeError("Fish Audio вернул пустой поток")
+            with self._lock:
+                self._fish_verified[profile] = True
+                self._fish_error[profile] = ""
+        except Exception as error:
+            with self._lock:
+                self._fish_error[profile] = str(error)
+                self._fish_verified[profile] = False
+            raise RuntimeError(f"Fish Audio stream failed: {error}") from error
+        finally:
+            if response is not None:
+                response.close()
+
     def close(self) -> None:
         with self._lock:
             self._fish_verified.clear()

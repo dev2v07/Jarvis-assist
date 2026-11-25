@@ -48,6 +48,33 @@ class SocialAgent(Agent):
 
         try:
 
+            # Safety first (psychologist-mode spec §2): crisis words get the
+            # library's safety answer; no model is asked in this turn.
+            try:
+                from services.safety_guard import risk_level, safety_reply
+
+                level = risk_level(goal)
+            except Exception:  # noqa: BLE001
+                level = ""
+            if level:
+                safe_text = safety_reply(level).text
+                await self.bus.send(
+                    "executor",
+                    {
+                        "id": str(uuid.uuid4()),
+                        "from": self.name,
+                        "to": "executor",
+                        "type": "tool_result",
+                        "payload": {
+                            "original_msg_id": request_id,
+                            "chat_id": payload.get("chat_id"),
+                            "turn_id": payload.get("turn_id"),
+                            "result": safe_text,
+                        },
+                    },
+                )
+                return
+
             messages = []
             for item in history[-12:]:
                 role = "assistant" if item.get("role") in {"assistant", "agent"} else "user"
@@ -74,6 +101,17 @@ class SocialAgent(Agent):
                 prompt_parts.append(f"Пользовательские инструкции:\n{custom_instructions[:12000]}")
             if chat_system_prompt:
                 prompt_parts.append(f"Дополнительные инструкции этого чата:\n{chat_system_prompt[:12000]}")
+            # Voice 2.0 stage 2: shared memory of this conversation (facts the
+            # user stated, summary of its older part), same for every model.
+            try:
+                from services.conversation_context import CONTEXT
+
+                CONTEXT.observe_user(goal)
+                memory_block = CONTEXT.prompt_block(str(payload.get("chat_id") or ""))
+                if memory_block:
+                    prompt_parts.append(memory_block)
+            except Exception:  # noqa: BLE001 - memory must never break a reply
+                pass
 
             response_parts = []
             system_prompt = "\n".join(prompt_parts)

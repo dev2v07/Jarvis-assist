@@ -2,6 +2,8 @@
 PySide6==6.10.2
 PyAudio
 faster-whisper
+# Voice 2.0 stage 8: GigaAM v3 final transcript (JARVIS_STT_FINAL=gigaam), MIT.
+onnx-asr
 TTS
 openwakeword
 pvporcupine

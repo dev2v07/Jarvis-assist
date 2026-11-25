@@ -65,7 +65,12 @@ def _load_commands(path: str | Path) -> dict:
             data = yaml.safe_load(handle) or {}
         if not isinstance(data, dict):
             raise ValueError("commands.yaml must contain a mapping")
-        return data
+        # YAML 1.1 turns the unquoted keys `off:`/`on:` into booleans, which
+        # silently disabled «выключись / пора спать» (Phase D finding).
+        return {
+            ("off" if key is False else "on" if key is True else str(key)): value
+            for key, value in data.items()
+        }
     except Exception as error:
         logger.error(
             "commands.yaml unavailable at %s (%s: %s)",

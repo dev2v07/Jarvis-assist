@@ -185,7 +185,7 @@ class OllamaAdapter(_HttpAdapter):
         num_predict = self.config.get("HEL_OLLAMA_NUM_PREDICT")
         if num_predict:
             try:
-                options["num_predict"] = max(16, min(512, int(num_predict)))
+                options["num_predict"] = max(16, min(8192, int(num_predict)))
             except (TypeError, ValueError):
                 pass
         # Optional context window (HEL_OLLAMA_NUM_CTX).  Unset = model default.
@@ -229,7 +229,7 @@ class OllamaAdapter(_HttpAdapter):
         num_predict = self.config.get("HEL_OLLAMA_NUM_PREDICT")
         if num_predict:
             try:
-                options["num_predict"] = max(16, min(512, int(num_predict)))
+                options["num_predict"] = max(16, min(8192, int(num_predict)))
             except (TypeError, ValueError):
                 pass
         # Optional context window (HEL_OLLAMA_NUM_CTX).  Unset = model default.
@@ -306,6 +306,10 @@ class OpenAICompatibleAdapter(_HttpAdapter):
     def timeout(self) -> int:
         return int(self.config.get("HEL_LLM_REQUEST_TIMEOUT") or self.config.get("timeout") or 45)
 
+    def _extra_body(self) -> dict[str, Any]:
+        """Provider-specific request fields (none for plain OpenAI-compatible)."""
+        return {}
+
     def configuration_status(self) -> dict[str, Any]:
         missing = [
             key
@@ -336,6 +340,7 @@ class OpenAICompatibleAdapter(_HttpAdapter):
                 "model": self.model,
                 "messages": self._messages(messages, system_prompt),
                 "temperature": float(self.config.get("HEL_OPENAI_TEMPERATURE") or 0.2),
+                **self._extra_body(),
             },
             timeout=self.timeout,
         )
@@ -366,6 +371,7 @@ class OpenAICompatibleAdapter(_HttpAdapter):
                     "messages": self._messages(messages, system_prompt),
                     "temperature": float(self.config.get("HEL_OPENAI_TEMPERATURE") or 0.2),
                     "stream": True,
+                    **self._extra_body(),
                 },
                 timeout=self.timeout,
                 stream=True,
@@ -531,7 +537,44 @@ class FreeLLMAPIAdapter(OpenAICompatibleAdapter):
         }
 
 
-SUPPORTED_PROVIDERS = ("stub", "ollama", "openai", "openai_compatible", "deepseek", "codex", "claude", "freellmapi")
+class NvidiaAdapter(OpenAICompatibleAdapter):
+    """NVIDIA API Catalog (integrate.api.nvidia.com), OpenAI-compatible.
+
+    The key is read only from the local secret config (HEL_NVIDIA_API_KEY);
+    it is never bundled into builds.  Reasoning ("thinking") is switched off:
+    a reasoning model otherwise spends hundreds of tokens before the first
+    audible word (measured 25-60 s, Voice 2.0 stage 0).
+    """
+
+    provider_name = "nvidia"
+
+    @property
+    def api_key(self) -> str:
+        return str(self.config.get("HEL_NVIDIA_API_KEY") or "").strip()
+
+    @property
+    def base_url(self) -> str:
+        return str(self.config.get("HEL_NVIDIA_BASE_URL") or "https://integrate.api.nvidia.com/v1").strip()
+
+    @property
+    def model(self) -> str:
+        return str(self.config.get("HEL_NVIDIA_MODEL") or "nvidia/nemotron-3.5-bolt-e4b").strip()
+
+    def _extra_body(self) -> dict[str, Any]:
+        return {"chat_template_kwargs": {"enable_thinking": False, "thinking": False}}
+
+    def configuration_status(self) -> dict[str, Any]:
+        missing = [key for key, value in (("HEL_NVIDIA_API_KEY", self.api_key),) if not value]
+        return {
+            "provider": self.provider_name,
+            "model": self.model or None,
+            "configured": not missing,
+            "implemented": True,
+            "missing": missing,
+        }
+
+
+SUPPORTED_PROVIDERS = ("stub", "ollama", "openai", "openai_compatible", "deepseek", "codex", "claude", "freellmapi", "nvidia")
 
 
 def build_provider_adapter(provider: str | None, config: Mapping[str, Any] | None = None) -> ProviderAdapter:
@@ -554,4 +597,6 @@ def build_provider_adapter(provider: str | None, config: Mapping[str, Any] | Non
         return ClaudeAdapter(values)
     if name == "freellmapi":
         return FreeLLMAPIAdapter(values)
+    if name == "nvidia":
+        return NvidiaAdapter(values)
     raise ValueError(f"Unsupported provider: {name}")

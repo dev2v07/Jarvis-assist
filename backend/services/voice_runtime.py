@@ -702,6 +702,13 @@ class VoiceRuntime:
                 sd.stop()
             except Exception:
                 pass
+            try:
+                # Fish streaming playback (Voice 2.0 stage 6) has its own stream.
+                from voice_engine.tts import stop_stream
+
+                stop_stream()
+            except Exception:
+                pass
 
     def _stop_playback(self) -> None:
         speaking = getattr(self, "_speaking", None)
@@ -955,11 +962,59 @@ class VoiceRuntime:
         return "stopwords" if value in {"stopwords", "stop_words", "words", "off"} else "any"
 
     def voice_settings(self) -> dict:
+        def env(key: str, default: str = "") -> str:
+            value = os.getenv(key)
+            if value is not None and str(value).strip():
+                return str(value).strip()
+            try:
+                from config import read_runtime_config
+
+                return str(read_runtime_config(mask_secrets=False).get(key) or default).strip()
+            except Exception:  # noqa: BLE001
+                return default
+
+        intelligence = {}
+        try:
+            from services.intelligence_manager import INTELLIGENCE
+
+            intelligence = INTELLIGENCE.status()
+        except Exception:  # noqa: BLE001
+            pass
         return {
             "barge_in": self._barge_in_mode(),
             "tts_streaming": self._tts_streaming_mode(),
-            "options": {"barge_in": ["any", "stopwords"], "tts_streaming": ["sentences", "off"]},
+            "intelligence_mode": (env("HEL_INTELLIGENCE_MODE", "auto") or "auto").lower(),
+            "fish_stream": "off" if env("JARVIS_FISH_STREAM", "on").lower() in {"0", "off", "false", "no"} else "on",
+            "stt_final": "gigaam" if env("JARVIS_STT_FINAL").lower() == "gigaam" else "off",
+            "nvidia_key_set": bool(env("HEL_NVIDIA_API_KEY")),
+            "intelligence": intelligence,
+            "vram_warning": self._vram_warning(),
+            "options": {
+                "barge_in": ["any", "stopwords"], "tts_streaming": ["sentences", "off"],
+                "intelligence_mode": ["auto", "online", "local"], "fish_stream": ["on", "off"],
+                "stt_final": ["gigaam", "off"],
+            },
         }
+
+    @staticmethod
+    def _vram_warning() -> str:
+        """Warn when the local model no longer fits into video memory."""
+        try:
+            import requests
+
+            from services.llm_service import LocalLLMService
+
+            base = LocalLLMService().ollama_base_url.rstrip("/")
+            models = requests.get(f"{base}/api/ps", timeout=0.6).json().get("models") or []
+        except Exception:  # noqa: BLE001 - Ollama off or slow: no warning
+            return ""
+        for item in models:
+            size, vram = float(item.get("size") or 0), float(item.get("size_vram") or 0)
+            if size and vram < size * 0.95:
+                share = round(100 * (1 - vram / size))
+                return (f"Модель {item.get('name')} не помещается в видеопамять ({share}% на процессоре): "
+                        "ответы будут медленными. Закройте браузер/Figma или выключите в них аппаратное ускорение.")
+        return ""
 
     # -- sentence speech ----------------------------------------------------
     def _synthesize_sentence(self, text: str):
@@ -1724,7 +1779,20 @@ class VoiceRuntime:
                 if recognizer is None:
                     return ""
                 piece = str(json.loads(recognizer.FinalResult() or "{}").get("text") or "").strip()
-                return " ".join(stream["texts"] + ([piece] if piece else [])).strip().lower()
+                vosk_text = " ".join(stream["texts"] + ([piece] if piece else [])).strip().lower()
+                # Voice 2.0 stage 8: GigaAM v3 rewrites the final text when
+                # enabled (JARVIS_STT_FINAL=gigaam); Vosk stays the fallback.
+                if vosk_text:
+                    try:
+                        from voice_engine.stt_final import FINAL_STT
+
+                        final_text = FINAL_STT.transcribe(audio)
+                        if final_text:
+                            stream["final_engine"] = "gigaam-v3"
+                            return final_text
+                    except Exception:  # noqa: BLE001
+                        pass
+                return vosk_text
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as handle:
                 path = Path(handle.name)
             try:
@@ -1743,7 +1811,8 @@ class VoiceRuntime:
             marks["stt_started"] = time.monotonic()
             text = stt_close(utterance.audio)
             marks["stt_done"] = time.monotonic()
-            marks["stt_engine"] = "vosk-streaming" if engine == "vosk" else "faster-whisper"
+            marks["stt_engine"] = stream.pop("final_engine", "") or (
+                "vosk-streaming" if engine == "vosk" else "faster-whisper")
             marks["voiced_ms"] = utterance.voiced_ms
             barge_in, reference = stream.pop("barge_in", False), stream.pop("echo_reference", "")
             if text and barge_in and self._looks_like_echo(text, reference):
@@ -2068,6 +2137,91 @@ class VoiceRuntime:
             self._follow_up_until = time.monotonic() + 45.0
         return True
 
+    def _handle_dialogue(self, command: str) -> bool:
+        """Scripted dialogue (Voice 2.0 stage 5): branch answers and entry nodes.
+
+        A pending question («Рассказать подробнее?») takes the user's «да»,
+        «нет», «подробнее» or a listed choice; anything else drops the branch
+        after a few turns and continues the normal route.  Entry nodes answer
+        personality/diagnostic phrases with a question back when needed.
+        """
+        try:
+            from services.dialogue_library import DIALOGUE
+            from services.psy_sessions import FORGET, PSY_SESSIONS
+            from services.voice_games import GAMES
+        except Exception:  # noqa: BLE001
+            return False
+        # A running offline game owns the turn («Москва», «пятьдесят»).
+        game_text = GAMES.turn(command) if GAMES.active else None
+        if game_text:
+            return self._say_dialogue(command, game_text)
+        if FORGET.search(" ".join(str(command).lower().split())):
+            count = PSY_SESSIONS.forget()
+            return self._say_dialogue(command, "Хорошо, сэр. Я удалил записи наших сессий." if count
+                                      else "Записей наших сессий нет, сэр.")
+        state = getattr(self, "_dialogue_state", None)
+        reply = DIALOGUE.reply(command, state) if state is not None else None
+        if reply is None and state is not None and not state.mode:
+            state.turns_left -= 1
+            if state.turns_left <= 0:
+                self._dialogue_state = None
+        if reply is None:
+            reply = DIALOGUE.entry(command)
+        if reply is None:
+            return False
+        if reply.command:
+            return self._run_dialogue_command(command, reply.command)
+        if not reply.text:
+            return False
+        if reply.llm_hint:
+            # The branch asks for a free answer: the model continues with the
+            # context (a session keeps its state, see _dialogue_llm_hint).
+            self._dialogue_state = reply.state if (state is not None and state.mode) else None
+            return False
+        self._dialogue_state = reply.state
+        return self._say_dialogue(command, reply.text)
+
+    def _run_dialogue_command(self, command: str, command_id: str) -> bool:
+        """``command:<id>`` targets of the dialogue library (games, reminders)."""
+        from services.voice_games import GAMES
+
+        self._dialogue_state = None
+        started = GAMES.start(command_id)
+        if started:
+            return self._say_dialogue(command, started)
+        if command_id == "reminder.create":
+            from services.command_bridge import COMMANDS
+
+            outcome = COMMANDS.start(command_id, chat_id=str(self._voice_chat_id() or ""), channel="voice")
+            if outcome:
+                return self._say_dialogue(command, str(outcome.get("text") or "Когда напомнить, сэр?"))
+        return False
+
+    def _say_dialogue(self, command: str, text: str) -> bool:
+        chat_id = str(self._voice_chat_id() or "")
+        self._mark(self._current_turn_id, "route", "dialogue")
+        self._last_response = text
+        self._persist_voice_assistant(text)
+        self._remember_conversation_turn(command, text, chat_id=chat_id)
+        self._speak_feedback(text)
+        if self._enabled:
+            self._follow_up_until = time.monotonic() + 45.0
+        return True
+
+    def _handle_safety(self, command: str) -> bool:
+        """Crisis words: a safety answer from the library, never a model."""
+        try:
+            from services.safety_guard import risk_level, safety_reply
+        except Exception:  # noqa: BLE001
+            return False
+        level = risk_level(command)
+        if not level:
+            return False
+        reply = safety_reply(level)
+        self._dialogue_state = reply.state
+        logger.warning("voice.safety.route level=%s", level)
+        return self._say_dialogue(command, reply.text)
+
     def announce(self, text: str) -> None:
         """Say a proactive message (a fired reminder) even outside a turn."""
         text = str(text or "").strip()
@@ -2188,6 +2342,45 @@ class VoiceRuntime:
         self._phase = "ожидаю выбор контакта" if result.status == "NEEDS_CONFIRMATION" else "слушаю"
         self._speak_feedback(result.message)
         return True
+
+    # commands.yaml intents that must win over the generic open/close handlers
+    # (Phase D routing map: these phrases were misrouted to app launch/close).
+    PRIORITY_LEGACY_INTENTS = frozenset({
+        "shutdown", "reboot", "off", "sound_on", "sound_off", "music", "music_off", "music_next",
+        "music_prev", "music_save", "close_explorer", "open_computer", "show_desktop", "close_window",
+        "switch_to_dynamics", "switch_to_headphones", "gaming_mode_on", "gaming_mode_off",
+    })
+
+    def _legacy_priority_intent(self, command: str) -> str | None:
+        try:
+            from computer_control import find_intent
+
+            intent = find_intent(command)
+        except Exception:  # noqa: BLE001 - routing must not fail a turn
+            return None
+        return intent if intent in self.PRIORITY_LEGACY_INTENTS else None
+
+    _SYSADMIN_QUERIES = (
+        (re.compile(r"(?:оперативн\w+\s+памят|памят\w*\s+(?:занят|свободн|загружен)|сколько\s+(?:занято|свободно)\s+памят)"), "memory"),
+        (re.compile(r"(?:загру\w*\s+процессор|процессор\w*\s+загру|загрузк\w+\s+(?:цп|процессора))"), "cpu"),
+        (re.compile(r"(?:места?\s+на\s+диск|свободн\w+\s+мест|диск\w*\s+(?:занят|свободн|заполнен))"), "disks"),
+        (re.compile(r"(?:какое\s+у\s+меня\s+железо|характеристик\w+\s+(?:компьютера|пк)|что\s+за\s+видеокарт)"), "hardware"),
+    )
+
+    def _handle_sysadmin_query(self, command: str) -> bool:
+        """Read-only PC questions use the same SYSADMIN service as the text chat."""
+        normalized = " ".join(str(command or "").lower().replace("ё", "е").split())
+        for pattern, action in self._SYSADMIN_QUERIES:
+            if pattern.search(normalized):
+                from services.sysadmin_service import SYSADMIN
+
+                result = SYSADMIN.execute(action, {}, chat_id=str(self._voice_chat_id() or "default"))
+                reply = str(getattr(result, "text", "") or getattr(result, "message", "") or "Готово, сэр.")
+                self._last_response = reply
+                self._persist_voice_assistant(reply)
+                self._speak_feedback(reply)
+                return True
+        return False
 
     def _handle_windows_tool(self, command: str) -> bool:
         normalized = " ".join(str(command or "").lower().replace("ё", "е").split()).strip(" ,.!?;:")
@@ -2336,24 +2529,41 @@ class VoiceRuntime:
             self._last_wake_detected = True
         if self._handle_dictation(command):
             return
+        # Safety first: crisis words get the library's safety answer, never a
+        # model and never a command (psychologist-mode spec §2).
+        if self._handle_safety(command):
+            return
+        # An open psychologist session owns free speech: commands and the
+        # encyclopedia must not intercept it (only its own exit words).
+        session = getattr(self, "_dialogue_state", None)
+        if session is not None and getattr(session, "mode", "") and self._handle_dialogue(command):
+            return
         if self._handle_clock(command):
             return
         if self._handle_guided_turn(command):
             return
         if self._handle_command_services(command):
             return
+        if self._handle_dialogue(command):
+            return
         if self._handle_app_command(command):
             return
         if self._handle_plugin_or_figma(command):
             return
-        if self._handle_telegram_contact(command):
+        if self._handle_sysadmin_query(command):
             return
-        if self._handle_close_application(command):
-            return
-        if self._handle_windows_tool(command):
-            return
-        if self._handle_open_application(command):
-            return
+        # Voice 2.0 stage 4 (dispatcher order): an exact/table command such as
+        # «выключи компьютер» or «включи звук» must reach its own command and
+        # never be taken by the generic «открой/закрой <приложение>» handlers.
+        if self._legacy_priority_intent(command) is None:
+            if self._handle_telegram_contact(command):
+                return
+            if self._handle_close_application(command):
+                return
+            if self._handle_windows_tool(command):
+                return
+            if self._handle_open_application(command):
+                return
         turn_started = time.perf_counter()
         self._last_turn_metrics = {
             "source": "voice",
@@ -2572,14 +2782,57 @@ class VoiceRuntime:
                 on_audio_start()
             self._say_wav(str(pregenerated))
             return
+        cancelled = current.get("cancelled")
+        if self._play_fish_stream(tts_module, text, on_audio_start, cancelled):
+            return
         # The microphone stays open while the voice is being synthesized:
         # only real playback counts as "Jarvis is speaking".
         audio, rate = tts_module.synthesize(text)
-        cancelled = current.get("cancelled")
         if cancelled is not None and cancelled():
             # Stop/barge-in arrived during synthesis: never play it late.
             return
         self._play_tts_audio(audio, rate, on_audio_start)
+
+    def _play_fish_stream(self, tts_module, text: str, on_audio_start, cancelled) -> bool:
+        """Voice 2.0 stage 6: speak Fish audio while it is still generated.
+
+        Returns False (nothing played) when streaming is off/unavailable or
+        Fish failed before the first sound; the caller then uses the normal
+        path, which falls back to the local Jarvis voice.
+        """
+        streaming_enabled = getattr(tts_module, "streaming_enabled", None)
+        if streaming_enabled is None or not streaming_enabled():
+            return False
+        if "_play_tts_audio" in vars(self) or "_synthesize_sentence" in vars(self):
+            # A custom playback/synthesis sink (bench, tests) owns the audio:
+            # do not bypass it with a direct sound-card stream.
+            return False
+
+        def started() -> None:
+            self._last_speaking_started_at = time.time()
+            self._speaking.set()
+            # Duration is unknown while streaming; ~70 ms per character is the
+            # measured Fish pace, used only to estimate the heard part.
+            self._last_playback_window = (time.monotonic(), max(0.5, len(text) * 0.07))
+            if on_audio_start is not None:
+                on_audio_start()
+
+        try:
+            tts_module.play_fish_stream(text, on_audio_start=started, cancelled=cancelled)
+            return True
+        except Exception as error:  # noqa: BLE001 - fall back to the normal path
+            logger.warning("voice.tts.fish_stream_unavailable error=%s", type(error).__name__)
+            try:
+                tts_module._FISH_STATE["down_until"] = time.monotonic() + tts_module._fish_pause_seconds()
+            except Exception:  # noqa: BLE001
+                pass
+            return bool(self._speaking.is_set())
+        finally:
+            if self._speaking.is_set():
+                self._speaking.clear()
+                self._last_speaking_finished_at = time.time()
+                if self._enabled and self._phase.startswith("говор"):
+                    self._phase = "слушаю"
 
     def _play_tts_audio(self, audio, rate: int, on_audio_start=None) -> None:
         """Play synthesized audio and keep the speaking flag/window honest."""
@@ -2806,6 +3059,19 @@ class VoiceRuntime:
                         if self._enabled:
                             self._follow_up_until = time.monotonic() + 45.0
                         return
+                    # Voice 2.0 stage 5: after a library card Jarvis offers a
+                    # follow-up («Рассказать, почему…?») and understands the
+                    # «да / нет / подробнее» that comes next.
+                    try:
+                        from services.dialogue_library import DIALOGUE
+
+                        follow = DIALOGUE.follow_up(str(local_knowledge.get("id") or ""))
+                        if follow is not None:
+                            response = f"{response} {follow.text}"
+                            self._last_response = response
+                            self._dialogue_state = follow.state
+                    except Exception:  # noqa: BLE001 - a follow-up is optional
+                        logger.exception("voice.dialogue.follow_up_failed")
                     self._tts_available = True
                     self._phase = "говорю Knowledge 3.0 через выбранный TTS"
                     if not self._deliver_answer(
@@ -2841,8 +3107,8 @@ class VoiceRuntime:
             metrics["route"] = "ollama"
             metrics["ack_ms"] = round((time.perf_counter() - turn_started) * 1000, 1)
             style_instruction = (
-                " Пользователь попросил сказку или историю: расскажи законченную короткую историю "
-                "на 2-3 коротких абзаца, примерно 350-700 знаков, с понятным финалом."
+                " Пользователь попросил сказку или историю: расскажи законченную историю "
+                "с завязкой, развитием и понятным финалом; длину выбирай по сюжету."
                 if story_request
                 else ""
             )
@@ -2862,6 +3128,30 @@ class VoiceRuntime:
                 topic_instruction = GUIDED_SESSIONS.context_prompt(chat_id or str(self._voice_chat_id() or ""))
             except Exception:
                 topic_instruction = ""
+            # Voice 2.0 stage 2: facts the user told about themself and the
+            # summary of the older part of this chat, the same for any model.
+            memory_instruction = ""
+            try:
+                from services.conversation_context import CONTEXT
+
+                context_chat_id = chat_id or str(self._voice_chat_id() or "")
+                CONTEXT.observe_user(text)
+                block = CONTEXT.prompt_block(context_chat_id)
+                memory_instruction = (" " + block) if block else ""
+                CONTEXT.schedule_summary(context_chat_id, self._chat_store)
+            except Exception:  # noqa: BLE001 - memory must never block a voice turn
+                memory_instruction = ""
+            session = getattr(self, "_dialogue_state", None)
+            if session is not None and getattr(session, "mode", "") == "psy_session":
+                # Psychologist session (spec §1): supportive listening, one
+                # question at a time, no diagnoses; safety is checked locally
+                # before every turn and cannot be overridden here.
+                memory_instruction += (
+                    " Сейчас идёт режим поддерживающей беседы: слушай внимательно, отражай чувства, "
+                    "задавай по одному открытому вопросу, не ставь диагнозов и не давай медицинских "
+                    "назначений; если человек упоминает опасность для себя, мягко предложи обратиться "
+                    "за срочной помощью (112)."
+                )
             recent_history = self._conversation_history[-8:]
             previous_user_turns = [
                 str(item.get("content") or "").strip()
@@ -2897,8 +3187,9 @@ class VoiceRuntime:
                         "или другие шаблоны отказа, если пользователь просто задаёт вопрос или хочет поговорить. "
                         "Не говори о невозможности испытывать эмоции, сознание или ощущения, "
                         "если пользователь прямо не спрашивает об этом; вместо этого поддерживай разговор естественно. "
-                        "Отвечай по-русски кратко и естественно, "
-                        "обычно 1-3 предложениями. Не добавляй планы проектов, "
+                        "Отвечай по-русски естественно. Длину выбирай по смыслу: на простой вопрос "
+                        "коротко, на сложный подробно, рассказ полностью, инструкцию по шагам "
+                        "словами. Тебя слушают: начинай с главного, без воды. Не добавляй планы проектов, "
                         "markdown, служебные блоки и длинные списки, если их не просили. "
                         "Учитывай предыдущие реплики ниже: если вопрос является уточнением "
                         "или продолжением темы, отвечай по этой теме, а не начинай новый "
@@ -2910,7 +3201,8 @@ class VoiceRuntime:
                         "или ухода в другую тему. Не задавай уточнение, если на вопрос уже "
                         "можно ответить по имеющемуся контексту."
                         "Если смысл запроса невозможно понять, ответь ровно "
-                        "__JARVIS_NOT_UNDERSTOOD__." + style_instruction + local_context_instruction + topic_instruction + context_anchor
+                        "__JARVIS_NOT_UNDERSTOOD__." + style_instruction + local_context_instruction + topic_instruction
+                        + memory_instruction + context_anchor
                     ),
                 },
                 *recent_history,
@@ -2918,11 +3210,17 @@ class VoiceRuntime:
             ]
             llm = LocalLLMService(
                 overrides={
-                    "HEL_OLLAMA_NUM_PREDICT": "96" if story_request else "48",
+                    # Voice 2.0 stage 7: no artificial answer length.  This is
+                    # only a runaway guard; speech starts with the first
+                    # sentence and the user can interrupt at any time.
+                    "HEL_OLLAMA_NUM_PREDICT": os.getenv("JARVIS_VOICE_MAX_TOKENS", "2048"),
                     # A voice turn must fail once and report the provider
                     # error; retrying the same local request only makes the
                     # user wait several more timeout periods.
                     "HEL_LLM_MAX_RETRIES": "0",
+                    # IntelligenceManager: first-token budget for the cloud and
+                    # the local model first for short questions (Voice 2.0).
+                    "HEL_INTELLIGENCE_PURPOSE": "voice",
                 }
             )
             if turn_id:
@@ -2937,7 +3235,11 @@ class VoiceRuntime:
             # Sentence streaming (Phase C, switchable): every finished
             # sentence goes to TTS while the model is still writing, so the
             # first sound does not wait for the whole answer.
-            max_response_chars = 700 if story_request else 280
+            # Runaway guard only (Voice 2.0 stage 7), not an answer length.
+            try:
+                max_response_chars = max(2000, int(os.getenv("JARVIS_VOICE_MAX_CHARS", "12000")))
+            except ValueError:
+                max_response_chars = 12000
             lower_request = text.lower()
             stream_speech = None
             stream_state = {"chars": 0, "blocked": False}
@@ -2994,8 +3296,7 @@ class VoiceRuntime:
                 response = "Я здесь, сэр. Повторите вопрос немного иначе, и я постараюсь ответить точнее."
             elif "не способен испытывать эмоции" in lower_response or "не могу испытывать эмоции" in lower_response:
                 response = "Я здесь, сэр. Давайте продолжим разговор — расскажите, что вас сейчас интересует."
-            # Voice replies must stay short. Long Ollama completions make CPU
-            # TTS dominate the interaction and are poor spoken responses.
+            # Runaway guard only; ordinary answers are never cut (stage 7).
             if len(response) > max_response_chars:
                 response = response[:max_response_chars].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
             if stream_speech is not None:
@@ -3115,7 +3416,7 @@ class VoiceRuntime:
             state["blocked"] = True
             return
         if state["chars"] and state["chars"] + len(sentence) > max_chars:
-            # Voice replies stay short: stop at a sentence boundary.
+            # Runaway guard reached: stop at a sentence boundary.
             state["blocked"] = True
             return
         state["chars"] += len(sentence)

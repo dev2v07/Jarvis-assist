@@ -91,31 +91,91 @@ def build_voice_section(owner):
     owner.voice_tts_streaming_combo.addItem("По предложениям (быстрее начинает)", "sentences")
     owner.voice_tts_streaming_combo.addItem("Одним запросом (как раньше)", "off")
     voice_form.addRow(QLabel("Озвучивание ответа"), owner.voice_tts_streaming_combo)
+    owner.voice_fish_stream_combo = QComboBox()
+    owner.voice_fish_stream_combo.addItem("Потоком: говорит сразу (быстрее)", "on")
+    owner.voice_fish_stream_combo.addItem("Целым файлом", "off")
+    voice_form.addRow(QLabel("Голос Fish"), owner.voice_fish_stream_combo)
+    owner.voice_stt_final_combo = QComboBox()
+    owner.voice_stt_final_combo.addItem("Vosk (как сейчас)", "off")
+    owner.voice_stt_final_combo.addItem("GigaAM v3 (точнее, нужен onnx-asr)", "gigaam")
+    voice_form.addRow(QLabel("Распознавание"), owner.voice_stt_final_combo)
+
+    # Voice 2.0: one Jarvis, many models.  Auto picks a free fast cloud model
+    # when the network works and the local model otherwise.
+    owner.intelligence_mode_combo = QComboBox()
+    owner.intelligence_mode_combo.addItem("Авто (рекомендуется)", "auto")
+    owner.intelligence_mode_combo.addItem("Только онлайн-модели", "online")
+    owner.intelligence_mode_combo.addItem("Только локальная модель", "local")
+    owner.intelligence_mode_combo.setToolTip(
+        "Авто: свободная быстрая облачная модель, а без сети или при сбое локальная. "
+        "История разговора общая, переключение незаметно."
+    )
+    voice_form.addRow(QLabel("Интеллект"), owner.intelligence_mode_combo)
+    owner.nvidia_key_edit = QLineEdit()
+    owner.nvidia_key_edit.setEchoMode(QLineEdit.EchoMode.Password)
+    owner.nvidia_key_edit.setPlaceholderText("Свой ключ NVIDIA API (необязательно)")
+    owner.nvidia_key_save = QPushButton("Сохранить ключ")
+    key_row = QHBoxLayout()
+    key_row.addWidget(owner.nvidia_key_edit, 1)
+    key_row.addWidget(owner.nvidia_key_save)
+    voice_form.addRow(QLabel("Ключ NVIDIA"), key_row)
+    owner.intelligence_status_label = QLabel("")
+    owner.intelligence_status_label.setObjectName("settingsHint")
+    owner.intelligence_status_label.setWordWrap(True)
+    voice_form.addRow(QLabel("Сейчас отвечает"), owner.intelligence_status_label)
 
     def apply_voice_behaviour(data):
+        data = data or {}
         for combo, key in (
             (owner.voice_barge_in_combo, "barge_in"),
             (owner.voice_tts_streaming_combo, "tts_streaming"),
+            (owner.voice_fish_stream_combo, "fish_stream"),
+            (owner.voice_stt_final_combo, "stt_final"),
+            (owner.intelligence_mode_combo, "intelligence_mode"),
         ):
-            index = combo.findData(str((data or {}).get(key) or ""))
+            index = combo.findData(str(data.get(key) or ""))
             if index >= 0:
                 combo.blockSignals(True)
                 combo.setCurrentIndex(index)
                 combo.blockSignals(False)
+        intelligence = data.get("intelligence") or {}
+        parts = []
+        if intelligence.get("last_provider"):
+            parts.append(f"{intelligence.get('last_provider')} · {intelligence.get('last_model') or ''}".strip(" ·"))
+        else:
+            parts.append("модель ещё не отвечала в этом запуске")
+        parts.append("ключ NVIDIA сохранён" if data.get("nvidia_key_set") else "ключ NVIDIA не задан")
+        if data.get("vram_warning"):
+            parts.append("⚠ " + str(data["vram_warning"]))
+        owner.intelligence_status_label.setText("\n".join(parts))
 
-    def save_voice_behaviour(*_args):
+    def save_voice_behaviour(*_args, extra=None):
+        payload = {
+            "barge_in": owner.voice_barge_in_combo.currentData(),
+            "tts_streaming": owner.voice_tts_streaming_combo.currentData(),
+            "fish_stream": owner.voice_fish_stream_combo.currentData(),
+            "stt_final": owner.voice_stt_final_combo.currentData(),
+            "intelligence_mode": owner.intelligence_mode_combo.currentData(),
+        }
+        payload.update(extra or {})
         owner._run_network_operation(
             "voice-settings-save",
             apply_voice_behaviour,
             lambda _error: None,
-            payload={
-                "barge_in": owner.voice_barge_in_combo.currentData(),
-                "tts_streaming": owner.voice_tts_streaming_combo.currentData(),
-            },
+            payload=payload,
         )
+
+    def save_nvidia_key():
+        key = owner.nvidia_key_edit.text().strip()
+        owner.nvidia_key_edit.clear()
+        save_voice_behaviour(extra={"nvidia_api_key": key})
 
     owner.voice_barge_in_combo.currentIndexChanged.connect(save_voice_behaviour)
     owner.voice_tts_streaming_combo.currentIndexChanged.connect(save_voice_behaviour)
+    owner.voice_fish_stream_combo.currentIndexChanged.connect(save_voice_behaviour)
+    owner.voice_stt_final_combo.currentIndexChanged.connect(save_voice_behaviour)
+    owner.intelligence_mode_combo.currentIndexChanged.connect(save_voice_behaviour)
+    owner.nvidia_key_save.clicked.connect(save_nvidia_key)
     if hasattr(owner, "_run_network_operation"):
         QTimer.singleShot(
             0,

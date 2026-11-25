@@ -1,0 +1,5 @@
+20:21:03.606 jarvis.voice voice.turn.start turn_id=ab69153d7e04 session=voice_663934fee0ce4b1696e4774ad45d6a08 mode=ACTIVE chars=19
+20:21:28.086 jarvis.voice voice.tts.fish_failed -> xtts_fish error=RuntimeError
+20:22:15.968 jarvis.voice voice.xtts.ready seconds=47.88 references=1 threads=1
+20:22:37.247 jarvis.voice voice.turn.start turn_id=78a7c0019e06 session=voice_663934fee0ce4b1696e4774ad45d6a08 mode=ACTIVE chars=18
+20:22:40.358 jarvis.voice voice.turn.stop reason=session_closed

@@ -114,6 +114,16 @@ class CommandBridge:
         params[pending["slot"]] = text
         return self._run(pending["service"], replace(pending["match"], params=params), chat_id, channel)
 
+    def start(self, command_id: str, *, params: dict | None = None, chat_id: str = "", channel: str = "voice") -> dict | None:
+        """Run a command by id (dialogue ``command:<id>`` targets), asking slots as usual."""
+        from services.command_contract import CommandMatch
+
+        prefix = str(command_id).split(".", 1)[0]  # reminder.create -> reminder_service
+        for service in self.services:
+            if type(service).__module__.rsplit(".", 1)[-1].startswith(prefix):
+                return self._run(service, CommandMatch(command_id, dict(params or {}), risk="safe"), chat_id, channel)
+        return None
+
     def claims(self, text: str, *, chat_id: str = "", channel: str = "text") -> bool:
         """Would ``handle`` take this text?  No side effects (parse only)."""
         text = str(text or "").strip()

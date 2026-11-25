@@ -48,6 +48,40 @@ class PlaybackMonitor:
             self._active = True
             self.seq += 1
 
+    def begin_stream(self, sample_rate: int) -> None:
+        """Register streamed audio whose blocks arrive while it plays (Fish stream)."""
+        with self._lock:
+            self._envelope = []
+            self._stream_rate = int(sample_rate)
+            self._stream_rest = None
+            self._started_at = time.monotonic()
+            self._ended_at = 0.0
+            self._active = True
+            self.seq += 1
+
+    def extend(self, audio) -> None:
+        """Append the envelope of the next streamed chunk (float audio)."""
+        try:
+            import numpy as np
+
+            data = np.asarray(audio, dtype="float32")
+            with self._lock:
+                rate = getattr(self, "_stream_rate", 0)
+                rest = getattr(self, "_stream_rest", None)
+            if not rate:
+                return
+            if rest is not None and len(rest):
+                data = np.concatenate([rest, data])
+            step = max(1, int(round(float(rate) * BLOCK_SECONDS)))
+            usable = (len(data) // step) * step
+            blocks = data[:usable].reshape(-1, step) if usable else data[:0].reshape(0, step)
+            values = [float(value) for value in (blocks * blocks).mean(axis=1)] if usable else []
+            with self._lock:
+                self._envelope.extend(values)
+                self._stream_rest = data[usable:]
+        except Exception:
+            return
+
     def end(self) -> None:
         """Playback finished or was stopped now."""
         with self._lock:

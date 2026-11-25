@@ -168,6 +168,13 @@ voice_runtime = VoiceRuntime(
     knowledge_search_service=knowledge_search_service,
 )
 try:
+    # Dialogue branches can lead to library cards (Voice 2.0 stage 5).
+    from services.dialogue_library import DIALOGUE
+
+    DIALOGUE.knowledge = knowledge_search_service
+except Exception:  # noqa: BLE001 - optional
+    pass
+try:
     # A fired reminder is said aloud ("Сэр, напоминаю: …"), not only shown
     # as a tray notification (Voice 2.0).  The scheduler itself is started
     # by the integrations router.

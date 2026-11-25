@@ -147,11 +147,9 @@ class LocalLLMService:
             "HEL_DEEPSEEK_MODEL": self.deepseek_model,
             "HEL_DEEPSEEK_API_KEY": self.deepseek_api_key,
             "HEL_LLM_REQUEST_TIMEOUT": str(self.request_timeout),
-            # Keep spoken replies short by default; users can override this
-            # without changing the runtime code.
-            # 64 tokens clipped ordinary chat answers in the middle of
-            # markdown lists. Voice runtime supplies its own shorter override.
-            "HEL_OLLAMA_NUM_PREDICT": self._getenv("HEL_OLLAMA_NUM_PREDICT", "256"),
+            # Voice 2.0 stage 7: no artificial answer length.  256 tokens cut
+            # explanations and stories; this is only a runaway guard now.
+            "HEL_OLLAMA_NUM_PREDICT": self._getenv("HEL_OLLAMA_NUM_PREDICT", "2048"),
             # Optional context window for Ollama.  Empty keeps the model's
             # own default (unchanged behaviour); see provider_adapters.
             "HEL_OLLAMA_NUM_CTX": self._getenv("HEL_OLLAMA_NUM_CTX", ""),
@@ -162,9 +160,22 @@ class LocalLLMService:
             "HEL_FREELLMAPI_API_KEY": self._getenv("HEL_FREELLMAPI_API_KEY"),
             "HEL_FREELLMAPI_BASE_URL": self._getenv("HEL_FREELLMAPI_BASE_URL"),
             "HEL_FREELLMAPI_MODEL": self._getenv("HEL_FREELLMAPI_MODEL"),
+            "HEL_NVIDIA_API_KEY": self._getenv("HEL_NVIDIA_API_KEY"),
+            "HEL_NVIDIA_BASE_URL": self._getenv("HEL_NVIDIA_BASE_URL"),
+            "HEL_NVIDIA_MODEL": self._getenv("HEL_NVIDIA_MODEL"),
+            "HEL_NVIDIA_SMART_MODEL": self._getenv("HEL_NVIDIA_SMART_MODEL"),
         }
 
     # -----------------------------------------------------
+
+    def _uses_intelligence_manager(self) -> bool:
+        """IntelligenceManager unless legacy mode or the test stub provider."""
+        # A caller that pins HEL_LLM_PROVIDER (tools, tests, warm-up) gets
+        # exactly that provider, as before.
+        if "HEL_LLM_PROVIDER" in self._overrides:
+            return False
+        mode = self._getenv("HEL_INTELLIGENCE_MODE", "auto").strip().lower()
+        return mode != "legacy" and self.provider != "stub"
 
     @property
     def request_timeout(self) -> int:
@@ -219,16 +230,27 @@ class LocalLLMService:
 
         try:
 
-            adapter = build_provider_adapter(
-                self.backend_name,
-                self._provider_config(),
-            )
-            provider_response = await asyncio.to_thread(
-                self._with_retries,
-                adapter.chat,
-                messages,
-                system_prompt,
-            )
+            if self._uses_intelligence_manager():
+                # Voice 2.0 stage 3: provider order, health and fallback.
+                from services.intelligence_manager import INTELLIGENCE
+
+                provider_response = await asyncio.to_thread(
+                    INTELLIGENCE.chat, messages, system_prompt, self._provider_config(), self._getenv,
+                    purpose=self._getenv("HEL_INTELLIGENCE_PURPOSE", "text"),
+                    factory=lambda name, config: build_provider_adapter(name, config),
+                )
+                self.backend_name = INTELLIGENCE.last_provider or self.backend_name
+            else:
+                adapter = build_provider_adapter(
+                    self.backend_name,
+                    self._provider_config(),
+                )
+                provider_response = await asyncio.to_thread(
+                    self._with_retries,
+                    adapter.chat,
+                    messages,
+                    system_prompt,
+                )
             response = provider_response.text
 
         except ProviderConfigurationError as exc:
@@ -326,13 +348,26 @@ class LocalLLMService:
         """Yield provider deltas without buffering the whole Ollama response."""
         self.backend_name = self.provider
         system_prompt = system_prompt or DEFAULT_SYSTEM_PROMPT
-        adapter = build_provider_adapter(self.backend_name, self._provider_config())
+        config = self._provider_config()
+        use_manager = self._uses_intelligence_manager()
+        adapter = None if use_manager else build_provider_adapter(self.backend_name, config)
         queue: asyncio.Queue[str | BaseException | None] = asyncio.Queue()
         loop = asyncio.get_running_loop()
         stop = threading.Event()
 
         def produce():
-            stream = adapter.stream_chat(messages, system_prompt)
+            if use_manager:
+                # Voice 2.0 stage 3: best available provider, first-token
+                # budget for voice, switch + continuation on failure.
+                from services.intelligence_manager import INTELLIGENCE
+
+                stream = INTELLIGENCE.stream(
+                    messages, system_prompt, config, self._getenv,
+                    purpose=self._getenv("HEL_INTELLIGENCE_PURPOSE", "text"), stop=stop,
+                    factory=lambda name, config: build_provider_adapter(name, config),
+                )
+            else:
+                stream = adapter.stream_chat(messages, system_prompt)
             try:
                 for delta in stream:
                     if stop.is_set():

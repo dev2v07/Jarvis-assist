@@ -210,6 +210,91 @@ def play(audio, sr: int) -> None:
     _play_audio(audio, sr)
 
 
+# --- Voice 2.0 stage 6: Fish streaming playback ---------------------------
+STREAM_STOP = threading.Event()
+
+
+def streaming_enabled(model_id: str | None = None) -> bool:
+    """Fish stream for the Jarvis Fish voice unless switched off or Fish is paused."""
+    selected = model_id or _voice_models.selected_id
+    return (
+        selected == "fish_jarvis"
+        and str(os.getenv("JARVIS_FISH_STREAM", "on") or "on").strip().lower() not in {"0", "off", "false", "no"}
+        and time.monotonic() >= _FISH_STATE["down_until"]
+    )
+
+
+def stop_stream() -> None:
+    """Stop a streaming playback now (barge-in / stop word)."""
+    STREAM_STOP.set()
+
+
+def play_fish_stream(text: str, on_audio_start=None, cancelled=None, rate: int = 44100) -> bool:
+    """Play Fish audio while it is still being generated.
+
+    Returns True when audio was played (possibly stopped early).  Raises when
+    Fish fails before the first chunk, so the caller can use the normal path
+    (which falls back to the local voice).  A failure in the middle ends the
+    playback; what was already heard stays heard.
+    """
+    import numpy as np
+
+    try:
+        from .playback import MONITOR
+    except ImportError:  # legacy scripts
+        from playback import MONITOR
+    STREAM_STOP.clear()
+    chunks = _voice_models.stream_fish_pcm(text, profile="jarvis", sample_rate=rate)
+    first = next(chunks)  # raises on Fish/network failure before any sound
+    if cancelled is not None and cancelled():
+        chunks.close()
+        return True
+    played_samples = 0
+    rest = b""
+    stream = sd.RawOutputStream(samplerate=rate, channels=1, dtype="int16")
+    stream.start()
+    MONITOR.begin_stream(rate)
+    LAST_PLAYBACK["started_at"] = time.monotonic()
+    LAST_PLAYBACK["duration"] = 0.0
+    LAST_PLAYBACK["seq"] = int(LAST_PLAYBACK.get("seq", 0)) + 1
+    LAST_ENGINE.update(engine="fish_stream", reason="")
+    if on_audio_start is not None:
+        on_audio_start()
+    try:
+        pending = first
+        while True:
+            if STREAM_STOP.is_set() or (cancelled is not None and cancelled()):
+                stream.abort()
+                break
+            data = rest + pending
+            usable = len(data) - (len(data) % 2)
+            rest = data[usable:]
+            if usable:
+                stream.write(data[:usable])
+                samples = np.frombuffer(data[:usable], dtype="<i2").astype("float32") / 32768.0
+                MONITOR.extend(samples)
+                played_samples += len(samples)
+                LAST_PLAYBACK["duration"] = played_samples / float(rate)
+            try:
+                pending = next(chunks)
+            except StopIteration:
+                break
+            except Exception as error:  # noqa: BLE001 - mid-stream network failure
+                logger.warning("voice.tts.fish_stream_broken error=%s", type(error).__name__)
+                break
+        if not STREAM_STOP.is_set():
+            stream.stop()  # waits until the buffered audio is played
+    finally:
+        try:
+            chunks.close()
+        except Exception:  # noqa: BLE001
+            pass
+        stream.close()
+        MONITOR.end()
+        _FISH_STATE["down_until"] = 0.0
+    return True
+
+
 def speak(text: str, model_id: str | None = None):
     selected_id = model_id or _voice_models.selected_id
     if selected_id in {"fish_jarvis", "fish_dean"} or not os.getenv("JARVIS_VOICE_SAMPLE"):

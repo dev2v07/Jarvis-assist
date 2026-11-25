@@ -100,6 +100,15 @@ def create_chat_router(
         # sent to the agents.
         # Text and voice share one conversation.  `source` remains provenance
         # metadata, but must never hide the other input mode from the model.
+        try:
+            # Voice 2.0 stage 2: older turns are summarized in the background
+            # by the local model; the social agent adds that summary and the
+            # user's facts to any provider's system prompt.
+            from services.conversation_context import CONTEXT
+
+            CONTEXT.schedule_summary(req.chat_id, chat_store)
+        except Exception:  # noqa: BLE001 - memory must never block a chat turn
+            pass
         context_messages = chat_store.list_messages(req.chat_id, limit=12, latest=True)
         context_messages = [
             {"role": item.get("role", "user"), "content": item.get("content", "")}
