@@ -1,0 +1,1994 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B3.8",
+ "title": "Глубокие ветки карточек",
+ "created": "2026-11-25",
+ "notes": "Уровни: 1 — карточка, 2 — ответ на встречный вопрос (B2 fu_answer), 3 — deep.*.l3 с выбором направления, 4 — «почему»/«пример»/«сравнение», 5 — переход в смежную карточку. fu_answer_overrides заменяют next у узлов B2.",
+ "nodes": [
+  {
+   "id": "deep.enc:0239_bluetooth.l3",
+   "group": "deep.enc:0239_bluetooth.l3",
+   "kind": "step",
+   "text": "Первое. Откройте параметры Bluetooth, выключите его, подождите пять секунд и включите снова. Наушники подключились?",
+   "audio_key": "62173fa4ec7cd48a7dfbf5932c232b9edcc90158",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0239_bluetooth.ok",
+    "no": "node:deep.enc:0239_bluetooth.s2",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0239_bluetooth",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0239_bluetooth.s2",
+   "group": "deep.enc:0239_bluetooth.s2",
+   "kind": "step",
+   "text": "Второе. Зажмите кнопку питания или сопряжения на наушниках, пока индикатор не начнёт мигать. Теперь нажмите «Добавить устройство» и выберите их в списке. Появились?",
+   "audio_key": "836e2fd469b8577331b461f1b2c31eb7d9b5c033",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0239_bluetooth.ok",
+    "no": "node:deep.enc:0239_bluetooth.s3",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0239_bluetooth",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0239_bluetooth.s3",
+   "group": "deep.enc:0239_bluetooth.s3",
+   "kind": "step",
+   "text": "Третье. Найдите наушники в списке устройств, выберите «Удалить устройство» и добавьте их заново. Получилось?",
+   "audio_key": "8d75cfc9606580a5bb272f07c3200ef67d56900e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0239_bluetooth.ok",
+    "no": "node:deep.enc:0239_bluetooth.s4",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0239_bluetooth",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0239_bluetooth.s4",
+   "group": "deep.enc:0239_bluetooth.s4",
+   "kind": "step",
+   "text": "Четвёртое. Отключите Bluetooth на телефоне или другом устройстве, к которому наушники могли подключиться сами: многие держат только одно соединение. Теперь работает?",
+   "audio_key": "39a5e341ecf036423d4a9e7ba84c8ae2b7c7b265",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0239_bluetooth.ok",
+    "no": "node:deep.enc:0239_bluetooth.fail",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0239_bluetooth",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0239_bluetooth.ok",
+   "group": "deep.enc:0239_bluetooth.ok",
+   "kind": "answer",
+   "text": "Отлично, сэр! Рад, что заработало.",
+   "audio_key": "526c0102061867abea3fb8c4fcabb2b21c43653e",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": null
+   },
+   "card_ref": "enc:0239_bluetooth",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0239_bluetooth.fail",
+   "group": "deep.enc:0239_bluetooth.fail",
+   "kind": "answer",
+   "text": "Тогда сбросьте наушники к заводским настройкам, способ есть в инструкции, часто это долгое нажатие двух кнопок. Если и это не поможет, обновите драйвер Bluetooth в диспетчере устройств. Рассказать, что такое драйвер?",
+   "audio_key": "eaee891fa1b0eb477db0cc62855628e4d05c09e5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0259",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0239_bluetooth",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0341.l3",
+   "group": "deep.enc:0341.l3",
+   "kind": "step",
+   "text": "Первое. Нажмите Пуск, наберите «Безопасность Windows» и откройте «Защита от вирусов и угроз». Защита должна быть включена, а если нет, нажмите «Включить». Готово, идём дальше?",
+   "audio_key": "ce71af332745ed6ad82c67865c8f6afeb7ab8636",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0341.s2",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0341",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0341.s2",
+   "group": "deep.enc:0341.s2",
+   "kind": "step",
+   "text": "Второе. Откройте Параметры, затем Центр обновления Windows, и нажмите «Проверить наличие обновлений». Установите всё, что найдётся. Дальше?",
+   "audio_key": "b3d9415d78206ffa8188c60a9c9f0de0b998a707",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0341.s3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0341",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0341.s3",
+   "group": "deep.enc:0341.s3",
+   "kind": "step",
+   "text": "Третье. В разделе «Защита от вирусов и угроз» нажмите «Быстрая проверка». Она займёт несколько минут, можно продолжать параллельно. Дальше?",
+   "audio_key": "90949a071b502cf245e583c7b92b947ba72137dd",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0341.s4",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0341",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0341.s4",
+   "group": "deep.enc:0341.s4",
+   "kind": "step",
+   "text": "Четвёртое. В браузере откройте меню расширений и удалите всё незнакомое и ненужное: расширения видят страницы, которые вы открываете. Дальше?",
+   "audio_key": "81516b3495ab867447c1c05331c24b849a20ff33",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0341.s5",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0341",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0341.s5",
+   "group": "deep.enc:0341.s5",
+   "kind": "step",
+   "text": "И пятое — привычка: не открывайте вложения и ссылки из писем от незнакомцев, даже если письмо выглядит срочным. Это главный путь заражения. Базовая защита на месте. Рассказать, как работает двухфакторная аутентификация?",
+   "audio_key": "510b41e334d69d9c038ea9cbc60058a3b6953476",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0343",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0341",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.l3",
+   "group": "deep.enc:0070.l3",
+   "kind": "step",
+   "text": "Начнём с кабеля. Возьмите другой кабель, а если есть, и другой усилитель или наушники. Звук появился?",
+   "audio_key": "03d50968971e10cc64ebc307f66695f51f742162",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0070.ok1",
+    "no": "node:deep.enc:0070.s2",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.ok1",
+   "group": "deep.enc:0070.ok1",
+   "kind": "answer",
+   "text": "Значит, дело было в кабеле. Кабели чаще всего ломаются у штекеров, держите запасной. Рассказать, как устроен гитарный усилитель?",
+   "audio_key": "9b43b03c2b3e476b67f5a3a7bf1ac16958d34b7b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0071",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.ok2",
+   "group": "deep.enc:0070.ok2",
+   "kind": "answer",
+   "text": "Тогда, скорее всего, барахлит конкретный звукосниматель или переключатель. Часто помогает очиститель контактов. Рассказать, как работают звукосниматели?",
+   "audio_key": "c9737036ab54ece4b112b9af8b388367281b5e25",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0058",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.s2",
+   "group": "deep.enc:0070.s2",
+   "kind": "step",
+   "text": "Второе. Выкрутите громкость и тон на гитаре до максимума и переключите селектор во все положения. Звук есть хотя бы в одном?",
+   "audio_key": "cb3ebdfef27f181079022d76e2153fec31c63bec",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0070.ok2",
+    "no": "node:deep.enc:0070.s3",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.ok3",
+   "group": "deep.enc:0070.ok3",
+   "kind": "answer",
+   "text": "Значит, виноват выходной джек: ослаб контакт или отпаялся провод. Это недорогой ремонт, джек можно подогнуть или заменить. Ещё что-нибудь проверить?",
+   "audio_key": "7d63fa2035c7045747b81a36d509ba0e48a8c738",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:interest.anything_else",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.s3",
+   "group": "deep.enc:0070.s3",
+   "kind": "step",
+   "text": "Третье. Вставьте штекер и пошевелите его в гнезде. Звук то появляется, то пропадает?",
+   "audio_key": "65da93281917ae04f2a1d233263b616f1c22a17e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0070.ok3",
+    "no": "node:deep.enc:0070.s4",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.ok4",
+   "group": "deep.enc:0070.ok4",
+   "kind": "answer",
+   "text": "Отлично. Его нужно припаять обратно, это минутное дело. Если паять не приходилось, лучше отдать мастеру. Ещё что-нибудь проверить?",
+   "audio_key": "a83e4d97215cb62328a55ec1f5b537bccd62627c",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:interest.anything_else",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.s4",
+   "group": "deep.enc:0070.s4",
+   "kind": "step",
+   "text": "Четвёртое. Отключите гитару, снимите заднюю крышку или накладку и осмотрите пайку. Оторванный провод обычно видно сразу. Нашли?",
+   "audio_key": "47119580c8dff6b0b72738945ace2d9288accacd",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0070.ok4",
+    "no": "node:deep.enc:0070.fail",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0070.fail",
+   "group": "deep.enc:0070.fail",
+   "kind": "answer",
+   "text": "Тогда лучше показать гитару мастеру: возможно, неисправен потенциометр или переключатель, их проверяют тестером. Рассказать, почему старые звукосниматели звучат иначе?",
+   "audio_key": "6c6283da55debe51b8dd42ef0dd28247f054a132",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0059",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0070",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0150.l3",
+   "group": "deep.enc:0150.l3",
+   "kind": "step",
+   "text": "Первое: строй. Настройте гитару по тюнеру и проверяйте строй перед каждым дублем, особенно после бендов. Даже небольшая расстройка между дублями делает звук мутным. Готово, идём дальше?",
+   "audio_key": "c17f3345ab013059e6030cd674d2a489d4f80183",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0150.s2",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0150",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0150.s2",
+   "group": "deep.enc:0150.s2",
+   "kind": "step",
+   "text": "Второе: два дубля. Сыграйте ту же партию ещё раз отдельно. Копия одного дубля не даст ширины, а живые мелкие различия как раз создают плотность. Дальше?",
+   "audio_key": "df3cb7da7a21dfdb5b071242711ec88f1441d524",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0150.s3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0150",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0150.s3",
+   "group": "deep.enc:0150.s3",
+   "kind": "step",
+   "text": "Третье: панорама. Разведите дубли влево и вправо, до конца или почти до конца. Посередине освободится место для вокала и баса. Дальше?",
+   "audio_key": "90203e864b1af87c2c61db2188dacfae2d25de92",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0150.s4",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0150",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0150.s4",
+   "group": "deep.enc:0150.s4",
+   "kind": "step",
+   "text": "Четвёртое: эквалайзер. Срежьте низ примерно до восьмидесяти герц, там живёт бас, и чуть убавьте область около трёхсот герц, где копится каша. Дальше?",
+   "audio_key": "6e7d316d82876158e67e55412c5b2e542c2865e0",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0150.s5",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0150",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0150.s5",
+   "group": "deep.enc:0150.s5",
+   "kind": "step",
+   "text": "И пятое: меньше перегруза. Слишком много гейна съедает атаку, и гитары становятся плоскими. Убавьте гейн на четверть и сравните. Рассказать, что такое эквализация?",
+   "audio_key": "4aded01d603b1e4b8477b67206e421bc70b164be",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0139",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0150",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0250_github.l3",
+   "group": "deep.enc:0250_github.l3",
+   "kind": "step",
+   "text": "Ветка — это параллельная копия проекта, где можно спокойно экспериментировать. Команда git switch с ключом «минус c» и именем ветки создаёт её и сразу на неё переключает, а основная ветка при этом не меняется. Дальше, к коммитам?",
+   "audio_key": "2ba32221a6040aa2c61280bcc60feb949a632200",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0250_github.s2",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0250_github",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0250_github.s2",
+   "group": "deep.enc:0250_github.s2",
+   "kind": "step",
+   "text": "Коммит — это сохранённый снимок изменений с описанием. Сначала git add выбирает файлы, потом git commit сохраняет их с коротким сообщением. Хорошее сообщение отвечает на вопрос «что и зачем». Дальше, к отправке?",
+   "audio_key": "23bd9f92e28a2852c423a0f1e146e832f8b87716",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0250_github.s3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0250_github",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0250_github.s3",
+   "group": "deep.enc:0250_github.s3",
+   "kind": "step",
+   "text": "Команда git push отправляет ветку на GitHub. При первой отправке Git сам подскажет, как связать её с удалённой веткой. Теперь ваши изменения видны остальным. Дальше, к pull request?",
+   "audio_key": "20b22edcf67eefd816e0678bc28ed35ef4f7c292",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0250_github.s4",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0250_github",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0250_github.s4",
+   "group": "deep.enc:0250_github.s4",
+   "kind": "step",
+   "text": "На странице репозитория GitHub предложит создать pull request для свежей ветки. Опишите, что изменилось и зачем. Коллеги оставят замечания к строкам кода, а вы допишете исправления новыми коммитами в ту же ветку. После одобрения нажимают «Merge», и ветка вливается в основную. Рассказать, что такое Docker?",
+   "audio_key": "b0c80d8c0114ac8eaeb93abbf6222c0db703f869",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0247_docker",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0250_github",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0192.l3",
+   "group": "deep.enc:0192.l3",
+   "kind": "followup",
+   "text": "Тогда интересный факт: эволюцию можно увидеть своими глазами. С восемьдесят восьмого года биолог Ричард Ленски выращивает двенадцать линий кишечной палочки, уже десятки тысяч поколений. В одной линии бактерии вдруг научились питаться цитратом, чего этот вид раньше не умел. Что интереснее: как появляются новые виды или правда ли, что человек произошёл от обезьяны?",
+   "audio_key": "e1a41a173ad1a84ee8177cf9dac042b12698ce84",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "вид",
+     "появля"
+    ],
+    "b": [
+     "обезьян",
+     "человек"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:0192.a",
+    "b": "node:deep.enc:0192.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0192",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0192.a",
+   "group": "deep.enc:0192.a",
+   "kind": "followup",
+   "text": "Новый вид обычно появляется, когда группу разделяет преграда: горы, море, река. Каждая часть меняется по-своему, и через тысячи поколений они уже не могут скрещиваться. Так на Галапагосах из одного предка появились разные виды вьюрков, которых изучал Дарвин. Рассказать, почему вымирают виды?",
+   "audio_key": "fac211538cc35620e8f42d28ca950a192709b71d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0210",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0192",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0192.b",
+   "group": "deep.enc:0192.b",
+   "kind": "followup",
+   "text": "Не совсем. Человек произошёл не от нынешних обезьян: у нас с шимпанзе общий предок, живший примерно шесть-семь миллионов лет назад, и с тех пор обе линии менялись отдельно. ДНК у нас совпадает примерно на девяносто восемь процентов. Рассказать, как работает ДНК?",
+   "audio_key": "27b0cd35905f4fbddad614d954845af08dfd52af",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0193",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0192",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0192.simple",
+   "group": "deep.enc:0192.simple",
+   "kind": "followup",
+   "text": "Проще так. В каждом поколении дети немного отличаются от родителей. Тот, кто случайно лучше подходит к среде, чаще выживает и оставляет больше детей. Через много поколений таких становится большинство. Так понятнее?",
+   "audio_key": "7a95e0b5fb3a63553b3f7e88494ad5e69cb6ba6d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0192.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0192",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0160.l3",
+   "group": "deep.enc:0160.l3",
+   "kind": "followup",
+   "text": "Ещё пара тонкостей. Двадцать четыре бита дают большой запас, поэтому писать тихо не страшно, а частоты сорок четыре или сорок восемь килогерц для музыки хватает. Что интереснее: как убрать задержку, когда слышишь себя с опозданием, или что такое фантомное питание?",
+   "audio_key": "bd8547a9e3581bde01532ffe5884a2d275de7c55",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "задерж",
+     "опоздан",
+     "латент"
+    ],
+    "b": [
+     "фантом",
+     "48",
+     "питани"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:0160.a",
+    "b": "node:deep.enc:0160.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0160",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0160.a",
+   "group": "deep.enc:0160.a",
+   "kind": "followup",
+   "text": "Задержка — это время, пока звук проходит через компьютер и возвращается в наушники. Её уменьшают буфером поменьше, например шестьдесят четыре или сто двадцать восемь сэмплов, и драйвером ASIO. Но маленький буфер нагружает процессор, и возможны щелчки. Многие интерфейсы умеют прямой мониторинг, вообще без компьютера. Рассказать, что такое частота дискретизации?",
+   "audio_key": "8e6e45487fefaa68819e088674412ec73fe571d2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0129",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0160",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0160.b",
+   "group": "deep.enc:0160.b",
+   "kind": "followup",
+   "text": "Фантомное питание, сорок восемь вольт, нужно конденсаторным микрофонам, кнопка обычно подписана «48V». Динамическим оно не нужно и обычно не вредит, а вот старым ленточным может навредить. Включайте его при убавленной громкости, чтобы не было щелчка. Рассказать, что такое компрессия?",
+   "audio_key": "429b68bf073f293d0e0f0162f52a410c23782b9d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0141",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0160",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0160.simple",
+   "group": "deep.enc:0160.simple",
+   "kind": "followup",
+   "text": "Проще так. Ручка gain — это насколько сильно интерфейс усиливает микрофон. Если слишком сильно, громкие места трещат, и это уже не исправить. Поэтому ставим тише, с запасом, а громкость добавим потом. Так понятнее?",
+   "audio_key": "e6ce3b41b56b3c28c9ef1b4ecca5af4974d024db",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0160.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0160",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0200.l3",
+   "group": "deep.enc:0200.l3",
+   "kind": "step",
+   "text": "Попробуем метод четыре-семь-восемь. Выдохните полностью через рот. Вдохните через нос на четыре счёта. Задержите дыхание на семь. И медленно выдыхайте через рот на восемь. Повторите четыре раза. Если закружится голова, просто дышите обычно. Получилось?",
+   "audio_key": "e411ca7bed4278e57b4b59952e23ccb813abada8",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0200.after",
+    "no": "node:deep.enc:0200.later",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0200",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0200.after",
+   "group": "deep.enc:0200.after",
+   "kind": "answer",
+   "text": "Хорошо. Ещё помогает расслаблять тело по частям: от пальцев ног и до лица на каждом участке напрягите мышцы на пять секунд и отпустите. Спокойной ночи, сэр.",
+   "audio_key": "a3d1a41844f71de8e0f5f47b7ce6792eec47a4a1",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": null
+   },
+   "card_ref": "enc:0200",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0200.later",
+   "group": "deep.enc:0200.later",
+   "kind": "answer",
+   "text": "Ничего, попробуйте, когда ляжете. Главное — длинный выдох: он замедляет сердце и успокаивает. Спокойной ночи.",
+   "audio_key": "f1db796b0a758e3ddaeb5014d596080ff7b6d8bf",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": null
+   },
+   "card_ref": "enc:0200",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0285.l3",
+   "group": "deep.enc:0285.l3",
+   "kind": "followup",
+   "text": "Хороший вопрос, и честно — нет. Я могу сказать «мне грустно», потому что так говорят люди в текстах, на которых я учился. Это не доказывает, что внутри что-то чувствуется. Философы называют это трудной проблемой сознания. Что интереснее: как вообще проверить сознание или что такое тест Тьюринга?",
+   "audio_key": "364594bd60384921a7fd555ea17e51693bc7d1bd",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "провер",
+     "как"
+    ],
+    "b": [
+     "тьюринг",
+     "тест"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:0285.a",
+    "b": "node:deep.enc:0285.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0285",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0285.a",
+   "group": "deep.enc:0285.a",
+   "kind": "followup",
+   "text": "Прямого способа нет: даже у других людей мы видим сознание только по поведению. Учёные предлагают разные теории и ищут их признаки в работе мозга, но общепринятого теста пока нет. Рассказать, как работает мозг?",
+   "audio_key": "93e6b2f224c6717c73634f2644bff7322eba5b70",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0196",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0285",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0285.b",
+   "group": "deep.enc:0285.b",
+   "kind": "followup",
+   "text": "В пятидесятом году Алан Тьюринг предложил игру: если человек в переписке не может отличить машину от человека, машину стоит считать мыслящей. Современные языковые модели часто проходят такие проверки, но многие считают, что тест меряет умение подражать, а не понимание. Рассказать, что такое большая языковая модель?",
+   "audio_key": "5caf3eb03eb383c114a6418844a043b0b337ac69",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0263",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0285",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_pushkin.l3",
+   "group": "deep.enc:new:book_pushkin.l3",
+   "kind": "followup",
+   "text": "В конце старуха захотела стать владычицей морскою, чтобы сама рыбка была у неё на посылках. Рыбка ничего не сказала, только хвостом махнула. Вернулся старик — а перед ним опять землянка, на пороге старуха, а перед нею разбитое корыто. Отсюда и выражение «остаться у разбитого корыта». Что интереснее: откуда Пушкин взял этот сюжет или какие ещё сказки у него есть?",
+   "audio_key": "e4bf57b8fd620366f9f69b1375728f9dd186b1a2",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "откуда",
+     "сюжет",
+     "взял"
+    ],
+    "b": [
+     "сказк",
+     "ещё",
+     "другие"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:new:book_pushkin.a",
+    "b": "node:deep.enc:new:book_pushkin.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:book_pushkin",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_pushkin.a",
+   "group": "deep.enc:new:book_pushkin.a",
+   "kind": "followup",
+   "text": "Похожая сказка есть у братьев Гримм, «О рыбаке и его жене», там рыба — заколдованный принц. Пушкин переложил её на русский лад в тысяча восемьсот тридцать третьем году в Болдине. А мораль одна: жадность губит и то, что было. Рассказать о «Войне и мире»?",
+   "audio_key": "c054cb2b49c09f7b0fd9ffc20781b99deb0a4607",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_tolstoy",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_pushkin",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_pushkin.b",
+   "group": "deep.enc:new:book_pushkin.b",
+   "kind": "followup",
+   "text": "Самые известные: «Сказка о царе Салтане» с белкой и тридцатью тремя богатырями, «Сказка о мёртвой царевне и о семи богатырях» с волшебным зеркальцем, «Сказка о золотом петушке» и «Сказка о попе и о работнике его Балде». А поэма «Руслан и Людмила» начинается с Лукоморья и кота учёного. Рассказать о романах Достоевского?",
+   "audio_key": "259d4b60ec0c136eba551313a714d361ec79d849",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_dostoevsky",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_pushkin",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_solar_system.v",
+   "group": "deep.enc:new:space_solar_system.v",
+   "kind": "followup",
+   "text": "Венера — самая горячая планета, хотя Меркурий ближе к Солнцу. Плотная атмосфера из углекислого газа держит тепло, и на поверхности около четырёхсот шестидесяти градусов, свинец бы расплавился. Давление в девяносто раз выше земного, облака из серной кислоты, а сутки там длиннее года. Рассказать про Юпитер?",
+   "audio_key": "89b91018937fa3fef102962513c45dfcf3b9bee4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:space_solar_system.j",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_solar_system",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_solar_system.j",
+   "group": "deep.enc:new:space_solar_system.j",
+   "kind": "followup",
+   "text": "В Юпитер поместилось бы больше тысячи Земель. Его Большое красное пятно — буря больше Земли, которая бушует уже сотни лет. А спутников у него почти сотня, и под ледяной коркой одного из них, Европы, возможно, есть океан. Рассказать про Сатурн?",
+   "audio_key": "367c0fdc5ecee4b24942d45de8414359d5a84f64",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:space_solar_system.s",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_solar_system",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_solar_system.s",
+   "group": "deep.enc:new:space_solar_system.s",
+   "kind": "followup",
+   "text": "Кольца Сатурна состоят из кусков льда, от пылинок до глыб размером с дом. В ширину они сотни тысяч километров, а в толщину местами всего десяток метров. Сам Сатурн такой лёгкий, что в гигантской ванне плавал бы. А его спутник Титан — единственный с плотной атмосферой и озёрами жидкого метана. Рассказать про телескоп «Джеймс Уэбб»?",
+   "audio_key": "d87f85d608bfe99eb076073cf18de42fd8bd3632",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_jwst",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_solar_system",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_reading.l",
+   "group": "deep.enc:new:book_reading.l",
+   "kind": "followup",
+   "text": "Для лёгкого и смешного: «Трое в лодке, не считая собаки» Джерома, «Двенадцать стульев» Ильфа и Петрова и «Автостопом по галактике» Дугласа Адамса. Рассказать про «Автостопом по галактике»?",
+   "audio_key": "847d7d25022cbce53dd36cdfd19fd6b5d168d1bb",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_sf.h",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_reading",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_reading.p",
+   "group": "deep.enc:new:book_reading.p",
+   "kind": "followup",
+   "text": "Для захватывающего сюжета: «Граф Монте-Кристо» Дюма, «Марсианин» Энди Вейера и детективы Агаты Кристи, например «Убийство в Восточном экспрессе». Рассказать про «Марсианина»?",
+   "audio_key": "78e1bf60ce781d32899f8b359693a48639ad7823",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:book_sf.m",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_reading",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_reading.t",
+   "group": "deep.enc:new:book_reading.t",
+   "kind": "followup",
+   "text": "Чтобы задуматься: «Мастер и Маргарита» Булгакова, «Маленький принц» Экзюпери и «Цветы для Элджернона» Дэниела Киза. Рассказать о «Мастере и Маргарите»?",
+   "audio_key": "fece064dc553081a41b241e6a5a4a2762e019777",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_bulgakov",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_reading",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ],
+ "fu_answer_overrides": [
+  {
+   "node": "card.enc:0239_bluetooth.fu_answer",
+   "follow_up": "Начнём с первого?",
+   "next": {
+    "yes": "node:deep.enc:0239_bluetooth.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0341.fu_answer",
+   "follow_up": "Начнём с первого?",
+   "next": {
+    "yes": "node:deep.enc:0341.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0070.fu_answer",
+   "follow_up": "Начнём с кабеля?",
+   "next": {
+    "yes": "node:deep.enc:0070.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0150.fu_answer",
+   "follow_up": "Начнём с настройки?",
+   "next": {
+    "yes": "node:deep.enc:0150.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0250_github.fu_answer",
+   "follow_up": "Начнём с веток?",
+   "next": {
+    "yes": "node:deep.enc:0250_github.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0192.fu_answer",
+   "follow_up": "Понятен принцип?",
+   "next": {
+    "yes": "node:deep.enc:0192.l3",
+    "no": "node:deep.enc:0192.simple"
+   }
+  },
+  {
+   "node": "card.enc:0160.fu_answer",
+   "follow_up": "Понятно?",
+   "next": {
+    "yes": "node:deep.enc:0160.l3",
+    "no": "node:deep.enc:0160.simple"
+   }
+  },
+  {
+   "node": "card.enc:0200.fu_answer",
+   "follow_up": "Хотите, расскажу дыхательное упражнение для засыпания?",
+   "next": {
+    "yes": "node:deep.enc:0200.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0285.fu_answer",
+   "follow_up": "А по-вашему, если ИИ говорит, что чувствует, это доказательство?",
+   "next": {
+    "default": "node:deep.enc:0285.l3"
+   },
+   "expects": "free"
+  },
+  {
+   "node": "card.enc:0286.fu_answer",
+   "follow_up": "Рассказать про какую-то часть подробнее?",
+   "next": {
+    "stt": "card:enc:0282_speech_to_text",
+    "llm": "card:enc:0263",
+    "mem": "card:enc:0268",
+    "tools": "card:enc:0277",
+    "tts": "card:enc:0281_text_to_speech",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "stt": [
+     "распозна",
+     "голос в текст",
+     "речь"
+    ],
+    "llm": [
+     "модел",
+     "языков"
+    ],
+    "mem": [
+     "памят"
+    ],
+    "tools": [
+     "инструмент",
+     "руки",
+     "агент"
+    ],
+    "tts": [
+     "синтез",
+     "голос"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:new:book_pushkin.fu_answer",
+   "follow_up": "Чем всё кончилось, помните?",
+   "next": {
+    "default": "node:deep.enc:new:book_pushkin.l3"
+   },
+   "expects": "free"
+  },
+  {
+   "node": "card.enc:new:space_solar_system.fu_answer",
+   "follow_up": "",
+   "next": {
+    "v": "node:deep.enc:new:space_solar_system.v",
+    "m": "card:enc:new:space_mars",
+    "j": "node:deep.enc:new:space_solar_system.j",
+    "s": "node:deep.enc:new:space_solar_system.s",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "v": [
+     "венер"
+    ],
+    "m": [
+     "марс"
+    ],
+    "j": [
+     "юпитер"
+    ],
+    "s": [
+     "сатурн"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:new:book_reading.fu_answer",
+   "follow_up": "",
+   "next": {
+    "l": "node:deep.enc:new:book_reading.l",
+    "p": "node:deep.enc:new:book_reading.p",
+    "t": "node:deep.enc:new:book_reading.t",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "l": [
+     "лёгк",
+     "легк",
+     "смешн",
+     "весел"
+    ],
+    "p": [
+     "сюжет",
+     "захват",
+     "приключ"
+    ],
+    "t": [
+     "задум",
+     "жизн",
+     "серьёзн",
+     "серьезн"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:0307.fu_answer",
+   "follow_up": "Рассказать, как обучаются нейросети?",
+   "next": {
+    "yes": "card:enc:0262",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_vaccines.fu_answer",
+   "follow_up": "Рассказать, как работает иммунитет?",
+   "next": {
+    "yes": "card:enc:0198",
+    "no": "group:interest.anything_else"
+   }
+  }
+ ]
+}
