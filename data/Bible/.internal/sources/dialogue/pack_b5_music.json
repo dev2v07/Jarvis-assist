@@ -1,0 +1,1405 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B5",
+ "title": "Метал-жанры и знаменитые группы",
+ "created": "2026-11-26",
+ "notes": "Самостоятельные темы с триггерами на корне (как карточки), без правки энциклопедии. Ветки 2–3 уровня с переходами в готовые карточки и ветки.",
+ "nodes": [
+  {
+   "id": "topic.metalcore.root",
+   "group": "topic.metalcore.root",
+   "kind": "answer",
+   "text": "Металкор прошёл три волны. В девяностых хардкор-группы вроде Earth Crisis и Converge утяжелили звук метал-рифами. В двухтысячных Killswitch Engage, As I Lay Dying и Trivium добавили мелодичные гитарные гармонии и чистые припевы, и жанр стал массовым. А в десятых Architects, Parkway Drive и Bring Me the Horizon сделали его современнее и шире. Что рассказать: какие альбомы послушать, из чего складывается звучание или как это играть и сводить?",
+   "audio_key": "615b817ddb4c946e3656a92e07d6b361e32af204",
+   "expects": "choice",
+   "choices": {
+    "albums": [
+     "альбом",
+     "послушать",
+     "слушать"
+    ],
+    "sound": [
+     "звуч",
+     "звук"
+    ],
+    "play": [
+     "игра",
+     "свод",
+     "микс"
+    ]
+   },
+   "next": {
+    "albums": "node:topic.metalcore.albums",
+    "sound": "node:topic.metalcore.sound",
+    "play": "node:topic.metalcore.play",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "история металкора",
+    "металкор группы",
+    "лучшие альбомы металкора",
+    "что послушать из металкора",
+    "как звучит металкор",
+    "как играть металкор"
+   ],
+   "short_title": "Металкор подробно",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metalcore.albums",
+   "group": "topic.metalcore.albums",
+   "kind": "followup",
+   "text": "Классика двухтысячных: Killswitch Engage «Alive or Just Breathing» и «The End of Heartache», As I Lay Dying «Shadows Are Security», Trivium «Ascendancy», Bullet for My Valentine «The Poison». Из более позднего: August Burns Red «Constellations», Bring Me the Horizon «Sempiternal», Architects «Lost Forever, Lost Together» и Parkway Drive «Ire». А из свежего стоит послушать Spiritbox «Eternal Blue». Рассказать про жанр, откуда металкор взял гитарные гармонии?",
+   "audio_key": "567abdba6b90270c72d3fb63f99ba085576eb78d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.melodeath.root",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metalcore.sound",
+   "group": "topic.metalcore.sound",
+   "kind": "followup",
+   "text": "Главные приметы — брейкдаун, то есть медленная тяжёлая часть, где гитары и бочка бьют один ритм, гармонии двух гитар в терцию, как у шведского мелодик-дэта, и смена крика на чистый припев. Строи обычно низкие: Drop C, Drop B, а у современных групп часто семиструнки. Рассказать, как это играть и сводить?",
+   "audio_key": "4b7effe1c64752c41fb3d6ebfb24183875c5b193",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.metalcore.play",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metalcore.play",
+   "group": "topic.metalcore.play",
+   "kind": "followup",
+   "text": "Правая рука решает всё: глушение ладонью, строгий переменный штрих и игра точно в бочку. Брейкдаун держится на синкопах, поэтому учите партию под метроном вместе с барабанами. При записи ритм-гитары пишут минимум дважды и разводят по краям, ставят нойз-гейт и подрезают низ ниже восьмидесяти-ста герц, чтобы место осталось басу и бочке. Рассказать, как добиться плотного гитарного звука?",
+   "audio_key": "62eaeb87969d48596a0a3043f662e37fbd069fb0",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0150",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.melodeath.root",
+   "group": "topic.melodeath.root",
+   "kind": "answer",
+   "text": "Мелодик дэт-метал сложился в шведском Гётеборге в середине девяностых. Молодые группы взяли жёсткость и рычащий вокал дэт-метала и соединили их с гитарными гармониями в духе Iron Maiden. Так получился «гётеборгский звук»: At the Gates, In Flames и Dark Tranquillity. Чуть раньше дорогу проложил британский альбом Carcass «Heartwork». Что рассказать: ключевые альбомы, финскую ветку жанра или как играть такие гармонии?",
+   "audio_key": "484995f7506c8a30bd752ae380bb8658449c7e06",
+   "expects": "choice",
+   "choices": {
+    "albums": [
+     "альбом",
+     "послушать",
+     "слушать"
+    ],
+    "fin": [
+     "финск",
+     "финлянд",
+     "bodom",
+     "бодом"
+    ],
+    "play": [
+     "игра",
+     "гармон",
+     "свод"
+    ]
+   },
+   "next": {
+    "albums": "node:topic.melodeath.albums",
+    "fin": "node:topic.melodeath.fin",
+    "play": "node:topic.melodeath.play",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "мелодик дэт",
+    "мелодик дэт метал",
+    "мелодичный дэт метал",
+    "мелодичный дэт-метал",
+    "гётеборгский звук",
+    "гетеборгский метал"
+   ],
+   "short_title": "Мелодик дэт-метал",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.melodeath.albums",
+   "group": "topic.melodeath.albums",
+   "kind": "followup",
+   "text": "Три кита гётеборга: At the Gates «Slaughter of the Soul», In Flames «The Jester Race» и Dark Tranquillity «The Gallery», все середины девяностых. Дальше — In Flames «Clayman», Dark Tranquillity «Damage Done», Arch Enemy «Wages of Sin» с вокалисткой Анжелой Госсов и Amon Amarth «Twilight of the Thunder God» про викингов. Кстати, именно этот звук потом лёг в основу американского металкора. Рассказать про финскую ветку?",
+   "audio_key": "1ce83273fbcf9de2f2bb63408952da699ff02ea7",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.melodeath.fin",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.melodeath.fin",
+   "group": "topic.melodeath.fin",
+   "kind": "followup",
+   "text": "В Финляндии жанр стал ещё мелодичнее, с клавишными и неоклассикой. Children of Bodom с гитаристом Алекси Лайхо соединили шред и клавишные дуэли: послушайте «Hatebreeder» и «Follow the Reaper». А Insomnium и Omnium Gatherum ушли в меланхолию и длинные красивые мелодии, например «Shadows of the Dying Sun». Рассказать, как играть такие гармонии?",
+   "audio_key": "3672002b6ef8818b791f2128093c63521866be8d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.melodeath.play",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.melodeath.play",
+   "group": "topic.melodeath.play",
+   "kind": "followup",
+   "text": "Классический приём — две гитары играют одну мелодию, вторая на терцию выше, иногда на квинту. Ритм держится на быстром переменном штрихе и «галопе»: одна длинная нота и две коротких. Строй чаще стандартный или чуть ниже, D или C, а звук не такой выскобленный по середине, как в американском метале, чтобы мелодии читались. Рассказать про тремоло-пикинг?",
+   "audio_key": "bfc58f5ee6104487b62996826f9d3ae3be6add31",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0121",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.modern_metal.root",
+   "group": "topic.modern_metal.root",
+   "kind": "answer",
+   "text": "Модерн-метал — широкое имя для тяжёлой музыки после двухтысячного: металкор, грув, прогрессив и джент, часто с электроникой и очень вылизанным продакшеном. Корни многого здесь — шведы Meshuggah с их ломаными ритмами. А «джент» — это звукоподражание: так звучит заглушённый аккорд на перегрузе. Что рассказать: ключевые группы, откуда такой звук или как его играть и сводить?",
+   "audio_key": "a61b0bdf1ba6f80d970c52a9e7cbb3ef05deba96",
+   "expects": "choice",
+   "choices": {
+    "bands": [
+     "групп",
+     "альбом",
+     "послушать",
+     "слушать"
+    ],
+    "sound": [
+     "звуч",
+     "звук",
+     "откуда"
+    ],
+    "play": [
+     "игра",
+     "свод",
+     "микс"
+    ]
+   },
+   "next": {
+    "bands": "node:topic.modern_metal.bands",
+    "sound": "node:topic.modern_metal.sound",
+    "play": "node:topic.modern_metal.play",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "модерн метал",
+    "модерн-метал",
+    "современный метал",
+    "что такое джент",
+    "джент",
+    "djent"
+   ],
+   "short_title": "Модерн-метал и джент",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.modern_metal.bands",
+   "group": "topic.modern_metal.bands",
+   "kind": "followup",
+   "text": "Основа — Meshuggah «Destroy Erase Improve» и «obZen», французы Gojira «From Mars to Sirius» и «Magma», Mastodon «Leviathan» и Lamb of God «Ashes of the Wake». Из джента — Periphery, TesseracT и Animals as Leaders. А из новой волны — Sleep Token, Spiritbox и украинская группа Jinjer. Gojira, кстати, играли на открытии Олимпиады в Париже в двадцать четвёртом году. Рассказать, откуда такой звук?",
+   "audio_key": "556e7ee492e453e06919944d4ae3de6937e6803a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.modern_metal.sound",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.modern_metal.sound",
+   "group": "topic.modern_metal.sound",
+   "kind": "followup",
+   "text": "Гитары часто семи- и восьмиструнные, строи очень низкие, а рифы построены на ритме, а не на мелодии: короткие заглушённые удары, паузы и смещённые акценты. Meshuggah любят играть фигуру нечётной длины поверх ровного четырёхдольного счёта — она сдвигается и сходится с тактом лишь через несколько циклов. Рассказать про полиритмию?",
+   "audio_key": "76c1991423ad63ef551e5971b6c5d3833220a65d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0124",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.modern_metal.play",
+   "group": "topic.modern_metal.play",
+   "kind": "followup",
+   "text": "Чтобы низкий строй не превращался в кашу, нужны толстые струны и короткие точные удары. Перед перегруженным усилителем часто ставят Tube Screamer: он подрезает низ и уплотняет атаку. Гитары пишут чистым сигналом, а усилитель подбирают потом, через профайлеры или плагины с импульсами кабинета. Барабаны обычно выравнивают по сетке и подмешивают сэмплы. Рассказать про Tube Screamer?",
+   "audio_key": "21d51244c64c32a9f4c2a2fc333652d9fa4255c9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0089_tube_screamer",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_mix.root",
+   "group": "topic.metal_mix.root",
+   "kind": "answer",
+   "text": "В тяжёлом миксе главная беда — тесно: гитары, бас и бочка спорят за низ и середину. Поэтому каждому даём своё место. Ритм-гитары записаны два или четыре раза и разведены по краям, бас и бочка в центре, вокал над всеми. С чего начнём: с гитар, с баса и бочки или с громкости и мастеринга?",
+   "audio_key": "d1dfca1f44e1fe142f4bc930e022e9e46a9ae70e",
+   "expects": "choice",
+   "choices": {
+    "gtr": [
+     "гитар"
+    ],
+    "low": [
+     "бас",
+     "бочк",
+     "низ"
+    ],
+    "loud": [
+     "громк",
+     "мастер"
+    ]
+   },
+   "next": {
+    "gtr": "node:topic.metal_mix.gtr",
+    "low": "node:topic.metal_mix.low",
+    "loud": "node:topic.metal_mix.loud",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "как сводить метал",
+    "сведение метала",
+    "микс метала",
+    "как свести тяжёлые гитары",
+    "как сводить металкор"
+   ],
+   "short_title": "Как сводить метал",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_mix.gtr",
+   "group": "topic.metal_mix.gtr",
+   "kind": "followup",
+   "text": "Срежьте у гитар низ ниже восьмидесяти-ста герц и верх выше десяти-двенадцати килогерц, там в основном гул и шипение. Мутную зону около двухсот-четырёхсот герц аккуратно уберите, а вот середину в районе одного-трёх килогерц не выскабливайте: в ней читается рифф. И не перебарщивайте с перегрузом: на записи его нужно меньше, чем кажется в комнате. Рассказать, почему гитары звучат пластиково?",
+   "audio_key": "6fbbc2b43de53783f0f79102035d36bb18bf5d83",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0149",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_mix.low",
+   "group": "topic.metal_mix.low",
+   "kind": "followup",
+   "text": "Бас удобно разделить на две дорожки: чистый низ до примерно ста пятидесяти герц и перегруженную середину сверху, для рычания. Бочке дайте щелчок в районе трёх-пяти килогерц, иначе на быстрых двойных она пропадёт. Часто бочку и бас разводят по частотам или поджимают бас от бочки сайдчейном. Рассказать подробнее, как сводить бас и бочку?",
+   "audio_key": "c1f83629c58060afeea74a32d7f4599f5b360610",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0143",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_mix.loud",
+   "group": "topic.metal_mix.loud",
+   "kind": "followup",
+   "text": "Современный метал часто мастерят очень громко, но стриминги всё равно приводят треки к одной громкости, около минус четырнадцати LUFS. Пережатый трек там просто станет тише и потеряет удар. Так что лучше сохранить живую динамику и следить за пиками. Рассказать, что такое LUFS?",
+   "audio_key": "efe53b682d7c16533b05a9a9bdba4e33e9d59ab6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0132_lufs",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.rock_bands.root",
+   "group": "topic.rock_bands.root",
+   "kind": "answer",
+   "text": "Если пройтись по эпохам: в шестидесятых — The Beatles, The Rolling Stones, The Who и The Doors. В семидесятых — Led Zeppelin, Pink Floyd, Queen, Deep Purple и AC/DC. В восьмидесятых и девяностых — U2, Guns N' Roses, Nirvana, Red Hot Chili Peppers и Radiohead. Про кого рассказать: про The Beatles, Queen, Pink Floyd, Nirvana или про русский рок?",
+   "audio_key": "94605088b33601b5343005e197c059d680680d72",
+   "expects": "choice",
+   "choices": {
+    "beatles": [
+     "битл",
+     "beatles"
+    ],
+    "queen": [
+     "queen",
+     "квин",
+     "меркьюри"
+    ],
+    "floyd": [
+     "флойд",
+     "floyd"
+    ],
+    "nirvana": [
+     "нирван",
+     "nirvana",
+     "гранж"
+    ],
+    "ru": [
+     "русск",
+     "наш"
+    ]
+   },
+   "next": {
+    "beatles": "node:topic.rock_bands.beatles",
+    "queen": "node:topic.rock_bands.queen",
+    "floyd": "node:topic.rock_bands.floyd",
+    "nirvana": "node:topic.rock_bands.nirvana",
+    "ru": "node:topic.rock_bands.ru",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "известные рок группы",
+    "лучшие рок группы",
+    "великие рок группы",
+    "легендарные рок группы",
+    "какие рок группы послушать"
+   ],
+   "short_title": "Великие рок-группы",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.rock_bands.beatles",
+   "group": "topic.rock_bands.beatles",
+   "kind": "followup",
+   "text": "Четверо ребят из Ливерпуля — Леннон, Маккартни, Харрисон и Старр — за десять лет, с шестидесятого по семидесятый, изменили поп-музыку. Альбом «Sgt. Pepper's» сделал студию инструментом, а «Abbey Road» до сих пор образец звука. В двадцать третьем году вышла последняя песня «Now and Then»: старый голос Леннона очистили с помощью нейросети. Рассказать про Queen?",
+   "audio_key": "0a21d8a3bb628e21aed9d73e97443ec0c8a987f9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.rock_bands.queen",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.rock_bands.queen",
+   "group": "topic.rock_bands.queen",
+   "kind": "followup",
+   "text": "Queen — Фредди Меркьюри, Брайан Мэй, Роджер Тейлор и Джон Дикон. «Bohemian Rhapsody» семьдесят пятого года соединила балладу, оперу и хард-рок в одной песне, хотя лейбл считал её слишком длинной для радио. А выступление на Live Aid в восемьдесят пятом часто называют лучшим концертом в истории рока. Рассказать про Pink Floyd?",
+   "audio_key": "1dcceba2ba7927bbbde8fd4c2fe6669d64c3d99e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.rock_bands.floyd",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.rock_bands.floyd",
+   "group": "topic.rock_bands.floyd",
+   "kind": "followup",
+   "text": "Pink Floyd прошли путь от психоделии шестидесятых до огромных концептуальных альбомов. «The Dark Side of the Moon» семьдесят третьего года провёл в главном американском альбомном чарте больше девятисот недель. А «The Wall» превратился в шоу, где на сцене строили и рушили настоящую стену. Рассказать про Nirvana и гранж?",
+   "audio_key": "07c3fb3fddd946d07bf3b3af759650db25b3d668",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.rock_bands.nirvana",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.rock_bands.nirvana",
+   "group": "topic.rock_bands.nirvana",
+   "kind": "followup",
+   "text": "Nirvana из Сиэтла с альбомом «Nevermind» девяносто первого года и песней «Smells Like Teen Spirit» вывели гранж на весь мир и потеснили глэм-рок. Рядом были Pearl Jam, Soundgarden и Alice in Chains. После смерти Курта Кобейна в девяносто четвёртом барабанщик Дэйв Грол собрал Foo Fighters. Рассказать про русский рок?",
+   "audio_key": "48e5c885a07a29340dbbb6cd3384acd6a80cd334",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.rock_bands.ru",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.rock_bands.ru",
+   "group": "topic.rock_bands.ru",
+   "kind": "followup",
+   "text": "Русский рок вырос в ленинградском рок-клубе восьмидесятых: «Аквариум», «Кино», «Зоопарк», «Алиса». Альбом «Кино» «Группа крови» стал гимном поколения. Из Уфы пришёл ДДТ Юрия Шевчука с «Что такое осень», а в девяностых — «Король и Шут», «Сплин» и «Би-2». Рассказать, как вообще появился рок?",
+   "audio_key": "43951290ad49b0395a8f60006e8ee61c9adb9750",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0101",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_bands.root",
+   "group": "topic.metal_bands.root",
+   "kind": "answer",
+   "text": "Отцы жанра — Black Sabbath, Judas Priest и Iron Maiden. В восьмидесятых «большая четвёрка» трэша: Metallica, Slayer, Megadeth и Anthrax. Дальше Pantera и Sepultura, в конце девяностых — System of a Down, Slipknot и Rammstein. Про кого рассказать: Metallica, Iron Maiden, Slipknot, Rammstein или русский метал?",
+   "audio_key": "f95813e4c7e6f28c4c69942f3c4731a6f9966f6c",
+   "expects": "choice",
+   "choices": {
+    "metallica": [
+     "металлик",
+     "metallica"
+    ],
+    "maiden": [
+     "мейден",
+     "maiden",
+     "айрон"
+    ],
+    "slipknot": [
+     "слипкнот",
+     "slipknot"
+    ],
+    "rammstein": [
+     "рамштайн",
+     "rammstein"
+    ],
+    "ru": [
+     "русск",
+     "ария",
+     "наш"
+    ]
+   },
+   "next": {
+    "metallica": "node:topic.metal_bands.metallica",
+    "maiden": "node:topic.metal_bands.maiden",
+    "slipknot": "node:topic.metal_bands.slipknot",
+    "rammstein": "node:topic.metal_bands.rammstein",
+    "ru": "node:topic.metal_bands.ru",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "известные метал группы",
+    "лучшие метал группы",
+    "великие метал группы",
+    "легендарные метал группы",
+    "какие метал группы послушать"
+   ],
+   "short_title": "Легендарные метал-группы",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_bands.metallica",
+   "group": "topic.metal_bands.metallica",
+   "kind": "followup",
+   "text": "Metallica родом из Лос-Анджелеса, начала восьмидесятых. «Master of Puppets» восемьдесят шестого — вершина трэша. В том же году в Швеции разбился гастрольный автобус, и погиб басист Клифф Бёртон. «Чёрный альбом» девяносто первого с «Enter Sandman» сделал их звёздами стадионов. А в двадцать втором сериал «Очень странные дела» вернул «Master of Puppets» в чарты. Рассказать про Iron Maiden?",
+   "audio_key": "4d4eec752c8e558e0b10ce044c126b530b721c92",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.metal_bands.maiden",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_bands.maiden",
+   "group": "topic.metal_bands.maiden",
+   "kind": "followup",
+   "text": "Iron Maiden — главные герои новой волны британского хеви-метала: галоп баса Стива Харриса, гармонии гитар и талисман-мертвец Эдди на каждой обложке. С вокалистом Брюсом Дикинсоном вышел «The Number of the Beast» восемьдесят второго. Дикинсон, кстати, ещё и пилот: на гастроли группа летала на своём самолёте Ed Force One, и вёл его он сам. Рассказать про Slipknot?",
+   "audio_key": "553fc742f586521629248b5e173893fe0ee8b71e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.metal_bands.slipknot",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_bands.slipknot",
+   "group": "topic.metal_bands.slipknot",
+   "kind": "followup",
+   "text": "Slipknot из Айовы — девять участников в масках и комбинезонах, два перкуссиониста и диджей. Дебют девяносто девятого и «Iowa» двухтысяча первого — одни из самых яростных альбомов ню-метала. Вокалист Кори Тейлор умеет и рычать, и петь мягко, а в его второй группе Stone Sour он больше поёт. Рассказать про Rammstein?",
+   "audio_key": "3af42801ac5524c6f17df6341855dcf105a3888b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.metal_bands.rammstein",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_bands.rammstein",
+   "group": "topic.metal_bands.rammstein",
+   "kind": "followup",
+   "text": "Rammstein собрались в Берлине в девяносто четвёртом. Их стиль называют новой немецкой жёсткостью: тяжёлые рифы, индустриальная электроника, низкий голос Тилля Линдеманна и немецкий текст. «Du hast» с альбома «Sehnsucht» и «Mutter» двухтысяча первого сделали их мировыми звёздами, а концерты с огнём стали легендой. Рассказать про русский метал?",
+   "audio_key": "64dcc6a7e15959dfbceb764dfd545bada3237fee",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.metal_bands.ru",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.metal_bands.ru",
+   "group": "topic.metal_bands.ru",
+   "kind": "followup",
+   "text": "Главная русская метал-группа — «Ария»: альбом «Герой асфальта» восемьдесят седьмого стал классикой, а голос Валерия Кипелова узнают все. В две тысячи втором Кипелов ушёл и собрал свою группу «Кипелов». Сама «Ария» с одиннадцатого года поёт с Михаилом Житняковым. А ещё стоит знать «Мастер» и «Эпидемию». Рассказать, как появился хеви-метал?",
+   "audio_key": "352d2fc587c85191974c1e737e6cecbde75311ce",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0102",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.pop_stars.root",
+   "group": "topic.pop_stars.root",
+   "kind": "answer",
+   "text": "У поп-музыки свои легенды. ABBA и Майкл Джексон в семидесятых и восьмидесятых, Мадонна, Depeche Mode и a-ha в восьмидесятых, Spice Girls и Backstreet Boys в девяностых, а сейчас Тейлор Свифт, The Weeknd, Билли Айлиш и BTS. Про кого рассказать: Майкл Джексон, ABBA, синти-поп восьмидесятых или современные звёзды?",
+   "audio_key": "1a4de5d91ec651904920bc591f9c66d92e163c69",
+   "expects": "choice",
+   "choices": {
+    "mj": [
+     "джексон",
+     "майкл",
+     "корол"
+    ],
+    "abba": [
+     "абба",
+     "abba"
+    ],
+    "synth": [
+     "синти",
+     "восьмидесят",
+     "depeche",
+     "депеш"
+    ],
+    "now": [
+     "соврем",
+     "сейчас",
+     "свифт",
+     "bts"
+    ]
+   },
+   "next": {
+    "mj": "node:topic.pop_stars.mj",
+    "abba": "node:topic.pop_stars.abba",
+    "synth": "node:topic.pop_stars.synth",
+    "now": "node:topic.pop_stars.now",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "известные поп группы",
+    "поп звёзды",
+    "лучшие поп исполнители",
+    "легендарные поп исполнители",
+    "кто король поп музыки"
+   ],
+   "short_title": "Звёзды поп-музыки",
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.pop_stars.mj",
+   "group": "topic.pop_stars.mj",
+   "kind": "followup",
+   "text": "Майкла Джексона называют королём поп-музыки. Его альбом «Thriller» восемьдесят второго — самый продаваемый альбом в истории. А в восемьдесят третьем на телешоу он впервые показал «лунную походку», и её тут же начал повторять весь мир. Клипы вроде «Thriller» превратились в настоящее кино. Рассказать про ABBA?",
+   "audio_key": "6e86dfb124a03827bbe2400e1fbce63791410f9a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.pop_stars.abba",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.pop_stars.abba",
+   "group": "topic.pop_stars.abba",
+   "kind": "followup",
+   "text": "ABBA — шведская четвёрка, прославившаяся на Евровидении семьдесят четвёртого с песней «Waterloo». Потом были «Dancing Queen», «Mamma Mia» и мюзикл с фильмом по их песням. В двадцать первом, спустя сорок лет, вышел новый альбом «Voyage», а в Лондоне открылось шоу, где на сцене выступают их цифровые двойники. Рассказать про синти-поп восьмидесятых?",
+   "audio_key": "52ada52c3ff029882c5a89bb8e79b105d29bfee2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.pop_stars.synth",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.pop_stars.synth",
+   "group": "topic.pop_stars.synth",
+   "kind": "followup",
+   "text": "В восьмидесятых главным инструментом поп-музыки стал синтезатор. Depeche Mode начинали с лёгкого синти-попа, а к альбому «Violator» девяностого года стали мрачными и стадионными. Норвежцы a-ha с «Take On Me» и рисованным клипом, а в нашей стране особенно любили Modern Talking. Рассказать про современных звёзд?",
+   "audio_key": "06306c52d770b199d08d05bbbde91e7bd127ee00",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.pop_stars.now",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.pop_stars.now",
+   "group": "topic.pop_stars.now",
+   "kind": "followup",
+   "text": "Тур Тейлор Свифт «The Eras Tour» стал самым кассовым в истории, больше двух миллиардов долларов. «Blinding Lights» The Weeknd признан самой успешной песней в истории главного американского чарта синглов. BTS первыми из корейских групп возглавили этот чарт, с песней «Dynamite». А Билли Айлиш записывала первые хиты с братом прямо в спальне. Рассказать, что такое джаз, из которого выросло так много?",
+   "audio_key": "1a7e13b83fcf92f0d8259c85c9beee849d0a2ede",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:mus_jazz",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "music"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}

@@ -1,0 +1,691 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B4",
+ "title": "Звёзды, созвездия и Млечный Путь",
+ "created": "2026-11-26",
+ "notes": "Самостоятельные темы с триггерами на корне (как карточки), без правки энциклопедии. Ветки 2–3 уровня с переходами в готовые карточки и ветки.",
+ "nodes": [
+  {
+   "id": "topic.milky_way.root",
+   "group": "topic.milky_way.root",
+   "kind": "answer",
+   "text": "Млечный Путь — наша галактика, звёздный диск поперечником около ста тысяч световых лет, в нём сотни миллиардов звёзд. Солнце живёт на окраине, в одном из спиральных рукавов, примерно в двадцати шести тысячах световых лет от центра. А светлая полоса на ночном небе — это тот же диск, который мы видим изнутри, с ребра. Что интереснее: как увидеть его своими глазами, что в его центре или что с ним будет?",
+   "audio_key": "cf6f0afda7bdfe6de1a9c9f55cf9f856640990ad",
+   "expects": "choice",
+   "choices": {
+    "see": [
+     "увидеть",
+     "глаз",
+     "смотреть"
+    ],
+    "center": [
+     "центр"
+    ],
+    "future": [
+     "будет",
+     "будущ",
+     "андромед"
+    ]
+   },
+   "next": {
+    "see": "node:topic.milky_way.see",
+    "center": "node:deep.enc:0188.l3",
+    "future": "node:topic.milky_way.future",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "млечный путь",
+    "наша галактика",
+    "что такое галактика",
+    "расскажи про млечный путь"
+   ],
+   "short_title": "Млечный Путь",
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.milky_way.see",
+   "group": "topic.milky_way.see",
+   "kind": "followup",
+   "text": "Нужна по-настоящему тёмная ночь без луны, подальше от города, хотя бы в полусотне километров от больших огней. Летом полоса хорошо видна через Лебедя и Кассиопею, а самая яркая её часть — низко на юге, в Стрельце. Дайте глазам минут двадцать привыкнуть к темноте и не смотрите в телефон. Рассказать, как вообще наблюдать звёзды?",
+   "audio_key": "e4c8e65a65d47ec03f1e3cf42a2bebb7342077ce",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_stargazing",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.milky_way.future",
+   "group": "topic.milky_way.future",
+   "kind": "followup",
+   "text": "Через несколько миллиардов лет Млечный Путь может слиться с соседней галактикой Андромеды в одну большую. Звёзды при этом почти не столкнутся: расстояния между ними огромны. Свежие расчёты, правда, дают такому слиянию шансы примерно пятьдесят на пятьдесят. Рассказать, как рождаются и умирают звёзды?",
+   "audio_key": "c5fa161d7c08e7e1cbb78fe8d8d0e6bfdc522786",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0190",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.constellations.root",
+   "group": "topic.constellations.root",
+   "kind": "answer",
+   "text": "Созвездие — это участок неба с узором из звёзд, который люди когда-то сложили в фигуру. Сейчас астрономы официально делят всё небо на восемьдесят восемь созвездий, как карту на области. Звёзды одного созвездия обычно вовсе не рядом друг с другом, просто видны в одном направлении. Что интереснее: как найти главные созвездия или откуда у них такие названия?",
+   "audio_key": "47e5aa4fbb1c6ba02ab6f0d4e1751e818bb91ed2",
+   "expects": "choice",
+   "choices": {
+    "find": [
+     "найти",
+     "главн",
+     "как"
+    ],
+    "names": [
+     "назван",
+     "откуда"
+    ]
+   },
+   "next": {
+    "find": "node:topic.constellations.find",
+    "names": "node:topic.constellations.names",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "созвездия",
+    "что такое созвездие",
+    "как найти созвездие",
+    "расскажи про созвездия",
+    "большая медведица"
+   ],
+   "short_title": "Созвездия",
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.constellations.find",
+   "group": "topic.constellations.find",
+   "kind": "followup",
+   "text": "Начните с Большой Медведицы: её ковш виден на севере круглый год. Продлите линию через две крайние звезды ковша примерно в пять раз — и упрётесь в Полярную звезду, это кончик хвоста Малой Медведицы. Полярная почти не движется и показывает на север. А по другую сторону от неё — буква W, Кассиопея. Рассказать, как найти Орион зимой?",
+   "audio_key": "a28781a27f22dfd68fa20248c7f8750a7ea15eb6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.constellations.orion",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.constellations.orion",
+   "group": "topic.constellations.orion",
+   "kind": "followup",
+   "text": "Зимним вечером посмотрите на юг: три яркие звезды в ряд — это пояс Ориона. Над ним красноватая Бетельгейзе, плечо охотника, под ним голубоватый Ригель. Продлите пояс вниз и влево — и найдёте Сириус, самую яркую звезду ночного неба. Рассказать, почему звёзды разного цвета?",
+   "audio_key": "1823d803bf21e316bf3ce4402506a76de45f691b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.star_colors.root",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.constellations.names",
+   "group": "topic.constellations.names",
+   "kind": "followup",
+   "text": "Многие названия пришли от древних греков, а те кое-что взяли у вавилонян: Персей, Андромеда, Кассиопея, Орион — герои мифов. А южные созвездия называли европейские мореплаватели и астрономы в шестнадцатом-восемнадцатом веках, поэтому там есть Телескоп, Микроскоп и даже Насос. Рассказать про зодиакальные созвездия?",
+   "audio_key": "501c687b9aeb1196ed5e1492379d6689eb5153a4",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:topic.constellations.zodiac",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.constellations.zodiac",
+   "group": "topic.constellations.zodiac",
+   "kind": "followup",
+   "text": "Это созвездия, по которым за год проходит Солнце на фоне звёзд. На самом деле их тринадцать: между Скорпионом и Стрельцом Солнце проходит ещё и через Змееносец. А даты знаков в гороскопах за две тысячи лет сдвинулись относительно настоящих созвездий из-за медленного покачивания земной оси. Рассказать, как наблюдать звёзды?",
+   "audio_key": "3a842667a0de5fd714ae9d9f635b9ea37e17996d",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_stargazing",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.star_colors.root",
+   "group": "topic.star_colors.root",
+   "kind": "answer",
+   "text": "Цвет звезды показывает её температуру. Красные — самые прохладные, около трёх тысяч градусов, жёлтые, как Солнце, — около пяти с половиной тысяч, а голубые горячее десяти и даже тридцати тысяч. Как раскалённый металл: сначала краснеет, потом желтеет и белеет. Что интереснее: почему звёзды мерцают или какие звёзды самые большие?",
+   "audio_key": "45a27f598e16706e75b5913f39b4e19dc955587b",
+   "expects": "choice",
+   "choices": {
+    "tw": [
+     "мерца"
+    ],
+    "big": [
+     "больш",
+     "огромн",
+     "крупн"
+    ]
+   },
+   "next": {
+    "tw": "node:topic.star_colors.tw",
+    "big": "node:topic.star_colors.big",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "почему звёзды разного цвета",
+    "цвет звёзд",
+    "почему звёзды мерцают",
+    "какие бывают звёзды"
+   ],
+   "short_title": "Почему звёзды разного цвета",
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.star_colors.tw",
+   "group": "topic.star_colors.tw",
+   "kind": "followup",
+   "text": "Мерцание создаёт наша атмосфера: потоки тёплого и холодного воздуха чуть отклоняют свет, и точка дрожит. Планеты мерцают меньше, потому что видны не точкой, а крошечным диском, — так их и можно отличить: ровный свет, скорее всего, планета. А в космосе звёзды не мерцают вовсе. Рассказать про телескоп «Джеймс Уэбб»?",
+   "audio_key": "8ad0ce26af43ab6003e5c905dc23bd43974123f5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_jwst",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.star_colors.big",
+   "group": "topic.star_colors.big",
+   "kind": "followup",
+   "text": "Бетельгейзе в Орионе — красный сверхгигант. Если поставить её на место Солнца, она заняла бы пространство далеко за орбитой Марса, почти до Юпитера. Когда-нибудь, возможно в ближайшие сто тысяч лет, она взорвётся сверхновой, и несколько недель её будет видно даже днём. Рассказать, как рождаются и умирают звёзды?",
+   "audio_key": "e0bf0b3ccec0af1365b3fab95151929fb38b044f",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0190",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.meteors.root",
+   "group": "topic.meteors.root",
+   "kind": "answer",
+   "text": "Падающая звезда — вовсе не звезда, а песчинка или камешек из космоса, который на огромной скорости сгорает в атмосфере на высоте около сотни километров. Несколько раз в год Земля проходит сквозь пыльные шлейфы комет, и метеоров становится много — это метеорные потоки. Что интереснее: когда смотреть звездопад или что такое метеорит?",
+   "audio_key": "e162317966c118e80495a184643347c928efe514",
+   "expects": "choice",
+   "choices": {
+    "when": [
+     "когда",
+     "смотреть",
+     "звездопад"
+    ],
+    "rock": [
+     "метеорит",
+     "упал",
+     "камень"
+    ]
+   },
+   "next": {
+    "when": "node:topic.meteors.when",
+    "rock": "node:topic.meteors.rock",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "падающая звезда",
+    "звездопад",
+    "метеоры",
+    "метеорный поток",
+    "что такое метеорит"
+   ],
+   "short_title": "Падающие звёзды",
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.meteors.when",
+   "group": "topic.meteors.when",
+   "kind": "followup",
+   "text": "Самые известные потоки — Персеиды в середине августа, в пик до сотни метеоров в час, и Геминиды в середине декабря, ещё богаче. Смотреть лучше после полуночи, лёжа, подальше от городских огней и без телескопа: нужно видеть всё небо. Хотите, напомню о ближайшем звездопаде?",
+   "audio_key": "daf3db00e8c5c5c6bced70084e41d9fb6cebe5a3",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.meteors.rock",
+   "group": "topic.meteors.rock",
+   "kind": "followup",
+   "text": "Если камень не сгорел целиком и упал на Землю, это метеорит. Большинство метеоритов каменные, есть железные, тяжёлые и с узором внутри. В тринадцатом году над Челябинском взорвался космический камень размером около двадцати метров, и ударная волна выбила стёкла в тысячах домов. Рассказать, почему вымирают виды, в том числе из-за астероидов?",
+   "audio_key": "fccb48166ec56def8f2e32a149c864cefdb8ad74",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0210",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.how_many_stars.root",
+   "group": "topic.how_many_stars.root",
+   "kind": "answer",
+   "text": "На тёмном небе невооружённым глазом видно около двух-трёх тысяч звёзд одновременно, а в городе из-за засветки — лишь несколько десятков. В нашей галактике звёзд сотни миллиардов, а галактик во Вселенной тоже сотни миллиардов, если не больше. Что интереснее: есть ли у других звёзд планеты или что такое засветка?",
+   "audio_key": "3c2eff0ecf8505654500b3d3867d8dc47a66bc5b",
+   "expects": "choice",
+   "choices": {
+    "pl": [
+     "планет"
+    ],
+    "lp": [
+     "засвет",
+     "город",
+     "свет"
+    ]
+   },
+   "next": {
+    "pl": "node:topic.how_many_stars.pl",
+    "lp": "node:topic.how_many_stars.lp",
+    "default": "group:repair.choice_unclear"
+   },
+   "query_patterns": [
+    "сколько звёзд на небе",
+    "сколько звёзд видно",
+    "сколько звёзд во вселенной",
+    "есть ли у звёзд планеты"
+   ],
+   "short_title": "Сколько звёзд на небе",
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.how_many_stars.pl",
+   "group": "topic.how_many_stars.pl",
+   "kind": "followup",
+   "text": "Есть, и очень много. Сейчас известно больше шести тысяч планет у других звёзд, и, похоже, планеты есть у большинства звёзд. Их находят, например, по крошечному затемнению звезды, когда планета проходит перед ней. Одна из ближайших — у Проксимы Центавра, в зоне, где может быть жидкая вода. Рассказать, что такое световой год?",
+   "audio_key": "ea760d45310a047c033185d882bb6736bd975ed5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_light_year",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "topic.how_many_stars.lp",
+   "group": "topic.how_many_stars.lp",
+   "kind": "followup",
+   "text": "Засветка — это свет городских фонарей, рассеянный в воздухе. Из-за неё больше трети людей на Земле не видят Млечный Путь. Она мешает и животным: перелётные птицы и морские черепахи сбиваются с пути. Помогают фонари, светящие вниз, и тёплый свет. Рассказать, как ориентируются перелётные птицы?",
+   "audio_key": "32d9294cdfa29aef1c5149730b4448e9ef92a547",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0207",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "query_patterns": null,
+   "short_title": null,
+   "tags": [
+    "topic",
+    "astro"
+   ],
+   "llm_hint": "Тематическая ветка: отвечай коротко и предложи одно из продолжений.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ]
+}
