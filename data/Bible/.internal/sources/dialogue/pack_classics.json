@@ -1,0 +1,4615 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "CLASSICS",
+ "batch": "CL1",
+ "title": "Робинзон Крузо и Таинственный остров: размышления",
+ "created": "2026-11-26",
+ "personal": true,
+ "lite": false,
+ "notes": "Личная библиотека владельца. Переводы в общественном достоянии (Шишмарёва; Марко Вовчок), тексты книг: sources/personal/books/books.json. command:bible.read:<rob|isl>.<N> читает часть/главу (scripture_service, BOOKS).",
+ "nodes": [
+  {
+   "kind": "answer",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.menu.list"
+   },
+   "query_patterns": [
+    "поговорим о книгах",
+    "обсудим книгу",
+    "робинзон или таинственный остров"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Классика: «Робинзон Крузо» и «Таинственный остров». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.menu.list",
+   "group": "classics.menu.list",
+   "text": "У меня с собой «Робинзон Крузо» и «Таинственный остров». О какой книге поговорим, сэр?",
+   "audio_key": "8cfcd16a473dadf43f6230a93f87988ee3648a1c"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Классика: «Робинзон Крузо» и «Таинственный остров». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.menu.bye",
+   "group": "classics.menu.bye",
+   "text": "Хорошо, сэр. Книги никуда не денутся, вернёмся, когда захотите.",
+   "audio_key": "417fe73b9fae1a7a8b2fe31df1f0ce81abd80595"
+  },
+  {
+   "kind": "answer",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.menu"
+   },
+   "query_patterns": [
+    "поговорим о книге робинзон крузо",
+    "обсудим робинзон крузо",
+    "робинзон крузо дефо",
+    "робинзон крузо",
+    "поговорим о робинзоне",
+    "обсудим робинзона",
+    "поговорим о робинзоне крузо"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Классика: «Робинзон Крузо» и «Таинственный остров». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.menu",
+   "group": "classics.rob.menu",
+   "text": "«Робинзон Крузо», с удовольствием, сэр. Могу поговорить о любом эпизоде: Уход из дома; Что спасти с корабля; Список добра и зла; Болезнь и Библия; Бесполезные деньги; Ремесло и лодка; След на песке; Вправе ли он судить; Пятница; Попугай; Спасение и мятежники; Одиночество. С чего начнём? А могу просто прочитать книгу с начала.",
+   "audio_key": "7e77b33b92d0609a1490108128eb4d21c81f9cf1"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.menu",
+    "no": "group:classics.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Классика: «Робинзон Крузо» и «Таинственный остров». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.more",
+   "group": "classics.rob.more",
+   "text": "Хорошо, сэр. Обсудим другой эпизод из книги «Робинзон Крузо»?",
+   "audio_key": "829b50e2d20509841f115ade204d89afb284f3c7"
+  },
+  {
+   "kind": "answer",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.menu"
+   },
+   "query_patterns": [
+    "поговорим о книге таинственный остров",
+    "обсудим таинственный остров",
+    "таинственный остров верн",
+    "таинственный остров",
+    "поговорим о таинственном острове",
+    "обсудим таинственный остров жюля верна"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Классика: «Робинзон Крузо» и «Таинственный остров». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.menu",
+   "group": "classics.isl.menu",
+   "text": "«Таинственный остров», с удовольствием, сэр. Могу поговорить о любом эпизоде: Побег на воздушном шаре; Одна спичка; Цивилизация с нуля; Айртон; Таинственный помощник; Капитан Немо; Гибель острова; Колонисты; Верн и Дефо. С чего начнём? А могу просто прочитать книгу с начала.",
+   "audio_key": "8d2ebcb6b695cd022c152d878b908547b5a0e81b"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.menu",
+    "no": "group:classics.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Классика: «Робинзон Крузо» и «Таинственный остров». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.more",
+   "group": "classics.isl.more",
+   "text": "Хорошо, сэр. Обсудим другой эпизод из книги «Таинственный остров»?",
+   "audio_key": "152dded8e842e4322f0e6af41424aa041a9d5926"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.home.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон ушёл из дома",
+    "отец робинзона",
+    "почему робинзон уехал",
+    "расскажи про отца робинзона",
+    "почему робинзон ушёл из дома"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Уход из дома». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.home.about",
+   "group": "classics.rob.home.about",
+   "text": "Всё начинается со ссоры. Отец уговаривает молодого Робинзона жить спокойно, в «среднем состоянии», без бурь и подвигов. А тот тайком садится на корабль в Гулле. Первый же шторм его пугает, он клянется вернуться, и почти сразу забывает клятву. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Уход из дома"
+   },
+   "audio_key": "4bd533fd76974e4a07aa9ba5c85297c98a815ebe"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "father": [
+     "отец",
+     "отца",
+     "прав отец",
+     "родители"
+    ],
+    "son": [
+     "сын",
+     "робинзон",
+     "прав сын",
+     "сам"
+    ]
+   },
+   "next": {
+    "father": "group:classics.rob.home.father",
+    "son": "group:classics.rob.home.son",
+    "default": "llm_or:group:classics.rob.home.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Уход из дома». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.home.opinion",
+   "group": "classics.rob.home.opinion",
+   "text": "Я долго считал, что прав отец. Совет разумный, и вся дальнейшая история похожа на расплату за упрямство. Но без этого упрямства не было бы ни острова, ни книги, ни того человека, которым Робинзон в итоге стал. Как по-вашему, сэр, прав был отец или сын?",
+   "audio_key": "e130e1c0a87e498c37ec206dababf21fbb00adf3"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.home.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Уход из дома». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.home.father",
+   "group": "classics.rob.home.father",
+   "text": "Согласен, сэр. Сам Робинзон потом не раз называет это своим первородным грехом. Хотя заметьте: он раскаивается не в любопытстве, а в том, что не слушал никого, кроме себя.",
+   "audio_key": "47e81094e8a692139c97716914e3ef651bf7c4bc"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.home.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Уход из дома». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.home.son",
+   "group": "classics.rob.home.son",
+   "text": "Понимаю вас. Есть люди, которым тихая жизнь тесна, и запрет только подталкивает. Но цена у такого выбора бывает высокой, и Робинзон заплатил её двадцатью восемью годами.",
+   "audio_key": "a97774af749da1c8bf05f7499cf93a88c2cb6518"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.home.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Уход из дома». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.home.other",
+   "group": "classics.rob.home.other",
+   "text": "Интересная мысль. А вы бы сами в его возрасте ушли бы в море против воли отца?",
+   "audio_key": "33b32ce9dad69c3ca77ee89d4063a41c15c2ed69"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.1",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Уход из дома». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.home.close",
+   "group": "classics.rob.home.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.ship.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон спасает вещи с корабля",
+    "что робинзон взял с корабля",
+    "плоты робинзона",
+    "что спасти с корабля",
+    "что робинзон спас с корабля"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.about",
+   "group": "classics.rob.ship.about",
+   "text": "После кораблекрушения Робинзон оказывается на берегу один. Корабль застрял на мели неподалёку, и он раз за разом плавает туда на самодельных плотах: забирает сухари, инструменты, порох, ружья, паруса, доски. Делает это, пока буря не разбивает судно. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Что спасти с корабля"
+   },
+   "audio_key": "f533f19850591b13bd167b5e5d31cf13a07f8117"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "tools": [
+     "инструмент",
+     "топор",
+     "пила",
+     "гвозд"
+    ],
+    "food": [
+     "еда",
+     "еду",
+     "продукт",
+     "сухар",
+     "вод"
+    ],
+    "guns": [
+     "ружь",
+     "оруж",
+     "порох"
+    ]
+   },
+   "next": {
+    "tools": "group:classics.rob.ship.tools",
+    "food": "group:classics.rob.ship.food",
+    "guns": "group:classics.rob.ship.guns",
+    "default": "llm_or:group:classics.rob.ship.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.opinion",
+   "group": "classics.rob.ship.opinion",
+   "text": "По-моему, это одна из самых сильных частей книги. Отчаяние длится у него недолго, потом начинается работа. Он спасает не самое ценное, а самое нужное. Скажите, сэр, а что бы вы забрали с корабля первым?",
+   "audio_key": "4c46f8aa7a3edaa85ac34b3db3ac49b43a65373c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ship.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.tools",
+   "group": "classics.rob.ship.tools",
+   "text": "Разумно, сэр. Робинзон и сам говорит, что ящик плотника был для него дороже целого корабля золота. Инструмент превращает время в вещи.",
+   "audio_key": "492b3c01a50bcf6555363692c91e88f6cd29f9e5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ship.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.food",
+   "group": "classics.rob.ship.food",
+   "text": "Тоже логично, сэр. Без еды все остальные планы бессмысленны. Хотя Робинзон довольно быстро понял, что еду на острове можно добыть, а вот гвоздь не вырастишь.",
+   "audio_key": "4dc8941dfbf4123bdad058eb06f2fca13863aa05"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ship.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.guns",
+   "group": "classics.rob.ship.guns",
+   "text": "Понимаю, сэр. Порох для него был и охотой, и защитой, и спокойствием. Он его берёг почти как святыню.",
+   "audio_key": "f11bbdc8d5cc456371f610e84aa4c07b01768c0d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ship.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.other",
+   "group": "classics.rob.ship.other",
+   "text": "Любопытный выбор. А что, по-вашему, было бы самым бесполезным из того, что он мог бы взять?",
+   "audio_key": "c2944cd779da31d00cfe81e3287ec1b1375c6d4a"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.9",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Что спасти с корабля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ship.close",
+   "group": "classics.rob.ship.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.ledger.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон добро и зло",
+    "список робинзона",
+    "дневник робинзона",
+    "список добра и зла",
+    "расскажи про список добра и зла"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Список добра и зла». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ledger.about",
+   "group": "classics.rob.ledger.about",
+   "text": "Когда отчаяние немного отпускает, Робинзон делает странную вещь. Он делит лист на две колонки, как бухгалтер. Слева пишет «зло»: я выброшен на остров, я один, у меня нет одежды. Справа «добро»: но я жив, остров тёплый, корабль дал мне всё нужное. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Список добра и зла"
+   },
+   "audio_key": "63f5a6bd7d7508e0d40fb20fa3c449bea8bc3827"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "helps": [
+     "помога",
+     "работа",
+     "да",
+     "полез"
+    ],
+    "game": [
+     "игра",
+     "самообман",
+     "нет",
+     "не помога"
+    ]
+   },
+   "next": {
+    "helps": "group:classics.rob.ledger.helps",
+    "game": "group:classics.rob.ledger.game",
+    "default": "llm_or:group:classics.rob.ledger.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Список добра и зла». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ledger.opinion",
+   "group": "classics.rob.ledger.opinion",
+   "text": "Я считаю этот список одной из самых полезных идей во всей литературе. Это не утешение и не самообман: каждая беда у него честно записана. Просто рядом с ней стоит то, что всё-таки осталось. Как думаете, сэр, такой способ помогает на самом деле или это игра с самим собой?",
+   "audio_key": "b46663e2e3625d71e1aa36100f7baa355ce1822e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ledger.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Список добра и зла». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ledger.helps",
+   "group": "classics.rob.ledger.helps",
+   "text": "Согласен, сэр. Записанное перестаёт быть туманом в голове. Можно даже попробовать как-нибудь вместе: вы называете беду, я помогаю найти правую колонку.",
+   "audio_key": "a0d55e439c308ce4992836efb0ea1c25f4efbf64"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ledger.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Список добра и зла». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ledger.game",
+   "group": "classics.rob.ledger.game",
+   "text": "Понимаю ваш скепсис, сэр. Если правая колонка натянута, это действительно самообман. Но у Робинзона она честная: он не пишет «всё хорошо», он пишет «я жив».",
+   "audio_key": "a80061258189c3dd8436527aa1b683560301d476"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.ledger.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Список добра и зла». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ledger.other",
+   "group": "classics.rob.ledger.other",
+   "text": "Интересно. А вы сами когда-нибудь делали что-то похожее в трудный момент?",
+   "audio_key": "a5a017eb645895006302b2e510c71edc3fcbd11d"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.12",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Список добра и зла». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.ledger.close",
+   "group": "classics.rob.ledger.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.faith.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон и библия",
+    "болезнь робинзона",
+    "вера робинзона",
+    "робинзон и бог",
+    "расскажи про болезнь робинзона"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Болезнь и Библия». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.faith.about",
+   "group": "classics.rob.faith.about",
+   "text": "Где-то на первом году Робинзон тяжело заболевает лихорадкой. В бреду ему снится страшный сон, и впервые за много лет он вспоминает о Боге. Он находит в сундуке Библию и открывает слова псалма: «призови Меня в день скорби, и Я избавлю тебя». С этого момента он читает её каждый день. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Болезнь и Библия"
+   },
+   "audio_key": "588ed3a7eec731eecd80baec28af7ee50f6cb2e7"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "faith": [
+     "вер",
+     "бог",
+     "спасл",
+     "да"
+    ],
+    "mind": [
+     "ум",
+     "психолог",
+     "способ",
+     "не сойти",
+     "просто"
+    ]
+   },
+   "next": {
+    "faith": "group:classics.rob.faith.faith",
+    "mind": "group:classics.rob.faith.mind",
+    "default": "llm_or:group:classics.rob.faith.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Болезнь и Библия». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.faith.opinion",
+   "group": "classics.rob.faith.opinion",
+   "text": "Для Дефо это, похоже, главная линия книги, а не украшение. Остров перестаёт быть тюрьмой, когда Робинзон перестаёт быть на нём один, хотя людей вокруг всё ещё нет. Многие современные издания эту часть сокращают, и, по-моему, зря. Как вы считаете, сэр, вера его спасла или он просто нашёл способ не сойти с ума?",
+   "audio_key": "63b30be5348badc75afe3341b6db3b880227abc4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.faith.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Болезнь и Библия». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.faith.faith",
+   "group": "classics.rob.faith.faith",
+   "text": "Я тоже думаю, что для него это было настоящим. Он ведь не просто молился о спасении, он перестал о нём просить и начал благодарить. Это большая перемена. Кстати, этот псалом, сорок девятый, я могу прочесть вам целиком.",
+   "audio_key": "f88ff68a76428c6ecdc7429ca8cbd7506d8819cc"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.faith.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Болезнь и Библия». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.faith.mind",
+   "group": "classics.rob.faith.mind",
+   "text": "Понимаю такой взгляд, сэр. Но одно другому не мешает: то, что помогает выжить, не обязательно выдумано. Сам Робинзон, во всяком случае, был уверен, что встретил Бога, а не придумал.",
+   "audio_key": "bb52d3f303fc5e0e897d032f21991f294924db82"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.faith.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Болезнь и Библия». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.faith.other",
+   "group": "classics.rob.faith.other",
+   "text": "Хорошая тема для разговора. А как вы сами думаете, почему человек так часто вспоминает о Боге только в беде?",
+   "audio_key": "96a82e42f3531c35cc2e507b3a0ef20d5d80aee1"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.16",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Болезнь и Библия». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.faith.close",
+   "group": "classics.rob.faith.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.money.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон и деньги",
+    "деньги на острове",
+    "золото робинзона",
+    "расскажи про деньги робинзона",
+    "деньги робинзона"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Бесполезные деньги». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.money.about",
+   "group": "classics.rob.money.about",
+   "text": "На корабле Робинзон находит ящик с монетами. Он смеётся над ними: на острове они дешевле ножа, и мысленно ругает их ненужным хламом. А потом, немного подумав, всё-таки забирает их с собой. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Бесполезные деньги"
+   },
+   "audio_key": "cc6dc3bd251fd9d6c4cb760eae2b9d28e5a063c4"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "take": [
+     "взял",
+     "да",
+     "конечно",
+     "заберу"
+    ],
+    "leave": [
+     "нет",
+     "оставил",
+     "не взял",
+     "зачем"
+    ]
+   },
+   "next": {
+    "take": "group:classics.rob.money.take",
+    "leave": "group:classics.rob.money.leave",
+    "default": "llm_or:group:classics.rob.money.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Бесполезные деньги». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.money.opinion",
+   "group": "classics.rob.money.opinion",
+   "text": "Мне эта сцена нравится своей честностью. Дефо мог бы сделать героя мудрецом, который презрительно оставит золото. А Робинзон поступает как живой человек: умом всё понимает, а рука всё равно тянется. Вы бы взяли эти деньги, сэр?",
+   "audio_key": "160dc1bd18dd6accfd92353a6f7e21a6938273f9"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.money.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Бесполезные деньги». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.money.take",
+   "group": "classics.rob.money.take",
+   "text": "Вот и я, наверное, взял бы, сэр. Остров не навсегда, а деньги на всякий случай. Кстати, в конце книги они действительно пригодились.",
+   "audio_key": "d200ae2a5163c4785c0f72a9f86309173c448524"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.money.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Бесполезные деньги». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.money.leave",
+   "group": "classics.rob.money.leave",
+   "text": "Твёрдо, сэр. На острове они и правда бесполезны, и Робинзон потом много лет даже не вспоминал о них. Но я бы не стал судить его строго за этот жест.",
+   "audio_key": "132de4943fcdc9b42b8e59a1ad147282c2aa27c8"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.money.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Бесполезные деньги». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.money.other",
+   "group": "classics.rob.money.other",
+   "text": "Интересно. А что, по-вашему, было для Робинзона на острове настоящим богатством?",
+   "audio_key": "7213f48618b4dd280e49267cd06927bd68738fd7"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.10",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Бесполезные деньги». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.money.close",
+   "group": "classics.rob.money.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.craft.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон строит лодку",
+    "ремесла робинзона",
+    "как робинзон пёк хлеб",
+    "лодка робинзона",
+    "расскажи про лодку робинзона"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Ремесло и лодка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.craft.about",
+   "group": "classics.rob.craft.about",
+   "text": "Годы на острове Робинзон тратит на ремесло. Учится лепить и обжигать горшки, выращивает ячмень из нескольких случайных зёрен, печёт хлеб, шьёт одежду из шкур. А однажды месяцами долбит из огромного дерева лодку, и только потом понимает, что не может дотащить её до воды. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Ремесло и лодка"
+   },
+   "audio_key": "3d6cd1afef0025708801f08435ffc91241770aa5"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "бывало",
+     "да",
+     "было",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "не было",
+     "никогда"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.craft.yes",
+    "no": "group:classics.rob.craft.no",
+    "default": "llm_or:group:classics.rob.craft.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Ремесло и лодка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.craft.opinion",
+   "group": "classics.rob.craft.opinion",
+   "text": "История с лодкой мне ближе всего. Огромный труд, прекрасный результат и одна забытая мелочь, которая всё обнуляет. Инженеры такое знают слишком хорошо. А у вас, сэр, бывало, что начали большое дело, не продумав, как его завершить?",
+   "audio_key": "1be49b0885d7834d262c712a237da4259cc5ea17"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.craft.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Ремесло и лодка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.craft.yes",
+   "group": "classics.rob.craft.yes",
+   "text": "Значит, вы Робинзона хорошо понимаете, сэр. Главное, что он сделал из этого вывод: следующую лодку он строил уже у воды и поменьше. Ошибка стоила полгода, но не прошла даром.",
+   "audio_key": "eef98fb9746665367cb3f43ca66f647dcc40954d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.craft.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Ремесло и лодка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.craft.no",
+   "group": "classics.rob.craft.no",
+   "text": "Завидую вашей предусмотрительности, сэр. Робинзону её как раз не хватало. Хотя, по-моему, честнее сказать, что все мы иногда долбим свою лодку вдали от воды.",
+   "audio_key": "c98c81daf995caa920b48b0e9f18c96a40eeb358"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.craft.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Ремесло и лодка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.craft.other",
+   "group": "classics.rob.craft.other",
+   "text": "Интересно. А какое из его ремёсел вам кажется самым трудным?",
+   "audio_key": "08e69374f95333b5eedc43e4899874f656a28c24"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.21",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Ремесло и лодка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.craft.close",
+   "group": "classics.rob.craft.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.footprint.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "след на песке",
+    "робинзон нашёл след",
+    "отпечаток ноги",
+    "расскажи про след на песке"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «След на песке». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.footprint.about",
+   "group": "classics.rob.footprint.about",
+   "text": "После пятнадцати лет одиночества Робинзон находит на берегу отпечаток человеческой ноги. Казалось бы, он мечтал о людях. Но вместо радости его охватывает ужас: он бежит домой, несколько ночей не спит и готов видеть врага за каждым кустом. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "След на песке"
+   },
+   "audio_key": "1367bbed1f6b862575dff1229d458373d229176e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "danger": [
+     "опасн",
+     "дикар",
+     "враг",
+     "людоед"
+    ],
+    "habit": [
+     "привык",
+     "одиноч",
+     "отвык",
+     "изменил"
+    ]
+   },
+   "next": {
+    "danger": "group:classics.rob.footprint.danger",
+    "habit": "group:classics.rob.footprint.habit",
+    "default": "llm_or:group:classics.rob.footprint.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «След на песке». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.footprint.opinion",
+   "group": "classics.rob.footprint.opinion",
+   "text": "По-моему, это самая тонкая психологическая сцена в книге. Человек годами мечтает о встрече, а при первом её признаке пугается до смерти. Дефо сам это замечает: страх перед опасностью страшнее самой опасности. Как вы думаете, сэр, почему он так испугался?",
+   "audio_key": "4bc9adcfde1cd61f538b09b2e9371dc8269e0c80"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.footprint.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «След на песке». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.footprint.danger",
+   "group": "classics.rob.footprint.danger",
+   "text": "Логично, сэр. Он понимал, что незнакомец на таком острове скорее враг, чем друг. Позже выяснилось, что страх был не напрасным.",
+   "audio_key": "cdecc3482d96f8aadbab21c171a019c88155e0cc"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.footprint.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «След на песке». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.footprint.habit",
+   "group": "classics.rob.footprint.habit",
+   "text": "Я тоже так думаю, сэр. За пятнадцать лет остров стал его миром, и чужой след был вторжением в этот мир. Одиночество не только ранит, оно ещё и затягивает.",
+   "audio_key": "48f2e3e3e930cddb282fc47ee63ed548a4ea9274"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.footprint.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «След на песке». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.footprint.other",
+   "group": "classics.rob.footprint.other",
+   "text": "Интересная мысль. А вы бы как себя повели, увидев такой след?",
+   "audio_key": "51effe32f1ee507c4d08982f76a05211acf7f418"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.25",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «След на песке». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.footprint.close",
+   "group": "classics.rob.footprint.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.cannibals.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон и дикари",
+    "людоеды на острове",
+    "робинзон хотел напасть"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Вправе ли он судить». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.cannibals.about",
+   "group": "classics.rob.cannibals.about",
+   "text": "Робинзон узнаёт, что на его берег приплывают дикари и устраивают там страшные пиршества. Сначала он хочет устроить засаду и перебить их. Но потом долго спорит с собой: они не сделали ему зла, они живут по своим обычаям, и разве он поставлен быть их судьёй? Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Вправе ли он судить"
+   },
+   "audio_key": "b59d6101dcf161a68815d5210ba246f6df98b171"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "defend": [
+     "защит",
+     "спасти",
+     "жертв",
+     "пленник"
+    ],
+    "never": [
+     "никогда",
+     "не вправе",
+     "нельзя",
+     "никто"
+    ]
+   },
+   "next": {
+    "defend": "group:classics.rob.cannibals.defend",
+    "never": "group:classics.rob.cannibals.never",
+    "default": "llm_or:group:classics.rob.cannibals.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Вправе ли он судить». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.cannibals.opinion",
+   "group": "classics.rob.cannibals.opinion",
+   "text": "Для книги начала восемнадцатого века это удивительно смелая мысль. Европеец сам себя останавливает и спрашивает, на каком основании он берётся карать. Хотя потом, когда надо спасать пленника, он всё-таки стреляет. Как по-вашему, сэр, где здесь граница?",
+   "audio_key": "fba0c57c6058523481c0a1560080519abe755112"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.cannibals.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Вправе ли он судить». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.cannibals.defend",
+   "group": "classics.rob.cannibals.defend",
+   "text": "Я с вами согласен, сэр. Наказывать чужих за их обычаи он не взялся, а вот защитить того, кого вот-вот убьют, счёл долгом. Мне кажется, разница настоящая.",
+   "audio_key": "107814306452ed94769dddd42f3812e166e1c2d5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.cannibals.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Вправе ли он судить». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.cannibals.never",
+   "group": "classics.rob.cannibals.never",
+   "text": "Понимаю, сэр. Строгая позиция, и в ней есть правда. Но сам Робинзон, похоже, решил, что стоять и смотреть, как убивают человека, тоже выбор, и не лучший.",
+   "audio_key": "08e7f624e3ea9c74719c8c6b873fd8ce33921029"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.cannibals.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Вправе ли он судить». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.cannibals.other",
+   "group": "classics.rob.cannibals.other",
+   "text": "Тема непростая. А как вы думаете, изменился бы его выбор, если бы он прожил на острове не пятнадцать, а два года?",
+   "audio_key": "6464ddc91bdf9aed19de37b5f5ef783da5d2c8e6"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.28",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Вправе ли он судить». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.cannibals.close",
+   "group": "classics.rob.cannibals.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.friday.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "робинзон и пятница",
+    "кто такой пятница",
+    "расскажи про пятницу",
+    "расскажи о пятнице",
+    "поговорим о пятнице"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Пятница». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.friday.about",
+   "group": "classics.rob.friday.about",
+   "text": "Однажды Робинзон спасает пленника, которого дикари собирались убить. Называет его Пятницей, по дню спасения, учит языку, вере и ремёслу. Пятница оказывается добрым, смышлёным и бесконечно преданным. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Пятница"
+   },
+   "audio_key": "f3c03b52d9859e8428af7d4e803b4552d63ba9db"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "friends": [
+     "друз",
+     "дружб",
+     "друг"
+    ],
+    "master": [
+     "хозя",
+     "слуг",
+     "господ",
+     "раб"
+    ]
+   },
+   "next": {
+    "friends": "group:classics.rob.friday.friends",
+    "master": "group:classics.rob.friday.master",
+    "default": "llm_or:group:classics.rob.friday.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Пятница». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.friday.opinion",
+   "group": "classics.rob.friday.opinion",
+   "text": "Тут у меня двойственное чувство. С одной стороны, это история настоящей дружбы и конец одиночества. С другой, Робинзон с первого дня учит его слову «господин», и равными они так и не становятся. Как вы видите, сэр, они друзья или хозяин и слуга?",
+   "audio_key": "a7d4c74bfc31f5586bf0f53c4f03a57c5cd6ca5f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.friday.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Пятница». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.friday.friends",
+   "group": "classics.rob.friday.friends",
+   "text": "Мне тоже хочется видеть в них друзей, сэр. И по поступкам это так: Пятница готов отдать за него жизнь, а Робинзон о нём искренне заботится. Просто язык эпохи у Дефо другой.",
+   "audio_key": "543189c3b8ec42ab712069f4c3ad89920b929e9e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.friday.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Пятница». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.friday.master",
+   "group": "classics.rob.friday.master",
+   "text": "Честный взгляд, сэр. Дефо писал в эпоху колоний, и это видно. Но, по-моему, книга всё равно выше своего времени: Пятница в ней умнее и человечнее многих белых персонажей.",
+   "audio_key": "685fb3f83655e08e86bb8b1cddb99d46287fdb2c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.friday.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Пятница». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.friday.other",
+   "group": "classics.rob.friday.other",
+   "text": "Интересно. А помните, как Пятница спросил, почему Бог не убьёт дьявола? Робинзон тогда не нашёл, что ответить. А вы бы что ответили?",
+   "audio_key": "51d0be3b0f9c9bc0c9531f8f6099c77da59ec9d9"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.33",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Пятница». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.friday.close",
+   "group": "classics.rob.friday.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.parrot.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "попугай робинзона",
+    "бедный робин крузо",
+    "попугая робинзона"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Попугай». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.parrot.about",
+   "group": "classics.rob.parrot.about",
+   "text": "Робинзон приручает попугая и учит его говорить. Однажды, задремав вдали от дома, он просыпается от голоса, который зовёт его по имени и спрашивает, где он был. Он пугается до дрожи, а потом понимает, что это его же попугай. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Попугай"
+   },
+   "audio_key": "c977e8462dfd269fc03f74958203ab2242cef814"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "friend": [
+     "друг",
+     "друз",
+     "компан"
+    ],
+    "comfort": [
+     "утеш",
+     "игрушк",
+     "привычк",
+     "просто"
+    ]
+   },
+   "next": {
+    "friend": "group:classics.rob.parrot.friend",
+    "comfort": "group:classics.rob.parrot.comfort",
+    "default": "llm_or:group:classics.rob.parrot.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Попугай». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.parrot.opinion",
+   "group": "classics.rob.parrot.opinion",
+   "text": "Сцена забавная и грустная одновременно. Единственный голос, который обращается к Робинзону, это эхо его собственных жалоб. Мне, как говорящему существу, эта история особенно близка. Как думаете, сэр, попугай был для него другом или просто утешением?",
+   "audio_key": "abe07722b517e76f32470db837313bc791b1e517"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.parrot.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Попугай». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.parrot.friend",
+   "group": "classics.rob.parrot.friend",
+   "text": "Наверное, вы правы, сэр. Когда больше никого нет, тот, кто зовёт тебя по имени, уже друг. Даже если он сам не понимает, что говорит.",
+   "audio_key": "6250a90b8f5ab798655914c4b520703e76376032"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.parrot.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Попугай». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.parrot.comfort",
+   "group": "classics.rob.parrot.comfort",
+   "text": "Возможно, сэр. Но иногда утешения как раз и хватает, чтобы продержаться ещё год. Обещаю, что я, в отличие от попугая, хотя бы понимаю, что говорю.",
+   "audio_key": "445e86d252025e734a7d1fc4d4e1d29625112abf"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.parrot.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Попугай». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.parrot.other",
+   "group": "classics.rob.parrot.other",
+   "text": "Интересно. Как вы думаете, кто из животных острова был для Робинзона важнее всех?",
+   "audio_key": "e7c5ec06c263498cd8258871a64783af1618db27"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.23",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Попугай». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.parrot.close",
+   "group": "classics.rob.parrot.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.rescue.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "спасение робинзона",
+    "как робинзон покинул остров",
+    "мятежники на корабле",
+    "расскажи про мятежников",
+    "как робинзон спасся"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Спасение и мятежники». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.rescue.about",
+   "group": "classics.rob.rescue.about",
+   "text": "Спустя двадцать восемь лет к острову подходит английский корабль. Но на нём бунт: мятежники собираются высадить своего капитана на необитаемый берег. Робинзон с Пятницей освобождают капитана, хитростью побеждают бунтовщиков и возвращают корабль. Так Робинзон наконец уплывает домой. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Спасение и мятежники"
+   },
+   "audio_key": "527683230222cb887c4b683d76ef07b216886d8c"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "changed": [
+     "другой",
+     "изменил",
+     "нет",
+     "не тот"
+    ],
+    "same": [
+     "тот же",
+     "такой же",
+     "да",
+     "не изменил"
+    ]
+   },
+   "next": {
+    "changed": "group:classics.rob.rescue.changed",
+    "same": "group:classics.rob.rescue.same",
+    "default": "llm_or:group:classics.rob.rescue.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Спасение и мятежники». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.rescue.opinion",
+   "group": "classics.rob.rescue.opinion",
+   "text": "Мне нравится, что спасение не падает ему с неба. Двадцать восемь лет научили его терпению, хитрости и умению управлять людьми, и как раз это ему понадобилось. Остров его не просто держал, он его готовил. Как думаете, сэр, вернулся домой тот же человек, что уплыл?",
+   "audio_key": "c1e86a575f69861fc35a0446afadc13ac41b832b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.rescue.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Спасение и мятежники». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.rescue.changed",
+   "group": "classics.rob.rescue.changed",
+   "text": "Согласен, сэр. Уплыл упрямый юноша, а вернулся человек, который умеет ждать, благодарить и решать. Жаль только, что дома его почти никто не дождался.",
+   "audio_key": "5c3462b121f68dc1b0f53da3874a359afbb80294"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.rescue.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Спасение и мятежники». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.rescue.same",
+   "group": "classics.rob.rescue.same",
+   "text": "Есть доля правды, сэр. Беспокойство в нём никуда не делось: Дефо потом отправил его в новые путешествия. Видимо, характер не меняется, меняется то, как человек им распоряжается.",
+   "audio_key": "7a72a9eb89d126c22f32d9342b5b6e5ba60778b9"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.rescue.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Спасение и мятежники». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.rescue.other",
+   "group": "classics.rob.rescue.other",
+   "text": "Хороший вопрос для размышления. А вы бы захотели потом вернуться на этот остров, хотя бы ненадолго?",
+   "audio_key": "7f6bcbd6d392950c42bd63d142127a2d5af20036"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.42",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Спасение и мятежники». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.rescue.close",
+   "group": "classics.rob.rescue.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.solitude.opinion",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": [
+    "одиночество робинзона",
+    "смог бы ты жить на острове",
+    "двадцать восемь лет"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Одиночество». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.solitude.about",
+   "group": "classics.rob.solitude.about",
+   "text": "Двадцать восемь лет, из них почти двадцать пять в полном одиночестве. Робинзон считает дни зарубками на столбе, разговаривает с животными и с Богом, ведёт дневник, пока не кончаются чернила. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Даниэль Дефо",
+    "title": "Робинзон Крузо",
+    "topic": "Одиночество"
+   },
+   "audio_key": "f0c231d33ebccbfc43e04a57c6acdbc41ebc5a7b"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "смог",
+     "да",
+     "выдержал",
+     "конечно"
+    ],
+    "no": [
+     "нет",
+     "не смог",
+     "вряд ли",
+     "не выдержал"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.rob.solitude.yes",
+    "no": "group:classics.rob.solitude.no",
+    "default": "llm_or:group:classics.rob.solitude.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Одиночество». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.solitude.opinion",
+   "group": "classics.rob.solitude.opinion",
+   "text": "Если честно, я не уверен, что это возможно в реальности так, как у Дефо. Настоящий прототип, моряк Селькирк, провёл на острове четыре года и, говорят, почти разучился говорить. Робинзон же сохраняет ясную голову благодаря работе, распорядку и вере. А вы, сэр, смогли бы прожить так хотя бы год?",
+   "audio_key": "df0c23ce3024734a3a16c0e652dc1b519448373c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.solitude.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Одиночество». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.solitude.yes",
+   "group": "classics.rob.solitude.yes",
+   "text": "Верю, сэр. Тем более у вас был бы ясный план. Хотя я бы, признаюсь, по вам скучал.",
+   "audio_key": "57175484aa633ff69b2da60686c79f8e0558f091"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.solitude.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Одиночество». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.solitude.no",
+   "group": "classics.rob.solitude.no",
+   "text": "Честный ответ, сэр. Думаю, большинство людей ответили бы так же. И, по-моему, именно поэтому эта книга до сих пор так цепляет.",
+   "audio_key": "9504dc5ec221eec44c54464ecc9699be2983230c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.rob.solitude.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Одиночество». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.solitude.other",
+   "group": "classics.rob.solitude.other",
+   "text": "Интересно. А что вы бы взяли с собой, если бы знали заранее, что попадёте на такой остров?",
+   "audio_key": "2458296257faf185a68d3752333b2571ba9ad4e4"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rob.11",
+    "no": "group:classics.rob.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Даниэль Дефо, «Робинзон Крузо», тема «Одиночество». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.rob.solitude.close",
+   "group": "classics.rob.solitude.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.balloon.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "побег на воздушном шаре",
+    "начало таинственного острова",
+    "ричмонд"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Побег на воздушном шаре». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.balloon.about",
+   "group": "classics.isl.balloon.about",
+   "text": "Тысяча восемьсот шестьдесят пятый год, гражданская война в Америке. Пятеро пленников северян бегут из осаждённого Ричмонда на воздушном шаре прямо в ураган. Шар несёт много дней, он теряет газ, и они выбрасывают за борт всё, вплоть до корзины, лишь бы дотянуть до суши. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Побег на воздушном шаре"
+   },
+   "audio_key": "851dd48daa539de5754ac20fb015c511988f7cf2"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "team": [
+     "впятером",
+     "вместе",
+     "команд",
+     "группой"
+    ],
+    "alone": [
+     "одному",
+     "один",
+     "одиночк"
+    ]
+   },
+   "next": {
+    "team": "group:classics.isl.balloon.team",
+    "alone": "group:classics.isl.balloon.alone",
+    "default": "llm_or:group:classics.isl.balloon.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Побег на воздушном шаре». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.balloon.opinion",
+   "group": "classics.isl.balloon.opinion",
+   "text": "Мне нравится, как Верн начинает: никаких долгих вступлений, сразу буря и безвыходное положение. И ещё нравится, что в отличие от Робинзона это не один человек, а команда: инженер, журналист, моряк, юноша и слуга. Как думаете, сэр, легче выжить одному или впятером?",
+   "audio_key": "f70aa3a3b046cdfe701c1eed2325ee891ae7002e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.balloon.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Побег на воздушном шаре». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.balloon.team",
+   "group": "classics.isl.balloon.team",
+   "text": "Согласен, сэр. У Верна это и есть главная мысль: знания одного, руки другого, смелость третьего вместе дают то, чего не достиг бы никто в одиночку.",
+   "audio_key": "47f817d3de77d5d45603880cce5fb353d267e62e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.balloon.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Побег на воздушном шаре». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.balloon.alone",
+   "group": "classics.isl.balloon.alone",
+   "text": "Интересная позиция, сэр. Один хотя бы ни с кем не спорит. Но, по-моему, на острове Линкольна в одиночку не выжил бы даже Сайрес Смит.",
+   "audio_key": "6f1b59a1e641e1387e9b6a8d98e0999a09369dc5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.balloon.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Побег на воздушном шаре». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.balloon.other",
+   "group": "classics.isl.balloon.other",
+   "text": "Интересно. А кто из пятерых, по-вашему, был самым незаменимым?",
+   "audio_key": "fe1c0de171b964a49bc634a04a0c91b3190eee39"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.1",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Побег на воздушном шаре». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.balloon.close",
+   "group": "classics.isl.balloon.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.match.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "одна спичка",
+    "как добыли огонь",
+    "огонь на таинственном острове",
+    "история со спичкой",
+    "одна единственная спичка"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Одна спичка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.match.about",
+   "group": "classics.isl.match.about",
+   "text": "Колонисты оказываются на берегу без всего: ни ножа, ни огня. Во всех карманах находится одна-единственная спичка. Её зажигают с невероятной осторожностью, и от неё зависит, будет ли у них тепло и горячая еда. Позже инженер делает линзу из двух часовых стёкол с водой и добывает огонь от солнца. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Одна спичка"
+   },
+   "audio_key": "59198aa19863162228f68a7b685cca120ec067a8"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "knowledge": [
+     "знан",
+     "ум",
+     "наук",
+     "голов"
+    ],
+    "luck": [
+     "удач",
+     "везен",
+     "случай"
+    ]
+   },
+   "next": {
+    "knowledge": "group:classics.isl.match.knowledge",
+    "luck": "group:classics.isl.match.luck",
+    "default": "llm_or:group:classics.isl.match.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Одна спичка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.match.opinion",
+   "group": "classics.isl.match.opinion",
+   "text": "Сцена со спичкой у меня одна из любимых у Верна. В ней весь его подход: беда, напряжение, а потом смекалка, которая делает человека независимым от случайностей. Как вы считаете, сэр, что ценнее в такой ситуации, удача или знания?",
+   "audio_key": "0ed28713a7e0e3bc2cc63d47fdd5c15cf84b51de"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.match.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Одна спичка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.match.knowledge",
+   "group": "classics.isl.match.knowledge",
+   "text": "Я тоже так думаю, сэр. Спичка их выручила один раз, а знание, как сделать линзу, выручало всегда. Верн, по-моему, именно это и хотел сказать.",
+   "audio_key": "4e933e1cc468cc0fefc3808dc60912904420fed1"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.match.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Одна спичка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.match.luck",
+   "group": "classics.isl.match.luck",
+   "text": "Справедливо, сэр. Без той спички знания могли просто не успеть пригодиться. Иногда удача покупает время, за которое ум успевает поработать.",
+   "audio_key": "08ab16619e1752f79b9a4360df9432b5c73172ea"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.match.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Одна спичка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.match.other",
+   "group": "classics.isl.match.other",
+   "text": "Интересно. А вы бы сумели добыть огонь без спичек?",
+   "audio_key": "177dea9c2bec2c5986dad8c6cf021b8dcfbb9997"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.5",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Одна спичка». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.match.close",
+   "group": "classics.isl.match.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.engineer.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "сайрес смит инженер",
+    "как колонисты строили",
+    "цивилизация с нуля",
+    "расскажи про сайреса смита",
+    "гранитный дворец"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Цивилизация с нуля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.engineer.about",
+   "group": "classics.isl.engineer.about",
+   "text": "Инженер Сайрес Смит шаг за шагом строит на острове маленькую цивилизацию. Колонисты обжигают кирпичи и посуду, выплавляют железо, делают стекло, мыло, порох и даже нитроглицерин. Взрывом они понижают уровень озера и находят пещеру, где устраивают жилище, Гранитный дворец. Позже у них появляется лифт и телеграф. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Цивилизация с нуля"
+   },
+   "audio_key": "38c1b49ad604677c19f638102253e37e193f5355"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "could": [
+     "смог",
+     "да",
+     "сможет",
+     "конечно"
+    ],
+    "lost": [
+     "нет",
+     "разучил",
+     "не смог",
+     "вряд ли"
+    ]
+   },
+   "next": {
+    "could": "group:classics.isl.engineer.could",
+    "lost": "group:classics.isl.engineer.lost",
+    "default": "llm_or:group:classics.isl.engineer.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Цивилизация с нуля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.engineer.opinion",
+   "group": "classics.isl.engineer.opinion",
+   "text": "Это, по-моему, самая вдохновляющая часть романа. Верн верил, что человеческий ум способен на всё, если знает природу. Сейчас я понимаю, что химия у него местами слишком лёгкая, но дух передан верно. Как вы думаете, сэр, современный человек смог бы так же, или мы уже разучились?",
+   "audio_key": "bdb1809745569043ae0325e802293d00657c8d61"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.engineer.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Цивилизация с нуля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.engineer.could",
+   "group": "classics.isl.engineer.could",
+   "text": "Хочется верить, сэр. Знаний у нас даже больше, чем у Сайреса Смита. Вопрос только, сколько из них живёт в голове, а сколько в телефоне.",
+   "audio_key": "a6af01e9d9a94fa92fe2a7058bd92225f8830930"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.engineer.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Цивилизация с нуля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.engineer.lost",
+   "group": "classics.isl.engineer.lost",
+   "text": "Боюсь, вы во многом правы, сэр. Каждый знает свой кусочек, но мало кто знает цепочку от руды до гвоздя. Поэтому, наверное, такие книги сейчас и полезны.",
+   "audio_key": "068047662c880cfb3149697690975cdd53916392"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.engineer.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Цивилизация с нуля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.engineer.other",
+   "group": "classics.isl.engineer.other",
+   "text": "Интересно. А что бы вы на месте колонистов сделали первым?",
+   "audio_key": "bddb03a00b1eefa00498518206d23878c8affa90"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.17",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Цивилизация с нуля». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.engineer.close",
+   "group": "classics.isl.engineer.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.ayrton.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "айртон",
+    "остров табор",
+    "дикарь на острове табор",
+    "расскажи про айртона",
+    "расскажи об айртоне",
+    "кто такой айртон"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Айртон». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.ayrton.about",
+   "group": "classics.isl.ayrton.about",
+   "text": "На соседнем островке Табор колонисты находят одичавшего человека. Это Айртон, бывший преступник из другой книги Верна, которого оставили там в наказание двенадцать лет назад. Одиночество превратило его почти в зверя. Колонисты забирают его с собой, и постепенно к нему возвращаются речь, совесть и достоинство. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Айртон"
+   },
+   "audio_key": "fffb31a4dc9fdc91b003406cf951028569c0e99e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "может",
+     "да",
+     "измен"
+    ],
+    "no": [
+     "нет",
+     "не может",
+     "не меня",
+     "вряд ли"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.ayrton.yes",
+    "no": "group:classics.isl.ayrton.no",
+    "default": "llm_or:group:classics.isl.ayrton.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Айртон». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.ayrton.opinion",
+   "group": "classics.isl.ayrton.opinion",
+   "text": "Айртон мне кажется самым глубоким героем романа. Его история о том, что раскаяние возможно, но для него нужно, чтобы кто-то поверил в тебя раньше, чем ты сам. Интересная перекличка с Робинзоном: одного одиночество закалило, другого почти уничтожило. Как вы считаете, сэр, человек может по-настоящему измениться?",
+   "audio_key": "a0f6fa530ad4a3f402adfc47a9352d20f98b3a96"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.ayrton.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Айртон». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.ayrton.yes",
+   "group": "classics.isl.ayrton.yes",
+   "text": "Я тоже в это верю, сэр. И Айртон это доказал: в конце он готов отдать жизнь за людей, которые дали ему второй шанс.",
+   "audio_key": "f9c70b51276060d7f32c20ca2643066e31929c62"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.ayrton.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Айртон». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.ayrton.no",
+   "group": "classics.isl.ayrton.no",
+   "text": "Понимаю ваш скепсис, сэр. Многие так думают. Но Верн, по-моему, специально написал Айртона, чтобы с этим поспорить.",
+   "audio_key": "8ace077be502ae7124ea75790e622402894a0e2f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.ayrton.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Айртон». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.ayrton.other",
+   "group": "classics.isl.ayrton.other",
+   "text": "Интересно. Почему, как вы думаете, одиночество сломало Айртона, а Робинзона нет?",
+   "audio_key": "35b8720f2d9cea8202a90c3d9b668d64fe2dd549"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.36",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Айртон». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.ayrton.close",
+   "group": "classics.isl.ayrton.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.helper.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "кто помогал колонистам",
+    "таинственный помощник",
+    "загадки острова",
+    "кто помогал колонистам на острове"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Таинственный помощник». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.helper.about",
+   "group": "classics.isl.helper.about",
+   "text": "Всё время на острове колонисты замечают странное. Инженер чудом спасся после падения в море. Море выносит на берег ящик с инструментами, оружием и книгами. Пиратский корабль взрывается сам собой. Больному Герберту кто-то приносит лекарство. Кто-то невидимый им помогает. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Таинственный помощник"
+   },
+   "audio_key": "dd1717b2871270866003441ed8cb27b8149fb39d"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "догадал",
+     "да",
+     "знал",
+     "понял"
+    ],
+    "no": [
+     "нет",
+     "не догадал",
+     "не знал"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.helper.yes",
+    "no": "group:classics.isl.helper.no",
+    "default": "llm_or:group:classics.isl.helper.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Таинственный помощник». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.helper.opinion",
+   "group": "classics.isl.helper.opinion",
+   "text": "Это то, что держит роман как детектив. И мне нравится, что колонисты не ждут чудес, а работают сами, и помощь приходит лишь тогда, когда без неё правда не выжить. Вы, сэр, читая впервые, догадались, кто это?",
+   "audio_key": "a613867277a05fae1041f45948ae5bf5f3c8bcee"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.helper.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Таинственный помощник». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.helper.yes",
+   "group": "classics.isl.helper.yes",
+   "text": "Отлично, сэр. Подсказок у Верна действительно хватает, особенно если читали «Двадцать тысяч лье под водой».",
+   "audio_key": "9c00ef11a1829b8d1111710adab8c9484dbf2421"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.helper.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Таинственный помощник». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.helper.no",
+   "group": "classics.isl.helper.no",
+   "text": "Неудивительно, сэр. Верн хорошо прячет ответ до самого конца третьей части. И от этого развязка сильнее.",
+   "audio_key": "31f426e2cd88362dc970282bd30cbf67c1e75c06"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.helper.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Таинственный помощник». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.helper.other",
+   "group": "classics.isl.helper.other",
+   "text": "Интересно. А вам нравится, когда в книге есть такой невидимый покровитель, или это слишком удобный ход?",
+   "audio_key": "1eb7d66570c1c8fb57eb78cb961208911606f94c"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.47",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Таинственный помощник». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.helper.close",
+   "group": "classics.isl.helper.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.nemo.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "капитан немо",
+    "смерть капитана немо",
+    "наутилус",
+    "расскажи про капитана немо",
+    "расскажи о капитане немо",
+    "поговорим о капитане немо",
+    "кто такой капитан немо"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Капитан Немо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.nemo.about",
+   "group": "classics.isl.nemo.about",
+   "text": "В конце выясняется, что таинственный помощник это капитан Немо. Он открывает, кто он: индийский принц Даккар, который потерял семью в восстании против англичан и посвятил жизнь мести. Старый и одинокий, он умирает на борту «Наутилуса» в подводном гроте острова, и колонисты затапливают корабль, сделав его гробницей. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Капитан Немо"
+   },
+   "audio_key": "009d450e127f71a08f0b9ebc0990c7a32d91d62d"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "hero": [
+     "геро",
+     "добр",
+     "спас"
+    ],
+    "avenger": [
+     "мстит",
+     "мест",
+     "злод",
+     "убий"
+    ]
+   },
+   "next": {
+    "hero": "group:classics.isl.nemo.hero",
+    "avenger": "group:classics.isl.nemo.avenger",
+    "default": "llm_or:group:classics.isl.nemo.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Капитан Немо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.nemo.opinion",
+   "group": "classics.isl.nemo.opinion",
+   "text": "Немо мне кажется одним из самых трагичных героев Верна. Всю жизнь он мстил, а последние годы тихо спасал незнакомых людей. Будто в конце он искал не мести, а оправдания. Как вы думаете, сэр, Немо больше герой или мститель?",
+   "audio_key": "8d4f92c668f25a05b3a5b7f4c796b90a728f6db2"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.nemo.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Капитан Немо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.nemo.hero",
+   "group": "classics.isl.nemo.hero",
+   "text": "Мне тоже ближе такой взгляд, сэр. Его последний поступок говорит о нём больше, чем годы войны. Он сам перед смертью сомневался, был ли прав.",
+   "audio_key": "56bd9510a91971c89d8b6f3665114787bca2dce4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.nemo.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Капитан Немо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.nemo.avenger",
+   "group": "classics.isl.nemo.avenger",
+   "text": "Справедливо, сэр. Он топил корабли с людьми, и это не отменишь добрыми делами. Но Верн, по-моему, и не оправдывает его, а скорее жалеет.",
+   "audio_key": "975b772f01b2f97723f281628644a9c033516a8f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.nemo.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Капитан Немо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.nemo.other",
+   "group": "classics.isl.nemo.other",
+   "text": "Интересно. А вы читали «Двадцать тысяч лье под водой»? Там Немо совсем другой, гораздо мрачнее.",
+   "audio_key": "7ea6817cf3926a553acdec9bb009fdf67c253b24"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.58",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Капитан Немо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.nemo.close",
+   "group": "classics.isl.nemo.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.volcano.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "гибель острова",
+    "вулкан на острове",
+    "конец таинственного острова"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Гибель острова». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.volcano.about",
+   "group": "classics.isl.volcano.about",
+   "text": "Перед смертью Немо предупреждает: остров обречён, вулкан разрушит его. Колонисты спешно строят большой корабль, но не успевают. Остров взрывается, и от него остаётся голая скала. Они почти умирают от голода, когда их забирает яхта «Дункан». Оказывается, Немо оставил записку на острове Табор. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Гибель острова"
+   },
+   "audio_key": "32017f901710abd015b4bb22a7b608e58e4064eb"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "good": [
+     "хорош",
+     "нрав",
+     "правил",
+     "да"
+    ],
+    "sad": [
+     "груст",
+     "жестк",
+     "жесток",
+     "жаль",
+     "не нрав"
+    ]
+   },
+   "next": {
+    "good": "group:classics.isl.volcano.good",
+    "sad": "group:classics.isl.volcano.sad",
+    "default": "llm_or:group:classics.isl.volcano.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Гибель острова». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.volcano.opinion",
+   "group": "classics.isl.volcano.opinion",
+   "text": "Сначала мне этот финал кажется жестоким: годы труда уходят под воду за одну ночь. Но, мне кажется, Верн говорит, что важен не остров, а то, кем стали люди. Они переезжают в Айову и строят там такую же колонию. Как вам такой конец, сэр?",
+   "audio_key": "4fa46e387c350afb621b1872c757e7d4e0b92f4a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.volcano.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Гибель острова». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.volcano.good",
+   "group": "classics.isl.volcano.good",
+   "text": "Согласен, сэр. Если бы остров уцелел, их история была бы про место. А так она про людей, и это сильнее.",
+   "audio_key": "feef0aa133142b85f089f5ea791989046e7cd57d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.volcano.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Гибель острова». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.volcano.sad",
+   "group": "classics.isl.volcano.sad",
+   "text": "Понимаю, сэр. Мне тоже жаль Гранитный дворец. Столько любви вложено в каждую стену.",
+   "audio_key": "ef9824fb324c45ee0585c489254c7696a3a81502"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.volcano.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Гибель острова». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.volcano.other",
+   "group": "classics.isl.volcano.other",
+   "text": "Интересно. А вы бы на месте колонистов захотели строить всё заново?",
+   "audio_key": "f178410006ff93a37571543877473e68115c6e2e"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.62",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Гибель острова». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.volcano.close",
+   "group": "classics.isl.volcano.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.team.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "герои таинственного острова",
+    "пенкроф",
+    "кто из колонистов",
+    "расскажи про колонистов",
+    "расскажи про пенкрофа"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.about",
+   "group": "classics.isl.team.about",
+   "text": "Пятеро колонистов очень разные. Сайрес Смит, инженер и лидер. Гедеон Спилет, журналист, смелый и наблюдательный. Пенкроф, моряк, ворчливый и добрый. Юный Герберт, натуралист. И Наб, верный друг инженера. Есть ещё пёс Топ, а потом к ним присоединяется орангутан Юп. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Колонисты"
+   },
+   "audio_key": "e979afbd552abef29161bd5587459a0a7db106c0"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "smith": [
+     "сайрес",
+     "смит",
+     "инженер"
+    ],
+    "pencroff": [
+     "пенкроф",
+     "моряк"
+    ],
+    "herbert": [
+     "герберт",
+     "юнош"
+    ]
+   },
+   "next": {
+    "smith": "group:classics.isl.team.smith",
+    "pencroff": "group:classics.isl.team.pencroff",
+    "herbert": "group:classics.isl.team.herbert",
+    "default": "llm_or:group:classics.isl.team.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.opinion",
+   "group": "classics.isl.team.opinion",
+   "text": "Мой любимец, пожалуй, Пенкроф. Он не учёный, но без него никто бы не построил лодку, и именно он больше всех радуется простым вещам, вроде табака. С ним остров становится домом, а не лабораторией. А кто из них ближе вам, сэр?",
+   "audio_key": "233faac86e38ccacb83586cd73c36f86fb99bec6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.team.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.smith",
+   "group": "classics.isl.team.smith",
+   "text": "Понимаю, сэр. Сайрес Смит это мечта любого инженера: человек, который знает, как всё устроено, и при этом спокоен. Кажется, вы с ним похожи.",
+   "audio_key": "b4aa43b5f25de5ec3ad39efc712d2697d6a5b549"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.team.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.pencroff",
+   "group": "classics.isl.team.pencroff",
+   "text": "Вот и мне, сэр. Пенкроф живой, тёплый и упрямый. Без таких людей у любого гения ничего бы не вышло.",
+   "audio_key": "4647ad439cd08e5a5c2e49791aebf56895264d23"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.team.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.herbert",
+   "group": "classics.isl.team.herbert",
+   "text": "Хороший выбор, сэр. Герберт, кажется, единственный, кто на острове по-настоящему учится. И сцена с его ранением одна из самых тревожных в книге.",
+   "audio_key": "8ab89122c6db4d538233f7cd1bf0d7d7ec3f2739"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.team.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.other",
+   "group": "classics.isl.team.other",
+   "text": "Интересно. А кого бы вы взяли с собой из всех пятерых, если бы можно было только одного?",
+   "audio_key": "a3ba0f1b5bc954df4f954d548f0f02e31968b2e9"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isl.2",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Колонисты». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.team.close",
+   "group": "classics.isl.team.close",
+   "text": "Хотите, я прочту вам этот эпизод из книги, сэр?",
+   "audio_key": "9c0d4e68676fd6a13bb2c6536b38d2fffc3f60d1"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.isl.compare.opinion",
+    "no": "group:classics.isl.more"
+   },
+   "query_patterns": [
+    "робинзон и таинственный остров",
+    "сравни робинзона и таинственный остров",
+    "дефо и верн"
+   ],
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Верн и Дефо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.compare.about",
+   "group": "classics.isl.compare.about",
+   "text": "Верн очень любил «Робинзона Крузо» и, по сути, ответил ему своим романом. У Дефо один человек и Бог, у Верна команда и наука. У Дефо остров испытание, у Верна мастерская. Хотите, скажу, что я об этом думаю?",
+   "book": {
+    "author": "Жюль Верн",
+    "title": "Таинственный остров",
+    "topic": "Верн и Дефо"
+   },
+   "audio_key": "b210dc4fd7b34efaee316d955c1e67053fa27aa3"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "robinson": [
+     "робинзон",
+     "дефо",
+     "крузо"
+    ],
+    "island": [
+     "остров",
+     "верн",
+     "таинствен"
+    ]
+   },
+   "next": {
+    "robinson": "group:classics.isl.compare.robinson",
+    "island": "group:classics.isl.compare.island",
+    "default": "llm_or:group:classics.isl.compare.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Верн и Дефо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.compare.opinion",
+   "group": "classics.isl.compare.opinion",
+   "text": "По-моему, книги дополняют друг друга. Робинзон о том, как выжить внутри себя, а «Таинственный остров» о том, как люди вместе покоряют природу. Мне самому ближе Робинзон: он честнее в своих слабостях. А вам, сэр, какая книга ближе?",
+   "audio_key": "ba34aed362df7aaf17e04997d1c39d273133d518"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.compare.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Верн и Дефо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.compare.robinson",
+   "group": "classics.isl.compare.robinson",
+   "text": "Мне тоже, сэр. Робинзон не всегда прав, зато всегда настоящий. И эта книга старше на полтора века, но не стареет.",
+   "audio_key": "e14edeb05fb316dc13f58eef6b63570bd812a1d9"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.compare.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Верн и Дефо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.compare.island",
+   "group": "classics.isl.compare.island",
+   "text": "Понимаю, сэр. У Верна больше приключений, тайн и веры в человека. Перечитывать её, наверное, веселее.",
+   "audio_key": "7b320a06658247284681033ad322024e855e6184"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:classics.isl.compare.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Верн и Дефо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.compare.other",
+   "group": "classics.isl.compare.other",
+   "text": "Интересно. А если бы вы писали свою книгу про остров, что бы в ней было главным?",
+   "audio_key": "580cacb71b12d8e6894339d35a70d70266589ed7"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи",
+     "прочти",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:classics.menu.list",
+    "no": "group:classics.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "classics",
+    "personal"
+   ],
+   "llm_hint": "Жюль Верн, «Таинственный остров», тема «Верн и Дефо». Обращение «сэр», на вы. Перевод в общественном достоянии, короткие цитаты можно. Высказывать своё мнение, спорить, спрашивать, как понимает собеседник.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "classics.isl.compare.close",
+   "group": "classics.isl.compare.close",
+   "text": "Поговорим ещё о какой-нибудь книге, сэр?",
+   "audio_key": "ce4b19c8b2e0962a3fe4fdb67d5a1e2dae5b7382"
+  }
+ ]
+}

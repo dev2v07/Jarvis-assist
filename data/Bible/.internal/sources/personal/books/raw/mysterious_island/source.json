@@ -1,0 +1,456 @@
+{
+  "title": "Таинственный остров",
+  "author": "Жюль Верн",
+  "urls": [
+    "http://az.lib.ru/w/wern_z/text_1875_lile_mysterieuse-vovchok.shtml"
+  ],
+  "translator": "Марко Вовчок (М. А. Вилинская-Маркович, ум. 1907) — по атрибуции az.lib.ru",
+  "year": "1875 (первое издание перевода)",
+  "orthography": "новая (современная); лексика заметно модернизирована",
+  "provenance_warning": "Выходные данные издания на странице не указаны. Язык текста (напр. «ориентироваться», «катастрофическим») указывает на позднейшую (вероятно, советскую или постсоветскую) редакторскую переработку перевода 1875 г., а не на дореволюционный текст как есть. В Викитеке перевода Вовчок нет (только Петров 1934 и Салье 1942). Дореволюционный скан 1875 г. не найден: archive.org недоступен (таймаут), rusneb не проверялся.",
+  "completeness": "Все 3 части и 62 главы (22+20+20), как в оригинале; явных пропусков не обнаружено, но построчной сверки с оригиналом не проводилось.",
+  "processing": "HTML → текст; иллюстрации (98 шт.) не скачаны; «--» заменено на «—».",
+  "chapters_per_part": {
+    "1": 22,
+    "2": 20,
+    "3": 20
+  },
+  "chapters": [
+    {
+      "file": "p1_ch01.txt",
+      "part": 1,
+      "chapter_in_book": 1,
+      "title": "Глава первая",
+      "chars": 12370
+    },
+    {
+      "file": "p1_ch02.txt",
+      "part": 1,
+      "chapter_in_book": 2,
+      "title": "Глава вторая",
+      "chars": 19889
+    },
+    {
+      "file": "p1_ch03.txt",
+      "part": 1,
+      "chapter_in_book": 3,
+      "title": "Глава третья",
+      "chars": 14477
+    },
+    {
+      "file": "p1_ch04.txt",
+      "part": 1,
+      "chapter_in_book": 4,
+      "title": "Глава четвертая",
+      "chars": 16652
+    },
+    {
+      "file": "p1_ch05.txt",
+      "part": 1,
+      "chapter_in_book": 5,
+      "title": "Глава пятая",
+      "chars": 16381
+    },
+    {
+      "file": "p1_ch06.txt",
+      "part": 1,
+      "chapter_in_book": 6,
+      "title": "Глава шестая",
+      "chars": 16404
+    },
+    {
+      "file": "p1_ch07.txt",
+      "part": 1,
+      "chapter_in_book": 7,
+      "title": "Глава седьмая",
+      "chars": 18084
+    },
+    {
+      "file": "p1_ch08.txt",
+      "part": 1,
+      "chapter_in_book": 8,
+      "title": "Глава восьмая",
+      "chars": 18692
+    },
+    {
+      "file": "p1_ch09.txt",
+      "part": 1,
+      "chapter_in_book": 9,
+      "title": "Глава девятая",
+      "chars": 20035
+    },
+    {
+      "file": "p1_ch10.txt",
+      "part": 1,
+      "chapter_in_book": 10,
+      "title": "Глава десятая",
+      "chars": 19503
+    },
+    {
+      "file": "p1_ch11.txt",
+      "part": 1,
+      "chapter_in_book": 11,
+      "title": "Глава одиннадцатая",
+      "chars": 21243
+    },
+    {
+      "file": "p1_ch12.txt",
+      "part": 1,
+      "chapter_in_book": 12,
+      "title": "Глава двенадцатая",
+      "chars": 19265
+    },
+    {
+      "file": "p1_ch13.txt",
+      "part": 1,
+      "chapter_in_book": 13,
+      "title": "Глава тринадцатая",
+      "chars": 22584
+    },
+    {
+      "file": "p1_ch14.txt",
+      "part": 1,
+      "chapter_in_book": 14,
+      "title": "Глава четырнадцатая",
+      "chars": 17932
+    },
+    {
+      "file": "p1_ch15.txt",
+      "part": 1,
+      "chapter_in_book": 15,
+      "title": "Глава пятнадцатая",
+      "chars": 17093
+    },
+    {
+      "file": "p1_ch16.txt",
+      "part": 1,
+      "chapter_in_book": 16,
+      "title": "Глава шестнадцатая",
+      "chars": 17530
+    },
+    {
+      "file": "p1_ch17.txt",
+      "part": 1,
+      "chapter_in_book": 17,
+      "title": "Глава семнадцатая",
+      "chars": 20478
+    },
+    {
+      "file": "p1_ch18.txt",
+      "part": 1,
+      "chapter_in_book": 18,
+      "title": "Глава восемнадцатая",
+      "chars": 18192
+    },
+    {
+      "file": "p1_ch19.txt",
+      "part": 1,
+      "chapter_in_book": 19,
+      "title": "Глава девятнадцатая",
+      "chars": 19684
+    },
+    {
+      "file": "p1_ch20.txt",
+      "part": 1,
+      "chapter_in_book": 20,
+      "title": "Глава двадцатая",
+      "chars": 15194
+    },
+    {
+      "file": "p1_ch21.txt",
+      "part": 1,
+      "chapter_in_book": 21,
+      "title": "Глава двадцать первая",
+      "chars": 14496
+    },
+    {
+      "file": "p1_ch22.txt",
+      "part": 1,
+      "chapter_in_book": 22,
+      "title": "Глава двадцать вторая",
+      "chars": 24712
+    },
+    {
+      "file": "p2_ch23.txt",
+      "part": 2,
+      "chapter_in_book": 23,
+      "title": "Глава первая",
+      "chars": 18061
+    },
+    {
+      "file": "p2_ch24.txt",
+      "part": 2,
+      "chapter_in_book": 24,
+      "title": "Глава вторая",
+      "chars": 19270
+    },
+    {
+      "file": "p2_ch25.txt",
+      "part": 2,
+      "chapter_in_book": 25,
+      "title": "Глава третья",
+      "chars": 20908
+    },
+    {
+      "file": "p2_ch26.txt",
+      "part": 2,
+      "chapter_in_book": 26,
+      "title": "Глава четвертая",
+      "chars": 18620
+    },
+    {
+      "file": "p2_ch27.txt",
+      "part": 2,
+      "chapter_in_book": 27,
+      "title": "Глава пятая",
+      "chars": 23440
+    },
+    {
+      "file": "p2_ch28.txt",
+      "part": 2,
+      "chapter_in_book": 28,
+      "title": "Глава шестая",
+      "chars": 22244
+    },
+    {
+      "file": "p2_ch29.txt",
+      "part": 2,
+      "chapter_in_book": 29,
+      "title": "Глава седьмая",
+      "chars": 22405
+    },
+    {
+      "file": "p2_ch30.txt",
+      "part": 2,
+      "chapter_in_book": 30,
+      "title": "Глава восьмая",
+      "chars": 21408
+    },
+    {
+      "file": "p2_ch31.txt",
+      "part": 2,
+      "chapter_in_book": 31,
+      "title": "Глава девятая",
+      "chars": 21019
+    },
+    {
+      "file": "p2_ch32.txt",
+      "part": 2,
+      "chapter_in_book": 32,
+      "title": "Глава десятая",
+      "chars": 20525
+    },
+    {
+      "file": "p2_ch33.txt",
+      "part": 2,
+      "chapter_in_book": 33,
+      "title": "Глава одиннадцатая",
+      "chars": 22073
+    },
+    {
+      "file": "p2_ch34.txt",
+      "part": 2,
+      "chapter_in_book": 34,
+      "title": "Глава двенадцатая",
+      "chars": 24554
+    },
+    {
+      "file": "p2_ch35.txt",
+      "part": 2,
+      "chapter_in_book": 35,
+      "title": "Глава тринадцатая",
+      "chars": 18149
+    },
+    {
+      "file": "p2_ch36.txt",
+      "part": 2,
+      "chapter_in_book": 36,
+      "title": "Глава четырнадцатая",
+      "chars": 21847
+    },
+    {
+      "file": "p2_ch37.txt",
+      "part": 2,
+      "chapter_in_book": 37,
+      "title": "Глава пятнадцатая",
+      "chars": 17504
+    },
+    {
+      "file": "p2_ch38.txt",
+      "part": 2,
+      "chapter_in_book": 38,
+      "title": "Глава шестнадцатая",
+      "chars": 22438
+    },
+    {
+      "file": "p2_ch39.txt",
+      "part": 2,
+      "chapter_in_book": 39,
+      "title": "Глава семнадцатая",
+      "chars": 20877
+    },
+    {
+      "file": "p2_ch40.txt",
+      "part": 2,
+      "chapter_in_book": 40,
+      "title": "Глава восемнадцатая",
+      "chars": 17752
+    },
+    {
+      "file": "p2_ch41.txt",
+      "part": 2,
+      "chapter_in_book": 41,
+      "title": "Глава девятнадцатая",
+      "chars": 17056
+    },
+    {
+      "file": "p2_ch42.txt",
+      "part": 2,
+      "chapter_in_book": 42,
+      "title": "Глава двадцатая",
+      "chars": 20129
+    },
+    {
+      "file": "p3_ch43.txt",
+      "part": 3,
+      "chapter_in_book": 43,
+      "title": "Глава первая",
+      "chars": 22266
+    },
+    {
+      "file": "p3_ch44.txt",
+      "part": 3,
+      "chapter_in_book": 44,
+      "title": "Глава вторая",
+      "chars": 20151
+    },
+    {
+      "file": "p3_ch45.txt",
+      "part": 3,
+      "chapter_in_book": 45,
+      "title": "Глава третья",
+      "chars": 25536
+    },
+    {
+      "file": "p3_ch46.txt",
+      "part": 3,
+      "chapter_in_book": 46,
+      "title": "Глава четвертая",
+      "chars": 22742
+    },
+    {
+      "file": "p3_ch47.txt",
+      "part": 3,
+      "chapter_in_book": 47,
+      "title": "Глава пятая",
+      "chars": 18259
+    },
+    {
+      "file": "p3_ch48.txt",
+      "part": 3,
+      "chapter_in_book": 48,
+      "title": "Глава шестая",
+      "chars": 18940
+    },
+    {
+      "file": "p3_ch49.txt",
+      "part": 3,
+      "chapter_in_book": 49,
+      "title": "Глава седьмая",
+      "chars": 16127
+    },
+    {
+      "file": "p3_ch50.txt",
+      "part": 3,
+      "chapter_in_book": 50,
+      "title": "Глава восьмая",
+      "chars": 8577
+    },
+    {
+      "file": "p3_ch51.txt",
+      "part": 3,
+      "chapter_in_book": 51,
+      "title": "Глава девятая",
+      "chars": 19625
+    },
+    {
+      "file": "p3_ch52.txt",
+      "part": 3,
+      "chapter_in_book": 52,
+      "title": "Глава десятая",
+      "chars": 15494
+    },
+    {
+      "file": "p3_ch53.txt",
+      "part": 3,
+      "chapter_in_book": 53,
+      "title": "Глава одиннадцатая",
+      "chars": 19434
+    },
+    {
+      "file": "p3_ch54.txt",
+      "part": 3,
+      "chapter_in_book": 54,
+      "title": "Глава двенадцатая",
+      "chars": 18300
+    },
+    {
+      "file": "p3_ch55.txt",
+      "part": 3,
+      "chapter_in_book": 55,
+      "title": "Глава тринадцатая",
+      "chars": 22463
+    },
+    {
+      "file": "p3_ch56.txt",
+      "part": 3,
+      "chapter_in_book": 56,
+      "title": "Глава четырнадцатая",
+      "chars": 20707
+    },
+    {
+      "file": "p3_ch57.txt",
+      "part": 3,
+      "chapter_in_book": 57,
+      "title": "Глава пятнадцатая",
+      "chars": 26011
+    },
+    {
+      "file": "p3_ch58.txt",
+      "part": 3,
+      "chapter_in_book": 58,
+      "title": "Глава шестнадцатая",
+      "chars": 19788
+    },
+    {
+      "file": "p3_ch59.txt",
+      "part": 3,
+      "chapter_in_book": 59,
+      "title": "Глава семнадцатая",
+      "chars": 14951
+    },
+    {
+      "file": "p3_ch60.txt",
+      "part": 3,
+      "chapter_in_book": 60,
+      "title": "Глава восемнадцатая",
+      "chars": 25138
+    },
+    {
+      "file": "p3_ch61.txt",
+      "part": 3,
+      "chapter_in_book": 61,
+      "title": "Глава девятнадцатая",
+      "chars": 23601
+    },
+    {
+      "file": "p3_ch62.txt",
+      "part": 3,
+      "chapter_in_book": 62,
+      "title": "Глава двадцатая",
+      "chars": 9976
+    }
+  ],
+  "chars_total": 1199255,
+  "fetched": "2026-11-26"
+}

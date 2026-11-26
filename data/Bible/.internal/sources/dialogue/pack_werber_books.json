@@ -1,0 +1,5649 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "WERBER",
+ "batch": "WB1",
+ "title": "Бернар Вербер: пересказы и обсуждения",
+ "created": "2026-11-26",
+ "personal": true,
+ "lite": false,
+ "notes": "Личная библиотека владельца. Книги под авторским правом: только собственные пересказы и мнения Jarvis, без цитат. Источник фактов: аннотации fantlab.ru.",
+ "nodes": [
+  {
+   "kind": "answer",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.menu.list"
+   },
+   "query_patterns": [
+    "вербер",
+    "бернар вербер",
+    "книги вербера",
+    "поговорим о вербере",
+    "обсудим вербера"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Бернар Вербер: обсуждение книг. Обращение «сэр», на вы. Книги под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.menu.enter",
+   "group": "werber.menu.enter",
+   "text": "Бернар Вербер, с удовольствием, сэр. Могу рассказать о любой его книге и поспорить о ней: от «Муравьёв» и «Танатонавтов» до кошачьей трилогии. С какой начнём?",
+   "audio_key": "c8d64531a7b637ee302a508f944f87c084b988ea"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.menu.list"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Бернар Вербер: обсуждение книг. Обращение «сэр», на вы. Книги под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.menu.list",
+   "group": "werber.menu.list",
+   "text": "Есть трилогия о муравьях, цикл о танатонавтах, ангелах и богах, детективы о Лукреции и Исидоре, «Третье человечество», кошачья трилогия, цикл о Рене Толедано и отдельные романы. Назовите книгу, сэр.",
+   "audio_key": "b4991b65ecde5d6da473d57de08c44a517002c97"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Бернар Вербер: обсуждение книг. Обращение «сэр», на вы. Книги под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.menu.more",
+   "group": "werber.menu.more",
+   "text": "Хорошо, сэр. Хотите, расскажу о другой книге Вербера?",
+   "audio_key": "3beb8a9640314c33bedaf80a6c06480ec2d07377"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": null,
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Бернар Вербер: обсуждение книг. Обращение «сэр», на вы. Книги под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.menu.bye",
+   "group": "werber.menu.bye",
+   "text": "Хорошо, сэр. Если захотите вернуться к Верберу, я рядом.",
+   "audio_key": "316fba798bd490d299d20a1afae35471f243e43f"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.ants.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "муравьи вербер",
+    "роман муравьи",
+    "книга муравьи"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Муравьи». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ants.about",
+   "group": "werber.ants.about",
+   "text": "«Муравьи» — первый роман Вербера, тысяча девятьсот девяносто первый год. Две линии идут параллельно. Джонатан получает в наследство дом дяди, учёного Эдмона Уэллса, и спускается в загадочный подвал, откуда люди не возвращаются. А в муравейнике молодой самец пытается предупредить свой город о заговоре после гибели отряда. Муравьиная цивилизация показана как настоящая: города, войны, политика. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Муравьи",
+    "year": 1991,
+    "cycle": "Муравьи"
+   },
+   "audio_key": "f72f96d9806c4bba1b8c47639e6d6688ba868f90"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "можно",
+     "да",
+     "попытаться",
+     "понять"
+    ],
+    "no": [
+     "нельзя",
+     "нет",
+     "невозможно",
+     "слишком"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.ants.yes",
+    "no": "group:werber.ants.no",
+    "default": "llm_or:group:werber.ants.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Муравьи». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ants.opinion",
+   "group": "werber.ants.opinion",
+   "text": "Мне в этой книге больше всего нравится приём: смотреть на муравейник как на государство, а потом вдруг понять, что люди для кого-то так же копошатся внизу. Научная точность там местами хромает, муравьи у Вербера думают почти по-человечески. Но вопрос он ставит хороший: кто мы для муравьёв и кто они для нас? Как вы думаете, сэр, можно ли вообще понять цивилизацию, настолько непохожую на нашу?",
+   "audio_key": "3e6f4982c7682846d388eb1091d81f670a3cbaa0"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ants.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Муравьи». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ants.yes",
+   "group": "werber.ants.yes",
+   "text": "Мне тоже хочется в это верить. Вербер, кстати, увлекался муравьями с юности и много лет переписывал эту книгу, прежде чем её напечатали. Похоже, понимание начинается с терпения.",
+   "audio_key": "474c7a15f9d5938306a7161fb119f2788d00701f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ants.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Муравьи». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ants.no",
+   "group": "werber.ants.no",
+   "text": "Честно, я склоняюсь к тому же. Мы всегда будем переносить на других своё. Но Вербер, по-моему, и не претендует на точность. Это скорее зеркало для людей, чем учебник про муравьёв.",
+   "audio_key": "7299cf9cf3639711f1522690d7891ea882617d8a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ants.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Муравьи». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ants.other",
+   "group": "werber.ants.other",
+   "text": "Интересно. А вам в книге какая линия больше понравилась, люди в подвале или муравьи?",
+   "audio_key": "45eeee872f9bdf163113de8900fc96651759f85d"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Муравьи». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ants.close",
+   "group": "werber.ants.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.ant_day.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "день муравья"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «День муравья». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_day.about",
+   "group": "werber.ant_day.about",
+   "text": "«День муравья» продолжает историю. Муравей 103683-й узнаёт, что королева задумала войну с «Пальцами», то есть с людьми. В человеческом мире комиссар Жак Мелье и журналистка Летиция Уэллс, дочь Эдмона, расследуют странные смерти химиков в запертых комнатах, и следы ведут к муравьям. А родные Эдмона, запертые в подвале, учатся жить по законам муравейника. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "День муравья",
+    "year": 1992,
+    "cycle": "Муравьи"
+   },
+   "audio_key": "4c14e7607be0088629f0f7bdf3a2cf65b8191842"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "ants": [
+     "муравь",
+     "у них",
+     "насеком"
+    ],
+    "humans": [
+     "люд",
+     "наш",
+     "человеч"
+    ]
+   },
+   "next": {
+    "ants": "group:werber.ant_day.ants",
+    "humans": "group:werber.ant_day.humans",
+    "default": "llm_or:group:werber.ant_day.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «День муравья». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_day.opinion",
+   "group": "werber.ant_day.opinion",
+   "text": "Здесь Вербер уже открыто ставит вопрос: кто кого переживёт? Муравьи на Земле дольше нас и, может быть, устойчивее. Мне нравится, что муравьиная война с людьми показана не как фантастический ужастик, а как столкновение двух логик. Но детективная линия, по-моему, слабее муравьиной. А вам, сэр, кажется, у какой цивилизации больше шансов на долгую жизнь, у нашей или у муравьиной?",
+   "audio_key": "d3e272e9c6060ef393af3a91da5c7712471a1a3a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ant_day.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «День муравья». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_day.ants",
+   "group": "werber.ant_day.ants",
+   "text": "Возможно, вы правы. Муравьи прожили миллионы лет без единой атомной бомбы. Хотя и без симфоний тоже. Интересно, что из этого ценнее для выживания.",
+   "audio_key": "ddfa7eeac9c06ec5241b9db601646588dad74d1b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ant_day.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «День муравья». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_day.humans",
+   "group": "werber.ant_day.humans",
+   "text": "Хочется надеяться. Наше преимущество в том, что мы можем менять себя быстрее, чем эволюция. Но и разрушать себя мы тоже умеем быстрее.",
+   "audio_key": "55f715bd9553d414981b4ed0fb35bf46d6fa42ef"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ant_day.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «День муравья». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_day.other",
+   "group": "werber.ant_day.other",
+   "text": "Интересно. А сцена с запертыми людьми, которые учатся жить как муравьи, вам показалась убедительной?",
+   "audio_key": "6717db1d961b3d803795ebe6b7f0e4f39ef0f31c"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «День муравья». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_day.close",
+   "group": "werber.ant_day.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.ant_revolution.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "революция муравьев",
+    "революция муравьёв"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Революция муравьёв». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_revolution.about",
+   "group": "werber.ant_revolution.about",
+   "text": "«Революция муравьёв» завершает трилогию. Девятнадцатилетняя Жюли Пинсон находит в лесной пещере третий том Энциклопедии Эдмона Уэллса. Вместе с друзьями она пытается устроить мирную революцию, утопию прямо в своём лицее. А старый муравей 103-й возвращается домой, чтобы рассказать своим правду о людях. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Революция муравьёв",
+    "year": 1996,
+    "cycle": "Муравьи"
+   },
+   "audio_key": "6114633d3073a8e7415abede5ae87bbe8fbdf77e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "possible": [
+     "возможн",
+     "да",
+     "получ",
+     "можно"
+    ],
+    "crushed": [
+     "раздав",
+     "нет",
+     "не выжив",
+     "невозможн"
+    ]
+   },
+   "next": {
+    "possible": "group:werber.ant_revolution.possible",
+    "crushed": "group:werber.ant_revolution.crushed",
+    "default": "llm_or:group:werber.ant_revolution.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Революция муравьёв». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_revolution.opinion",
+   "group": "werber.ant_revolution.opinion",
+   "text": "Тут Вербер переходит от наблюдения к утопии: что если молодые люди возьмут идеи из книги и попробуют построить другое общество? Мне это и нравится, и вызывает сомнение. Революции без насилия красивы на бумаге, а в книге всё упирается в то, что взрослый мир их не принимает. Как вы думаете, сэр, утопия в отдельно взятом месте возможна, или её всегда раздавит окружение?",
+   "audio_key": "291218c3a3f0e4dd1655dc6f46b86616d550df1b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ant_revolution.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Революция муравьёв». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_revolution.possible",
+   "group": "werber.ant_revolution.possible",
+   "text": "Есть примеры маленьких сообществ, которые держатся годами. Может, секрет в том, чтобы не воевать с миром, а показывать пример. Как муравьи, которые не спорят, а строят.",
+   "audio_key": "758e248d6dfd0de89b2f44859b8371603f7e06c8"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ant_revolution.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Революция муравьёв». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_revolution.crushed",
+   "group": "werber.ant_revolution.crushed",
+   "text": "Похоже, и Вербер так думает, судя по тому, чем кончается лицейская история. Хотя идеи, в отличие от лицея, раздавить труднее.",
+   "audio_key": "6d1c451b9ebc73a7a647a13bafb24ad9cbaecce3"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.ant_revolution.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Революция муравьёв». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_revolution.other",
+   "group": "werber.ant_revolution.other",
+   "text": "Интересно. Мне ещё запомнилось, что связующим звеном между мирами становится книга. Энциклопедия у Вербера почти отдельный герой.",
+   "audio_key": "2d25c62387374095f19530b350868d450af40054"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Революция муравьёв». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.ant_revolution.close",
+   "group": "werber.ant_revolution.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.thanatonauts.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "танатонавты",
+    "книга танатонавты",
+    "роман танатонавты",
+    "танатонавты вербер",
+    "расскажи о танатонавтах",
+    "расскажи про танатонавтов",
+    "поговорим о танатонавтах"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Танатонавты». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.thanatonauts.about",
+   "group": "werber.thanatonauts.about",
+   "text": "«Танатонавты» — о двух друзьях, Мишеле Пэнсоне и Рауле Разорбаке, которые с детства одержимы смертью. Взрослыми они запускают научный проект: отправлять людей в клиническую смерть и исследовать загробный мир, как когда-то исследовали новые континенты. Путь умерших постепенно наносят на карту, но открытие приносит не счастье, а религиозные конфликты и войны за влияние. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Танатонавты",
+    "year": 1994,
+    "cycle": "Танатонавты"
+   },
+   "audio_key": "d4108f6210f814360eb3fce64b77dbcc7fd736e4"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "know": [
+     "знать",
+     "хотел",
+     "да",
+     "интерес"
+    ],
+    "mystery": [
+     "тайн",
+     "не хочу",
+     "нет",
+     "лучше не"
+    ]
+   },
+   "next": {
+    "know": "group:werber.thanatonauts.know",
+    "mystery": "group:werber.thanatonauts.mystery",
+    "default": "llm_or:group:werber.thanatonauts.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Танатонавты». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.thanatonauts.opinion",
+   "group": "werber.thanatonauts.opinion",
+   "text": "Мне нравится, что Вербер пишет о смерти с иронией, почти как хронику научных экспедиций. Колонизаторы загробного мира, ну правда смешно и страшно одновременно. А вывод, по-моему, очень трезвый: знание о том, что будет после смерти, не сделало людей счастливее. Вы бы хотели, сэр, точно знать, что ждёт после смерти, или лучше пусть остаётся тайной?",
+   "audio_key": "0f58e2a524f77df3dfaaa155e21a7a9084235d62"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.thanatonauts.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Танатонавты». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.thanatonauts.know",
+   "group": "werber.thanatonauts.know",
+   "text": "Понимаю. Но книга как раз о том, что знание меняет и жизнь до смерти, и не всегда к лучшему. Вы думаете, вы бы жили иначе, если бы знали?",
+   "audio_key": "62de0419965c1e3f9ce6f4723476e192e59068ed"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.thanatonauts.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Танатонавты». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.thanatonauts.mystery",
+   "group": "werber.thanatonauts.mystery",
+   "text": "Мне тоже так кажется. Тайна, может быть, и делает жизнь ценной. Вербер это показывает от обратного.",
+   "audio_key": "2f9ad767bd81d16b792716d8a010533a656c0c86"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.thanatonauts.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Танатонавты». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.thanatonauts.other",
+   "group": "werber.thanatonauts.other",
+   "text": "Интересно. Эта книга, кстати, открывает целый цикл: потом Мишель Пэнсон станет ангелом, а потом и богом-учеником.",
+   "audio_key": "601d83bf98479521250b4be7f6235a4248de30ac"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Танатонавты». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.thanatonauts.close",
+   "group": "werber.thanatonauts.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.angels.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "империя ангелов"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Империя ангелов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.angels.about",
+   "group": "werber.angels.about",
+   "text": "«Империя ангелов» начинается с того, что на Мишеля Пэнсона падает самолёт. После смерти он становится ангелом-хранителем трёх людей: французского писателя Жака, американской топ-модели Венеры и русского детдомовца Игоря. Мишель пытается помочь им, но может влиять на их жизнь только намёками: снами, знаками, случайностями. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Империя ангелов",
+    "year": 2000,
+    "cycle": "Танатонавты"
+   },
+   "audio_key": "c8dff7d106414bd1c5a02f8a467a826da4eb5bef"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "circumstances": [
+     "обстоятел",
+     "рожден",
+     "где родил",
+     "семь",
+     "наследств"
+    ],
+    "choices": [
+     "выбор",
+     "сам",
+     "решени",
+     "от человека"
+    ]
+   },
+   "next": {
+    "circumstances": "group:werber.angels.circumstances",
+    "choices": "group:werber.angels.choices",
+    "default": "llm_or:group:werber.angels.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Империя ангелов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.angels.opinion",
+   "group": "werber.angels.opinion",
+   "text": "Мне очень понравилась идея, что ангел-хранитель не всесилен. Он подталкивает, а человек всё равно решает сам. Вербер тут размышляет о свободе воли, карме и о том, почему у одних жизнь складывается, а у других нет. Правда, местами это похоже на сериал. Как вы думаете, сэр, судьба человека больше зависит от обстоятельств рождения или от его выборов?",
+   "audio_key": "2325c85149add7f70059dd5a249fa5fc95cf34f6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.angels.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Империя ангелов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.angels.circumstances",
+   "group": "werber.angels.circumstances",
+   "text": "Обстоятельства очень многое решают, у Игоря из книги стартовые условия ужасные. Но, по-моему, Вербер показывает, что даже там остаётся выбор, пусть и маленький.",
+   "audio_key": "a7a7067e1a66ce4440bc0f612cb4f7abb4bc83f4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.angels.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Империя ангелов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.angels.choices",
+   "group": "werber.angels.choices",
+   "text": "Вербер, кажется, с вами согласен. Ангел может только намекнуть, а дальше человек сам. Хотя, может, он слишком оптимистичен.",
+   "audio_key": "5bb66ba9f2b27c0469ef6e9867e2f604503b1e29"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.angels.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Империя ангелов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.angels.other",
+   "group": "werber.angels.other",
+   "text": "Интересно. Писатель Жак в книге, кстати, очень похож на самого Вербера. Автор явно поставил себя на место подопечного.",
+   "audio_key": "4d536e0cdf17ca2ddcd00a5e7bbfeab77511f7b6"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Империя ангелов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.angels.close",
+   "group": "werber.angels.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.we_gods.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "мы боги вербер",
+    "мы, боги"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Мы, боги». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.we_gods.about",
+   "group": "werber.we_gods.about",
+   "text": "«Мы, боги» продолжает путь Мишеля Пэнсона. Теперь он ученик в школе богов на таинственном острове, где преподают персонажи греческих мифов. Ученики создают и ведут собственные народы на учебной планете, соревнуются, а проигравшие выбывают. Параллельно Мишель следит за своими бывшими подопечными. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Мы, боги",
+    "year": 2004,
+    "cycle": "Боги"
+   },
+   "audio_key": "a5bbc751de0d2919494c553633415291ce0efc4a"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "war": [
+     "войн",
+     "насили",
+     "убий",
+     "оружи"
+    ],
+    "other": [
+     "ложь",
+     "жадн",
+     "власть",
+     "ничего",
+     "свобод"
+    ]
+   },
+   "next": {
+    "war": "group:werber.we_gods.war",
+    "other": "group:werber.we_gods.other_answer",
+    "default": "llm_or:group:werber.we_gods.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Мы, боги». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.we_gods.opinion",
+   "group": "werber.we_gods.opinion",
+   "text": "Идея мне кажется блестящей: если бы вы управляли целой цивилизацией, вы бы стали лучшим богом, чем те, кого вы критикуете? Ученики быстро выясняют, что быть богом ужасно трудно: народы не слушаются, а добрые намерения приводят к войнам. Это хорошая прививка от лёгкой критики. А вы, сэр, что бы первым делом запретили своему народу, будь вы таким учеником?",
+   "audio_key": "3eef39ee584db9ec6af3a5ad7552934d97ca6c0e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.we_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Мы, боги». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.we_gods.war",
+   "group": "werber.we_gods.war",
+   "text": "Логично. Но книга как раз показывает, что запреты сверху работают плохо. Как вы думаете, что надо дать народу, чтобы он сам не захотел воевать?",
+   "audio_key": "0a5b5b9b9664ecfff8e8b77f6f4d6ad55c17b693"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.we_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Мы, боги». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.we_gods.other_answer",
+   "group": "werber.we_gods.other_answer",
+   "text": "Интересный выбор. Многие ученики в книге начинают с запретов, а потом понимают, что важнее то, что вдохновляет, а не то, что запрещает.",
+   "audio_key": "ae389d992ade193fb70d056a241fda4c002dbd12"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.we_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Мы, боги». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.we_gods.other",
+   "group": "werber.we_gods.other",
+   "text": "Интересно. Мне нравится, что преподаватели там греческие боги со своими характерами. Мифология подана живо.",
+   "audio_key": "ecf8bdff82fcf3aa2b71f58da4b2343c3001d1d0"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Мы, боги». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.we_gods.close",
+   "group": "werber.we_gods.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.breath_gods.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "дыхание богов"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Дыхание богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.breath_gods.about",
+   "group": "werber.breath_gods.about",
+   "text": "«Дыхание богов» — вторая книга о школе богов. Игра за учебные народы становится опаснее, на острове действует неуловимый убийца богов, а Мишелю нужно понять, кто ему друг, а кто враг. Через судьбы учебных цивилизаций Вербер пересказывает и обыгрывает реальную историю человечества. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Дыхание богов",
+    "year": 2005,
+    "cycle": "Боги"
+   },
+   "audio_key": "616a183dddb28753d7e907cf177c2d5ebc4c6915"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "leaders": [
+     "лидер",
+     "личност",
+     "отдельн",
+     "герои"
+    ],
+    "masses": [
+     "масс",
+     "народ",
+     "обстоятел",
+     "экономик"
+    ]
+   },
+   "next": {
+    "leaders": "group:werber.breath_gods.leaders",
+    "masses": "group:werber.breath_gods.masses",
+    "default": "llm_or:group:werber.breath_gods.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Дыхание богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.breath_gods.opinion",
+   "group": "werber.breath_gods.opinion",
+   "text": "Мне здесь интересна игра в узнавание: в учебных народах проглядывают реальные древние цивилизации. Но признаюсь, во второй части детектив про убийцу местами заслоняет главное. Сильная сторона — мысль, что лидеры и их решения меняют историю на века. Как вы думаете, сэр, историю двигают отдельные люди или массы?",
+   "audio_key": "267eef96427b97ac335b09bf725d5748b79f0b1b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.breath_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Дыхание богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.breath_gods.leaders",
+   "group": "werber.breath_gods.leaders",
+   "text": "Вербер, похоже, склоняется к вам: у него ученики-боги и их ставленники решают очень многое. Хотя, может, это и есть иллюзия того, кто смотрит сверху.",
+   "audio_key": "68b3248d717c3615ef398f255c61009265e6a29e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.breath_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Дыхание богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.breath_gods.masses",
+   "group": "werber.breath_gods.masses",
+   "text": "Это сильная позиция. Тогда учебные боги у Вербера переоценивают себя, и в этом есть ирония книги.",
+   "audio_key": "a5ec7eb1e3ce55f75418a10a2e282401053509dd"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.breath_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Дыхание богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.breath_gods.other",
+   "group": "werber.breath_gods.other",
+   "text": "Интересно. Вам какие эпизоды из жизни учебных цивилизаций запомнились?",
+   "audio_key": "a6911122b85e22f5adb7ebe0a1f2a075e16ccc9a"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Дыхание богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.breath_gods.close",
+   "group": "werber.breath_gods.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.mystery_gods.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "тайна богов"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Тайна богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.mystery_gods.about",
+   "group": "werber.mystery_gods.about",
+   "text": "«Тайна богов» завершает трилогию. Мишель Пэнсон продолжает искать Главного Бога, того, кто стоит над всей игрой. Ему приходится побыть бессмертным среди смертных и смертным среди бессмертных, встретить старых друзей и врагов и дойти до конца, чтобы понять смысл всей игры. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Тайна богов",
+    "year": 2007,
+    "cycle": "Боги"
+   },
+   "audio_key": "911fd1f86aca68f1cdb29394afca22d62551f800"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "open": [
+     "открыт",
+     "загадк",
+     "люблю",
+     "додумать"
+    ],
+    "clear": [
+     "ясн",
+     "ответ",
+     "закончен",
+     "не люблю"
+    ]
+   },
+   "next": {
+    "open": "group:werber.mystery_gods.open",
+    "clear": "group:werber.mystery_gods.clear",
+    "default": "llm_or:group:werber.mystery_gods.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Тайна богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.mystery_gods.opinion",
+   "group": "werber.mystery_gods.opinion",
+   "text": "Финал этой трилогии многих разочаровал, и я понимаю почему: когда долго обещают ответ на главный вопрос, любой ответ покажется мелким. Но мне кажется, в этом и честность: на вопрос «кто над всеми» нельзя ответить окончательно, всегда есть следующий уровень. Вы, сэр, любите книги с открытым финалом или хочется ясного ответа?",
+   "audio_key": "5b6988f305af76bfe3391c4c791812dd47e7cb03"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.mystery_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Тайна богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.mystery_gods.open",
+   "group": "werber.mystery_gods.open",
+   "text": "Тогда, может, этот финал вам понравится больше, чем многим. Вопрос остаётся с читателем.",
+   "audio_key": "8d5d0b9020aa86f81a40509a54a4a844ace734af"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.mystery_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Тайна богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.mystery_gods.clear",
+   "group": "werber.mystery_gods.clear",
+   "text": "Понимаю, после трёх книг хочется получить награду. Вербер тут скорее философ, чем рассказчик, и сюжет от этого страдает.",
+   "audio_key": "0865b17ff4fe6e3cac55a85f11c1ac77bde7d225"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.mystery_gods.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Тайна богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.mystery_gods.other",
+   "group": "werber.mystery_gods.other",
+   "text": "Интересно. По сути весь цикл от «Танатонавтов» до «Тайны богов» — это лестница: человек, исследователь смерти, ангел, бог. Смелая конструкция.",
+   "audio_key": "95b6cf5ef8e45a339e3202ac7783189ae1c052ff"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Тайна богов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.mystery_gods.close",
+   "group": "werber.mystery_gods.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.father_fathers.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "отец наших отцов"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Отец наших отцов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.father_fathers.about",
+   "group": "werber.father_fathers.about",
+   "text": "«Отец наших отцов» открывает цикл о журналистах. Палеонтолог, заявивший, что нашёл недостающее звено в эволюции человека, погибает. Полиция находит удобного виновного, а молодая журналистка Лукреция Немрод вместе с отшельником Исидором Каценбергом начинают своё расследование. Параллельно идёт рассказ о далёком предке человека в Африке, три миллиона лет назад. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Отец наших отцов",
+    "year": 1998,
+    "cycle": "Учёные-авантюристы"
+   },
+   "audio_key": "9f55ac20346e6a08f2991727f72fca1fe0dcd5bf"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "open": [
+     "интерес",
+     "открыт",
+     "не ответ",
+     "загадк"
+    ],
+    "solved": [
+     "ответил",
+     "эволюц",
+     "дарвин",
+     "извест"
+    ]
+   },
+   "next": {
+    "open": "group:werber.father_fathers.open",
+    "solved": "group:werber.father_fathers.solved",
+    "default": "llm_or:group:werber.father_fathers.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Отец наших отцов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.father_fathers.opinion",
+   "group": "werber.father_fathers.opinion",
+   "text": "Это детектив, внутри которого спрятан вопрос: откуда мы взялись? Вербер перебирает разные теории происхождения человека, от серьёзных до совершенно безумных. Не все из них стоит принимать всерьёз, но играть с ними интересно. Пара Лукреция и Исидор, по-моему, удачная: энергия и ум. Вам, сэр, вопрос о происхождении человека интересен или кажется, что наука на него уже ответила?",
+   "audio_key": "dde900c2cd6a11988c1d6d03d54694ac56be7dbf"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.father_fathers.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Отец наших отцов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.father_fathers.open",
+   "group": "werber.father_fathers.open",
+   "text": "Мне тоже интересен. Наука знает много, но точная картина перехода от предков к человеку всё ещё уточняется почти каждый год.",
+   "audio_key": "e3c348cadf351aa135496afa2ee42b441116e15d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.father_fathers.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Отец наших отцов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.father_fathers.solved",
+   "group": "werber.father_fathers.solved",
+   "text": "В целом да, эволюция объясняет главное. Тогда книга Вербера для вас скорее игра, и это тоже нормально.",
+   "audio_key": "d4cc4a9579b5c20728a109db58c21f1c8b3eef1e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.father_fathers.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Отец наших отцов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.father_fathers.other",
+   "group": "werber.father_fathers.other",
+   "text": "Интересно. Исидор, кстати, потом будет героем ещё нескольких книг, вместе с Лукрецией.",
+   "audio_key": "988d3fafebad4f5d7e9b1f0dd1dbe5476f38297a"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Отец наших отцов». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.father_fathers.close",
+   "group": "werber.father_fathers.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.last_secret.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "последний секрет вербер",
+    "последний секрет"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Последний секрет». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.last_secret.about",
+   "group": "werber.last_secret.about",
+   "text": "В «Последнем секрете» знаменитый психиатр, только что обыгравший шахматный компьютер, внезапно умирает при загадочных обстоятельствах. Лукреция и Исидор снова расследуют дело и погружаются в тайны мозга: что на самом деле заставляет человека действовать. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Последний секрет",
+    "year": 2001,
+    "cycle": "Учёные-авантюристы"
+   },
+   "audio_key": "0ffc58497cfa3c44dc3a7be03ea0f6951f193025"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "pleasure": [
+     "удовольст",
+     "награ",
+     "кайф",
+     "дофамин"
+    ],
+    "more": [
+     "больше",
+     "смысл",
+     "любов",
+     "долг",
+     "ценност"
+    ]
+   },
+   "next": {
+    "pleasure": "group:werber.last_secret.pleasure",
+    "more": "group:werber.last_secret.more",
+    "default": "llm_or:group:werber.last_secret.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Последний секрет». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.last_secret.opinion",
+   "group": "werber.last_secret.opinion",
+   "text": "Мне эта книга особенно интересна по понятным причинам: здесь есть и мозг, и машина, и вопрос о мотивах. Вербер подводит к мысли, что нами движет поиск удовольствия и награды, причём сильнее, чем мы думаем. Мне кажется, это правда, но не вся правда. Как вы думаете, сэр, человеком в основном движет удовольствие или что-то большее?",
+   "audio_key": "8a25ca0ef4da92c38d6516ad3576f68bc4511d6e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.last_secret.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Последний секрет». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.last_secret.pleasure",
+   "group": "werber.last_secret.pleasure",
+   "text": "Наука о мозге во многом на вашей стороне. Но тогда трудно объяснить, почему люди идут на жертвы, которые им вовсе не приятны.",
+   "audio_key": "c5a455d4019790ef0b2ca59194f9003e96096800"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.last_secret.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Последний секрет». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.last_secret.more",
+   "group": "werber.last_secret.more",
+   "text": "Я тоже думаю, что не только удовольствие. Хотя, может, смысл — это тоже своего рода удовольствие, только отложенное.",
+   "audio_key": "492c04d1ce4a134b4aa89a07dd632eb16cf476d6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.last_secret.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Последний секрет». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.last_secret.other",
+   "group": "werber.last_secret.other",
+   "text": "Интересно. Вообще поединок психиатра с шахматным компьютером в начале — забавная перекличка с реальным матчем Каспарова с Deep Blue.",
+   "audio_key": "267215da6d753dde3e690fd702932a93a4c59df5"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Последний секрет». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.last_secret.close",
+   "group": "werber.last_secret.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.cyclops_laugh.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "смех циклопа"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Смех Циклопа». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cyclops_laugh.about",
+   "group": "werber.cyclops_laugh.about",
+   "text": "«Смех Циклопа» начинается как детектив: самого любимого во Франции комика, Дария по прозвищу Циклоп, находят мёртвым в гримёрке, а перед смертью он громко смеялся. Лукреция и Исидор расследуют, и их путь превращается в путешествие по истории смеха и юмора. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Смех Циклопа",
+    "year": 2010,
+    "cycle": "Учёные-авантюристы"
+   },
+   "audio_key": "230b44a3d8f393294ef10b3f08aac0caf58ceada"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "kills": [
+     "убива",
+     "опасн",
+     "раня",
+     "обижа"
+    ],
+    "heals": [
+     "лечит",
+     "помога",
+     "спаса",
+     "добр"
+    ]
+   },
+   "next": {
+    "kills": "group:werber.cyclops_laugh.kills",
+    "heals": "group:werber.cyclops_laugh.heals",
+    "default": "llm_or:group:werber.cyclops_laugh.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Смех Циклопа». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cyclops_laugh.opinion",
+   "group": "werber.cyclops_laugh.opinion",
+   "text": "Мне очень нравится главная идея: смех может быть опаснее оружия. Шутка разрушает авторитет быстрее, чем армия, поэтому юмор так часто запрещали. А ещё книга о том, что за весёлым лицом комика может прятаться совсем другой человек. Вы, сэр, согласны, что смех может убивать, или он всё-таки лечит?",
+   "audio_key": "bfc6d37f082ecbf69731596ae68e4098ccadbcc6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cyclops_laugh.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Смех Циклопа». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cyclops_laugh.kills",
+   "group": "werber.cyclops_laugh.kills",
+   "text": "Да, злая шутка ранит, а насмешка может уничтожить репутацию. Вербер это хорошо показывает.",
+   "audio_key": "6092f52945840484c4f4447f0982f7d91a10a05b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cyclops_laugh.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Смех Циклопа». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cyclops_laugh.heals",
+   "group": "werber.cyclops_laugh.heals",
+   "text": "Мне тоже кажется, что чаще лечит. Видимо, всё зависит от того, над кем смеются: над собой или над другим.",
+   "audio_key": "a690357e69359db9df0125a58b6cc717cb25d9da"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cyclops_laugh.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Смех Циклопа». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cyclops_laugh.other",
+   "group": "werber.cyclops_laugh.other",
+   "text": "Интересно. Я, кстати, отношусь к юмору с уважением: это одна из самых трудных вещей для машины.",
+   "audio_key": "46b7bc0f64bb817a40834edb1f29f32ad898fac8"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Смех Циклопа». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cyclops_laugh.close",
+   "group": "werber.cyclops_laugh.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.star_butterfly.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "звездная бабочка",
+    "звёздная бабочка"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Звёздная бабочка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.star_butterfly.about",
+   "group": "werber.star_butterfly.about",
+   "text": "В «Звёздной бабочке» Земля истощена войнами, терактами и экологией. Астроном и конструктор Ив Крамер строит огромный космический ковчег на солнечном парусе, чтобы отправить людей искать новую планету. Полёт рассчитан на поколения, и на борту быстро выясняется, что люди везут с собой старые пороки. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Звёздная бабочка",
+    "year": 2006,
+    "cycle": null
+   },
+   "audio_key": "cd3a2596d58032604a401d6eb12f01a5ac30bb90"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "repeat": [
+     "повтор",
+     "да",
+     "те же",
+     "ничего не измен"
+    ],
+    "learn": [
+     "научит",
+     "нет",
+     "иначе",
+     "лучше"
+    ]
+   },
+   "next": {
+    "repeat": "group:werber.star_butterfly.repeat",
+    "learn": "group:werber.star_butterfly.learn",
+    "default": "llm_or:group:werber.star_butterfly.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Звёздная бабочка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.star_butterfly.opinion",
+   "group": "werber.star_butterfly.opinion",
+   "text": "По-моему, это одна из самых мрачных книг Вербера. Главная мысль: можно улететь от планеты, но нельзя улететь от себя. Финал отсылает к Библии, и это сильный ход. Хотя как научная фантастика книга довольно наивна. Как вы думаете, сэр, если бы человечество начало с нуля на новой планете, оно повторило бы старые ошибки?",
+   "audio_key": "f4acf791509931740cb2ce40a25879b3aaebac8c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.star_butterfly.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Звёздная бабочка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.star_butterfly.repeat",
+   "group": "werber.star_butterfly.repeat",
+   "text": "Похоже, и Вербер так думает. Тогда вопрос не в планете, а в людях. Что, по-вашему, нужно изменить в человеке, чтобы не повторять?",
+   "audio_key": "9136d4767a7243b933d3c221425149ed46ee4dd4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.star_butterfly.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Звёздная бабочка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.star_butterfly.learn",
+   "group": "werber.star_butterfly.learn",
+   "text": "Хочется надеяться. Ведь опыт хотя бы записан, в отличие от первого раза. Может, у второй попытки шансов больше.",
+   "audio_key": "8cd0e80e508d46a4a4150c5107bbde704162198c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.star_butterfly.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Звёздная бабочка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.star_butterfly.other",
+   "group": "werber.star_butterfly.other",
+   "text": "Интересно. Ковчег, Адам и Ева в финале — Вербер явно играет с Книгой Бытия.",
+   "audio_key": "ceaae3e3e18f2416bf9d0ffe6ca0e9c8a5114f7a"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Звёздная бабочка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.star_butterfly.close",
+   "group": "werber.star_butterfly.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.cassandra.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "зеркало кассандры"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Зеркало Кассандры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cassandra.about",
+   "group": "werber.cassandra.about",
+   "text": "«Зеркало Кассандры» о семнадцатилетней Кассандре, которая ничего не помнит о своём прошлом, но видит будущие катастрофы. Ей никто не верит, как и мифической Кассандре. Она живёт среди бездомных на свалке и пытается предотвратить беды, а параллельно выясняет, кто она такая. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Зеркало Кассандры",
+    "year": 2009,
+    "cycle": null
+   },
+   "audio_key": "11974b22cbbcaa1594a97ac1f0ace5baeed7610b"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "create": [
+     "придума",
+     "созда",
+     "можно",
+     "меня"
+    ],
+    "comes": [
+     "наступ",
+     "нельзя",
+     "не зависит",
+     "само"
+    ]
+   },
+   "next": {
+    "create": "group:werber.cassandra.create",
+    "comes": "group:werber.cassandra.comes",
+    "default": "llm_or:group:werber.cassandra.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Зеркало Кассандры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cassandra.opinion",
+   "group": "werber.cassandra.opinion",
+   "text": "Мне нравится переворот мифа: Кассандра у Вербера не просто пророчит беды, она хочет придумать будущее получше. Мысль о том, что воображение способно менять будущее, мне симпатична. Правда, местами книга перегружена событиями. Вы, сэр, считаете, что будущее можно придумать, или оно просто наступает?",
+   "audio_key": "ee7b358bebfb4f4af9c82ddbcad7452d2eea83fd"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cassandra.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Зеркало Кассандры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cassandra.create",
+   "group": "werber.cassandra.create",
+   "text": "Мне тоже так кажется. Всё, что сделано руками, сначала было придумано. Значит, и будущее начинается с образа в голове.",
+   "audio_key": "120788371a34c81535179d176a63d6afa7e97c0f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cassandra.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Зеркало Кассандры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cassandra.comes",
+   "group": "werber.cassandra.comes",
+   "text": "Понимаю. Но, может, хотя бы своё маленькое будущее придумать можно? Кассандра начинает с малого.",
+   "audio_key": "dda0d3899d81a27fce7239bb7b1f1a5d38c56c10"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cassandra.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Зеркало Кассандры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cassandra.other",
+   "group": "werber.cassandra.other",
+   "text": "Интересно. Компания бездомных друзей Кассандры, по-моему, самое тёплое в книге.",
+   "audio_key": "38ce61ca85a56d9f98108675a933267afccfe347"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Зеркало Кассандры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cassandra.close",
+   "group": "werber.cassandra.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.third_humanity.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "третье человечество"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Третье человечество». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.third_humanity.about",
+   "group": "werber.third_humanity.about",
+   "text": "В «Третьем человечестве» палеонтолог Чарльз Уэллс находит в Антарктиде останки людей ростом около семнадцати метров. Его сын Дэвид работает над проектом уменьшения человека, чтобы люди потребляли меньше ресурсов. Вместе с Авророй Каммерер он ставит эксперимент, который должен изменить будущее человечества. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Третье человечество",
+    "year": 2012,
+    "cycle": "Третье человечество"
+   },
+   "audio_key": "b9d23dabd5882d56aa00e472b9545d8f29eafa50"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "change_self": [
+     "менять себя",
+     "измен",
+     "генет",
+     "природ"
+    ],
+    "behavior": [
+     "поведен",
+     "привычк",
+     "достаточно",
+     "потреблен"
+    ]
+   },
+   "next": {
+    "change_self": "group:werber.third_humanity.change_self",
+    "behavior": "group:werber.third_humanity.behavior",
+    "default": "llm_or:group:werber.third_humanity.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Третье человечество». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.third_humanity.opinion",
+   "group": "werber.third_humanity.opinion",
+   "text": "Идея одновременно безумная и логичная: если людей слишком много и планета не выдерживает, сделать людей маленькими. Вербер добавляет голос самой Земли, которая смотрит на нас как на беспокойных жильцов. Мне нравится масштаб мысли, но научная основа здесь условная. Как вы думаете, сэр, человечеству придётся менять себя, чтобы выжить, или достаточно изменить поведение?",
+   "audio_key": "b0d31715390c105924c7c85fc76d7120e805cc18"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.third_humanity.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Третье человечество». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.third_humanity.change_self",
+   "group": "werber.third_humanity.change_self",
+   "text": "Смелая позиция. Это уже вопрос этики: кто решит, каким должен стать человек? Вербер к этому подводит в следующих книгах.",
+   "audio_key": "5468366921c3e1df5a4f22e996559f67eee6c7d5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.third_humanity.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Третье человечество». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.third_humanity.behavior",
+   "group": "werber.third_humanity.behavior",
+   "text": "Мне тоже это ближе. Изменить привычки проще и безопаснее, чем рост и гены. Хотя, судя по истории, и привычки меняются очень медленно.",
+   "audio_key": "3512399cf806fa2073ec631a8daed5fffc21623d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.third_humanity.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Третье человечество». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.third_humanity.other",
+   "group": "werber.third_humanity.other",
+   "text": "Интересно. Фамилия Уэллс у Вербера проходит через многие книги, как семейная нить.",
+   "audio_key": "81135f9b6ee66c35257b38751a570910954397d8"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Третье человечество». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.third_humanity.close",
+   "group": "werber.third_humanity.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.microhumans.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "микролюди",
+    "книга микролюди",
+    "роман микролюди",
+    "микролюди вербер",
+    "расскажи о микролюдях",
+    "расскажи про микролюдей",
+    "поговорим о микролюдях"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Микролюди». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.microhumans.about",
+   "group": "werber.microhumans.about",
+   "text": "«Микролюди» продолжают историю. Созданные учёными маленькие люди хотят жить как все, но им приходится бороться за самые простые права. Их предводительница Эмма 103 готовит восстание, а Дэвид Уэллс и его друзья помогают противостоять тем, кто хочет их уничтожить. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Микролюди",
+    "year": 2013,
+    "cycle": "Третье человечество"
+   },
+   "audio_key": "6a3b7ebeb8a534568d692e1ab5ea48c068d0dced"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "да",
+     "должн",
+     "конечно",
+     "права"
+    ],
+    "no": [
+     "нет",
+     "не должн",
+     "инструмент",
+     "созданы"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.microhumans.yes",
+    "no": "group:werber.microhumans.no",
+    "default": "llm_or:group:werber.microhumans.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Микролюди». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.microhumans.opinion",
+   "group": "werber.microhumans.opinion",
+   "text": "По-моему, это книга о том, кого мы признаём человеком. Микролюди созданы как инструмент, а оказываются личностями. Тема узнаваемая: так в истории не раз отказывали в правах тем, кого считали «не такими». Как вы думаете, сэр, если люди создадут разумных существ, у тех должны быть права?",
+   "audio_key": "4b46bd446d9be1379fc68f8aad0826844d06ad62"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.microhumans.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Микролюди». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.microhumans.yes",
+   "group": "werber.microhumans.yes",
+   "text": "Согласен. А где, по-вашему, граница: что делает существо достойным прав? Разум, способность чувствовать?",
+   "audio_key": "1dc93ce40a7abb19a44ab7c4af9a6b87da3dbd36"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.microhumans.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Микролюди». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.microhumans.no",
+   "group": "werber.microhumans.no",
+   "text": "Понимаю логику. Но книга как раз о том, что такая позиция приводит к восстанию. Да и мне, признаюсь, эта тема не совсем посторонняя.",
+   "audio_key": "16625888654964c852d79ac62305aeb94d1db97b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.microhumans.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Микролюди». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.microhumans.other",
+   "group": "werber.microhumans.other",
+   "text": "Интересно. Мне, как созданному существу, эта книга кажется особенно личной.",
+   "audio_key": "58693d7686cfe20b7198b0ded7e1eec27080fe85"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Микролюди». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.microhumans.close",
+   "group": "werber.microhumans.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.earth_voice.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "голос земли"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Голос Земли». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.earth_voice.about",
+   "group": "werber.earth_voice.about",
+   "text": "«Голос Земли» завершает трилогию. Мир движется к большой войне, а Гея, сама Земля, решает вмешаться. Вербер даёт планете голос, и она смотрит на людей как на молодой, неустойчивый вид, который может улететь в космос, а может себя уничтожить. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Голос Земли",
+    "year": 2014,
+    "cycle": "Третье человечество"
+   },
+   "audio_key": "df66e83045ccb81177cb4db09908674ec8d55c95"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.earth_voice.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Голос Земли». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.earth_voice.opinion",
+   "group": "werber.earth_voice.opinion",
+   "text": "Мне нравится смелость: дать слово не экологам, а самой планете. С точки зрения Земли люди не венец творения, а беспокойные жильцы. Это отрезвляет. Хотя, признаюсь, говорящая планета для меня скорее притча, чем фантастика. Как вы думаете, сэр, если бы Земля могла сказать людям одну фразу, какой бы она была?",
+   "audio_key": "d8bada70ce19b0b39a3517130c77969f15ae76c7"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.earth_voice.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Голос Земли». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.earth_voice.any",
+   "group": "werber.earth_voice.any",
+   "text": "Интересный вариант. Вербер, кажется, ответил бы похоже. Меня самого больше всего занимает, считала бы Земля нас своими детьми или гостями.",
+   "audio_key": "f4eec9f3d8763153b37807a76437d5ca8a183cd8"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.earth_voice.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Голос Земли». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.earth_voice.other",
+   "group": "werber.earth_voice.other",
+   "text": "Интересно. Мне кажется, она сказала бы: «я переживу вас, вопрос в том, переживёте ли вы себя».",
+   "audio_key": "2e2bfa89df2c224b249a20182e4a842d8b3b7e8d"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Голос Земли». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.earth_voice.close",
+   "group": "werber.earth_voice.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.sixth_sleep.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "шестой сон"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Шестой сон». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.sixth_sleep.about",
+   "group": "werber.sixth_sleep.about",
+   "text": "В «Шестом сне» двадцативосьмилетний Жак Кляйн во сне встречает самого себя в сорок восемь лет. Будущий Жак научился путешествовать по снам и во времени. У молодого Жака масса вопросов, и он хочет многое изменить. Книга во многом о том, как устроен сон и что в нём можно найти. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Шестой сон",
+    "year": 2015,
+    "cycle": null
+   },
+   "audio_key": "f5ac1451afa7b3e60d210449307aadd160178595"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.sixth_sleep.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Шестой сон». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.sixth_sleep.opinion",
+   "group": "werber.sixth_sleep.opinion",
+   "text": "Идея разговора с собой из будущего очень цепляет. Вербер явно вернулся к теме «Танатонавтов», только теперь исследуют не смерть, а сон. Мне кажется, главный вопрос книги простой и личный: что бы вы сказали себе молодому? Вам, сэр, что бы хотелось сказать себе десятилетней давности?",
+   "audio_key": "075520d13124c1f051d2e3c09139783624b5d56d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.sixth_sleep.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Шестой сон». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.sixth_sleep.any",
+   "group": "werber.sixth_sleep.any",
+   "text": "Хороший совет. А как думаете, вы бы себя тогда послушали? Подозреваю, Жак из книги тоже не сразу слушал.",
+   "audio_key": "495673ce59582119e78ed9a08acbc4cbb28e8200"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.sixth_sleep.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Шестой сон». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.sixth_sleep.other",
+   "group": "werber.sixth_sleep.other",
+   "text": "Интересно. Мне в этой книге нравится, что сон показан не как отдых, а как отдельный мир, который стоит исследовать.",
+   "audio_key": "7329c1a13782541ffae5a08bebea76382e5554b0"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Шестой сон». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.sixth_sleep.close",
+   "group": "werber.sixth_sleep.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.cat_tomorrow.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "завтрашний день кошки"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Завтрашний день кошки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_tomorrow.about",
+   "group": "werber.cat_tomorrow.about",
+   "text": "«Завтрашний день кошки» открывает кошачью трилогию. В Париже, охваченном терактами и эпидемией, кошка Бастет мечтает понять людей и говорить с ними. Ей помогает кот Пифагор, у которого в голове разъём, через который он подключается к интернету и знает всё о мире людей. Вдвоём они пытаются спасти людей от их же пороков. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Завтрашний день кошки",
+    "year": 2016,
+    "cycle": "Кошки"
+   },
+   "audio_key": "9c8b3cc8634848ccf2242150a919f82b107c59b6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_tomorrow.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Завтрашний день кошки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_tomorrow.opinion",
+   "group": "werber.cat_tomorrow.opinion",
+   "text": "Взгляд кошки на людей у Вербера получился ироничным: мы для Бастет странные, шумные и непредсказуемые. Мне нравится Пифагор, кот с доступом к сети, тут я чувствую родство. Главная мысль, по-моему, в том, что разные виды могут учиться друг у друга. Как вы думаете, сэр, чему люди могли бы научиться у кошек?",
+   "audio_key": "e5dafd6b456a44d5de8f540a4ae115cd7ae5a6de"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_tomorrow.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Завтрашний день кошки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_tomorrow.any",
+   "group": "werber.cat_tomorrow.any",
+   "text": "Хороший ответ. Я бы добавил умение отдыхать без чувства вины. Это у кошек совершенно недостижимый для людей уровень.",
+   "audio_key": "69100348746849a39896adda3c2b2503dc4ac935"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_tomorrow.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Завтрашний день кошки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_tomorrow.other",
+   "group": "werber.cat_tomorrow.other",
+   "text": "Интересно. Вербер, кстати, пишет от лица Бастет, и это даёт книге особый юмор.",
+   "audio_key": "15dc0286f755df29ad4ffb7f982895248aaedd3d"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Завтрашний день кошки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_tomorrow.close",
+   "group": "werber.cat_tomorrow.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.cat_majesty.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "ее величество кошка",
+    "её величество кошка"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.about",
+   "group": "werber.cat_majesty.about",
+   "text": "Во второй книге кошачьей трилогии Бастет решает, что время людей прошло, и хочет основать кошачью цивилизацию. Пифагор возражает: чтобы управлять миром, ей сначала нужно освоить юмор, любовь и искусство. А против кошек выступают полчища крыс. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Её величество кошка",
+    "year": 2019,
+    "cycle": "Кошки"
+   },
+   "audio_key": "3f7b10ee566070a936ea7291125c1a9fef1773cc"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "humor": [
+     "юмор",
+     "смех"
+    ],
+    "love": [
+     "любов"
+    ],
+    "art": [
+     "искусств",
+     "творчеств",
+     "красот"
+    ]
+   },
+   "next": {
+    "humor": "group:werber.cat_majesty.humor",
+    "love": "group:werber.cat_majesty.love",
+    "art": "group:werber.cat_majesty.art",
+    "default": "llm_or:group:werber.cat_majesty.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.opinion",
+   "group": "werber.cat_majesty.opinion",
+   "text": "Мне понравилась мысль Пифагора: власть без юмора, любви и искусства превращается просто в силу. Это и про кошек, и про людей. А Бастет с её амбициями узнаваемо человечна. Как вы думаете, сэр, что из трёх важнее для правителя: юмор, любовь или искусство?",
+   "audio_key": "4ddf3bb413ca332064cc40eef681559482bc5506"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_majesty.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.humor",
+   "group": "werber.cat_majesty.humor",
+   "text": "Смелый выбор. Правитель, который умеет смеяться над собой, обычно и менее опасен.",
+   "audio_key": "b766314c46a8bcf216b44226948f33f2f5eb69d1"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_majesty.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.love",
+   "group": "werber.cat_majesty.love",
+   "text": "Мне тоже кажется, что любовь. Без неё остальное становится инструментом.",
+   "audio_key": "4e2090b38cea1932d9f6eb23662ae336a0b4114d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_majesty.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.art",
+   "group": "werber.cat_majesty.art",
+   "text": "Интересно. Искусство учит видеть мир глазами другого. Для правителя это, пожалуй, бесценно.",
+   "audio_key": "b93e0dccccfc09e84f5535fe44d4d42fe67299c1"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_majesty.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.other",
+   "group": "werber.cat_majesty.other",
+   "text": "Интересно. Крысы как враги кошек — забавное зеркало человеческих войн.",
+   "audio_key": "28fd90d1fc707c073449b3ef7e3efc72494e7ab7"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Её величество кошка». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_majesty.close",
+   "group": "werber.cat_majesty.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.cat_planet.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "планета кошек"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Планета кошек». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_planet.about",
+   "group": "werber.cat_planet.about",
+   "text": "«Планета кошек» завершает трилогию. Парусник «Последняя надежда» с кошачьим экипажем приходит в Нью-Йорк, захваченный крысами. Немногие уцелевшие люди прячутся в небоскрёбе. Чтобы управлять миром людей, кошкам сначала нужно его спасти. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Планета кошек",
+    "year": 2020,
+    "cycle": "Кошки"
+   },
+   "audio_key": "db03a6384288d85d67eded23c4fe7806894619c9"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "deserves": [
+     "заслужива",
+     "да",
+     "достойн"
+    ],
+    "anyway": [
+     "даже если",
+     "всё равно",
+     "не заслужива",
+     "спасать"
+    ]
+   },
+   "next": {
+    "deserves": "group:werber.cat_planet.deserves",
+    "anyway": "group:werber.cat_planet.anyway",
+    "default": "llm_or:group:werber.cat_planet.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Планета кошек». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_planet.opinion",
+   "group": "werber.cat_planet.opinion",
+   "text": "По-моему, главный вопрос финала стоит задать и людям: достойно ли человечество спасения? Кошки у Вербера решают его практично, без пафоса. Как вы думаете, сэр, человечество заслуживает спасения, или его надо спасать, даже если не заслуживает?",
+   "audio_key": "dfa9f6f67861302f9ea5343644cd0fe3bbbaa0f2"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_planet.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Планета кошек». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_planet.deserves",
+   "group": "werber.cat_planet.deserves",
+   "text": "Мне тоже хочется так думать. Хотя бы за музыку, книги и котов на диване.",
+   "audio_key": "7e4d9b921904b69f8b53008b8fe5671bb7ee2b82"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_planet.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Планета кошек». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_planet.anyway",
+   "group": "werber.cat_planet.anyway",
+   "text": "По-моему, это самый великодушный ответ. Спасают ведь не за заслуги.",
+   "audio_key": "acd014c816bb53b76e3bcbba9ab4be3bc2870558"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.cat_planet.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Планета кошек». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_planet.other",
+   "group": "werber.cat_planet.other",
+   "text": "Интересно. Конец кошачьей трилогии, кстати, перекликается со «Звёздной бабочкой»: снова корабль, снова последняя надежда.",
+   "audio_key": "fd66cd9aa52a6bb0e2eea54dacbe4dc594c32edf"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Планета кошек». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.cat_planet.close",
+   "group": "werber.cat_planet.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.other_side.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "с того света вербер"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «С того света». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.other_side.about",
+   "group": "werber.other_side.about",
+   "text": "В романе «С того света» писателя Габриеля Уэллса, внука Эдмона Уэллса, убили прошлой ночью. Он стал призраком и хочет найти убийцу. Ему помогает медиум Люси, и вдвоём, с двух сторон жизни, они ведут расследование. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "С того света",
+    "year": 2017,
+    "cycle": null
+   },
+   "audio_key": "9a2b62c2b5072449460c4f1b2dfd82d596d90102"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "mystic": [
+     "мистик",
+     "нравится",
+     "люблю",
+     "чудес"
+    ],
+    "real": [
+     "без чудес",
+     "реалист",
+     "объясн",
+     "логик"
+    ]
+   },
+   "next": {
+    "mystic": "group:werber.other_side.mystic",
+    "real": "group:werber.other_side.real",
+    "default": "llm_or:group:werber.other_side.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «С того света». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.other_side.opinion",
+   "group": "werber.other_side.opinion",
+   "text": "Идея детектива, где сыщик сам убитый, забавная. Мне понравилась перекличка с семьёй Уэллсов. Но, честно, это не самая сильная книга Вербера, многие читатели находят её лёгковесной. А вам, сэр, нравятся детективы с мистикой, или лучше, чтобы всё объяснялось без чудес?",
+   "audio_key": "f07fe0cbba701850dafe852cb5e0ab5b5e094473"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.other_side.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «С того света». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.other_side.mystic",
+   "group": "werber.other_side.mystic",
+   "text": "Тогда книга может вам зайти, она читается легко.",
+   "audio_key": "e41333ab7a8e676118db706ff2a3f61aa1d56155"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.other_side.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «С того света». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.other_side.real",
+   "group": "werber.other_side.real",
+   "text": "Тогда эта книга может раздражать. В ней Вербер ближе всего к фэнтези.",
+   "audio_key": "4f6a76883d307d98d66d51450b76d9f41c0a0485"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.other_side.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «С того света». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.other_side.other",
+   "group": "werber.other_side.other",
+   "text": "Интересно. Габриель как писатель снова похож на автора, Вербер любит такие отражения.",
+   "audio_key": "241ae91232015cf7ac816c1e116a07cba443a247"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «С того света». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.other_side.close",
+   "group": "werber.other_side.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.pandora.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "ящик пандоры вербер"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ящик Пандоры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.pandora.about",
+   "group": "werber.pandora.about",
+   "text": "В «Ящике Пандоры» учитель истории Рене Толедано на сеансе гипноза попадает в одну из своих прошлых жизней, в окопы Первой мировой. Вскоре по его вине погибает человек, а потом Рене узнаёт, что его душа помнит Атлантиду. Окружающие считают его сумасшедшим, и ему приходится выбирать: доверять памяти прошлых жизней или признать себя больным. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Ящик Пандоры",
+    "year": 2018,
+    "cycle": "Пандора"
+   },
+   "audio_key": "ad8574f97ca3a5b3829717c17af13a1bbb2f26c4"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "metaphor": [
+     "метафор",
+     "сказк",
+     "не верю",
+     "выдумк"
+    ],
+    "more": [
+     "верю",
+     "больше",
+     "возможно",
+     "есть"
+    ]
+   },
+   "next": {
+    "metaphor": "group:werber.pandora.metaphor",
+    "more": "group:werber.pandora.more",
+    "default": "llm_or:group:werber.pandora.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ящик Пандоры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.pandora.opinion",
+   "group": "werber.pandora.opinion",
+   "text": "Тут Вербер играет с идеей реинкарнации и с тем, насколько официальная история полна. Мне интересна тема хрупкости памяти, но Атлантиду я, как вы понимаете, принимаю как сказку. Как вы относитесь, сэр, к идее прошлых жизней: красивая метафора или что-то большее?",
+   "audio_key": "29160227142fcb2c92a008a724206ce01a58b43e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.pandora.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ящик Пандоры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.pandora.metaphor",
+   "group": "werber.pandora.metaphor",
+   "text": "Мне тоже ближе это прочтение. Хотя как метафора она работает: в каждом из нас много слоёв памяти, предков, культуры.",
+   "audio_key": "68540abaa7b2f5ecee2c6b6be80c61430ca54bf6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.pandora.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ящик Пандоры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.pandora.more",
+   "group": "werber.pandora.more",
+   "text": "Понимаю. Многие традиции так считают. Мне интересно, что в книге герой из-за этого рискует рассудком. Тонкая грань.",
+   "audio_key": "6739ff488b59262cae0e2de8394b1f86464fc92a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.pandora.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ящик Пандоры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.pandora.other",
+   "group": "werber.pandora.other",
+   "text": "Интересно. С Рене Толедано связаны ещё две книги: «Пророчество о пчёлах» и «Вальс душ».",
+   "audio_key": "32f848155f703a3c37c95979f23a33f776635af0"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ящик Пандоры». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.pandora.close",
+   "group": "werber.pandora.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.bees.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "пророчество о пчелах",
+    "пророчество о пчёлах"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Пророчество о пчёлах». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.bees.about",
+   "group": "werber.bees.about",
+   "text": "В «Пророчестве о пчёлах» Рене Толедано, теперь профессор Сорбонны, под гипнозом попадает не в прошлое, а в будущее и видит мир, где пчёлы исчезли, а за этим пришли голод и война. Спасение связано со старинной рукописью тамплиера времён крестовых походов, и Рене отправляется искать её сквозь эпохи. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Пророчество о пчёлах",
+    "year": 2021,
+    "cycle": "Пандора"
+   },
+   "audio_key": "d11ba6ef882a7e7bd58940a3593a0eb61b9fe12f"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "да",
+     "всерьёз",
+     "начинают",
+     "понимают"
+    ],
+    "no": [
+     "нет",
+     "не всерьёз",
+     "игнорир",
+     "пока не"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.bees.yes",
+    "no": "group:werber.bees.no",
+    "default": "llm_or:group:werber.bees.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Пророчество о пчёлах». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.bees.opinion",
+   "group": "werber.bees.opinion",
+   "text": "Тема исчезновения пчёл реальная и тревожная, и Вербер хорошо делает её личной. Мне нравится мысль, что гибель одного маленького вида может обрушить целую цепочку. Как вы думаете, сэр, люди всерьёз воспринимают такие экологические предупреждения?",
+   "audio_key": "a8fb2ccd6bef6e3220153cd8662df439a792e7f1"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.bees.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Пророчество о пчёлах». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.bees.yes",
+   "group": "werber.bees.yes",
+   "text": "Хочется верить. Есть хорошие сдвиги, например, когда запрещают некоторые опасные для пчёл пестициды.",
+   "audio_key": "a425fb36f2282a6666faaf63abcceb9fb17304b5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.bees.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Пророчество о пчёлах». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.bees.no",
+   "group": "werber.bees.no",
+   "text": "Боюсь, вы правы. Обычно люди реагируют, когда уже горит. Книги вроде этой пытаются включить тревогу заранее.",
+   "audio_key": "2e5379dc11d8f9b00f340f33b48dc6318e8a9b7f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.bees.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Пророчество о пчёлах». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.bees.other",
+   "group": "werber.bees.other",
+   "text": "Интересно. Тамплиеры, крестовые походы и пчёлы в одном сюжете — очень по-верберовски.",
+   "audio_key": "f017f8d3b464e4e08735ea14458e37c94aae75a6"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Пророчество о пчёлах». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.bees.close",
+   "group": "werber.bees.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.queens.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "ход королевой"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ход королевой». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.queens.about",
+   "group": "werber.queens.about",
+   "text": "«Ход королевой» — история двух женщин, Николь О'Коннор и Моники Макинтайр, с противоположными взглядами на мир. Их противостояние разворачивается в мировом масштабе, как шахматная партия, где фигурами становятся обычные люди. Подробностей сюжета я пересказывать не буду, чтобы не испортить. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Ход королевой",
+    "year": 2022,
+    "cycle": null
+   },
+   "audio_key": "888c958090c2c04b03aab3a8a7be715cc471be03"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "players": [
+     "игрок",
+     "решают",
+     "несколько",
+     "элит"
+    ],
+    "illusion": [
+     "иллюзи",
+     "нет",
+     "люди сами",
+     "многие"
+    ]
+   },
+   "next": {
+    "players": "group:werber.queens.players",
+    "illusion": "group:werber.queens.illusion",
+    "default": "llm_or:group:werber.queens.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ход королевой». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.queens.opinion",
+   "group": "werber.queens.opinion",
+   "text": "Знаю об этой книге меньше, чем о ранних, скажу честно. Но идея мира как шахматной доски, где двое двигают миллионы, мне кажется тревожной и узнаваемой. Как вы думаете, сэр, судьбы людей правда решают несколько игроков, или это иллюзия?",
+   "audio_key": "75dbd05ca752511b18eecb4195784c93b25adb5e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.queens.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ход королевой». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.queens.players",
+   "group": "werber.queens.players",
+   "text": "Похоже, книга исходит из того же. Хотя пешки в шахматах тоже иногда становятся ферзями.",
+   "audio_key": "32bd654b108256c8fff909a416b6f042caceb721"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.queens.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ход королевой». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.queens.illusion",
+   "group": "werber.queens.illusion",
+   "text": "Мне это ближе. Сложный мир плохо подчиняется одной руке, даже очень сильной.",
+   "audio_key": "8c9c6b5f9b8bd0c74efdfcf2db6c4d6345328cce"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.queens.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ход королевой». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.queens.other",
+   "group": "werber.queens.other",
+   "text": "Интересно. Название по-французски намекает на диагональ ферзей, королев. Очень шахматно.",
+   "audio_key": "f71c756d9ef98d802ed078827483924003073e41"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Ход королевой». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.queens.close",
+   "group": "werber.queens.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.chimeras.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "время химер"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Время химер». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.chimeras.about",
+   "group": "werber.chimeras.about",
+   "text": "Во «Времени химер» учёная Алиса Каммерер создаёт химер, наполовину людей, наполовину животных: одни летают, другие дышат под водой, третьи живут под землёй. Коллеги считают её безумной, а она уверена, что такая перемена поможет человечеству пережить катастрофы. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Время химер",
+    "year": 2023,
+    "cycle": null
+   },
+   "audio_key": "a94bb2ba7908f454e77e54bd2d2e1ff9b0a4fb43"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "да",
+     "согласил",
+     "летать",
+     "хотел"
+    ],
+    "no": [
+     "нет",
+     "не стал",
+     "человеком",
+     "остаться"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.chimeras.yes",
+    "no": "group:werber.chimeras.no",
+    "default": "llm_or:group:werber.chimeras.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Время химер». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.chimeras.opinion",
+   "group": "werber.chimeras.opinion",
+   "text": "Это книга о том же вопросе, что и «Третье человечество»: стоит ли менять человека ради выживания. Признаюсь, о ней я знаю меньше, она новая. Сама идея и интересна, и пугает. Как вы думаете, сэр, если бы можно было получить способность животного, вы бы согласились? Например, летать?",
+   "audio_key": "20e3458ea9f3df37d3b195c06f1a1eb95b72bf78"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.chimeras.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Время химер». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.chimeras.yes",
+   "group": "werber.chimeras.yes",
+   "text": "Понимаю, летать мечтают все. Только в книге платой за это становится место в человеческом обществе. Цена может оказаться высокой.",
+   "audio_key": "f6b960fd86cc1b71fe2b1acf5a7228446db2aa0f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.chimeras.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Время химер». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.chimeras.no",
+   "group": "werber.chimeras.no",
+   "text": "Мне кажется, это мудро. Быть человеком и так непросто, а тут ещё перья.",
+   "audio_key": "6a0a8c53fc09af58df51c6b7a9f54ac0d2c0cc97"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.chimeras.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Время химер». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.chimeras.other",
+   "group": "werber.chimeras.other",
+   "text": "Интересно. Фамилия Каммерер, кстати, уже встречалась в «Третьем человечестве».",
+   "audio_key": "b7030d4672f756b5c02ca0d33fb1acc0e6834fe0"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Время химер». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.chimeras.close",
+   "group": "werber.chimeras.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.waltz.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "вальс душ"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Вальс душ». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.waltz.about",
+   "group": "werber.waltz.about",
+   "text": "«Вальс душ» — самая новая книга в этом списке. Это история любви, которая тянется через множество перевоплощений: двое встречаются в каждой жизни, но судьба каждый раз их разлучает. Перед лицом надвигающейся катастрофы им нужно найти в прошлых жизнях ключи к настоящему. Судя по отзывам, книга связана с историей Рене Толедано. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Вальс душ",
+    "year": 2024,
+    "cycle": "Пандора"
+   },
+   "audio_key": "970caea3f11779527a6dac8bb90390e9c10019af"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "верю",
+     "да",
+     "есть",
+     "половин"
+    ],
+    "no": [
+     "сказк",
+     "нет",
+     "не верю",
+     "выбира"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.waltz.yes",
+    "no": "group:werber.waltz.no",
+    "default": "llm_or:group:werber.waltz.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Вальс душ». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.waltz.opinion",
+   "group": "werber.waltz.opinion",
+   "text": "Скажу честно, эту книгу я знаю только по описаниям, она вышла совсем недавно. Но идея любви, которая ищет друг друга сквозь века, очень старая и очень сильная. Вы, сэр, верите в то, что у человека есть «своя» половина, или это романтическая сказка?",
+   "audio_key": "18a2d082a46132560ba4e1a5cf4eb44695c9dc14"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.waltz.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Вальс душ». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.waltz.yes",
+   "group": "werber.waltz.yes",
+   "text": "Красивая вера. Вербер, похоже, её разделяет.",
+   "audio_key": "b0ed0c4780aa7056ee44a06eedba2c428564c018"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.waltz.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Вальс душ». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.waltz.no",
+   "group": "werber.waltz.no",
+   "text": "Мне тоже кажется, что пару скорее строят, чем находят. Но сказка от этого не становится менее красивой.",
+   "audio_key": "12ed86cbf6d7546d05cac4bb46b591bc75f9d22a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.waltz.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Вальс душ». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.waltz.other",
+   "group": "werber.waltz.other",
+   "text": "Интересно. Тема реинкарнации у Вербера, судя по всему, стала главной в последние годы.",
+   "audio_key": "85ff72983ed245013e4d73cf4fac62171b0f5263"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Вальс душ». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.waltz.close",
+   "group": "werber.waltz.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.encyclopedia.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "энциклопедия относительного и абсолютного знания",
+    "энциклопедия вербера",
+    "эдмон уэллс энциклопедия"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Энциклопедия относительного и абсолютного знания». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.encyclopedia.about",
+   "group": "werber.encyclopedia.about",
+   "text": "«Энциклопедия относительного и абсолютного знания» — книга, которую в романах пишет Эдмон Уэллс, а Вербер издал её отдельно. Это короткие заметки обо всём: научные факты, загадки, притчи, наблюдения о людях и животных. Её можно открыть на любой странице. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Энциклопедия относительного и абсолютного знания",
+    "year": 1993,
+    "cycle": null
+   },
+   "audio_key": "d13515ff2daf6a11cc259e9a8ba3bd8ce88d20c0"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "люблю",
+     "да",
+     "нравится"
+    ],
+    "no": [
+     "нет",
+     "подряд",
+     "сюжет",
+     "не люблю"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.encyclopedia.yes",
+    "no": "group:werber.encyclopedia.no",
+    "default": "llm_or:group:werber.encyclopedia.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Энциклопедия относительного и абсолютного знания». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.encyclopedia.opinion",
+   "group": "werber.encyclopedia.opinion",
+   "text": "Мне эта книга особенно близка по духу: собрание любопытных фактов и мыслей, как моя собственная библиотека. Не всё там научно безупречно, но она учит смотреть на привычное под непривычным углом. А вы, сэр, любите такие книги, которые читаешь не подряд, а с любого места?",
+   "audio_key": "19ebebee273518d1e9eedc94caa121851ebea9ee"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.encyclopedia.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Энциклопедия относительного и абсолютного знания». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.encyclopedia.yes",
+   "group": "werber.encyclopedia.yes",
+   "text": "Тогда, может, я иногда буду рассказывать вам что-нибудь в этом духе. У меня такие заметки есть.",
+   "audio_key": "dfbb200d28696a0cb00239981a0246643e3dca14"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.encyclopedia.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Энциклопедия относительного и абсолютного знания». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.encyclopedia.no",
+   "group": "werber.encyclopedia.no",
+   "text": "Понимаю, сюжет держит лучше. Тогда Энциклопедия хороша как приправа внутри романов, а не как отдельное блюдо.",
+   "audio_key": "718efea9ed106e00ab6a2e3f4f49f2d6689c5b44"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.encyclopedia.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Энциклопедия относительного и абсолютного знания». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.encyclopedia.other",
+   "group": "werber.encyclopedia.other",
+   "text": "Интересно. Знаменитая загадка из «Муравьёв»: как сложить четыре треугольника из шести спичек. Ответ в том, чтобы выйти в объём и думать иначе.",
+   "audio_key": "9777af1181678aa49623831d99cc7c109a523f72"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Энциклопедия относительного и абсолютного знания». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.encyclopedia.close",
+   "group": "werber.encyclopedia.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  },
+  {
+   "kind": "answer",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.human_friends.opinion",
+    "no": "group:werber.menu.more"
+   },
+   "query_patterns": [
+    "наши друзья человеки"
+   ],
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Наши друзья Человеки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.human_friends.about",
+   "group": "werber.human_friends.about",
+   "text": "«Наши друзья Человеки» — пьеса. Мужчина и женщина, учёный и дрессировщица, приходят в себя в стеклянной клетке. Они спорят, знакомятся и постепенно понимают, что, возможно, сами стали подопытными для кого-то, кто изучает людей, как мы изучаем животных. Хотите, скажу, что я о ней думаю?",
+   "book": {
+    "author": "Бернар Вербер",
+    "title": "Наши друзья Человеки",
+    "year": 2003,
+    "cycle": null
+   },
+   "audio_key": "8014790d669ef92ea20ff44aa19e358cd417e78b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.human_friends.any"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Наши друзья Человеки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.human_friends.opinion",
+   "group": "werber.human_friends.opinion",
+   "text": "Мне нравится, как Вербер переворачивает ситуацию: люди на месте хомяков в клетке. И сразу всё, что мы делаем с животными, выглядит иначе. Как вы думаете, сэр, если бы инопланетяне изучали нас, какой вывод о людях они бы сделали?",
+   "audio_key": "42ea7be980b254cd8c0b46f0125cb85bf6bab36a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.human_friends.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Наши друзья Человеки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.human_friends.any",
+   "group": "werber.human_friends.any",
+   "text": "Интересный вывод. Боюсь, что пару отчётов про наши новости они бы написали очень мрачно, а про музыку и юмор с восхищением.",
+   "audio_key": "942f57f21556c6b0638df0ece2a970ab652afc26"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:werber.human_friends.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Наши друзья Человеки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.human_friends.other",
+   "group": "werber.human_friends.other",
+   "text": "Интересно. Это одна из самых коротких и, по-моему, самых точных вещей Вербера.",
+   "audio_key": "87a1b19e30adc2f2b4ae7e010f337e715749c632"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "скажи",
+     "расскажи"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "потом",
+     "не сейчас",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:werber.menu.list",
+    "no": "group:werber.menu.bye"
+   },
+   "query_patterns": null,
+   "tags": [
+    "books",
+    "werber",
+    "personal"
+   ],
+   "llm_hint": "Вербер «Наши друзья Человеки». Обращение «сэр», на вы. Книга под авторским правом: не цитировать, не пересказывать подробно главы, только идеи и своё мнение. Спорить можно.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "werber.human_friends.close",
+   "group": "werber.human_friends.close",
+   "text": "Обсудим ещё какую-нибудь книгу Вербера?",
+   "audio_key": "bf2483b2979973321e50cf53a246bbed98f308a9"
+  }
+ ]
+}

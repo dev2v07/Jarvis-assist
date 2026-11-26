@@ -2194,6 +2194,18 @@ class VoiceRuntime:
         from services.voice_games import GAMES
 
         self._dialogue_state = None
+        if command_id.startswith("bible.read:"):
+            # «Прочитать главу целиком?» → «да» in the Bible reflection pack.
+            try:
+                from services.scripture_service import BOOKS, SCRIPTURE, ScriptureRef
+
+                code, chapter = command_id[len("bible.read:"):].split(".")
+                # Bible codes first; personal books (rob, isl) fall back to BOOKS.
+                library = SCRIPTURE if SCRIPTURE.available and code in SCRIPTURE._books() else BOOKS  # noqa: SLF001
+                return self._read_scripture(command, ScriptureRef(code, int(chapter)), library)
+            except Exception:  # noqa: BLE001
+                logger.exception("voice.scripture.dialogue_command.failed")
+                return False
         started = GAMES.start(command_id)
         if started:
             return self._say_dialogue(command, started)
@@ -2204,6 +2216,52 @@ class VoiceRuntime:
             if outcome:
                 return self._say_dialogue(command, str(outcome.get("text") or "Когда напомнить, сэр?"))
         return False
+
+    def _handle_scripture(self, command: str) -> bool:
+        """Personal library: Bible verses/chapters and personal books by reference."""
+        try:
+            from services.scripture_service import BOOKS, SCRIPTURE
+        except Exception:  # noqa: BLE001
+            logger.exception("voice.scripture.import.failed")
+            return False
+        for library in (SCRIPTURE, BOOKS):
+            try:
+                ref = library.parse(command)
+            except Exception:  # noqa: BLE001
+                logger.exception("voice.scripture.parse.failed")
+                continue
+            if ref is None:
+                continue
+            if ref.error:
+                return self._say_dialogue(command, ref.error)
+            return self._read_scripture(command, ref, library)
+        return False
+
+    def _read_scripture(self, command: str, ref, library=None) -> bool:
+        """Play the verses cut from the chapter recording; live TTS if not generated yet."""
+        from services.scripture_service import SCRIPTURE
+        SCRIPTURE = library or SCRIPTURE  # noqa: N806 - same API for the books library
+
+        self._dialogue_state = None
+        chat_id = str(self._voice_chat_id() or "")
+        text = SCRIPTURE.display_text(ref)
+        self._mark(self._current_turn_id, "route", "scripture")
+        self._last_response = text
+        self._persist_voice_assistant(text)
+        self._remember_conversation_turn(command, text, chat_id=chat_id)
+        try:
+            clip = SCRIPTURE.audio_clip(ref)
+        except Exception:  # noqa: BLE001
+            logger.exception("voice.scripture.clip.failed")
+            clip = None
+        if clip is not None:
+            # A whole chapter can run for minutes: do not hold the voice loop.
+            self._say_wav(str(clip), wait_done=self._audio_duration(clip) <= 30.0)
+        else:
+            self._speak_feedback(SCRIPTURE.spoken_text(ref))
+        if self._enabled:
+            self._follow_up_until = time.monotonic() + 45.0
+        return True
 
     def _say_dialogue(self, command: str, text: str) -> bool:
         chat_id = str(self._voice_chat_id() or "")
@@ -2558,6 +2616,9 @@ class VoiceRuntime:
         if self._handle_clock(command):
             return
         if self._handle_guided_turn(command):
+            return
+        # Personal library: «прочти Исход 15:3» (before generic «прочти» commands).
+        if self._handle_scripture(command):
             return
         if self._handle_command_services(command):
             return

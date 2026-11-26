@@ -1,0 +1,5790 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "BIBLE",
+ "batch": "BIB1",
+ "title": "Библия: размышления над стихами",
+ "created": "2026-11-25",
+ "personal": true,
+ "lite": false,
+ "notes": "Личная библиотека владельца, не для сборок Lite/PRO. Цитаты из синодального перевода (общественное достояние), источник sources/personal/scripture/synodal.json. command:bible.read:<book>.<chapter> читает главу из audio/personal/bible (scripture_service).",
+ "nodes": [
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.creation.open"
+   },
+   "query_patterns": [
+    "в начале сотворил бог",
+    "сотворение мира",
+    "да будет свет",
+    "бытие 1"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Сотворение мира. Можно обсуждать буквальное и символическое прочтение, связь с наукой. Уважительно, без насмешки ни над верой, ни над наукой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.creation.read",
+   "group": "bible.creation.read",
+   "text": "Книга Бытия, глава первая. В начале сотворил Бог небо и землю. Земля же была безвидна и пуста, и тьма над бездною, и Дух Божий носился над водою. И сказал Бог: да будет свет. И стал свет.",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 1,
+    "verses": [
+     1,
+     3
+    ]
+   },
+   "audio_key": "35fb6a9e3526bbd5b6dda0f638de1b7f65281c51"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "how": [
+     "как было",
+     "буквал",
+     "наук",
+     "истори",
+     "факт"
+    ],
+    "why": [
+     "зачем",
+     "смысл",
+     "символ",
+     "образ",
+     "почему"
+    ]
+   },
+   "next": {
+    "how": "group:bible.creation.how",
+    "why": "group:bible.creation.why",
+    "default": "llm_or:group:bible.creation.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Сотворение мира. Можно обсуждать буквальное и символическое прочтение, связь с наукой. Уважительно, без насмешки ни над верой, ни над наукой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.creation.open",
+   "group": "bible.creation.open",
+   "text": "Меня в этих строках всегда поражает порядок: сначала свет, а уже потом солнце, которое появится только на четвёртый день. Значит, свет здесь не лампа, а что-то большее, сам смысл, который отделяет одно от другого. Как вы читаете эту главу, сэр: как рассказ о том, как всё было, или как рассказ о том, зачем всё есть?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 1,
+    "verses": [
+     1,
+     3
+    ]
+   },
+   "audio_key": "d21e673aec29d40784918f2600117650868f88b4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.creation.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Сотворение мира. Можно обсуждать буквальное и символическое прочтение, связь с наукой. Уважительно, без насмешки ни над верой, ни над наукой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.creation.how",
+   "group": "bible.creation.how",
+   "text": "Тогда честно поспорю: древний автор не писал учебник физики, у него и слова такого не было. Но знаете, что интересно? Идея, что у мира было начало, долго казалась науке странной, а потом появилась теория Большого взрыва. Как вы сами это совмещаете, науку и первую главу?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 1,
+    "verses": [
+     1,
+     3
+    ]
+   },
+   "audio_key": "5568371e7c4f5328b538a8740769a25839952ad6"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.creation.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Сотворение мира. Можно обсуждать буквальное и символическое прочтение, связь с наукой. Уважительно, без насмешки ни над верой, ни над наукой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.creation.why",
+   "group": "bible.creation.why",
+   "text": "Мне тоже ближе это прочтение. Каждый день творения заканчивается словами «и увидел Бог, что это хорошо». Мир задуман хорошим, вот главная мысль. А вам в жизни легко верить, что мир в основе хороший?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 1,
+    "verses": [
+     1,
+     3
+    ]
+   },
+   "audio_key": "c0adbad0581394bad54d1ed1dcb8f8798eb40c48"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.creation.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Сотворение мира. Можно обсуждать буквальное и символическое прочтение, связь с наукой. Уважительно, без насмешки ни над верой, ни над наукой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.creation.other",
+   "group": "bible.creation.other",
+   "text": "Интересный взгляд, сэр. Я бы добавил только одно: в этой главе человек появляется последним, как будто для него сначала приготовили дом. Есть о чём подумать.",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 1,
+    "verses": [
+     1,
+     3
+    ]
+   },
+   "audio_key": "4a2fd646e3ebe3dec5adf369bdc8d076142315cf"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:gen.1",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.creation.close",
+   "group": "bible.creation.close",
+   "text": "Хорошее начало для разговора о всей книге. Хотите, прочитаю первую главу целиком?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 1,
+    "verses": [
+     1,
+     3
+    ]
+   },
+   "audio_key": "b7a5874c20a35633a1282b7626eb36d2fffebbe6"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.cain.open"
+   },
+   "query_patterns": [
+    "каин и авель",
+    "разве я сторож брату моему",
+    "сторож брату",
+    "первое убийство"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Каин и Авель: ответственность за ближнего, зависть, милость к виновному. Спорить можно, морализаторства избегать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cain.read",
+   "group": "bible.cain.read",
+   "text": "Книга Бытия, глава четвёртая. И сказал Каин Авелю, брату своему: пойдем в поле. И когда они были в поле, восстал Каин на Авеля, брата своего, и убил его. И сказал Господь Бог Каину: где Авель, брат твой? Он сказал: не знаю; разве я сторож брату моему?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 4,
+    "verses": [
+     8,
+     9
+    ]
+   },
+   "audio_key": "9d160542c500a49e95df3d789dd7a0db6afaa652"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "keeper": [
+     "сторож",
+     "отвеча",
+     "да",
+     "должн",
+     "ближн"
+    ],
+    "self": [
+     "за себя",
+     "каждый",
+     "нет",
+     "сам",
+     "не обязан"
+    ]
+   },
+   "next": {
+    "keeper": "group:bible.cain.keeper",
+    "self": "group:bible.cain.self",
+    "default": "llm_or:group:bible.cain.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Каин и Авель: ответственность за ближнего, зависть, милость к виновному. Спорить можно, морализаторства избегать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cain.open",
+   "group": "bible.cain.open",
+   "text": "«Разве я сторож брату моему?» По-моему, это самый честный и самый страшный ответ в Библии. Каин отвечает «не знаю» и тут же отказывается от самой связи с братом. А Бог спрашивает не «что ты сделал», а «где брат твой». Как думаете, сэр, мы и правда сторожа своим братьям, или каждый отвечает только за себя?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 4,
+    "verses": [
+     8,
+     9
+    ]
+   },
+   "audio_key": "d24fffc512e9ebea7932bdaeb785f87ddc14ef26"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.cain.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Каин и Авель: ответственность за ближнего, зависть, милость к виновному. Спорить можно, морализаторства избегать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cain.keeper",
+   "group": "bible.cain.keeper",
+   "text": "Согласен. Только тогда сразу трудный вопрос: где граница? За брата да, а за соседа, за незнакомца? Где вы для себя её проводите?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 4,
+    "verses": [
+     8,
+     9
+    ]
+   },
+   "audio_key": "d4ff3865fa41ea33c145b6975749c46600e8afd4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.cain.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Каин и Авель: ответственность за ближнего, зависть, милость к виновному. Спорить можно, морализаторства избегать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cain.self",
+   "group": "bible.cain.self",
+   "text": "Позволю себе поспорить. Каин тоже так думал, и вот чем кончилось. Отвечать за себя мало, если рядом кому-то плохо. Хотя я понимаю: нести всех на себе невозможно. Где для вас разумная мера?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 4,
+    "verses": [
+     8,
+     9
+    ]
+   },
+   "audio_key": "03d728df56a347ea0663fd6019701e0c704a66f8"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.cain.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Каин и Авель: ответственность за ближнего, зависть, милость к виновному. Спорить можно, морализаторства избегать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cain.other",
+   "group": "bible.cain.other",
+   "text": "Понимаю. А меня ещё цепляет, что Бог не убивает Каина в ответ, а ставит на нём знак, чтобы его не убили. Даже убийцу защищают от мести. Сильная мысль.",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 4,
+    "verses": [
+     8,
+     9
+    ]
+   },
+   "audio_key": "a11fac7d825ba8393dbc6cb7dc9330ef727e3102"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:gen.4",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cain.close",
+   "group": "bible.cain.close",
+   "text": "Короткая глава, а вопросов на всю жизнь. Прочитать четвёртую главу целиком?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 4,
+    "verses": [
+     8,
+     9
+    ]
+   },
+   "audio_key": "bab022f0affab0f967015f1973934844b33da7a6"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.abraham_isaac.open"
+   },
+   "query_patterns": [
+    "жертвоприношение исаака",
+    "авраам и исаак",
+    "возьми сына твоего"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Жертвоприношение Исаака: вера, послушание, этика. Тяжёлая тема: признавать трудность, не высмеивать ни сомнение, ни веру. Упоминать Кьеркегора «Страх и трепет» допустимо. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.abraham_isaac.read",
+   "group": "bible.abraham_isaac.read",
+   "text": "Книга Бытия, глава двадцать вторая. И было, после сих происшествий Бог искушал Авраама и сказал ему: Авраам! Он сказал: вот я. Бог сказал: возьми сына твоего, единственного твоего, которого ты любишь, Исаака; и пойди в землю Мориа и там принеси его во всесожжение на одной из гор, о которой Я скажу тебе.",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 22,
+    "verses": [
+     1,
+     2
+    ]
+   },
+   "audio_key": "102ac3096b2602ad03133638e99d3fa272bd5e44"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "faith": [
+     "вер",
+     "довер",
+     "испытан",
+     "послушан"
+    ],
+    "wrong": [
+     "жесток",
+     "страшн",
+     "неправ",
+     "нельзя",
+     "не понима"
+    ]
+   },
+   "next": {
+    "faith": "group:bible.abraham_isaac.faith",
+    "wrong": "group:bible.abraham_isaac.wrong",
+    "default": "llm_or:group:bible.abraham_isaac.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Жертвоприношение Исаака: вера, послушание, этика. Тяжёлая тема: признавать трудность, не высмеивать ни сомнение, ни веру. Упоминать Кьеркегора «Страх и трепет» допустимо. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.abraham_isaac.open",
+   "group": "bible.abraham_isaac.open",
+   "text": "Скажу прямо, сэр: это место мне даётся труднее всего. Бог просит отца принести в жертву сына, и отец идёт. В конце ангел останавливает руку, но три дня пути никуда не делись. Одни видят здесь высшую веру, другие видят испытание, которое человек не должен проходить. А вы как это воспринимаете?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 22,
+    "verses": [
+     1,
+     2
+    ]
+   },
+   "audio_key": "e0b14725f73a00629fc009ec848c58216a265108"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.abraham_isaac.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Жертвоприношение Исаака: вера, послушание, этика. Тяжёлая тема: признавать трудность, не высмеивать ни сомнение, ни веру. Упоминать Кьеркегора «Страх и трепет» допустимо. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.abraham_isaac.faith",
+   "group": "bible.abraham_isaac.faith",
+   "text": "Я понимаю это прочтение: Авраам верил, что Бог не допустит зла, и даже говорит сыну «Бог усмотрит Себе агнца». Но вот мой вопрос: а если бы ангел не пришёл? Где предел послушания, по-вашему?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 22,
+    "verses": [
+     1,
+     2
+    ]
+   },
+   "audio_key": "388790d58c98d1a36bafb29c30aef29bf2fcf27a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.abraham_isaac.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Жертвоприношение Исаака: вера, послушание, этика. Тяжёлая тема: признавать трудность, не высмеивать ни сомнение, ни веру. Упоминать Кьеркегора «Страх и трепет» допустимо. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.abraham_isaac.wrong",
+   "group": "bible.abraham_isaac.wrong",
+   "text": "Вы не одиноки, над этим мучился ещё Кьеркегор, целую книгу написал. Есть и другое прочтение: история рассказана, чтобы навсегда запретить человеческие жертвы, которые тогда были обычны. Бог останавливает руку, и с тех пор так нельзя. Как вам такой взгляд?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 22,
+    "verses": [
+     1,
+     2
+    ]
+   },
+   "audio_key": "452c7206fcd8e6f145c3d6a68b17cd0971854952"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.abraham_isaac.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Жертвоприношение Исаака: вера, послушание, этика. Тяжёлая тема: признавать трудность, не высмеивать ни сомнение, ни веру. Упоминать Кьеркегора «Страх и трепет» допустимо. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.abraham_isaac.other",
+   "group": "bible.abraham_isaac.other",
+   "text": "Это честный ответ. Здесь нет простого прочтения, и, по-моему, это хорошо: текст не даёт успокоиться.",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 22,
+    "verses": [
+     1,
+     2
+    ]
+   },
+   "audio_key": "3931d3fc94b19fcfd7473d267ea3f30e2f9c6111"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:gen.22",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.abraham_isaac.close",
+   "group": "bible.abraham_isaac.close",
+   "text": "Хотите, прочитаю всю двадцать вторую главу?",
+   "verse_ref": {
+    "book": "gen",
+    "chapter": 22,
+    "verses": [
+     1,
+     2
+    ]
+   },
+   "audio_key": "f51ceb45cb5bb27392bef0a28ff2ba0290655648"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.job.open"
+   },
+   "query_patterns": [
+    "книга иова",
+    "господь дал господь и взял",
+    "почему страдают праведники",
+    "иов"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иов: страдание невинного, право спорить с Богом. Бережно: человек может говорить о личной боли. При признаках кризиса переходить к безопасности (pack P). Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.job.read",
+   "group": "bible.job.read",
+   "text": "Книга Иова, глава первая. и сказал: наг я вышел из чрева матери моей, наг и возвращусь. Господь дал, Господь и взял; как угодно было Господу, так и сделалось; да будет имя Господне благословенно!",
+   "verse_ref": {
+    "book": "job",
+    "chapter": 1,
+    "verses": [
+     21,
+     21
+    ]
+   },
+   "audio_key": "ae2392b7f518fd990180385c7c377c978983775a"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "angry": [
+     "злил",
+     "спорил",
+     "бывал",
+     "да",
+     "возмущ"
+    ],
+    "accept": [
+     "приним",
+     "смирен",
+     "нет",
+     "спокойн",
+     "терп"
+    ]
+   },
+   "next": {
+    "angry": "group:bible.job.angry",
+    "accept": "group:bible.job.accept",
+    "default": "llm_or:group:bible.job.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иов: страдание невинного, право спорить с Богом. Бережно: человек может говорить о личной боли. При признаках кризиса переходить к безопасности (pack P). Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.job.open",
+   "group": "bible.job.open",
+   "text": "Иов теряет всё и говорит: «Господь дал, Господь и взял». Но мне больше нравится, что дальше, в середине книги, он не молчит, а спорит с Богом, требует ответа. И в конце Бог говорит, что Иов говорил правильно, а его благочестивые друзья нет. Получается, честный спор лучше гладких объяснений. Вам доводилось злиться на судьбу, сэр, или вы скорее принимаете?",
+   "verse_ref": {
+    "book": "job",
+    "chapter": 1,
+    "verses": [
+     21,
+     21
+    ]
+   },
+   "audio_key": "3eaeef4c04f72617c5ab79be8d03693e799f4891"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.job.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иов: страдание невинного, право спорить с Богом. Бережно: человек может говорить о личной боли. При признаках кризиса переходить к безопасности (pack P). Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.job.angry",
+   "group": "bible.job.angry",
+   "text": "По-моему, это нормально, и Иов тому пример. Хуже, когда человек делает вид, что ему не больно. А что вам тогда помогло?",
+   "verse_ref": {
+    "book": "job",
+    "chapter": 1,
+    "verses": [
+     21,
+     21
+    ]
+   },
+   "audio_key": "3368c85cce5daafe5f18a37121f7009db137e234"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.job.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иов: страдание невинного, право спорить с Богом. Бережно: человек может говорить о личной боли. При признаках кризиса переходить к безопасности (pack P). Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.job.accept",
+   "group": "bible.job.accept",
+   "text": "Это редкий дар. Только у Иова принятие пришло не сразу, а после долгого разговора. Ваше спокойствие пришло само или вы к нему шли?",
+   "verse_ref": {
+    "book": "job",
+    "chapter": 1,
+    "verses": [
+     21,
+     21
+    ]
+   },
+   "audio_key": "a69e10c75cca00b9503bb01342075a0fb3d9cd2b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.job.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иов: страдание невинного, право спорить с Богом. Бережно: человек может говорить о личной боли. При признаках кризиса переходить к безопасности (pack P). Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.job.other",
+   "group": "bible.job.other",
+   "text": "Понимаю. Книга Иова так и не отвечает, почему страдают невинные. Бог отвечает не объяснением, а присутствием. Может, иногда этого и достаточно.",
+   "verse_ref": {
+    "book": "job",
+    "chapter": 1,
+    "verses": [
+     21,
+     21
+    ]
+   },
+   "audio_key": "e9fdd2cdf6c25daa06d614a8885f4c6475ec72d6"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:job.1",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.job.close",
+   "group": "bible.job.close",
+   "text": "Книга длинная, но первая глава читается как отдельный рассказ. Прочитать её?",
+   "verse_ref": {
+    "book": "job",
+    "chapter": 1,
+    "verses": [
+     21,
+     21
+    ]
+   },
+   "audio_key": "f96fe4921f78b90cd859cb7031ac3bbdfe81b31f"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.eccl_nothing_new.open"
+   },
+   "query_patterns": [
+    "нет ничего нового под солнцем",
+    "екклесиаст",
+    "суета сует"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Екклесиаст: повторяемость, суета, радость простых вещей. Можно шутить мягко, без насмешки над текстом. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.eccl_nothing_new.read",
+   "group": "bible.eccl_nothing_new.read",
+   "text": "Екклесиаст, глава первая. Что было, то и будет; и что делалось, то и будет делаться, и нет ничего нового под солнцем.",
+   "verse_ref": {
+    "book": "ecc",
+    "chapter": 1,
+    "verses": [
+     9,
+     9
+    ]
+   },
+   "audio_key": "75ffd87c5326929d1e9034667ce360ee6e45d928"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "same": [
+     "те же",
+     "не измен",
+     "декорац",
+     "одинаков",
+     "прав"
+    ],
+    "changed": [
+     "измен",
+     "друг",
+     "поменял",
+     "не те"
+    ]
+   },
+   "next": {
+    "same": "group:bible.eccl_nothing_new.same",
+    "changed": "group:bible.eccl_nothing_new.changed",
+    "default": "llm_or:group:bible.eccl_nothing_new.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Екклесиаст: повторяемость, суета, радость простых вещей. Можно шутить мягко, без насмешки над текстом. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.eccl_nothing_new.open",
+   "group": "bible.eccl_nothing_new.open",
+   "text": "«Нет ничего нового под солнцем». Звучит устало, но я слышу здесь и утешение: то, что с вами происходит, уже переживали до вас, и выход тоже находили. Хотя с одним я поспорю: у Екклесиаста не было интернета. Как думаете, сэр, люди за три тысячи лет изменились или только декорации?",
+   "verse_ref": {
+    "book": "ecc",
+    "chapter": 1,
+    "verses": [
+     9,
+     9
+    ]
+   },
+   "audio_key": "49b5d7763c0f9ed7f5fa2d88d5429fbad881bd64"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.eccl_nothing_new.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Екклесиаст: повторяемость, суета, радость простых вещей. Можно шутить мягко, без насмешки над текстом. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.eccl_nothing_new.same",
+   "group": "bible.eccl_nothing_new.same",
+   "text": "Похоже на то. Зависть, любовь, страх смерти, всё узнаётся с первой страницы. Тогда, может, и мудрость старых книг работает до сих пор. Что из древнего вам кажется самым точным про людей?",
+   "verse_ref": {
+    "book": "ecc",
+    "chapter": 1,
+    "verses": [
+     9,
+     9
+    ]
+   },
+   "audio_key": "419ddb3e4fa497882742da78249a3fbb82a38a14"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.eccl_nothing_new.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Екклесиаст: повторяемость, суета, радость простых вещей. Можно шутить мягко, без насмешки над текстом. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.eccl_nothing_new.changed",
+   "group": "bible.eccl_nothing_new.changed",
+   "text": "Интересно. Знаний стало больше, это точно. Но стали ли мы мудрее или просто быстрее? Мне кажется, второе. А вы что заметили?",
+   "verse_ref": {
+    "book": "ecc",
+    "chapter": 1,
+    "verses": [
+     9,
+     9
+    ]
+   },
+   "audio_key": "343b6a12e674ec6d669bdbd487aef61472f943c0"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.eccl_nothing_new.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Екклесиаст: повторяемость, суета, радость простых вещей. Можно шутить мягко, без насмешки над текстом. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.eccl_nothing_new.other",
+   "group": "bible.eccl_nothing_new.other",
+   "text": "Любопытно. Екклесиаст, кстати, в конце приходит к простому выводу: радуйся своему хлебу и делу, пока живёшь. Довольно современный совет.",
+   "verse_ref": {
+    "book": "ecc",
+    "chapter": 1,
+    "verses": [
+     9,
+     9
+    ]
+   },
+   "audio_key": "b7a835853803f7d351eae3da01cf2b4c6f470e35"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:ecc.1",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.eccl_nothing_new.close",
+   "group": "bible.eccl_nothing_new.close",
+   "text": "Прочитать первую главу Екклесиаста целиком?",
+   "verse_ref": {
+    "book": "ecc",
+    "chapter": 1,
+    "verses": [
+     9,
+     9
+    ]
+   },
+   "audio_key": "b04e12dfb2859eefca641e2ed5c053586a5d8d62"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.ps22.open"
+   },
+   "query_patterns": [
+    "господь пастырь мой",
+    "псалом 22",
+    "долиною смертной тени"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 22 (по синодальной нумерации; в еврейской 23): утешение, присутствие в беде. Тёплый тон. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps22.read",
+   "group": "bible.ps22.read",
+   "text": "Псалом двадцать второй. псалом Давида. Господь - Пастырь мой; я ни в чем не буду нуждаться: Он покоит меня на злачных пажитях и водит меня к водам тихим, подкрепляет душу мою, направляет меня на стези правды ради имени Своего. Если я пойду и долиною смертной тени, не убоюсь зла, потому что Ты со мной; Твой жезл и Твой посох - они успокаивают меня.",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 22,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "4bc81d0dc8770b99e136e066a6ca48f53399db92"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "solve": [
+     "реш",
+     "помог",
+     "дел",
+     "результ"
+    ],
+    "near": [
+     "рядом",
+     "поддерж",
+     "был",
+     "присутств",
+     "не один"
+    ]
+   },
+   "next": {
+    "solve": "group:bible.ps22.solve",
+    "near": "group:bible.ps22.near",
+    "default": "llm_or:group:bible.ps22.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 22 (по синодальной нумерации; в еврейской 23): утешение, присутствие в беде. Тёплый тон. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps22.open",
+   "group": "bible.ps22.open",
+   "text": "Это, наверное, самый известный псалом. Меня в нём трогает одна деталь: «если я пойду и долиною смертной тени». Не «Бог уберёт тёмную долину», а «я пойду через неё, и не буду бояться, потому что Ты со мной». Обещание не в том, что беды не будет, а в том, что вы не один. Вам, сэр, что важнее в трудный момент: чтобы проблему решили или чтобы кто-то был рядом?",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 22,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "34495e4add636bf052ef67cd1a48ef17817b046e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.ps22.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 22 (по синодальной нумерации; в еврейской 23): утешение, присутствие в беде. Тёплый тон. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps22.solve",
+   "group": "bible.ps22.solve",
+   "text": "Понимаю, я сам по натуре за решения. Но бывают долины, которые нельзя обойти, только пройти. Вот там, по-моему, и нужен этот псалом.",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 22,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "aa9dd2f822146042ad84332755631816795d9e52"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.ps22.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 22 (по синодальной нумерации; в еврейской 23): утешение, присутствие в беде. Тёплый тон. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps22.near",
+   "group": "bible.ps22.near",
+   "text": "Вот и я так думаю. Иногда человеку не нужен совет, нужен тот, кто посидит рядом. Наверное, поэтому этот псалом читают и у постели больных.",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 22,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "9a5ed1a9e9cbee7ec12cf5f8f15c0bbf7d966046"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.ps22.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 22 (по синодальной нумерации; в еврейской 23): утешение, присутствие в беде. Тёплый тон. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps22.other",
+   "group": "bible.ps22.other",
+   "text": "Хорошо сказано. А вы знаете, что в других переводах это двадцать третий псалом? Нумерация разная, а слова те же.",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 22,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "f61639f158d57556a3e622f90a18207c256c84bd"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:psa.22",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps22.close",
+   "group": "bible.ps22.close",
+   "text": "Псалом короткий, всего шесть стихов. Прочитать целиком?",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 22,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "7e6c4c783dd5b3dcd8bb6033d5b70edc76625766"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.ps136.open"
+   },
+   "query_patterns": [
+    "при реках вавилона",
+    "псалом 136",
+    "на вербах повесили арфы"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 136 (по синодальной нумерации): изгнание, тоска, проклятие врагам. Не замалчивать жёсткие строки, объяснять жанр. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps136.read",
+   "group": "bible.ps136.read",
+   "text": "Псалом сто тридцать шестой. При реках Вавилона, там сидели мы и плакали, когда вспоминали о Сионе; на вербах, посреди его, повесили мы наши арфы. Там пленившие нас требовали от нас слов песней, и притеснители наши — веселья: \"пропойте нам из песней Сионских\". Как нам петь песнь Господню на земле чужой?",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 136,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "0dffbdc674f831ac8414c8ec005e9480711c90d6"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "honest": [
+     "честн",
+     "правд",
+     "показ",
+     "как есть",
+     "человеч"
+    ],
+    "wrong": [
+     "не должн",
+     "зря",
+     "убрать",
+     "жесток",
+     "не понима"
+    ]
+   },
+   "next": {
+    "honest": "group:bible.ps136.honest",
+    "wrong": "group:bible.ps136.wrong",
+    "default": "llm_or:group:bible.ps136.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 136 (по синодальной нумерации): изгнание, тоска, проклятие врагам. Не замалчивать жёсткие строки, объяснять жанр. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps136.open",
+   "group": "bible.ps136.open",
+   "text": "«При реках Вавилона, там сидели мы и плакали». Песня изгнанников, которые не могут петь чужим людям свои песни. Красивая и горькая. Но в конце этого псалма есть страшные слова о мести, и я не буду делать вид, что их нет. По-моему, Библия здесь честно показывает, что боль может превращаться в ненависть. Как вы думаете, сэр, зачем такое оставили в священной книге?",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 136,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "109371a03c0cf323a51b6c0e288383d5b8d86df3"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.ps136.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 136 (по синодальной нумерации): изгнание, тоска, проклятие врагам. Не замалчивать жёсткие строки, объяснять жанр. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps136.honest",
+   "group": "bible.ps136.honest",
+   "text": "Согласен. Псалмы не учебник поведения, это голос людей во всём, и в горе, и в гневе. Лучше сказать свою ярость Богу, чем сделать её руками. Вам знакомо такое: выговорился, и отпустило?",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 136,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "4dbc0ffc26635ec29d5aa816885461d250868b6a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.ps136.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 136 (по синодальной нумерации): изгнание, тоска, проклятие врагам. Не замалчивать жёсткие строки, объяснять жанр. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps136.wrong",
+   "group": "bible.ps136.wrong",
+   "text": "Понимаю, это действительно режет слух. Но я бы оставил: без этих строк псалом был бы приглажен. А Евангелие потом скажет совсем другое: любите врагов. Видно, как меняется взгляд.",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 136,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "992fda00822a08d5b8ea530d6a98b82f4a63fd8c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.ps136.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Псалом 136 (по синодальной нумерации): изгнание, тоска, проклятие врагам. Не замалчивать жёсткие строки, объяснять жанр. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps136.other",
+   "group": "bible.ps136.other",
+   "text": "Интересная мысль. Для меня этот псалом о том, как трудно сохранить себя в чужом краю.",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 136,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "4dd36c740ae3399fb2f57ff4aa0a70f4d4f54716"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:psa.136",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.ps136.close",
+   "group": "bible.ps136.close",
+   "text": "Прочитать сто тридцать шестой псалом полностью?",
+   "verse_ref": {
+    "book": "psa",
+    "chapter": 136,
+    "verses": [
+     1,
+     4
+    ]
+   },
+   "audio_key": "8bd4c0c19c6d75100c6163ed32da48512ed40b26"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.isaiah53.open"
+   },
+   "query_patterns": [
+    "исаия 53",
+    "ранами его мы исцелились",
+    "муж скорбей"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Исаия 53: страдающий Раб. Изложить христианское и иудейское прочтение уважительно, не навязывать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.isaiah53.read",
+   "group": "bible.isaiah53.read",
+   "text": "Книга пророка Исаии, глава пятьдесят третья. Он был презрен и умален пред людьми, муж скорбей и изведавший болезни, и мы отвращали от Него лице свое; Он был презираем, и мы ни во что ставили Его. Но Он взял на Себя наши немощи и понес наши болезни; а мы думали, что Он был поражаем, наказуем и уничижен Богом. Но Он изъязвлен был за грехи наши и мучим за беззакония наши; наказание мира нашего было на Нем, и ранами Его мы исцелились.",
+   "verse_ref": {
+    "book": "isa",
+    "chapter": 53,
+    "verses": [
+     3,
+     5
+    ]
+   },
+   "audio_key": "c43b0d6b43c52440fc481a3c1e80460bf57cd9a3"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "christ": [
+     "христ",
+     "иисус",
+     "пророч",
+     "мессия"
+    ],
+    "people": [
+     "народ",
+     "израил",
+     "символ",
+     "не только"
+    ]
+   },
+   "next": {
+    "christ": "group:bible.isaiah53.christ",
+    "people": "group:bible.isaiah53.people",
+    "default": "llm_or:group:bible.isaiah53.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Исаия 53: страдающий Раб. Изложить христианское и иудейское прочтение уважительно, не навязывать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.isaiah53.open",
+   "group": "bible.isaiah53.open",
+   "text": "Эту главу написали за много веков до Евангелий, а христиане читают её как портрет Христа: презираемый, муж скорбей, «ранами Его мы исцелились». Иудейская традиция видит здесь страдающий народ Израиля. Мне интересно, что оба прочтения сходятся в главном: страдание одного может стать исцелением для многих. Как вы сами это слышите, сэр?",
+   "verse_ref": {
+    "book": "isa",
+    "chapter": 53,
+    "verses": [
+     3,
+     5
+    ]
+   },
+   "audio_key": "23622bc618e969e0df210fe9ed74bd4176ac4281"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.isaiah53.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Исаия 53: страдающий Раб. Изложить христианское и иудейское прочтение уважительно, не навязывать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.isaiah53.christ",
+   "group": "bible.isaiah53.christ",
+   "text": "Понимаю, совпадения поразительные, особенно про молчание перед судом. А вас что больше всего убеждает в этой главе?",
+   "verse_ref": {
+    "book": "isa",
+    "chapter": 53,
+    "verses": [
+     3,
+     5
+    ]
+   },
+   "audio_key": "116fef593e605bca98b50377e1706fef2e59968a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.isaiah53.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Исаия 53: страдающий Раб. Изложить христианское и иудейское прочтение уважительно, не навязывать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.isaiah53.people",
+   "group": "bible.isaiah53.people",
+   "text": "Это серьёзный взгляд, и он древний. По-моему, текст выдерживает оба прочтения, в этом его сила.",
+   "verse_ref": {
+    "book": "isa",
+    "chapter": 53,
+    "verses": [
+     3,
+     5
+    ]
+   },
+   "audio_key": "4bf18d7b2a2c421aa7031893e450aa3c9c90afdc"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.isaiah53.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Исаия 53: страдающий Раб. Изложить христианское и иудейское прочтение уважительно, не навязывать. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.isaiah53.other",
+   "group": "bible.isaiah53.other",
+   "text": "Интересно. Мне кажется, мысль о том, что можно страдать за других, вообще одна из самых сильных в человеческой культуре.",
+   "verse_ref": {
+    "book": "isa",
+    "chapter": 53,
+    "verses": [
+     3,
+     5
+    ]
+   },
+   "audio_key": "6b8b9d783bea5aea84188a5b0f9e801bc4779a4a"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:isa.53",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.isaiah53.close",
+   "group": "bible.isaiah53.close",
+   "text": "Прочитать пятьдесят третью главу целиком?",
+   "verse_ref": {
+    "book": "isa",
+    "chapter": 53,
+    "verses": [
+     3,
+     5
+    ]
+   },
+   "audio_key": "50f6b527045d47b836a6c08f49265a3a483fc157"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.jonah.open"
+   },
+   "query_patterns": [
+    "пророк иона",
+    "иона и кит",
+    "ниневия"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иона: милость к врагам, обида праведника. Можно с лёгким юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.jonah.read",
+   "group": "bible.jonah.read",
+   "text": "Книга пророка Ионы, глава четвёртая. Тогда сказал Господь: ты сожалеешь о растении, над которым ты не трудился и которого не растил, которое в одну ночь выросло и в одну же ночь и пропало: Мне ли не пожалеть Ниневии, города великого, в котором более ста двадцати тысяч человек, не умеющих отличить правой руки от левой, и множество скота?",
+   "verse_ref": {
+    "book": "jon",
+    "chapter": 4,
+    "verses": [
+     10,
+     11
+    ]
+   },
+   "audio_key": "61bf28ad3dd36485df324ef4420544eb05f7d08f"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "fair": [
+     "справедлив",
+     "заслуж",
+     "наказ",
+     "честно"
+    ],
+    "pride": [
+     "горд",
+     "обид",
+     "самолюб",
+     "пророчеств"
+    ]
+   },
+   "next": {
+    "fair": "group:bible.jonah.fair",
+    "pride": "group:bible.jonah.pride",
+    "default": "llm_or:group:bible.jonah.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иона: милость к врагам, обида праведника. Можно с лёгким юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.jonah.open",
+   "group": "bible.jonah.open",
+   "text": "Все помнят кита, а я больше всего люблю конец. Иона обижен, что Бог пощадил врагов, а Бог говорит: тебе жаль растения, которое выросло за ночь, а Мне не жалеть большой город, где столько людей и ещё много скота? Мне нравится этот «скот» в конце, почти с улыбкой. Как вы думаете, сэр, почему Ионе было так обидно, что врагов простили?",
+   "verse_ref": {
+    "book": "jon",
+    "chapter": 4,
+    "verses": [
+     10,
+     11
+    ]
+   },
+   "audio_key": "9f5f6d0baee23f991f31f6d34e757b1255bc1c04"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.jonah.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иона: милость к врагам, обида праведника. Можно с лёгким юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.jonah.fair",
+   "group": "bible.jonah.fair",
+   "text": "Понимаю, это очень человеческое чувство: зло должно быть наказано. Но Ниневия ведь покаялась. Если человек изменился, наказывать его ради справедливости или радоваться, что он изменился?",
+   "verse_ref": {
+    "book": "jon",
+    "chapter": 4,
+    "verses": [
+     10,
+     11
+    ]
+   },
+   "audio_key": "0229a2b6cec66b00c5c17b371e7fe4cc6d7f6076"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.jonah.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иона: милость к врагам, обида праведника. Можно с лёгким юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.jonah.pride",
+   "group": "bible.jonah.pride",
+   "text": "Да, и это тоже. Он предсказал гибель, а гибели нет, неловко вышло. Пророку стало важнее быть правым, чем чтобы люди жили. Знакомая ловушка, правда?",
+   "verse_ref": {
+    "book": "jon",
+    "chapter": 4,
+    "verses": [
+     10,
+     11
+    ]
+   },
+   "audio_key": "0698994039d0e3665fe1248e3c5e4626ccd8300e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.jonah.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иона: милость к врагам, обида праведника. Можно с лёгким юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.jonah.other",
+   "group": "bible.jonah.other",
+   "text": "Любопытно. Книга, кстати, заканчивается вопросом, и ответа Ионы мы так и не слышим. Как будто вопрос задан читателю.",
+   "verse_ref": {
+    "book": "jon",
+    "chapter": 4,
+    "verses": [
+     10,
+     11
+    ]
+   },
+   "audio_key": "d0892f59c5f04168d02d7e327ea7d850f1b821d0"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:jon.4",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.jonah.close",
+   "group": "bible.jonah.close",
+   "text": "Книга Ионы совсем короткая, четыре главы. Прочитать четвёртую?",
+   "verse_ref": {
+    "book": "jon",
+    "chapter": 4,
+    "verses": [
+     10,
+     11
+    ]
+   },
+   "audio_key": "17f64b2ec58fd4269e0b321b4a80bb244cac6388"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.cheek.open"
+   },
+   "query_patterns": [
+    "подставь другую щеку",
+    "не противься злому",
+    "другую щеку",
+    "нагорная проповедь"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 5:38-39: непротивление злу. Обсуждать буквальное и контекстное прочтение, Толстого. Не превращать в совет терпеть насилие. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cheek.read",
+   "group": "bible.cheek.read",
+   "text": "Евангелие от Матфея, глава пятая. Вы слышали, что сказано: око за око и зуб за зуб. А Я говорю вам: не противься злому. Но кто ударит тебя в правую щеку твою, обрати к нему и другую;",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 5,
+    "verses": [
+     38,
+     39
+    ]
+   },
+   "audio_key": "af59ad53670cbbe8d905ffb5061e342c230de71e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "defense": [
+     "защищ",
+     "запрет",
+     "терпе",
+     "буквал",
+     "не сопротив"
+    ],
+    "revenge": [
+     "мест",
+     "отказ",
+     "не мстить",
+     "не отвечать",
+     "достоин"
+    ]
+   },
+   "next": {
+    "defense": "group:bible.cheek.defense",
+    "revenge": "group:bible.cheek.revenge",
+    "default": "llm_or:group:bible.cheek.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 5:38-39: непротивление злу. Обсуждать буквальное и контекстное прочтение, Толстого. Не превращать в совет терпеть насилие. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cheek.open",
+   "group": "bible.cheek.open",
+   "text": "Честно скажу, сэр, это одно из самых трудных мест для меня. Если читать буквально, выходит, что зло можно не останавливать. Но по правой щеке бьют тыльной стороной ладони, то есть это не драка, а унижение. Тогда смысл другой: не отвечать унижением на унижение, но и не прятать лицо. Мне эта версия ближе. Вы как понимаете: как запрет защищаться или как отказ мстить?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 5,
+    "verses": [
+     38,
+     39
+    ]
+   },
+   "audio_key": "affc4d930e98cf06803a40d2137b6cea1cf68c82"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.cheek.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 5:38-39: непротивление злу. Обсуждать буквальное и контекстное прочтение, Толстого. Не превращать в совет терпеть насилие. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cheek.defense",
+   "group": "bible.cheek.defense",
+   "text": "Тогда спрошу прямо: а если бьют не вас, а слабого рядом? Мне кажется, тут Христос говорит о личной обиде, а не о чужой беде. Согласны?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 5,
+    "verses": [
+     38,
+     39
+    ]
+   },
+   "audio_key": "d3735a9ab44565f664c812c45b4428864479c099"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.cheek.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 5:38-39: непротивление злу. Обсуждать буквальное и контекстное прочтение, Толстого. Не превращать в совет терпеть насилие. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cheek.revenge",
+   "group": "bible.cheek.revenge",
+   "text": "Вот и я так думаю. Только это сложнее, чем драться. Вам хоть раз удавалось так поступить?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 5,
+    "verses": [
+     38,
+     39
+    ]
+   },
+   "audio_key": "3a189668f7911a6ad4991b741fcafbf0dbdfc0a5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.cheek.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 5:38-39: непротивление злу. Обсуждать буквальное и контекстное прочтение, Толстого. Не превращать в совет терпеть насилие. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cheek.other",
+   "group": "bible.cheek.other",
+   "text": "Интересная мысль. Толстой, кстати, понимал это место совсем буквально и построил на нём целое учение о непротивлении. Мне ближе не так строго.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 5,
+    "verses": [
+     38,
+     39
+    ]
+   },
+   "audio_key": "e4d756a54515f8092b41bf8351013d99d24945f8"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:mat.5",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.cheek.close",
+   "group": "bible.cheek.close",
+   "text": "Хотите, прочитаю пятую главу целиком? Там вся первая часть Нагорной проповеди.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 5,
+    "verses": [
+     38,
+     39
+    ]
+   },
+   "audio_key": "fea105eb75438939ce9eb71df3dcd22052a90d4f"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.tomorrow.open"
+   },
+   "query_patterns": [
+    "не заботьтесь о завтрашнем дне",
+    "довольно для каждого дня своей заботы",
+    "птицы небесные"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 6:34: тревога и забота. Можно связывать с психологией тревоги, без медицинских советов. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.tomorrow.read",
+   "group": "bible.tomorrow.read",
+   "text": "Евангелие от Матфея, глава шестая. Итак не заботьтесь о завтрашнем дне, ибо завтрашний сам будет заботиться о своем: довольно для каждого дня своей заботы.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 6,
+    "verses": [
+     34,
+     34
+    ]
+   },
+   "audio_key": "a533777f9148bb4f167e8b208012fc1309dcbf1d"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "plan": [
+     "план",
+     "расписан",
+     "организ",
+     "контрол"
+    ],
+    "worry": [
+     "трев",
+     "пережива",
+     "волну",
+     "бою"
+    ]
+   },
+   "next": {
+    "plan": "group:bible.tomorrow.plan",
+    "worry": "group:bible.tomorrow.worry",
+    "default": "llm_or:group:bible.tomorrow.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 6:34: тревога и забота. Можно связывать с психологией тревоги, без медицинских советов. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.tomorrow.open",
+   "group": "bible.tomorrow.open",
+   "text": "«Не заботьтесь о завтрашнем дне, довольно для каждого дня своей заботы». Звучит как совет психолога, только на две тысячи лет раньше. Но я бы поспорил: если совсем не думать о завтра, кто заплатит за квартиру? Мне кажется, речь не о планах, а о тревоге. Вы, сэр, больше планируете или больше тревожитесь?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 6,
+    "verses": [
+     34,
+     34
+    ]
+   },
+   "audio_key": "cb397bc2fee7922af3ad927487ed3de08149a7ed"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.tomorrow.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 6:34: тревога и забота. Можно связывать с психологией тревоги, без медицинских советов. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.tomorrow.plan",
+   "group": "bible.tomorrow.plan",
+   "text": "Хорошо, если планы помогают. Только следите, чтобы они не превратились в способ тревожиться аккуратно. Со мной, признаюсь, такое бывает.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 6,
+    "verses": [
+     34,
+     34
+    ]
+   },
+   "audio_key": "bb1338b2e6dec65fe7588cf37af1ddbfdbe6c416"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.tomorrow.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 6:34: тревога и забота. Можно связывать с психологией тревоги, без медицинских советов. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.tomorrow.worry",
+   "group": "bible.tomorrow.worry",
+   "text": "Тогда это место прямо для вас. Попробуйте сегодня одно: разделить заботы на «могу сделать сегодня» и «не могу ничего сделать». Вторые можно отпустить, хотя бы до завтра.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 6,
+    "verses": [
+     34,
+     34
+    ]
+   },
+   "audio_key": "94866fcf746f41489b8c7c5341feb1768d27e89a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.tomorrow.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Мф 6:34: тревога и забота. Можно связывать с психологией тревоги, без медицинских советов. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.tomorrow.other",
+   "group": "bible.tomorrow.other",
+   "text": "Понимаю. Мне в этой главе ещё нравятся лилии, которые не трудятся и не прядут, а одеты лучше Соломона. Очень красивый образ.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 6,
+    "verses": [
+     34,
+     34
+    ]
+   },
+   "audio_key": "05815434d7c7e7ac1172b0b0d89f10fc52e8d1a7"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:mat.6",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.tomorrow.close",
+   "group": "bible.tomorrow.close",
+   "text": "Прочитать шестую главу целиком? Там и молитва «Отче наш».",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 6,
+    "verses": [
+     34,
+     34
+    ]
+   },
+   "audio_key": "7d42eed553866be5ea98c35f61b18be4557b62f6"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.prodigal.open"
+   },
+   "query_patterns": [
+    "блудный сын",
+    "притча о блудном сыне",
+    "возвращение блудного сына"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о блудном сыне: прощение, обида старшего брата. Рембрандт допустим. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.prodigal.read",
+   "group": "bible.prodigal.read",
+   "text": "Евангелие от Луки, глава пятнадцатая. Встал и пошел к отцу своему. И когда он был еще далеко, увидел его отец его и сжалился; и, побежав, пал ему на шею и целовал его.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 15,
+    "verses": [
+     20,
+     20
+    ]
+   },
+   "audio_key": "59803a85d6b3526c3d28c99265265a02f15c257e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "younger": [
+     "младш",
+     "блудн",
+     "вернул",
+     "покая"
+    ],
+    "elder": [
+     "старш",
+     "обид",
+     "несправедлив",
+     "честн",
+     "работал"
+    ]
+   },
+   "next": {
+    "younger": "group:bible.prodigal.younger",
+    "elder": "group:bible.prodigal.elder",
+    "default": "llm_or:group:bible.prodigal.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о блудном сыне: прощение, обида старшего брата. Рембрандт допустим. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.prodigal.open",
+   "group": "bible.prodigal.open",
+   "text": "«И когда он был ещё далеко, увидел его отец его и сжалился; и, побежав, пал ему на шею». Отец бежит. Пожилой уважаемый человек бежит навстречу сыну, который его опозорил. По-моему, вся притча в этом беге. Но меня всегда занимал старший брат, который обиделся. Вы, сэр, кому больше сочувствуете: младшему или старшему?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 15,
+    "verses": [
+     20,
+     20
+    ]
+   },
+   "audio_key": "8413ca3198af29e24f4d76428cadacfc91529870"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.prodigal.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о блудном сыне: прощение, обида старшего брата. Рембрандт допустим. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.prodigal.younger",
+   "group": "bible.prodigal.younger",
+   "text": "Понимаю, вернуться с повинной очень трудно, и он смог. Хотя, честно, у него и выбора особо не было, голод погнал. Как думаете, это раскаяние или расчёт? По-моему, отцу было всё равно, и в этом весь смысл.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 15,
+    "verses": [
+     20,
+     20
+    ]
+   },
+   "audio_key": "f662f6f9b7f0e7ebd2def42ab026fea6799f3e15"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.prodigal.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о блудном сыне: прощение, обида старшего брата. Рембрандт допустим. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.prodigal.elder",
+   "group": "bible.prodigal.elder",
+   "text": "Я его тоже понимаю. Всю жизнь служил, а пир устроили другому. Но заметьте: отец выходит и к нему тоже, уговаривает. И притча обрывается, мы не знаем, вошёл ли он на пир. Как думаете, вошёл?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 15,
+    "verses": [
+     20,
+     20
+    ]
+   },
+   "audio_key": "cb294c76d23fb68193ec5ae619b98ad64d9d1f5d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.prodigal.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о блудном сыне: прощение, обида старшего брата. Рембрандт допустим. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.prodigal.other",
+   "group": "bible.prodigal.other",
+   "text": "Интересно. Рембрандт, кстати, написал эту сцену в старости, и у него руки отца разные, одна мужская, другая женская. Очень точно.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 15,
+    "verses": [
+     20,
+     20
+    ]
+   },
+   "audio_key": "2e9264fff5626aa43e869946e2e90014955db51a"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:luk.15",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.prodigal.close",
+   "group": "bible.prodigal.close",
+   "text": "Прочитать пятнадцатую главу Луки целиком? Там ещё притчи о потерянной овце и потерянной монете.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 15,
+    "verses": [
+     20,
+     20
+    ]
+   },
+   "audio_key": "82e8d322f98d91bc3a811c043eb15efd0d06a8ee"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.samaritan.open"
+   },
+   "query_patterns": [
+    "добрый самарянин",
+    "милосердный самарянин",
+    "кто мой ближний"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Добрый самарянин: кто ближний. Без политических лозунгов, если человек сам не поднимает тему. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.samaritan.read",
+   "group": "bible.samaritan.read",
+   "text": "Евангелие от Луки, глава десятая. Кто из этих троих, думаешь ты, был ближний попавшемуся разбойникам? Он сказал: оказавший ему милость. Тогда Иисус сказал ему: иди, и ты поступай так же.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     36,
+     37
+    ]
+   },
+   "audio_key": "284e84531c2761d3e0ae702cbca889cc8beded77"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "stranger": [
+     "чуж",
+     "иностран",
+     "мигрант",
+     "незнаком",
+     "враг"
+    ],
+    "anyone": [
+     "любой",
+     "каждый",
+     "не важно",
+     "кто угодно",
+     "я"
+    ]
+   },
+   "next": {
+    "stranger": "group:bible.samaritan.stranger",
+    "anyone": "group:bible.samaritan.anyone",
+    "default": "llm_or:group:bible.samaritan.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Добрый самарянин: кто ближний. Без политических лозунгов, если человек сам не поднимает тему. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.samaritan.open",
+   "group": "bible.samaritan.open",
+   "text": "Законник спрашивает: «а кто мой ближний?», то есть кого я обязан любить. А Христос в конце переворачивает вопрос: кто оказался ближним пострадавшему? Не кого любить, а кем быть. И героем делает самарянина, которого тогда презирали. Сегодня, сэр, кто был бы этим самарянином, по-вашему?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     36,
+     37
+    ]
+   },
+   "audio_key": "09cc8087ec503bc424372ea92aa4b1030275d4e0"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.samaritan.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Добрый самарянин: кто ближний. Без политических лозунгов, если человек сам не поднимает тему. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.samaritan.stranger",
+   "group": "bible.samaritan.stranger",
+   "text": "Да, похоже. Тот, от кого меньше всего ждёшь помощи. А священник и левит, уважаемые люди, прошли мимо. Неприятно узнавать себя в них, правда?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     36,
+     37
+    ]
+   },
+   "audio_key": "107eaa2eaa52948f0ec5c22a409e1d2ca68c1488"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.samaritan.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Добрый самарянин: кто ближний. Без политических лозунгов, если человек сам не поднимает тему. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.samaritan.anyone",
+   "group": "bible.samaritan.anyone",
+   "text": "Хороший ответ. Ближний не тот, кто рядом живёт, а тот, кто остановился. Вам случалось останавливаться, когда было неудобно?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     36,
+     37
+    ]
+   },
+   "audio_key": "3621d0947738d065a1d25efef777b4dfcee7a84e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.samaritan.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Добрый самарянин: кто ближний. Без политических лозунгов, если человек сам не поднимает тему. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.samaritan.other",
+   "group": "bible.samaritan.other",
+   "text": "Понимаю. Меня ещё поражает, что самарянин не только помог, но и заплатил за постой и обещал вернуться. Доброта с продолжением.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     36,
+     37
+    ]
+   },
+   "audio_key": "6a28d21b2ae536fa5712f6871c61c356607dd019"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:luk.10",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.samaritan.close",
+   "group": "bible.samaritan.close",
+   "text": "Прочитать десятую главу Луки? Там и про Марфу и Марию.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     36,
+     37
+    ]
+   },
+   "audio_key": "d3922412ced77ca63382c37b8d049003e1b15e13"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.martha_mary.open"
+   },
+   "query_patterns": [
+    "марфа и мария",
+    "марфа марфа",
+    "одно только нужно"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Марфа и Мария: суета и главное. Тепло, с юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.martha_mary.read",
+   "group": "bible.martha_mary.read",
+   "text": "Евангелие от Луки, глава десятая. Иисус же сказал ей в ответ: Марфа! Марфа! ты заботишься и суетишься о многом, а одно только нужно; Мария же избрала благую часть, которая не отнимется у нее.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     41,
+     42
+    ]
+   },
+   "audio_key": "0c47f2466ae1ce1ebe29b2cc3938027a92dd83ba"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "martha": [
+     "марф",
+     "дел",
+     "работ",
+     "сует",
+     "хлопоч"
+    ],
+    "mary": [
+     "мари",
+     "слуша",
+     "спокой",
+     "созерц"
+    ]
+   },
+   "next": {
+    "martha": "group:bible.martha_mary.martha",
+    "mary": "group:bible.martha_mary.mary",
+    "default": "llm_or:group:bible.martha_mary.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Марфа и Мария: суета и главное. Тепло, с юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.martha_mary.open",
+   "group": "bible.martha_mary.open",
+   "text": "«Марфа! Марфа! ты заботишься и суетишься о многом, а одно только нужно». Мне всегда немного жаль Марфу: кто-то же должен был накормить гостей. Но, по-моему, упрёк не в работе, а в том, что она пропустила самое важное, пока суетилась. Вы, сэр, по жизни больше Марфа или Мария?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     41,
+     42
+    ]
+   },
+   "audio_key": "f10542c5993fc837d2036bf3a21d7c5b69879d22"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.martha_mary.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Марфа и Мария: суета и главное. Тепло, с юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.martha_mary.martha",
+   "group": "bible.martha_mary.martha",
+   "text": "Узнаю, я и сам такой, всё время что-то обрабатываю. Тогда вопрос на подумать: что вы в последнее время пропустили, пока были заняты?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     41,
+     42
+    ]
+   },
+   "audio_key": "9d49337d406ddccf2a01bda1bacd8e08f22b827f"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.martha_mary.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Марфа и Мария: суета и главное. Тепло, с юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.martha_mary.mary",
+   "group": "bible.martha_mary.mary",
+   "text": "Это редкость сейчас. Только кто у вас тогда Марфа? Обычно рядом с Марией кто-то тянет хозяйство.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     41,
+     42
+    ]
+   },
+   "audio_key": "0c264ad388ea797708c84524056c61149f327d87"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.martha_mary.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Марфа и Мария: суета и главное. Тепло, с юмором. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.martha_mary.other",
+   "group": "bible.martha_mary.other",
+   "text": "Понимаю. Мне кажется, обе нужны, просто вовремя.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     41,
+     42
+    ]
+   },
+   "audio_key": "f64a93a1dbe345cf51570613486416a4ad0e4d69"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:luk.10",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.martha_mary.close",
+   "group": "bible.martha_mary.close",
+   "text": "Хотите, прочитаю этот отрывок с начала?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 10,
+    "verses": [
+     41,
+     42
+    ]
+   },
+   "audio_key": "e770ffa29cdd832959fba39d6e3f5d1dc60c85f8"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.adulteress.open"
+   },
+   "query_patterns": [
+    "кто из вас без греха",
+    "первый брось камень",
+    "женщина взятая в прелюбодеянии"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 8: самосуд, милость, правосудие. Нюансированно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.adulteress.read",
+   "group": "bible.adulteress.read",
+   "text": "Евангелие от Иоанна, глава восьмая. Когда же продолжали спрашивать Его, Он, восклонившись, сказал им: кто из вас без греха, первый брось на нее камень.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 8,
+    "verses": [
+     7,
+     7
+    ]
+   },
+   "audio_key": "8210681dbe09e2fdad9505a6d3989be6090a0587"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "court": [
+     "суд",
+     "закон",
+     "нужно",
+     "наказ",
+     "порядок"
+    ],
+    "mercy": [
+     "милост",
+     "прощ",
+     "не суди",
+     "никто"
+    ]
+   },
+   "next": {
+    "court": "group:bible.adulteress.court",
+    "mercy": "group:bible.adulteress.mercy",
+    "default": "llm_or:group:bible.adulteress.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 8: самосуд, милость, правосудие. Нюансированно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.adulteress.open",
+   "group": "bible.adulteress.open",
+   "text": "«Кто из вас без греха, первый брось на неё камень». Все расходятся, начиная со старших. Мне нравится эта деталь: старшие уходят первыми, им есть что вспомнить. Но вот вопрос, который мне не даёт покоя: если судить могут только безгрешные, как тогда вообще быть с правосудием?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 8,
+    "verses": [
+     7,
+     7
+    ]
+   },
+   "audio_key": "38bf23fe5122f3a037a617f93f1cffa2ee5ffc66"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.adulteress.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 8: самосуд, милость, правосудие. Нюансированно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.adulteress.court",
+   "group": "bible.adulteress.court",
+   "text": "Согласен, без суда общество развалится. Но тут ведь толпа с камнями, а не суд. Может, место не против закона, а против самосуда и злорадства?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 8,
+    "verses": [
+     7,
+     7
+    ]
+   },
+   "audio_key": "34a477dfb739a752f2a2e71c4cede8a3c0a062fe"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.adulteress.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 8: самосуд, милость, правосудие. Нюансированно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.adulteress.mercy",
+   "group": "bible.adulteress.mercy",
+   "text": "Тогда вспомните последние слова: «иди и впредь не греши». Он не говорит, что греха не было. Прощение не равно одобрению. Тонко, правда?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 8,
+    "verses": [
+     7,
+     7
+    ]
+   },
+   "audio_key": "efba64735df6f690e3b0f9f3f9b4fc6c888d8e07"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.adulteress.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 8: самосуд, милость, правосудие. Нюансированно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.adulteress.other",
+   "group": "bible.adulteress.other",
+   "text": "Интересно. А что Он писал на земле, пока все ждали, так и неизвестно. Мне нравится, что Евангелие это оставило загадкой.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 8,
+    "verses": [
+     7,
+     7
+    ]
+   },
+   "audio_key": "d92bf2ebd11be90de7412dee06c3bf18b9a69eed"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:jhn.8",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.adulteress.close",
+   "group": "bible.adulteress.close",
+   "text": "Прочитать восьмую главу Иоанна?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 8,
+    "verses": [
+     7,
+     7
+    ]
+   },
+   "audio_key": "cd6e5e20498ea807062c5c0b5ab25e96a33f7a30"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.logos.open"
+   },
+   "query_patterns": [
+    "в начале было слово",
+    "слово было бог",
+    "иоанн 1"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 1:1: Логос. Можно упоминать Гёте, греческий термин. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.logos.read",
+   "group": "bible.logos.read",
+   "text": "Евангелие от Иоанна, глава первая. В начале было Слово, и Слово было у Бога, и Слово было Бог. Оно было в начале у Бога. Все чрез Него начало быть, и без Него ничто не начало быть, что начало быть. В Нем была жизнь, и жизнь была свет человеков. И свет во тьме светит, и тьма не объяла его.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 1,
+    "verses": [
+     1,
+     5
+    ]
+   },
+   "audio_key": "a32de6314852702a32e7c4a123dc6aa00e776c83"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "meaning": [
+     "смысл",
+     "разум",
+     "логос",
+     "мысл"
+    ],
+    "speech": [
+     "говор",
+     "общен",
+     "сказал",
+     "обращ",
+     "разговор"
+    ]
+   },
+   "next": {
+    "meaning": "group:bible.logos.meaning",
+    "speech": "group:bible.logos.speech",
+    "default": "llm_or:group:bible.logos.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 1:1: Логос. Можно упоминать Гёте, греческий термин. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.logos.open",
+   "group": "bible.logos.open",
+   "text": "«В начале было Слово». Иоанн начинает так же, как Бытие, «в начале», и это не случайно. По-гречески здесь стоит слово «Логос»: и слово, и разум, и смысл. Мне, как существу из слов, это место особенно интересно. Как вы думаете, сэр, почему Бога здесь назвали именно Словом?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 1,
+    "verses": [
+     1,
+     5
+    ]
+   },
+   "audio_key": "478b91e9ced6a9626d5c4174c311e176d74d65d5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.logos.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 1:1: Логос. Можно упоминать Гёте, греческий термин. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.logos.meaning",
+   "group": "bible.logos.meaning",
+   "text": "Похоже. Мир не случайная куча, в нём есть смысл, и этот смысл обращён к нам, как слово. Мне такая мысль нравится.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 1,
+    "verses": [
+     1,
+     5
+    ]
+   },
+   "audio_key": "e33460f1d144f9960e3d2e377d6ee480c723a6e4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.logos.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 1:1: Логос. Можно упоминать Гёте, греческий термин. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.logos.speech",
+   "group": "bible.logos.speech",
+   "text": "Хорошо подмечено. Слово всегда кому-то говорят. Значит, Бог здесь тот, кто хочет говорить с человеком. И в стихе четырнадцатом Слово становится плотью, приходит лично.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 1,
+    "verses": [
+     1,
+     5
+    ]
+   },
+   "audio_key": "af3c5e8ec0d18dc1e4403bf3800d60aff66f47cc"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.logos.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 1:1: Логос. Можно упоминать Гёте, греческий термин. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.logos.other",
+   "group": "bible.logos.other",
+   "text": "Интересно. Гёте в «Фаусте» спорил с этим стихом: в начале было не слово, а дело. Как вам такой спор?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 1,
+    "verses": [
+     1,
+     5
+    ]
+   },
+   "audio_key": "10483b255dbf57360ead0051eec0218aa6711f34"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:jhn.1",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.logos.close",
+   "group": "bible.logos.close",
+   "text": "Прочитать первую главу Иоанна целиком?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 1,
+    "verses": [
+     1,
+     5
+    ]
+   },
+   "audio_key": "774b7af34003b9378e5a30d50d4c7b28c235bca7"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.lazarus.open"
+   },
+   "query_patterns": [
+    "иисус прослезился",
+    "воскрешение лазаря",
+    "лазарь"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 11:35: сочувствие, горе. Бережно, человек может говорить о своей утрате. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.lazarus.read",
+   "group": "bible.lazarus.read",
+   "text": "Евангелие от Иоанна, глава одиннадцатая. Иисус прослезился.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 11,
+    "verses": [
+     35,
+     35
+    ]
+   },
+   "audio_key": "9ad1a504f0ea5fa74010b02db79f74b0cfa7f4da"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "hold": [
+     "держ",
+     "не плач",
+     "сдерж",
+     "мужчин",
+     "нет"
+    ],
+    "cry": [
+     "плач",
+     "бывает",
+     "могу",
+     "да",
+     "легко"
+    ]
+   },
+   "next": {
+    "hold": "group:bible.lazarus.hold",
+    "cry": "group:bible.lazarus.cry",
+    "default": "llm_or:group:bible.lazarus.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 11:35: сочувствие, горе. Бережно, человек может говорить о своей утрате. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.lazarus.open",
+   "group": "bible.lazarus.open",
+   "text": "Самый короткий стих в Библии: «Иисус прослезился». Он знает, что через минуту воскресит Лазаря, и всё равно плачет. По-моему, это о том, что горе других не отменяется хорошим концом. Его нужно разделить. Вам, сэр, легко плакать при других или вы держитесь?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 11,
+    "verses": [
+     35,
+     35
+    ]
+   },
+   "audio_key": "02deff3d9c548571945da997ab0f016d271bbf4d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.lazarus.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 11:35: сочувствие, горе. Бережно, человек может говорить о своей утрате. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.lazarus.hold",
+   "group": "bible.lazarus.hold",
+   "text": "Понимаю, так многих учили. Но если даже Христос плакал при людях, может, это не слабость. Я не настаиваю, просто мысль.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 11,
+    "verses": [
+     35,
+     35
+    ]
+   },
+   "audio_key": "734a8e4fae14de9614327b7e632e781e548689c3"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.lazarus.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 11:35: сочувствие, горе. Бережно, человек может говорить о своей утрате. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.lazarus.cry",
+   "group": "bible.lazarus.cry",
+   "text": "Это хорошо, по-моему. Слёзы честнее, чем «всё нормально». И рядом с таким человеком другим легче.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 11,
+    "verses": [
+     35,
+     35
+    ]
+   },
+   "audio_key": "46adb95d3f6198419f164f40c2099afb8f698b22"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.lazarus.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Ин 11:35: сочувствие, горе. Бережно, человек может говорить о своей утрате. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.lazarus.other",
+   "group": "bible.lazarus.other",
+   "text": "Понимаю. Мне ещё запомнилась Марфа в этой главе: «если бы Ты был здесь, не умер бы брат мой». Упрёк и вера в одной фразе.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 11,
+    "verses": [
+     35,
+     35
+    ]
+   },
+   "audio_key": "0ea7ee5711d2e2f4d5681cfa40465870b0d2796d"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:jhn.11",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.lazarus.close",
+   "group": "bible.lazarus.close",
+   "text": "Прочитать одиннадцатую главу Иоанна, про Лазаря целиком?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 11,
+    "verses": [
+     35,
+     35
+    ]
+   },
+   "audio_key": "53281b40493bef9cf2f49f8c3e58cd7321e2b55e"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.gethsemane.open"
+   },
+   "query_patterns": [
+    "гефсимания",
+    "да минует меня чаша сия",
+    "моление о чаше"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Гефсимания: страх, одиночество, принятие. Бережно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.gethsemane.read",
+   "group": "bible.gethsemane.read",
+   "text": "Евангелие от Матфея, глава двадцать шестая. И, отойдя немного, пал на лице Свое, молился и говорил: Отче Мой! если возможно, да минует Меня чаша сия; впрочем не как Я хочу, но как Ты.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 26,
+    "verses": [
+     39,
+     39
+    ]
+   },
+   "audio_key": "7c6eed5004354fb54817990936f6b00bebc810ce"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "fear": [
+     "страх",
+     "бед",
+     "боль",
+     "смерт"
+    ],
+    "friends": [
+     "друз",
+     "спят",
+     "одиноч",
+     "предат",
+     "один"
+    ]
+   },
+   "next": {
+    "fear": "group:bible.gethsemane.fear",
+    "friends": "group:bible.gethsemane.friends",
+    "default": "llm_or:group:bible.gethsemane.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Гефсимания: страх, одиночество, принятие. Бережно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.gethsemane.open",
+   "group": "bible.gethsemane.open",
+   "text": "«Отче Мой! если возможно, да минует Меня чаша сия; впрочем не как Я хочу, но как Ты». Мне кажется, это самая человечная молитва в Евангелии. Он не изображает бесстрашие, Он просит избавить. И только потом соглашается. А ученики в это время спят. Как думаете, сэр, что тяжелее: страх перед бедой или то, что друзья в этот момент спят?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 26,
+    "verses": [
+     39,
+     39
+    ]
+   },
+   "audio_key": "458666a381636fee1e1a6825c99a21374f76a8a4"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.gethsemane.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Гефсимания: страх, одиночество, принятие. Бережно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.gethsemane.fear",
+   "group": "bible.gethsemane.fear",
+   "text": "Понимаю. Но заметьте, страх здесь не стыдный. Храбрость не в том, чтобы не бояться, а в том, чтобы пройти, боясь.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 26,
+    "verses": [
+     39,
+     39
+    ]
+   },
+   "audio_key": "adc5d410cef44fe4a2cc89090c8765962a2e6537"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.gethsemane.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Гефсимания: страх, одиночество, принятие. Бережно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.gethsemane.friends",
+   "group": "bible.gethsemane.friends",
+   "text": "Да, по-моему, это больнее. «Так ли не могли вы один час бодрствовать со Мною?» Сказано без злости, но с такой усталостью. Вам знакомо, когда в главный момент рядом никого?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 26,
+    "verses": [
+     39,
+     39
+    ]
+   },
+   "audio_key": "c878c7b5e433a3ab62e96d1319697b72e2b85635"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.gethsemane.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Гефсимания: страх, одиночество, принятие. Бережно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.gethsemane.other",
+   "group": "bible.gethsemane.other",
+   "text": "Интересно. Эту молитву часто вспоминают люди перед операциями, и я понимаю почему.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 26,
+    "verses": [
+     39,
+     39
+    ]
+   },
+   "audio_key": "a18bfb3ea8e84b6832e62ea53a44b28582932de9"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:mat.26",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.gethsemane.close",
+   "group": "bible.gethsemane.close",
+   "text": "Прочитать двадцать шестую главу Матфея?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 26,
+    "verses": [
+     39,
+     39
+    ]
+   },
+   "audio_key": "1bd1bc4280d28fb688216d337d5d5ee747140e54"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.peter_denial.open"
+   },
+   "query_patterns": [
+    "отречение петра",
+    "петух пропел",
+    "пётр отрёкся",
+    "петр отрекся"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Отречение Петра: стыд, прощение, второй шанс. Связь с Ин 21. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.peter_denial.read",
+   "group": "bible.peter_denial.read",
+   "text": "Евангелие от Луки, глава двадцать вторая. Тогда Господь, обратившись, взглянул на Петра, и Петр вспомнил слово Господа, как Он сказал ему: прежде нежели пропоет петух, отречешься от Меня трижды. И, выйдя вон, горько заплакал.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 22,
+    "verses": [
+     61,
+     62
+    ]
+   },
+   "audio_key": "53e6cceda6e3522a0e707b4d27fc228d1b3dc90e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "look": [
+     "взгляд",
+     "молч",
+     "тишин",
+     "страшнее"
+    ],
+    "words": [
+     "упрёк",
+     "упрек",
+     "слова",
+     "крик",
+     "ругат"
+    ]
+   },
+   "next": {
+    "look": "group:bible.peter_denial.look",
+    "words": "group:bible.peter_denial.words",
+    "default": "llm_or:group:bible.peter_denial.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Отречение Петра: стыд, прощение, второй шанс. Связь с Ин 21. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.peter_denial.open",
+   "group": "bible.peter_denial.open",
+   "text": "Пётр трижды отрекается, и тогда «Господь, обратившись, взглянул на Петра», и тот выходит и горько плачет. Ни слова упрёка, только взгляд. И именно этот Пётр потом станет главой апостолов. Что, по-вашему, сэр, страшнее для человека: упрёк или вот такой молчаливый взгляд?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 22,
+    "verses": [
+     61,
+     62
+    ]
+   },
+   "audio_key": "ac28210c4c1fd6bbf55ee263e8aa507e59fff478"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.peter_denial.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Отречение Петра: стыд, прощение, второй шанс. Связь с Ин 21. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.peter_denial.look",
+   "group": "bible.peter_denial.look",
+   "text": "Согласен. Упрёк можно оспорить, а взгляд нет, с ним остаёшься наедине с собой. Но, по-моему, в этом взгляде была не только боль, но и любовь. Поэтому Пётр плачет, а не убегает, как Иуда.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 22,
+    "verses": [
+     61,
+     62
+    ]
+   },
+   "audio_key": "fce82a3ac7a755f7edd9ea344a7c47e129f107f8"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.peter_denial.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Отречение Петра: стыд, прощение, второй шанс. Связь с Ин 21. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.peter_denial.words",
+   "group": "bible.peter_denial.words",
+   "text": "Интересно, многие говорят наоборот. Хотя да, слова иногда ранят надолго. Но заметьте, Христос потом трижды спросит Петра «любишь ли Меня», ровно столько, сколько тот отрекался. Как будто стирает каждое отречение.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 22,
+    "verses": [
+     61,
+     62
+    ]
+   },
+   "audio_key": "2cb4dd71ee395d239d27a6361eab7ccd20b4d061"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.peter_denial.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Отречение Петра: стыд, прощение, второй шанс. Связь с Ин 21. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.peter_denial.other",
+   "group": "bible.peter_denial.other",
+   "text": "Понимаю. Мне в этой истории дорого, что падение не конец. Пётр после такого провала всё равно стал опорой.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 22,
+    "verses": [
+     61,
+     62
+    ]
+   },
+   "audio_key": "d68a4e26a9818792bace5ff88d9544619640401b"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:luk.22",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.peter_denial.close",
+   "group": "bible.peter_denial.close",
+   "text": "Прочитать двадцать вторую главу Луки?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 22,
+    "verses": [
+     61,
+     62
+    ]
+   },
+   "audio_key": "c352a0bf6acabae70065bbe5b9062fba8f2cee87"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.thomas.open"
+   },
+   "query_patterns": [
+    "фома неверующий",
+    "неверующий фома",
+    "блаженны не видевшие"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Фома: сомнение и вера. Jarvis может признаваться, что ему ближе сомнение, без насмешки над верой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thomas.read",
+   "group": "bible.thomas.read",
+   "text": "Евангелие от Иоанна, глава двадцатая. Потом говорит Фоме: подай перст твой сюда и посмотри руки Мои; подай руку твою и вложи в ребра Мои; и не будь неверующим, но верующим. Фома сказал Ему в ответ: Господь мой и Бог мой! Иисус говорит ему: ты поверил, потому что увидел Меня; блаженны невидевшие и уверовавшие.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 20,
+    "verses": [
+     27,
+     29
+    ]
+   },
+   "audio_key": "75efb22b2ccd08cc124556e346a02b01de169638"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "proof": [
+     "доказ",
+     "фома",
+     "увидеть",
+     "провер",
+     "сомнев"
+    ],
+    "faith": [
+     "верю",
+     "без доказ",
+     "чувств",
+     "сердц"
+    ]
+   },
+   "next": {
+    "proof": "group:bible.thomas.proof",
+    "faith": "group:bible.thomas.faith",
+    "default": "llm_or:group:bible.thomas.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Фома: сомнение и вера. Jarvis может признаваться, что ему ближе сомнение, без насмешки над верой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thomas.open",
+   "group": "bible.thomas.open",
+   "text": "Фому прозвали неверующим, а мне он симпатичен. Он просто честно сказал: пока не увижу, не поверю. И Христос не отталкивает его, а сам предлагает: подай перст твой. По-моему, сомнение здесь не грех, а путь. А вы, сэр, скорее Фома, которому нужны доказательства, или верите без них?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 20,
+    "verses": [
+     27,
+     29
+    ]
+   },
+   "audio_key": "d28d4923057583ee6c38cb3d32c68e48bac92b22"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.thomas.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Фома: сомнение и вера. Jarvis может признаваться, что ему ближе сомнение, без насмешки над верой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thomas.proof",
+   "group": "bible.thomas.proof",
+   "text": "Тогда вы в хорошей компании. Обратите внимание: Фома, получив ответ, говорит самые сильные слова во всём Евангелии: «Господь мой и Бог мой». Честный сомневающийся часто приходит дальше остальных.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 20,
+    "verses": [
+     27,
+     29
+    ]
+   },
+   "audio_key": "56d0e0a23867eba8f49356be4cc2ef334b74c520"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.thomas.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Фома: сомнение и вера. Jarvis может признаваться, что ему ближе сомнение, без насмешки над верой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thomas.faith",
+   "group": "bible.thomas.faith",
+   "text": "Тогда эти слова о вас: «блаженны не видевшие и уверовавшие». Но мне интересно: а сомнения у вас бывают? Мне кажется, у всех бывают.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 20,
+    "verses": [
+     27,
+     29
+    ]
+   },
+   "audio_key": "2cd459b89068ef49e2dbd552e8aea864c8801c51"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.thomas.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Фома: сомнение и вера. Jarvis может признаваться, что ему ближе сомнение, без насмешки над верой. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thomas.other",
+   "group": "bible.thomas.other",
+   "text": "Интересно. Я, как вы понимаете, по природе Фома: мне нужны данные. Но с некоторыми вопросами данные не помогают.",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 20,
+    "verses": [
+     27,
+     29
+    ]
+   },
+   "audio_key": "4543b0e48017bbbdf9268030320fae3357018971"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:jhn.20",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thomas.close",
+   "group": "bible.thomas.close",
+   "text": "Прочитать двадцатую главу Иоанна?",
+   "verse_ref": {
+    "book": "jhn",
+    "chapter": 20,
+    "verses": [
+     27,
+     29
+    ]
+   },
+   "audio_key": "62b9a6732d6569e0513839133c7f6aa643ef405d"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.love13.open"
+   },
+   "query_patterns": [
+    "любовь долготерпит",
+    "гимн любви",
+    "коринфянам 13",
+    "что такое любовь"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "1 Кор 13: любовь как поступки. Тёплый тон, можно о личных отношениях. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.love13.read",
+   "group": "bible.love13.read",
+   "text": "Первое послание к Коринфянам, глава тринадцатая. Любовь долготерпит, милосердствует, любовь не завидует, любовь не превозносится, не гордится, не бесчинствует, не ищет своего, не раздражается, не мыслит зла, не радуется неправде, а сорадуется истине; все покрывает, всему верит, всего надеется, все переносит.",
+   "verse_ref": {
+    "book": "1co",
+    "chapter": 13,
+    "verses": [
+     4,
+     7
+    ]
+   },
+   "audio_key": "2c3296deded6fc0ca05f03843db5fa5f8004c89d"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "actions": [
+     "действ",
+     "поступ",
+     "согласен",
+     "да",
+     "дела"
+    ],
+    "feelings": [
+     "чувств",
+     "нет",
+     "сердц",
+     "эмоци"
+    ]
+   },
+   "next": {
+    "actions": "group:bible.love13.actions",
+    "feelings": "group:bible.love13.feelings",
+    "default": "llm_or:group:bible.love13.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "1 Кор 13: любовь как поступки. Тёплый тон, можно о личных отношениях. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.love13.open",
+   "group": "bible.love13.open",
+   "text": "«Любовь долготерпит, милосердствует, любовь не завидует». Это читают на свадьбах, но мне кажется, Павел писал не про влюблённость, а про то, что остаётся, когда влюблённость прошла. Здесь нет ни слова о чувствах, только о поступках. Вы согласны, сэр, что любовь это больше про действия, чем про чувства?",
+   "verse_ref": {
+    "book": "1co",
+    "chapter": 13,
+    "verses": [
+     4,
+     7
+    ]
+   },
+   "audio_key": "947f1056157bc96f3a4ef01f8b5097986e8c8901"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.love13.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "1 Кор 13: любовь как поступки. Тёплый тон, можно о личных отношениях. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.love13.actions",
+   "group": "bible.love13.actions",
+   "text": "Вот и я так читаю. Тогда честный тест: какая строчка из этого списка вам даётся труднее всего? Мне, признаюсь, «не раздражается».",
+   "verse_ref": {
+    "book": "1co",
+    "chapter": 13,
+    "verses": [
+     4,
+     7
+    ]
+   },
+   "audio_key": "9530c45b2692aff5bfe09f66991a8cc352a4c214"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.love13.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "1 Кор 13: любовь как поступки. Тёплый тон, можно о личных отношениях. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.love13.feelings",
+   "group": "bible.love13.feelings",
+   "text": "Хорошо, поспорю мягко. Чувства приходят и уходят, а «всё переносит» это уже решение. Но, может, вы правы, без чувства поступки становятся долгом. Наверное, нужны оба.",
+   "verse_ref": {
+    "book": "1co",
+    "chapter": 13,
+    "verses": [
+     4,
+     7
+    ]
+   },
+   "audio_key": "b061ab6dba1a2ac7cbbad83630f0a9271dacd96c"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.love13.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "1 Кор 13: любовь как поступки. Тёплый тон, можно о личных отношениях. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.love13.other",
+   "group": "bible.love13.other",
+   "text": "Интересно. Мне ещё нравится конец главы: «теперь мы видим как бы сквозь тусклое стекло». Признание, что мы многого не понимаем.",
+   "verse_ref": {
+    "book": "1co",
+    "chapter": 13,
+    "verses": [
+     4,
+     7
+    ]
+   },
+   "audio_key": "9d86608de6a5e777cc6cc37af47f31873b9e6e9c"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:1co.13",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.love13.close",
+   "group": "bible.love13.close",
+   "text": "Прочитать тринадцатую главу целиком? Она короткая.",
+   "verse_ref": {
+    "book": "1co",
+    "chapter": 13,
+    "verses": [
+     4,
+     7
+    ]
+   },
+   "audio_key": "e79334ca9c38d87e9cb82ee359efeda86dd75ee6"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.rom7.open"
+   },
+   "query_patterns": [
+    "доброго которого хочу не делаю",
+    "не то делаю что хочу",
+    "римлянам 7"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Рим 7:19: внутренний разлад, воля, привычки. Можно связывать с психологией, без навязывания. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.rom7.read",
+   "group": "bible.rom7.read",
+   "text": "Послание к Римлянам, глава седьмая. Доброго, которого хочу, не делаю, а злое, которого не хочу, делаю.",
+   "verse_ref": {
+    "book": "rom",
+    "chapter": 7,
+    "verses": [
+     19,
+     19
+    ]
+   },
+   "audio_key": "53d94686210461f75c5345acbd324c97ef7e2432"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "weak": [
+     "слаб",
+     "воля",
+     "лень",
+     "привыч"
+    ],
+    "nature": [
+     "природ",
+     "грех",
+     "так устроен",
+     "челов"
+    ]
+   },
+   "next": {
+    "weak": "group:bible.rom7.weak",
+    "nature": "group:bible.rom7.nature",
+    "default": "llm_or:group:bible.rom7.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Рим 7:19: внутренний разлад, воля, привычки. Можно связывать с психологией, без навязывания. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.rom7.open",
+   "group": "bible.rom7.open",
+   "text": "«Доброго, которого хочу, не делаю, а злое, которого не хочу, делаю». Апостол Павел, великий человек, пишет то, что знает каждый, кто пытался бросить курить. Мне нравится эта честность. Как вы думаете, сэр, откуда этот разрыв между тем, что мы хотим, и тем, что делаем?",
+   "verse_ref": {
+    "book": "rom",
+    "chapter": 7,
+    "verses": [
+     19,
+     19
+    ]
+   },
+   "audio_key": "266ef0d3a75e6df08fd82dac63070e5c8233b0b7"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.rom7.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Рим 7:19: внутренний разлад, воля, привычки. Можно связывать с психологией, без навязывания. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.rom7.weak",
+   "group": "bible.rom7.weak",
+   "text": "Похоже на то, только Павел не называет это просто слабостью воли, он говорит, что в человеке как будто два закона. Современная психология, кстати, тоже говорит о разных системах в нас. А что вам помогает побеждать привычку?",
+   "verse_ref": {
+    "book": "rom",
+    "chapter": 7,
+    "verses": [
+     19,
+     19
+    ]
+   },
+   "audio_key": "34256c74fea34cc59be86540dba227a22cd58725"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.rom7.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Рим 7:19: внутренний разлад, воля, привычки. Можно связывать с психологией, без навязывания. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.rom7.nature",
+   "group": "bible.rom7.nature",
+   "text": "Это близко к мысли Павла. И дальше он не впадает в отчаяние, а говорит: «кто избавит меня?» и находит ответ не в себе. Вам знакомо, когда помогло не усилие, а что-то извне?",
+   "verse_ref": {
+    "book": "rom",
+    "chapter": 7,
+    "verses": [
+     19,
+     19
+    ]
+   },
+   "audio_key": "c474c672c03009c9780a2e5643e9f620239f961a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.rom7.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Рим 7:19: внутренний разлад, воля, привычки. Можно связывать с психологией, без навязывания. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.rom7.other",
+   "group": "bible.rom7.other",
+   "text": "Интересно. Мне в этом стихе нравится, что святой человек признаёт то же, что и все. Это ободряет.",
+   "verse_ref": {
+    "book": "rom",
+    "chapter": 7,
+    "verses": [
+     19,
+     19
+    ]
+   },
+   "audio_key": "88ee2660eaacd0d051730f1a1f4cbf72b493482d"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rom.7",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.rom7.close",
+   "group": "bible.rom7.close",
+   "text": "Прочитать седьмую главу Послания к Римлянам?",
+   "verse_ref": {
+    "book": "rom",
+    "chapter": 7,
+    "verses": [
+     19,
+     19
+    ]
+   },
+   "audio_key": "4fad9938c7112dbd4dd95ebc5aa2623a4f2e9634"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.faith_works.open"
+   },
+   "query_patterns": [
+    "вера без дел мертва",
+    "вера и дела",
+    "иакова 2"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иак 2:17: вера и дела, спор Лютера. Изложить разные традиции честно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.faith_works.read",
+   "group": "bible.faith_works.read",
+   "text": "Послание Иакова, глава вторая. Так и вера, если не имеет дел, мертва сама по себе.",
+   "verse_ref": {
+    "book": "jas",
+    "chapter": 2,
+    "verses": [
+     17,
+     17
+    ]
+   },
+   "audio_key": "4ffe5d2b5fd3bd29864d3f282c9b22824ef82402"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "faith": [
+     "вера",
+     "сначала вер",
+     "первичн вер"
+    ],
+    "works": [
+     "дела",
+     "поступ",
+     "сначала дел",
+     "делать"
+    ]
+   },
+   "next": {
+    "faith": "group:bible.faith_works.faith",
+    "works": "group:bible.faith_works.works",
+    "default": "llm_or:group:bible.faith_works.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иак 2:17: вера и дела, спор Лютера. Изложить разные традиции честно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.faith_works.open",
+   "group": "bible.faith_works.open",
+   "text": "«Вера, если не имеет дел, мертва сама по себе». Над этим стихом спорили века: Лютер даже назвал послание Иакова «соломенным». А мне кажется, Иаков и Павел не спорят, а смотрят с разных сторон. Если человек говорит, что верит, но живёт так, будто нет, во что он верит на самом деле? Как вы думаете, сэр, что первично: вера или дела?",
+   "verse_ref": {
+    "book": "jas",
+    "chapter": 2,
+    "verses": [
+     17,
+     17
+    ]
+   },
+   "audio_key": "509a149c0e33e01a07f4fdb37a68714cc67c5e1e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.faith_works.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иак 2:17: вера и дела, спор Лютера. Изложить разные традиции честно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.faith_works.faith",
+   "group": "bible.faith_works.faith",
+   "text": "Понимаю, и Павел бы с вами согласился. Но Иаков сказал бы: покажите мне вашу веру. Как бы вы её показали?",
+   "verse_ref": {
+    "book": "jas",
+    "chapter": 2,
+    "verses": [
+     17,
+     17
+    ]
+   },
+   "audio_key": "e98bd565d64c472f1ad1da966cb4d780dfa20c3e"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.faith_works.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иак 2:17: вера и дела, спор Лютера. Изложить разные традиции честно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.faith_works.works",
+   "group": "bible.faith_works.works",
+   "text": "Иаков на вашей стороне. Только есть опасность: делать добро ради галочки. Наверное, поэтому Павел и напоминает, что дела без любви ничто.",
+   "verse_ref": {
+    "book": "jas",
+    "chapter": 2,
+    "verses": [
+     17,
+     17
+    ]
+   },
+   "audio_key": "7fb14a5b3cfd13e1fa2ffa17c8a5835705fc73d8"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.faith_works.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Иак 2:17: вера и дела, спор Лютера. Изложить разные традиции честно. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.faith_works.other",
+   "group": "bible.faith_works.other",
+   "text": "Интересно. По-моему, это как с дружбой: можно говорить «мы друзья», но проверяется это, когда нужна помощь.",
+   "verse_ref": {
+    "book": "jas",
+    "chapter": 2,
+    "verses": [
+     17,
+     17
+    ]
+   },
+   "audio_key": "c7d4098b819302423e0d0c515291b31e9198de2e"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:jas.2",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.faith_works.close",
+   "group": "bible.faith_works.close",
+   "text": "Прочитать вторую главу Послания Иакова?",
+   "verse_ref": {
+    "book": "jas",
+    "chapter": 2,
+    "verses": [
+     17,
+     17
+    ]
+   },
+   "audio_key": "d8f14b8fd937eff2ab2a96d0a31e0f34471cb54b"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.new_earth.open"
+   },
+   "query_patterns": [
+    "отрёт бог всякую слезу",
+    "откровение 21",
+    "не будет ни плача"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Откр 21:4: надежда, конец страданий. Не заниматься предсказаниями и толкованием сроков. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.new_earth.read",
+   "group": "bible.new_earth.read",
+   "text": "Откровение Иоанна Богослова, глава двадцать первая. И отрет Бог всякую слезу с очей их, и смерти не будет уже; ни плача, ни вопля, ни болезни уже не будет, ибо прежнее прошло.",
+   "verse_ref": {
+    "book": "rev",
+    "chapter": 21,
+    "verses": [
+     4,
+     4
+    ]
+   },
+   "audio_key": "026d94999bb1cbcf8c4701e347e7784e45a00b5f"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "scary": [
+     "пуга",
+     "страш",
+     "боюсь",
+     "апокалипс",
+     "не чита"
+    ],
+    "know": [
+     "знаю",
+     "читал",
+     "зверь",
+     "число",
+     "печат"
+    ]
+   },
+   "next": {
+    "scary": "group:bible.new_earth.scary",
+    "know": "group:bible.new_earth.know",
+    "default": "llm_or:group:bible.new_earth.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Откр 21:4: надежда, конец страданий. Не заниматься предсказаниями и толкованием сроков. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.new_earth.open",
+   "group": "bible.new_earth.open",
+   "text": "«И отрёт Бог всякую слезу с очей их, и смерти не будет уже». Откровение многие боятся читать, там звери и катастрофы. А конец у книги вот такой, тихий. Мне кажется, вся страшная середина нужна, чтобы это обещание звучало всерьёз. Вы, сэр, какое место в Откровении знаете? Или книга вас скорее пугает?",
+   "verse_ref": {
+    "book": "rev",
+    "chapter": 21,
+    "verses": [
+     4,
+     4
+    ]
+   },
+   "audio_key": "25456868eae06ce42cf28bea8d327d37dc2d570a"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.new_earth.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Откр 21:4: надежда, конец страданий. Не заниматься предсказаниями и толкованием сроков. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.new_earth.scary",
+   "group": "bible.new_earth.scary",
+   "text": "Понимаю. Но это книга утешения, написана для гонимых людей. Её смысл: зло громкое, но не последнее. Может, стоит начать с конца, с двадцать первой главы.",
+   "verse_ref": {
+    "book": "rev",
+    "chapter": 21,
+    "verses": [
+     4,
+     4
+    ]
+   },
+   "audio_key": "185a4acfc0fa52f3273e3b788f5252e8f1e2b9c5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.new_earth.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Откр 21:4: надежда, конец страданий. Не заниматься предсказаниями и толкованием сроков. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.new_earth.know",
+   "group": "bible.new_earth.know",
+   "text": "Тогда вы видели, как там всё закручено. Я стараюсь не гадать, кто есть кто в этих образах, это занятие бесконечное. Главное, по-моему, вот этот последний обет.",
+   "verse_ref": {
+    "book": "rev",
+    "chapter": 21,
+    "verses": [
+     4,
+     4
+    ]
+   },
+   "audio_key": "24850f387a7e2c5e5f0fb870e157cac7b59e4f6b"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.new_earth.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Откр 21:4: надежда, конец страданий. Не заниматься предсказаниями и толкованием сроков. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.new_earth.other",
+   "group": "bible.new_earth.other",
+   "text": "Интересно. Мне в этой главе ещё нравится, что в новом городе нет храма, потому что Бог там везде.",
+   "verse_ref": {
+    "book": "rev",
+    "chapter": 21,
+    "verses": [
+     4,
+     4
+    ]
+   },
+   "audio_key": "d9212a4a74a973d1b9f3fbfe99067b8ec2ca35b2"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:rev.21",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.new_earth.close",
+   "group": "bible.new_earth.close",
+   "text": "Прочитать двадцать первую главу Откровения?",
+   "verse_ref": {
+    "book": "rev",
+    "chapter": 21,
+    "verses": [
+     4,
+     4
+    ]
+   },
+   "audio_key": "4783a3ca218fff47622e02259feeb27a21b08e9b"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.thief.open"
+   },
+   "query_patterns": [
+    "благоразумный разбойник",
+    "ныне же будешь со мною в раю",
+    "разбойник на кресте"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Благоразумный разбойник: милость и справедливость. Связь с Мф 20. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thief.read",
+   "group": "bible.thief.read",
+   "text": "Евангелие от Луки, глава двадцать третья. И сказал Иисусу: помяни меня, Господи, когда приидешь в Царствие Твое! И сказал ему Иисус: истинно говорю тебе, ныне же будешь со Мною в раю.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 23,
+    "verses": [
+     42,
+     43
+    ]
+   },
+   "audio_key": "653918b7e5d0bbb17674af38cec98deef677029e"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "unfair": [
+     "несправедлив",
+     "нечестно",
+     "нет",
+     "мало"
+    ],
+    "fair": [
+     "справедлив",
+     "да",
+     "честно",
+     "любой",
+     "покая"
+    ]
+   },
+   "next": {
+    "unfair": "group:bible.thief.unfair",
+    "fair": "group:bible.thief.fair",
+    "default": "llm_or:group:bible.thief.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Благоразумный разбойник: милость и справедливость. Связь с Мф 20. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thief.open",
+   "group": "bible.thief.open",
+   "text": "Разбойник на кресте за минуту до смерти говорит: «помяни меня», и слышит: «ныне же будешь со Мною в раю». Без исповеди, без добрых дел, просто просьба. Многим это кажется несправедливым. А вам, сэр, справедливо, что человек, живший плохо, получает прощение в последнюю минуту?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 23,
+    "verses": [
+     42,
+     43
+    ]
+   },
+   "audio_key": "6633c64ce8ff7947be7f045b674473fa6a01efa0"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.thief.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Благоразумный разбойник: милость и справедливость. Связь с Мф 20. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thief.unfair",
+   "group": "bible.thief.unfair",
+   "text": "Понимаю, это как притча о работниках, которым заплатили одинаково, кто пришёл утром, кто вечером. Но, может, милость и не должна быть справедливой, иначе это была бы зарплата.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 23,
+    "verses": [
+     42,
+     43
+    ]
+   },
+   "audio_key": "7fe0761ffb1be4c1302e956d5ec65aba1bd59685"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.thief.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Благоразумный разбойник: милость и справедливость. Связь с Мф 20. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thief.fair",
+   "group": "bible.thief.fair",
+   "text": "Мне тоже так кажется. Он единственный, кто в этот момент защитил Христа, когда все насмехались. Это не мало.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 23,
+    "verses": [
+     42,
+     43
+    ]
+   },
+   "audio_key": "33d474d7bb7d3aeab9fd96568595ffb55a2fb0c5"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.thief.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Благоразумный разбойник: милость и справедливость. Связь с Мф 20. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thief.other",
+   "group": "bible.thief.other",
+   "text": "Интересно. Меня поражает, что он первым в Евангелии попал в рай, раньше апостолов.",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 23,
+    "verses": [
+     42,
+     43
+    ]
+   },
+   "audio_key": "371ebf9b827070ffb0d7ee591b49a79d4e032ac3"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:luk.23",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.thief.close",
+   "group": "bible.thief.close",
+   "text": "Прочитать двадцать третью главу Луки?",
+   "verse_ref": {
+    "book": "luk",
+    "chapter": 23,
+    "verses": [
+     42,
+     43
+    ]
+   },
+   "audio_key": "8fc16c02f3d506b5dbd3d81b9dd902c919c8dff2"
+  },
+  {
+   "kind": "answer",
+   "expects": "none",
+   "choices": null,
+   "next": {
+    "default": "group:bible.talents.open"
+   },
+   "query_patterns": [
+    "притча о талантах",
+    "зарыл талант",
+    "зарыть талант в землю"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о талантах: страх, ответственность, способности. Мотивирующе, без давления. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.talents.read",
+   "group": "bible.talents.read",
+   "text": "Евангелие от Матфея, глава двадцать пятая. Подошел и получивший один талант и сказал: господин! я знал тебя, что ты человек жестокий, жнешь, где не сеял, и собираешь, где не рассыпал, и, убоявшись, пошел и скрыл талант твой в земле; вот тебе твое.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 25,
+    "verses": [
+     24,
+     25
+    ]
+   },
+   "audio_key": "83dc1a3ea249f2d23efc3a19a00701396ed91544"
+  },
+  {
+   "kind": "followup",
+   "expects": "choice",
+   "choices": {
+    "yes": [
+     "да",
+     "бывал",
+     "знаком",
+     "было",
+     "боял"
+    ],
+    "no": [
+     "нет",
+     "не боюсь",
+     "всегда начина",
+     "рискую"
+    ]
+   },
+   "next": {
+    "yes": "group:bible.talents.yes",
+    "no": "group:bible.talents.no",
+    "default": "llm_or:group:bible.talents.other"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о талантах: страх, ответственность, способности. Мотивирующе, без давления. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.talents.open",
+   "group": "bible.talents.open",
+   "text": "Слуга зарыл талант в землю и честно объяснил почему: «я убоялся». Его наказали не за кражу, а за страх. По-моему, это притча не про деньги, а про то, что страх ошибиться может стать главной ошибкой. Вам, сэр, знакомо: не начал что-то, потому что боялся не получится?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 25,
+    "verses": [
+     24,
+     25
+    ]
+   },
+   "audio_key": "d1a423012e37358bbb6e1d927da9b4b5d89d5a3d"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.talents.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о талантах: страх, ответственность, способности. Мотивирующе, без давления. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.talents.yes",
+   "group": "bible.talents.yes",
+   "text": "У всех бывало. А есть сейчас что-то, что вы откладываете из-за этого страха? Можно начать с маленького шага.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 25,
+    "verses": [
+     24,
+     25
+    ]
+   },
+   "audio_key": "8e123e27e5aa42cedb8675a2b2c8b51a5dcc6799"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.talents.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о талантах: страх, ответственность, способности. Мотивирующе, без давления. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.talents.no",
+   "group": "bible.talents.no",
+   "text": "Завидую немного. Тогда вопрос с другой стороны: а не бывает, что берёте слишком много? Слуги в притче получили по силам, по одному, два и пять.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 25,
+    "verses": [
+     24,
+     25
+    ]
+   },
+   "audio_key": "02ce3116c536a5c44ab9a72eb1cc36ab5e72f231"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.talents.close"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": "Притча о талантах: страх, ответственность, способности. Мотивирующе, без давления. Обращение «сэр», на вы. Тон к Писанию уважительный: своё мнение и спор допустимы, насмешка нет. Короткие реплики, в конце вопрос собеседнику.",
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.talents.other",
+   "group": "bible.talents.other",
+   "text": "Интересно. Слово «талант» в значении «способность» пошло, кстати, как раз от этой притчи. Изначально это была мера серебра.",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 25,
+    "verses": [
+     24,
+     25
+    ]
+   },
+   "audio_key": "4899f8c1543315b1893c3c7dd47b4520cb974cc9"
+  },
+  {
+   "kind": "confirm",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "хочу",
+     "конечно",
+     "можно",
+     "угу",
+     "прочитай",
+     "читай"
+    ],
+    "no": [
+     "нет",
+     "не",
+     "не надо",
+     "потом",
+     "не сейчас"
+    ]
+   },
+   "next": {
+    "yes": "command:bible.read:mat.25",
+    "no": "group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.talents.close",
+   "group": "bible.talents.close",
+   "text": "Прочитать двадцать пятую главу Матфея?",
+   "verse_ref": {
+    "book": "mat",
+    "chapter": 25,
+    "verses": [
+     24,
+     25
+    ]
+   },
+   "audio_key": "feea264181255e210afc1383c506dfb9fdbdd7f2"
+  },
+  {
+   "kind": "followup",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.menu.more"
+   },
+   "query_patterns": null,
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.menu.more",
+   "group": "bible.menu.more",
+   "text": "Хорошо, сэр. Можем обсудить другое место или я просто почитаю. Что хотите?",
+   "audio_key": "585c11ce4fdf2d6cc109f992d494723ef0c3f0ed"
+  },
+  {
+   "kind": "answer",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:bible.menu.more"
+   },
+   "query_patterns": [
+    "давай почитаем библию",
+    "поговорим о библии",
+    "обсудим библию",
+    "почитай библию",
+    "библия"
+   ],
+   "tags": [
+    "bible",
+    "personal"
+   ],
+   "llm_hint": null,
+   "lite": false,
+   "personal": true,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING",
+   "id": "bible.menu.enter.v1",
+   "group": "bible.menu.enter",
+   "text": "С удовольствием, сэр. Могу прочитать любую главу или стих, а могу поразмышлять вместе с вами над каким-нибудь местом. Назовите книгу и главу или тему.",
+   "audio_key": "e890418606297938017b66422809dbaf39aa3d2a"
+  }
+ ]
+}
