@@ -1,0 +1,829 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B3.9",
+ "title": "Глубокие ветки карточек",
+ "created": "2026-11-25",
+ "notes": "Уровни: 1 — карточка, 2 — ответ на встречный вопрос (B2 fu_answer), 3 — deep.*.l3 с выбором направления, 4 — «почему»/«пример»/«сравнение», 5 — переход в смежную карточку. fu_answer_overrides заменяют next у узлов B2.",
+ "nodes": [
+  {
+   "id": "deep.enc:0326_raspberry_pi.media",
+   "group": "deep.enc:0326_raspberry_pi.media",
+   "kind": "followup",
+   "text": "Запишите на карту памяти систему LibreELEC, в ней уже есть Kodi. Подключите Raspberry к телевизору по HDMI, и он будет показывать фильмы и музыку с диска или из домашней сети, а управлять можно пультом от телевизора. Рассказать, чем Raspberry отличается от Arduino?",
+   "audio_key": "b7c786c46315fe6bd1156acdcc060f858cc06669",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0325_arduino",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0326_raspberry_pi",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0326_raspberry_pi.pihole",
+   "group": "deep.enc:0326_raspberry_pi.pihole",
+   "kind": "followup",
+   "text": "Pi-hole работает как фильтрующий DNS-сервер для всей домашней сети. Ставите его на Raspberry, в роутере указываете его адрес как DNS, и реклама с трекерами отсекается сразу на всех устройствах, даже на телевизоре. Рассказать, что такое DNS?",
+   "audio_key": "924c5f21c8891191d9391e70c418236edec03c74",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0233_dns",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0326_raspberry_pi",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0326_raspberry_pi.weather",
+   "group": "deep.enc:0326_raspberry_pi.weather",
+   "kind": "followup",
+   "text": "Понадобится датчик температуры, влажности и давления, например BME280, его подключают к контактам Raspberry четырьмя проводами. Небольшой скрипт на Python раз в минуту записывает данные, а графики можно смотреть в браузере. Рассказать про Arduino, на нём тоже так можно?",
+   "audio_key": "c7ced63739136136fde16817b2f2b5dbad777356",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0325_arduino",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0326_raspberry_pi",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0326_raspberry_pi.retro",
+   "group": "deep.enc:0326_raspberry_pi.retro",
+   "kind": "followup",
+   "text": "Запишите на карту систему RetroPie или Batocera, подключите геймпад и телевизор. Raspberry легко тянет игры приставок восьмидесятых и девяностых. Только запускайте игры, копии которых у вас есть законно. Рассказать, как развивались процессоры?",
+   "audio_key": "c4bf991dac35b512e89ff18cf39d1b5d45bdbb53",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0030_1980",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0326_raspberry_pi",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0326_raspberry_pi.server",
+   "group": "deep.enc:0326_raspberry_pi.server",
+   "kind": "followup",
+   "text": "Для файлов подключите внешний диск и откройте к нему доступ по сети, тогда папка будет видна с компьютера и телефона. А для умного дома есть Home Assistant: он собирает лампы, датчики и розетки разных фирм в одно приложение. Рассказать, как правильно хранить данные?",
+   "audio_key": "45142910e66253ae1524d04be96b5e000b8a498b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0339",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0326_raspberry_pi",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0331.game",
+   "group": "deep.enc:0331.game",
+   "kind": "followup",
+   "text": "Для игр смотрите на частоту от ста сорока четырёх герц, время отклика около миллисекунды и поддержку FreeSync или G-Sync, чтобы картинка не рвалась. Для двадцати семи дюймов хорошо подходит разрешение две тысячи пятьсот шестьдесят на тысячу четыреста сорок, если видеокарта его тянет. Рассказать, как выбрать компьютер?",
+   "audio_key": "3195f4fb58444a385133dead430b98dbc586cdae",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0330",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0331",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0331.text",
+   "group": "deep.enc:0331.text",
+   "kind": "followup",
+   "text": "Для текста и кода важнее чёткость: двадцать семь дюймов с разрешением от двух с половиной тысяч точек по ширине, а лучше четыре тысячи. Удобна подставка с регулировкой высоты и поворотом в вертикаль, и экран не должен мерцать. Рассказать, как беречь глаза за компьютером?",
+   "audio_key": "1f0b19a994506c2164d9babf2cb7753d8dee48a5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:med_eyes",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0331",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0331.photo",
+   "group": "deep.enc:0331.photo",
+   "kind": "followup",
+   "text": "Для фото и видео нужна IPS-матрица с широким цветовым охватом: около ста процентов sRGB, а для серьёзной работы — DCI-P3 или Adobe RGB. И монитор желательно раз в несколько месяцев калибровать калибратором. Рассказать, как устроено зрение?",
+   "audio_key": "7ba54155aefc47c02d619cae66702e0fe861cdb3",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0203",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0331",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0328.docs",
+   "group": "deep.enc:0328.docs",
+   "kind": "followup",
+   "text": "Тогда лучше чёрно-белый лазерный: страница выходит дешевле, а тонер не засыхает, даже если печатаете раз в месяц. Если нужен ещё и сканер, берите МФУ. Ещё что-нибудь подобрать?",
+   "audio_key": "2a231c3fa6b3f7cfa2c67b74ac297758b93e51e9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:interest.anything_else",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0328",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0328.photo",
+   "group": "deep.enc:0328.photo",
+   "kind": "followup",
+   "text": "Для фото подойдёт струйный принтер с отдельными картриджами или баками, а лучше с шестью цветами. Печатайте на фирменной фотобумаге, от неё сильно зависит результат. И не оставляйте его надолго без дела: чернила в головке засыхают. Ещё что-нибудь подобрать?",
+   "audio_key": "0546d530d301bdf0b9d2864b8985c46676ef9356",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "group:interest.anything_else",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0328",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_audiobooks.long",
+   "group": "deep.enc:new:book_audiobooks.long",
+   "kind": "followup",
+   "text": "Тогда «Граф Монте-Кристо»: десятки часов приключений, мести и интриг, хватит на целое путешествие. Или «Война и мир», если хочется большой классики. Рассказать о «Войне и мире»?",
+   "audio_key": "9f24e6d47d6d49ee44c66bb9b8bc9817fca7165e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_tolstoy",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_audiobooks",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_audiobooks.short",
+   "group": "deep.enc:new:book_audiobooks.short",
+   "kind": "followup",
+   "text": "Тогда рассказы о Шерлоке Холмсе: каждый примерно на час, одна поездка — одно дело. Начните с «Пёстрой ленты». Рассказать, какую фантастику послушать?",
+   "audio_key": "71ae8a26c2fd4eae630a6d25cf3d87ea362c55aa",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_sf",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_audiobooks",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:psy_confidence.ask",
+   "group": "deep.enc:new:psy_confidence.ask",
+   "kind": "followup",
+   "text": "Отлично. Подготовьте вопрос заранее и запишите его. Задайте его в первые десять минут встречи, пока волнение не выросло. Скорее всего, волнения никто не заметит, а вопрос запомнят. Потом расскажете, как прошло?",
+   "audio_key": "7513202c8de128821d71f4f8ccbd149c8ef3b4fa",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:new:psy_confidence",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:psy_confidence.call",
+   "group": "deep.enc:new:psy_confidence.call",
+   "kind": "followup",
+   "text": "Хороший выбор. Набросайте на бумаге две-три фразы, с которых начнёте, и звоните сразу, не откладывая: чем дольше ждём, тем страшнее. Даже если не ответят, это уже результат — вы набрали номер. Расскажете потом, как прошло?",
+   "audio_key": "4504255f45d616e9d60c17e4f73ec0942ee24fdd",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:new:psy_confidence",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:psy_confidence.alone",
+   "group": "deep.enc:new:psy_confidence.alone",
+   "kind": "followup",
+   "text": "Смелый шаг. Начните с простого места: кафе, музей или кино днём. Возьмите книгу или наушники как опору. Многим уже через полчаса становится даже приятно побыть с собой. Куда хотите сходить?",
+   "audio_key": "4441a0bef5d43315a3a1b97771a70df75b8a2f30",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "llm_or:group:interest.anything_else"
+   },
+   "card_ref": "enc:new:psy_confidence",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_blues.l3",
+   "group": "deep.enc:new:mus_blues.l3",
+   "kind": "step",
+   "text": "Хорошо. Считаем по четыре удара на такт, медленно. Ля — четыре такта. Ре — два такта. Снова ля — два такта. Ми — один такт, ре — один такт. И ля — два такта, а в самом последнем можно сыграть ми и начать сначала. Сыграйте круг три раза подряд. Получается?",
+   "audio_key": "b8f3e21939dbc1f7f1583b8c7a926e581a41d770",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_blues.more",
+    "no": "node:deep.enc:new:mus_blues.slow",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_blues",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_blues.more",
+   "group": "deep.enc:new:mus_blues.more",
+   "kind": "answer",
+   "text": "Отлично! Теперь добавьте блюзовое покачивание: играйте восьмые неровно, длинная-короткая, длинная-короткая. Это называется шаффл. А когда круг пойдёт уверенно, можно импровизировать по пентатонике. Рассказать, как из блюза появился рок?",
+   "audio_key": "5dc4da5ec0c8f7e87e40776c7bfd9a1c574ced49",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0101",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_blues",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_blues.slow",
+   "group": "deep.enc:new:mus_blues.slow",
+   "kind": "step",
+   "text": "Ничего страшного. Начните без смены аккордов: держите ритм на ля, четыре удара на такт, и считайте вслух такты от одного до двенадцати. Когда счёт станет привычным, добавьте ре на пятом и шестом такте. Попробуем ещё раз?",
+   "audio_key": "e51eccf4e8f05a6a47ed665a6e718b6a477dadf1",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_blues.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_blues",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ],
+ "fu_answer_overrides": [
+  {
+   "node": "card.enc:0326_raspberry_pi.fu_answer",
+   "follow_up": "Что из этого ближе?",
+   "next": {
+    "media": "node:deep.enc:0326_raspberry_pi.media",
+    "pihole": "node:deep.enc:0326_raspberry_pi.pihole",
+    "weather": "node:deep.enc:0326_raspberry_pi.weather",
+    "retro": "node:deep.enc:0326_raspberry_pi.retro",
+    "server": "node:deep.enc:0326_raspberry_pi.server",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "media": [
+     "медиа",
+     "kodi",
+     "фильм",
+     "кино"
+    ],
+    "pihole": [
+     "реклам",
+     "pi-hole",
+     "пайхол",
+     "блокир"
+    ],
+    "weather": [
+     "метео",
+     "погод",
+     "датчик"
+    ],
+    "retro": [
+     "ретро",
+     "игр",
+     "приставк"
+    ],
+    "server": [
+     "сервер",
+     "файл",
+     "умн"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:0331.fu_answer",
+   "follow_up": "",
+   "next": {
+    "game": "node:deep.enc:0331.game",
+    "text": "node:deep.enc:0331.text",
+    "photo": "node:deep.enc:0331.photo",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "game": [
+     "игр"
+    ],
+    "text": [
+     "текст",
+     "код",
+     "работ",
+     "офис"
+    ],
+    "photo": [
+     "фото",
+     "видео",
+     "цвет"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:0328.fu_answer",
+   "follow_up": "",
+   "next": {
+    "docs": "node:deep.enc:0328.docs",
+    "photo": "node:deep.enc:0328.photo",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "docs": [
+     "документ",
+     "текст",
+     "лазер"
+    ],
+    "photo": [
+     "фото",
+     "цвет"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:new:book_audiobooks.fu_answer",
+   "follow_up": "Дорога длинная или короткая?",
+   "next": {
+    "long": "node:deep.enc:new:book_audiobooks.long",
+    "short": "node:deep.enc:new:book_audiobooks.short",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "long": [
+     "длин",
+     "долг"
+    ],
+    "short": [
+     "коротк",
+     "недолг"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:new:psy_confidence.fu_answer",
+   "follow_up": "Что из этого для вас сейчас реально?",
+   "next": {
+    "ask": "node:deep.enc:new:psy_confidence.ask",
+    "call": "node:deep.enc:new:psy_confidence.call",
+    "alone": "node:deep.enc:new:psy_confidence.alone",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "ask": [
+     "вопрос",
+     "встреч"
+    ],
+    "call": [
+     "позвон",
+     "звон"
+    ],
+    "alone": [
+     "одн",
+     "сходить"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:new:mus_blues.fu_answer",
+   "follow_up": "Сыграем медленно?",
+   "next": {
+    "yes": "node:deep.enc:new:mus_blues.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0052.fu_answer",
+   "follow_up": "Подсказать, как проверить электронику?",
+   "next": {
+    "yes": "node:deep.enc:0070.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0304.fu_answer",
+   "follow_up": "Сыграем в угадай число по этому принципу?",
+   "next": {
+    "yes": "command:game.guess_number",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_cold.fu_answer",
+   "follow_up": "Хотите, напомню вымыть руки, когда вернётесь домой?",
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_eyes.fu_answer",
+   "follow_up": "Поставить напоминание о перерывах?",
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_water.fu_answer",
+   "follow_up": "Хотите, буду напоминать о воде каждые пару часов?",
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_activity.fu_answer",
+   "follow_up": "Поставить напоминания на эти дни?",
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:space_iss.fu_answer",
+   "follow_up": "Напомнить?",
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:space_stargazing.fu_answer",
+   "follow_up": "Хотите, напомню вечером?",
+   "next": {
+    "yes": "command:reminder.create",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:med_stress_body.fu_answer",
+   "follow_up": "Начинаем? Вдох…",
+   "next": {
+    "yes": "node:diag.mood_anxious.breath",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:book_selfdev.fu_answer",
+   "follow_up": "Придумаем вашу первую маленькую привычку?",
+   "next": {
+    "yes": "card:enc:new:psy_habits",
+    "no": "group:interest.anything_else"
+   }
+  }
+ ]
+}
