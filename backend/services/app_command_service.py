@@ -52,7 +52,7 @@ SPOKEN_APP_ALIASES: dict[str, tuple[str, ...]] = {
     "chrome": ("хром", "гугл хром", "chrome"),
     "edge": ("эдж", "edge", "майкрософт эдж"),
     "browser": ("браузер", "browser"),
-    "explorer": ("проводник", "explorer"),
+    "explorer": ("проводник", "explorer", "мой компьютер", "этот компьютер", "компьютер"),
     "settings": ("настройки windows", "параметры windows", "параметры"),
     "notepad": ("блокнот", "notepad"),
     "calculator": ("калькулятор", "calculator"),
@@ -231,6 +231,11 @@ class AppCommandService:
         if match:
             return AppCommand("type", target="", text=match.group(1).strip())
 
+        # «Закрой компьютер» = close the «Этот компьютер» (Explorer) window,
+        # never a shutdown (owner report 2026-11-26).  Shutdown stays with
+        # explicit «выключи компьютер / заверши работу» and its confirmation.
+        if re.fullmatch(r"(?:закрой|закрыть|закрывай)\s+(?:мой\s+|этот\s+)?(?:компьютер|проводник)", g):
+            return AppCommand("close", target="мой компьютер")
         # Window state ----------------------------------------------------
         if re.fullmatch(r"сверни\s+(?:все|всё)(?:\s+окна)?", g):
             return AppCommand("minimize_all")
@@ -248,7 +253,11 @@ class AppCommandService:
         match = re.fullmatch(r"(?:восстанови|верни)\s+(?:окно\s+)?(.+)", g)
         if match and not re.search(r"звук|громкост|чат|сообщени|настройк", g):
             return AppCommand("windowed", target=_clean_target(match.group(1)))
-        match = re.fullmatch(r"(?:сверни|минимизируй|спрячь)\s*(.*)", g)
+        match = re.fullmatch(r"(?:сверни|минимизируй|спрячь|скрой)\s*(.*)", g)
+        if match:
+            return AppCommand("minimize", target=_clean_target(match.group(1)))
+        # «Убери окно / убери браузер» = minimize; «убери» alone is too broad.
+        match = re.fullmatch(r"убери\s+(?:с\s+экрана\s+)?((?:окно|окна|браузер|проводник|мой компьютер)(?:\s+.*)?)", g)
         if match:
             return AppCommand("minimize", target=_clean_target(match.group(1)))
         match = re.fullmatch(r"(?:разверни|максимизируй)\s*(.*)", g)
@@ -282,11 +291,9 @@ class AppCommandService:
         """Find top-level windows for a spoken app name (RU/EN)."""
         target = _clean_target(target)
         if target in ACTIVE_WINDOW_WORDS:
-            # "Сверни окно" typed into Jarvis must not act on Jarvis itself.
-            active = self.windows.active_window()
-            if active is None or "jarvis" in active.title.lower():
-                return []
-            return [active]
+            # «Сверни окно» said to Jarvis means the window the user was
+            # working in, not Jarvis itself: the topmost other window.
+            return self._user_windows(self.windows.list_windows())[:1]
         key = self._alias_key(target)
         processes = PROCESS_ALIASES.get(key, ()) + EXTRA_PROCESSES.get(key, ())
         windows: list[WindowInfo] = []
@@ -300,11 +307,29 @@ class AppCommandService:
             windows = self.windows.find_for_query(target, visible_only=False)
         if not windows:
             windows = self.windows.find_windows(title_contains=(target,), visible_only=False)
+        return self._user_windows(windows)
+
+    # Shell windows that are not user windows (desktop, taskbar).
+    SHELL_TITLES = {"program manager", "start", "пуск"}
+    JARVIS_PROCESSES = {"python.exe", "pythonw.exe", "jarvisassistant.exe", "jarvisbackend.exe", "jarvis.exe"}
+
+    def _user_windows(self, windows) -> list:
+        """User windows only, most useful first: no Jarvis, no desktop shell,
+        open (not minimized) windows before minimized ones.  Jarvis is told
+        apart by its process, so a browser tab titled «Jarvis …» still counts.
+        """
         own_pid = os.getpid()
-        return [
-            window for window in windows
-            if window.pid != own_pid and "jarvis" not in window.title.lower()
-        ] or [window for window in windows if window.pid != own_pid]
+        result = []
+        for window in windows or []:
+            title = str(window.title or "").strip()
+            if window.pid == own_pid or not title or title.lower() in self.SHELL_TITLES:
+                continue
+            if str(window.process_name or "").lower() in self.JARVIS_PROCESSES and "jarvis" in title.lower():
+                continue
+            if not getattr(window, "visible", True):
+                continue
+            result.append(window)
+        return sorted(result, key=lambda window: bool(getattr(window, "minimized", False)))
 
     def _show(self, window: WindowInfo, command: int) -> None:
         if win32gui is None:

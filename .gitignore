@@ -114,3 +114,9 @@ backend/config/google_calendar.dpapi
 # Local secrets (owner's provider keys live in backend/config/.env)
 NVIDIA API.txt
 backend/config/.env.bak*
+
+# Personal library (owner only, never in Lite/PRO): Bible audio is several GB
+data/Bible/.internal/audio/personal/
+backend/config/.env.tmp
+backend/config/*.bak
+backend/config/cabinet_session.bin

@@ -14,6 +14,18 @@ try:
     from .xtts_engine import XTTS_FISH
 except ImportError:  # legacy scripts import this module from voice_engine directly
     from xtts_engine import XTTS_FISH
+def _setting(key: str, default: str = "") -> str:
+    """Process env or the saved runtime config (Settings window switches)."""
+    try:
+        from .runtime_settings import setting
+    except ImportError:  # legacy scripts import this module directly
+        try:
+            from runtime_settings import setting
+        except ImportError:
+            return str(os.getenv(key, default) or default).strip()
+    return setting(key, default) or default
+
+
 # Coqui TTS (with torch) is imported only when the local voice is really
 # needed: importing it at start-up took ~10 of the backend's 13 s.
 TTS = None
@@ -81,7 +93,7 @@ if str(os.getenv("JARVIS_XTTS_PRELOAD", "") or "").strip().lower() in {"1", "on"
 
 
 def _fallback_enabled() -> bool:
-    return str(os.getenv("JARVIS_TTS_OFFLINE_FALLBACK", "on") or "on").strip().lower() not in {
+    return _setting("JARVIS_TTS_OFFLINE_FALLBACK", "on").lower() not in {
         "0", "off", "false", "no",
     }
 
@@ -224,7 +236,7 @@ def streaming_enabled(model_id: str | None = None) -> bool:
     selected = model_id or _voice_models.selected_id
     return (
         selected == "fish_jarvis"
-        and str(os.getenv("JARVIS_FISH_STREAM", "on") or "on").strip().lower() not in {"0", "off", "false", "no"}
+        and _setting("JARVIS_FISH_STREAM", "on").lower() not in {"0", "off", "false", "no"}
         and time.monotonic() >= _FISH_STATE["down_until"]
     )
 

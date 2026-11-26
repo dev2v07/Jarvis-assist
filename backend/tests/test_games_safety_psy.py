@@ -56,7 +56,9 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(safety_guard.risk_level("как приготовить борщ"), "")
 
     def test_reply_falls_back_to_builtin_text_with_112(self):
-        with patch("services.dialogue_library.DIALOGUE.resolve", return_value=None):
+        with patch("services.dialogue_library.DIALOGUE.resolve", return_value=None), \
+                patch("services.user_location.get_home_address", return_value="Москва"), \
+                patch.dict("services.dialogue_library.DIALOGUE.groups", {}, clear=True):
             reply = safety_guard.safety_reply("direct")
         self.assertIn("112", reply.text)
 

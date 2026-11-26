@@ -1738,6 +1738,14 @@ class VoiceRuntime:
         self._echo_gate = gate
         candidate: deque[bytes] = deque(maxlen=16)   # ~0.5 s heard while Jarvis speaks
         stream = {"recognizer": None, "texts": [], "partial": ""}
+        try:
+            # GigaAM loads for ~1 min: start it with the microphone, not on
+            # the first sentence (Voice 2.0 stage 8).
+            from voice_engine.stt_final import FINAL_STT
+
+            FINAL_STT.warmup_async()
+        except Exception:  # noqa: BLE001
+            pass
 
         def callback(indata, frames, time_info, status):
             if status and "overflow" not in str(status).lower():
@@ -2243,10 +2251,19 @@ class VoiceRuntime:
         result = APP_COMMANDS.execute(parsed)
         self._last_response = result.message
         self._persist_voice_assistant(result.message)
+        spoken = result.message
         if parsed.action == "screenshot" and result.status == "SUCCESS":
-            self._speak_feedback("Выполнено, сэр.")
-        else:
-            self._speak_feedback(result.message)
+            spoken = "Выполнено, сэр."
+        elif result.status == "SUCCESS":
+            # Recorded library phrase in the Jarvis voice when the library has
+            # one (pack C groups window.<action>.done), else the result text.
+            try:
+                from services.command_contract import prompt
+
+                spoken = prompt(f"window.{parsed.action}.done", result.message)
+            except Exception:  # noqa: BLE001
+                spoken = result.message
+        self._speak_feedback(spoken)
         return True
 
     def _handle_clock(self, command: str) -> bool:

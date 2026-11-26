@@ -26,12 +26,17 @@ class FinalSTT:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._model = None
+        self._warming = False
         self.last_error = ""
         self.last_ms = 0.0
 
     @staticmethod
     def enabled() -> bool:
-        return str(os.getenv("JARVIS_STT_FINAL", "") or "").strip().lower() == "gigaam"
+        try:
+            from voice_engine.runtime_settings import setting
+        except ImportError:  # legacy scripts
+            return str(os.getenv("JARVIS_STT_FINAL", "") or "").strip().lower() == "gigaam"
+        return setting("JARVIS_STT_FINAL").lower() == "gigaam"
 
     @staticmethod
     def available() -> bool:
@@ -50,31 +55,44 @@ class FinalSTT:
         return self._model
 
     def warmup_async(self) -> None:
-        if not (self.enabled() and self.available()) or self._model is not None:
+        if not (self.enabled() and self.available()) or self._model is not None or self._warming:
             return
+        self._warming = True
         threading.Thread(target=self._warm, name="jarvis-gigaam-warmup", daemon=True).start()
 
     def _warm(self) -> None:
         try:
             with self._lock:
                 self._get()
+            logger.info("voice.stt_final.ready model=%s", MODEL_ID)
         except Exception as error:  # noqa: BLE001
             self.last_error = type(error).__name__
             logger.warning("voice.stt_final.load_failed error=%s", self.last_error)
+        finally:
+            self._warming = False
 
     def transcribe(self, pcm16: bytes, sample_rate: int = 16000) -> str:
         """Text of 16-bit mono PCM, or "" (caller keeps its own text)."""
         if not pcm16 or not (self.enabled() and self.available()):
             return ""
+        if self._model is None:
+            # Still loading: never make the user wait a minute, use Vosk.
+            self.warmup_async()
+            return ""
         began = time.perf_counter()
         try:
+            import re
+
             import numpy as np
 
             audio = np.frombuffer(pcm16, dtype="<i2").astype("float32") / 32768.0
             with self._lock:
                 text = self._get().recognize(audio, sample_rate=sample_rate)
             self.last_error = ""
-            return " ".join(str(text or "").split()).strip().lower()
+            # Same shape as Vosk text (lower case, no punctuation), so command
+            # matchers like «сверни браузер» do not trip over a final period.
+            text = re.sub(r"[.,!?;:«»\"()…]", " ", str(text or ""))
+            return " ".join(text.split()).strip().lower()
         except Exception as error:  # noqa: BLE001 - never lose the turn
             self.last_error = type(error).__name__
             logger.warning("voice.stt_final.failed error=%s", self.last_error)

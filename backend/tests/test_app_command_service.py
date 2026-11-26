@@ -41,6 +41,10 @@ class FakeWindows:
     def active_window(self):
         return self.active
 
+    def list_windows(self):
+        # z-order: the active window first, then the rest
+        return ([self.active] if self.active else []) + [w for w in self.windows if w is not self.active]
+
     def activate(self, win):
         self.activated.append(win)
         return WindowActionResult("SUCCESS", f"Окно «{win.title}» активно.", win)
@@ -106,6 +110,52 @@ class ExecutionTest(unittest.TestCase):
         fake.active = window("JARVIS", "python.exe")
         service = AppCommandService(windows=fake)
         self.assertEqual(service.resolve_windows("окно"), [])
+
+    def test_window_means_the_users_window_behind_jarvis(self):
+        # Owner report 2026-11-26: «сверни окно» said to Jarvis did nothing.
+        fake = FakeWindows([window("Документ - Word", "winword.exe", hwnd=7)])
+        fake.active = window("JARVIS", "python.exe", hwnd=1)
+        service = AppCommandService(windows=fake)
+        self.assertEqual([w.hwnd for w in service.resolve_windows("окно")], [7])
+
+    def test_browser_tab_with_jarvis_in_title_is_still_the_browser(self):
+        fake = FakeWindows([window("Админ-панель — JARVIS Assist - Google Chrome", "chrome.exe", hwnd=9)])
+        service = AppCommandService(windows=fake)
+        self.assertEqual([w.hwnd for w in service.resolve_windows("браузер")], [9])
+
+    def test_my_computer_is_explorer_without_the_desktop(self):
+        fake = FakeWindows([window("Program Manager", "explorer.exe", hwnd=2),
+                            window("Этот компьютер", "explorer.exe", hwnd=3)])
+        service = AppCommandService(windows=fake)
+        self.assertEqual([w.hwnd for w in service.resolve_windows("мой компьютер")], [3])
+        only_desktop = AppCommandService(windows=FakeWindows([window("Program Manager", "explorer.exe", hwnd=2)]))
+        self.assertEqual(only_desktop.resolve_windows("проводник"), [])
+
+    def test_open_windows_before_minimized_ones(self):
+        fake = FakeWindows([window("Chrome A", "chrome.exe", hwnd=4, minimized=True),
+                            window("Chrome B", "chrome.exe", hwnd=5)])
+        service = AppCommandService(windows=fake)
+        self.assertEqual(service.resolve_windows("браузер")[0].hwnd, 5)
+
+    def test_minimize_synonyms(self):
+        parse = AppCommandService(windows=FakeWindows()).parse
+        for phrase, target in (("сверни браузер", "браузер"), ("сверни окно", "окно"), ("сверни мой компьютер", "мой компьютер"),
+                               ("спрячь окно", "окно"), ("скрой браузер", "браузер"), ("убери окно", "окно"),
+                               ("убери браузер", "браузер")):
+            command = parse(phrase)
+            self.assertEqual((command.action, command.target), ("minimize", target), phrase)
+        self.assertIsNone(parse("убери напоминание"))
+
+    def test_close_computer_closes_explorer_never_shuts_down(self):
+        parse = AppCommandService(windows=FakeWindows()).parse
+        for phrase in ("закрой компьютер", "закрой мой компьютер", "закрой этот компьютер", "закрой проводник"):
+            command = parse(phrase)
+            self.assertEqual((command.action, command.target), ("close", "мой компьютер"), phrase)
+        self.assertIsNone(parse("выключи компьютер"))  # shutdown stays with SYSADMIN + confirmation
+        fake = FakeWindows([window("Program Manager", "explorer.exe", hwnd=2), window("Этот компьютер", "explorer.exe", hwnd=3)])
+        result = AppCommandService(windows=fake).execute(parse("закрой компьютер"))
+        self.assertEqual(result.status, "SUCCESS")
+        self.assertEqual([w.hwnd for w in fake.closed], [3])
 
     def test_minimize_calls_win32(self):
         fake = FakeWindows([window()])

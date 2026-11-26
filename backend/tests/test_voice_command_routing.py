@@ -45,6 +45,9 @@ class VoiceCommandRoutingTests(unittest.TestCase):
                 mock.patch.object(APP_CONTROL, "open", side_effect=record("app_open")), \
                 mock.patch.object(APP_CONTROL, "open_tool", side_effect=record("open_tool")), \
                 mock.patch.object(COMMANDS, "handle", side_effect=bridge), \
+                mock.patch("services.app_command_service.APP_COMMANDS.execute",
+                           side_effect=lambda cmd: (hits.append("app:" + cmd.action), SimpleNamespace(
+                               status="SUCCESS", message="ok"))[1]), \
                 mock.patch.object(SYSADMIN, "execute",
                                   side_effect=lambda action, params=None, chat_id="default":
                                   (hits.append("sysadmin:" + action), SimpleNamespace(text="ok"))[1]), \
@@ -65,7 +68,9 @@ class VoiceCommandRoutingTests(unittest.TestCase):
         self.assertEqual(self._route("выключи компьютер"), "legacy:shutdown")
         self.assertEqual(self._route("включи звук"), "legacy:sound_on")
         self.assertEqual(self._route("выключи музыку"), "legacy:music_off")
-        self.assertEqual(self._route("закрой мой компьютер"), "legacy:close_explorer")
+        # «Закрой (мой) компьютер» closes the Explorer window, never a shutdown.
+        self.assertEqual(self._route("закрой мой компьютер"), "app:close")
+        self.assertEqual(self._route("закрой компьютер"), "app:close")
 
     def test_game_mode_service_owns_game_mode_phrases(self):
         self.assertEqual(self._route("включи игровой режим"), "service:game_mode.on")
