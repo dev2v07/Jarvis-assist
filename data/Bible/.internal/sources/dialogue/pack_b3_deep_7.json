@@ -1,0 +1,1232 @@
+{
+ "schema": "jarvis.dialogue/1",
+ "pack": "B",
+ "batch": "B3.7",
+ "title": "Глубокие ветки карточек",
+ "created": "2026-11-25",
+ "notes": "Уровни: 1 — карточка, 2 — ответ на встречный вопрос (B2 fu_answer), 3 — deep.*.l3 с выбором направления, 4 — «почему»/«пример»/«сравнение», 5 — переход в смежную карточку. fu_answer_overrides заменяют next у узлов B2.",
+ "nodes": [
+  {
+   "id": "deep.enc:0252_linux_windows.vm",
+   "group": "deep.enc:0252_linux_windows.vm",
+   "kind": "followup",
+   "text": "Скачайте VirtualBox и образ Ubuntu или Linux Mint с официального сайта. В VirtualBox создайте машину, дайте ей хотя бы четыре гигабайта памяти и двадцать пять гигабайт диска, подключите образ и запустите установку. Всё происходит в окне, ваша система не затрагивается. Рассказать, чем Docker отличается от виртуальной машины?",
+   "audio_key": "656ff0ccebc960cb10b8df32c4c935dc8ae4e127",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0247_docker",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0252_linux_windows",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0252_linux_windows.live",
+   "group": "deep.enc:0252_linux_windows.live",
+   "kind": "followup",
+   "text": "Понадобится флешка от восьми гигабайт. Программой Rufus или balenaEtcher запишите на неё образ Linux Mint, перезагрузите компьютер и в меню загрузки выберите флешку. Linux запустится прямо с неё, без установки, а после выключения всё останется как было. Только перенесите с флешки важное: при записи она очищается. Рассказать, как загружается Windows?",
+   "audio_key": "1658099724ccd3b84ed381351bdab278175dd822",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0258_windows",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0252_linux_windows",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0252_linux_windows.wsl",
+   "group": "deep.enc:0252_linux_windows.wsl",
+   "kind": "followup",
+   "text": "Откройте PowerShell от имени администратора и введите wsl, пробел, два дефиса, install. После перезагрузки установится Ubuntu, и в меню Пуск появится терминал Linux. Можно запускать команды и программы Linux прямо рядом с Windows. Рассказать, что такое Docker?",
+   "audio_key": "8f97cb3a6aefec1c0d87277d1fca5283e9c04b01",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0247_docker",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0252_linux_windows",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0247_docker.l3",
+   "group": "deep.enc:0247_docker.l3",
+   "kind": "followup",
+   "text": "Контейнер выбирают, когда нужно быстро и одинаково запускать программу где угодно: веб-сервисы, базы данных, инструменты разработки. Виртуальную машину — когда нужна целиком другая операционная система, например Windows внутри Linux, или более строгая изоляция от подозрительных программ. Что интереснее: как начать с Docker или что такое Kubernetes?",
+   "audio_key": "cf6dd35102fb45295c10c70791c2a3164ce87195",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "начать",
+     "docker",
+     "докер"
+    ],
+    "b": [
+     "kubernetes",
+     "кубер"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:0247_docker.a",
+    "b": "node:deep.enc:0247_docker.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0247_docker",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0247_docker.a",
+   "group": "deep.enc:0247_docker.a",
+   "kind": "followup",
+   "text": "Установите Docker Desktop и в терминале наберите docker run hello-world. Docker скачает крошечный образ и запустит его. Дальше можно, например, поднять базу данных одной командой, не устанавливая её в систему, а рецепт своего образа описать в файле Dockerfile. Рассказать, что такое база данных?",
+   "audio_key": "933177d4d9180de73fc56acfb3ab9eaccf03fc74",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0243",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0247_docker",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0247_docker.b",
+   "group": "deep.enc:0247_docker.b",
+   "kind": "followup",
+   "text": "Когда контейнеров сотни, ими нужно управлять: запускать, перезапускать упавшие, распределять нагрузку. Этим занимается Kubernetes, система, которую создали в Google. Она сама следит, чтобы нужное число копий сервиса всегда работало. Рассказать, как работает REST API?",
+   "audio_key": "8998bb9bf384ca896e8d9290b02e4464559b61b2",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0246_rest_api",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0247_docker",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0294.l3",
+   "group": "deep.enc:0294.l3",
+   "kind": "step",
+   "text": "Тогда знаменитая. Перед вами три двери: за одной машина, за двумя козы. Вы выбрали первую. Ведущий, который знает, где машина, открывает третью, там коза, и предлагает поменять выбор на вторую. Стоит менять или нет?",
+   "audio_key": "612085f04e16d297b335cd4c8dafe4e8638b789c",
+   "expects": "choice",
+   "choices": {
+    "sw": [
+     "меня",
+     "стоит",
+     "да",
+     "поменя"
+    ],
+    "st": [
+     "нет",
+     "не стоит",
+     "оста",
+     "не меня"
+    ]
+   },
+   "next": {
+    "sw": "node:deep.enc:0294.right",
+    "st": "node:deep.enc:0294.wrong",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0294",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0294.right",
+   "group": "deep.enc:0294.right",
+   "kind": "answer",
+   "text": "Верно, менять выгодно! Первая дверь угадана с вероятностью одна треть, а две трети приходятся на две другие. Ведущий просто показал, какая из них пустая, и все две трети перешли на вторую дверь. Ещё задачку?",
+   "audio_key": "758af16226487b0a1b87480c3071f9f683582475",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0294.bday",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0294",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0294.wrong",
+   "group": "deep.enc:0294.wrong",
+   "kind": "answer",
+   "text": "Интуиция говорит, что шансы пятьдесят на пятьдесят, но менять выгоднее. Первая дверь угадана с вероятностью одна треть, а две трети приходятся на две другие. Ведущий открыл пустую, и все две трети перешли на вторую дверь. Многие математики сначала тоже спорили. Ещё задачку?",
+   "audio_key": "20138b0e5957bb724e519e3503e4e52bd95c9939",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0294.bday",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0294",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0294.bday",
+   "group": "deep.enc:0294.bday",
+   "kind": "step",
+   "text": "Сколько людей нужно собрать, чтобы с вероятностью больше половины у двоих совпали дни рождения? Назовите число.",
+   "audio_key": "a0f5a452e64dd440894e77d9cb15040a7f918a11",
+   "expects": "free",
+   "choices": null,
+   "next": {
+    "default": "node:deep.enc:0294.bdans"
+   },
+   "card_ref": "enc:0294",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0294.bdans",
+   "group": "deep.enc:0294.bdans",
+   "kind": "answer",
+   "text": "Всего двадцать три человека! Кажется, что нужно под двести, но считаются все пары, а среди двадцати трёх человек их двести пятьдесят три. При семидесяти людях совпадение почти гарантировано. Рассказать, что такое стандартное отклонение?",
+   "audio_key": "189aadcefdfc2baa3ea7fb98fd12d5a296cc2437",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0299",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0294",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_mars.l3",
+   "group": "deep.enc:new:space_mars.l3",
+   "kind": "followup",
+   "text": "Интересный ответ. Тогда представьте, какой была бы жизнь там. Жили бы, скорее всего, в модулях, засыпанных грунтом от радиации, а воду добывали бы изо льда. Сутки на Марсе всего на сорок минут длиннее земных, а притяжение почти втрое слабее. Что интереснее: чем там дышать или что там есть?",
+   "audio_key": "e90546569e30cde4072836b7d163162e203fb3f0",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "дыш",
+     "кислород",
+     "возду"
+    ],
+    "b": [
+     "есть",
+     "еда",
+     "еду",
+     "питан"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:new:space_mars.a",
+    "b": "node:deep.enc:new:space_mars.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:space_mars",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_mars.a",
+   "group": "deep.enc:new:space_mars.a",
+   "kind": "followup",
+   "text": "Атмосфера Марса почти целиком из углекислого газа и примерно в сто раз разреженнее земной. Кислород можно получать прямо из неё: в двадцать первом году прибор MOXIE на марсоходе «Персеверанс» впервые это сделал, понемногу, но доказал, что способ работает. Рассказать про МКС, где учатся жить в космосе?",
+   "audio_key": "202629b4806d2f4570295aa1551be2d3503500c6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_iss",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_mars",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_mars.b",
+   "group": "deep.enc:new:space_mars.b",
+   "kind": "followup",
+   "text": "Еду придётся выращивать в теплицах под лампами, а марсианский грунт содержит вредные перхлораты, его нужно промывать. В опытах на Земле в имитации марсианского грунта уже выращивали редис, горох и помидоры. Привет «Марсианину» с его картошкой. Рассказать, какую фантастику почитать?",
+   "audio_key": "aa1bea8e96bfeacaae00de07e30e0e22d699e31e",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_sf",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_mars",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_universe_age.l3",
+   "group": "deep.enc:new:space_universe_age.l3",
+   "kind": "followup",
+   "text": "Мне ближе «величественно». Впереди триллионы лет, а мы живём в самую яркую эпоху, когда звёзд много и небо полно света. Самые маленькие звёзды, красные карлики, будут светить ещё триллионы лет. Что интереснее: что такое Большой разрыв или откуда мы знаем возраст Вселенной?",
+   "audio_key": "1e584daa5d2b919c5c35d4c1e1d563bc20b7fca2",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "разрыв"
+    ],
+    "b": [
+     "возраст",
+     "знаем",
+     "откуда"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:new:space_universe_age.a",
+    "b": "node:deep.enc:new:space_universe_age.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:new:space_universe_age",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_universe_age.a",
+   "group": "deep.enc:new:space_universe_age.a",
+   "kind": "followup",
+   "text": "Если тёмная энергия со временем усиливается, расширение когда-нибудь станет таким быстрым, что разорвёт сначала галактики, потом звёзды и планеты, а в конце и сами атомы. Это и есть Большой разрыв. Наблюдения пока его не подтверждают, но и не исключают полностью. Рассказать, что такое тёмная энергия?",
+   "audio_key": "d1a3a24a7d9d68f598a705592b34e5957d113a50",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0186",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_universe_age",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:space_universe_age.b",
+   "group": "deep.enc:new:space_universe_age.b",
+   "kind": "followup",
+   "text": "Есть два независимых способа. Первый — по реликтовому излучению, остаточному свету Большого взрыва: по его рисунку считают, как расширялась Вселенная. Второй — по возрасту самых старых звёзд. Оба дают около тринадцати целых восьми десятых миллиарда лет. Рассказать, что такое световой год?",
+   "audio_key": "4deb958d4645d4975ed59aa553cb76c5e865934a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_light_year",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:space_universe_age",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_sf.m",
+   "group": "deep.enc:new:book_sf.m",
+   "kind": "followup",
+   "text": "«Марсианин» — о ботанике Марке Уотни, которого экипаж по ошибке оставил на Марсе, сочтя погибшим. Ему нужно продержаться до следующей экспедиции: он выращивает картошку, добывает воду и чинит технику, и всё с отличным чувством юмора. Наука в книге почти вся настоящая. Рассказать, что известно о Марсе?",
+   "audio_key": "08163e9a1b32ec170204e25199d5640b34015912",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:space_mars",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_sf",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_sf.p",
+   "group": "deep.enc:new:book_sf.p",
+   "kind": "followup",
+   "text": "«Пикник на обочине» братьев Стругацких — о Зоне, месте, где побывали пришельцы и оставили непонятные предметы и смертельные ловушки. Сталкеры тайком ходят туда за находками, а главный герой, Рэд Шухарт, ищет Золотой шар, исполняющий желания. По мотивам книги Тарковский снял «Сталкера». Рассказать о «Мастере и Маргарите»?",
+   "audio_key": "ddca0030c34c945b7a41522b6ff62b7fbd8d52d6",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:book_bulgakov",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_sf",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:book_sf.h",
+   "group": "deep.enc:new:book_sf.h",
+   "kind": "followup",
+   "text": "«Автостопом по галактике» начинается с того, что Землю сносят ради космической магистрали, а англичанина Артура Дента спасает друг, оказавшийся инопланетянином. Там суперкомпьютер семь с половиной миллионов лет считал ответ на главный вопрос жизни, Вселенной и всего такого и выдал: сорок два. Хотите поговорить о том, может ли ИИ обладать сознанием?",
+   "audio_key": "ffd6dbf293fdaeca88c7cbd12fd61fab7ad11fff",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0285",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:book_sf",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_rhythm.l3",
+   "group": "deep.enc:new:mus_rhythm.l3",
+   "kind": "step",
+   "text": "Хорошо. Хлопайте на каждое «раз». Раз-два, раз-два, раз-два-три. И ещё раз, чуть быстрее: раз-два, раз-два, раз-два-три. Чувствуете, как последняя группа длиннее и ритм будто спотыкается и тут же летит дальше? Получилось?",
+   "audio_key": "388c68e83d158ba166343e134b45619b69d55521",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_rhythm.more",
+    "no": "node:deep.enc:new:mus_rhythm.slow",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_rhythm",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_rhythm.more",
+   "group": "deep.enc:new:mus_rhythm.more",
+   "kind": "answer",
+   "text": "Отлично! Ещё примеры нечётных размеров: тема «Миссия невыполнима» и «Take Five» Дэйва Брубека написаны в пяти четвертях. Попробуйте посчитать их на слух. Рассказать, как строятся аккорды?",
+   "audio_key": "e202283fb781a5ddf43155fd444cd54c94b7d26b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:new:mus_chords",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_rhythm",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:new:mus_rhythm.slow",
+   "group": "deep.enc:new:mus_rhythm.slow",
+   "kind": "step",
+   "text": "Ничего страшного, давайте медленнее. Просто говорите вслух: раз-два, раз-два, раз-два-три, и на каждом «раз» хлопайте. Скоро руки сами запомнят. Попробуем снова?",
+   "audio_key": "8445b081a570c3502eef75f1802d38beba3b7f1a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:new:mus_rhythm.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:new:mus_rhythm",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0174.l3",
+   "group": "deep.enc:0174.l3",
+   "kind": "followup",
+   "text": "Кстати, бывают проводники ещё лучше: при сильном охлаждении некоторые материалы полностью теряют сопротивление, и ток в кольце может течь годами без батарейки. На них работают магниты томографов и коллайдера. А алюминий проводит хуже меди, зато лёгкий, поэтому из него делают высоковольтные линии. Что интереснее: как работают сверхпроводники или почему провода греются?",
+   "audio_key": "3cce2ac2ba2d2b7d0757908e11113bf1f52c5db8",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "сверхпровод"
+    ],
+    "b": [
+     "грею",
+     "нагрев",
+     "греет"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:0174.a",
+    "b": "node:deep.enc:0174.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0174",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0174.a",
+   "group": "deep.enc:0174.a",
+   "kind": "followup",
+   "text": "При глубоком охлаждении электроны в сверхпроводнике объединяются в пары и движутся слаженно, не теряя энергии на столкновения, и ток течёт без сопротивления. А ещё сверхпроводник выталкивает магнитное поле, поэтому магнит может парить над ним. Учёные ищут материал, который работал бы так при комнатной температуре. Рассказать, как работает магнит?",
+   "audio_key": "ec6837de27f6546365fb03c1a94ed2aa22e0ac8b",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0172",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0174",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0174.b",
+   "group": "deep.enc:0174.b",
+   "kind": "followup",
+   "text": "Электроны, пробиваясь сквозь металл, сталкиваются с атомами и раскачивают их, а это и есть тепло. Чем тоньше провод и больше ток, тем сильнее нагрев. Поэтому мощным приборам нужны толстые провода, а слишком тонкие могут оплавиться. Рассказать, что такое электрический ток?",
+   "audio_key": "0a425909ac4333653321d00e8c0e448724eb4dc5",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0173",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0174",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0174.simple",
+   "group": "deep.enc:0174.simple",
+   "kind": "followup",
+   "text": "Проще так. Серебро проводит ток лучше всех, но очень дорогое. Медь почти такая же хорошая и намного дешевле, поэтому провода делают из меди. Так понятнее?",
+   "audio_key": "5960229cf0268811aae49443fe6d30790e1a85eb",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0174.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0174",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0317.l3",
+   "group": "deep.enc:0317.l3",
+   "kind": "followup",
+   "text": "Дальше. Примерно на пятнадцати — двадцати километрах в час переходите на вторую: выжали сцепление, отпустили газ, перевели рычаг, плавно отпустили сцепление и добавили газ. Чем увереннее движения, тем короче пауза. Что интереснее: как тронуться в горку или как не заглохнуть на светофоре?",
+   "audio_key": "e4662051b8654f4e442acb0731cb2d6ede6ada56",
+   "expects": "choice",
+   "choices": {
+    "a": [
+     "горк",
+     "подъём",
+     "подъем"
+    ],
+    "b": [
+     "светофор",
+     "заглох"
+    ]
+   },
+   "next": {
+    "a": "node:deep.enc:0317.a",
+    "b": "node:deep.enc:0317.b",
+    "default": "group:repair.choice_unclear"
+   },
+   "card_ref": "enc:0317",
+   "depth": 3,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0317.a",
+   "group": "deep.enc:0317.a",
+   "kind": "followup",
+   "text": "В горку машина катится назад, пока нога переходит с тормоза на газ. Самый простой способ — ручник: держите его затянутым, найдите точку схватывания, добавьте газ и плавно опустите ручник. Во многих современных машинах есть помощник старта в гору, он сам держит тормоз пару секунд. Рассказать, как появился автомобиль?",
+   "audio_key": "1a75e6e0296db37e15e8679d4401cc9a9db2d561",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0222",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0317",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0317.b",
+   "group": "deep.enc:0317.b",
+   "kind": "followup",
+   "text": "Глохнут обычно, когда бросают сцепление или трогаются без газа. На светофоре стойте на нейтрали с отпущенным сцеплением, а за пару секунд до зелёного выжмите сцепление и включите первую. Если всё же заглохли, не переживайте: нейтраль, ключ и снова по шагам. Это бывает у всех. Рассказать, как появился автомобиль?",
+   "audio_key": "755d510f3c4e41a76408acff6f96555de94b6bb9",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "card:enc:0222",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0317",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  },
+  {
+   "id": "deep.enc:0317.simple",
+   "group": "deep.enc:0317.simple",
+   "kind": "followup",
+   "text": "Проще так. Сцепление соединяет двигатель с колёсами. Если отпустить его резко, двигатель не успевает и глохнет. Поэтому отпускаем медленно, будто давим на сырое яйцо, и чуть-чуть добавляем газ. Так понятнее?",
+   "audio_key": "e782801a083f3d13207a8fa2eb53cfafb599849a",
+   "expects": "yes_no",
+   "choices": {
+    "yes": [
+     "да",
+     "ага",
+     "давай",
+     "расскажи",
+     "конечно",
+     "хочу",
+     "интересно"
+    ],
+    "no": [
+     "нет",
+     "не надо",
+     "не",
+     "хватит"
+    ]
+   },
+   "next": {
+    "yes": "node:deep.enc:0317.l3",
+    "no": "group:interest.anything_else",
+    "default": "group:repair.yes_no_unclear"
+   },
+   "card_ref": "enc:0317",
+   "depth": 4,
+   "llm_hint": "Глубокая ветка карточки: отвечай коротко, затем предложи одно из продолжений этой ветки.",
+   "lite": false,
+   "status": "DRAFT",
+   "audio_status": "AUDIO_PENDING"
+  }
+ ],
+ "fu_answer_overrides": [
+  {
+   "node": "card.enc:0230_xx.fu_answer",
+   "follow_up": "Что интереснее?",
+   "next": {
+    "el": "card:enc:0229",
+    "radio": "card:enc:0171",
+    "car": "card:enc:0222",
+    "plane": "card:enc:0227",
+    "ab": "node:deep.enc:0228.l3",
+    "pc": "card:enc:0224",
+    "net": "card:enc:0223",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "el": [
+     "электрич"
+    ],
+    "radio": [
+     "радио",
+     "телевид"
+    ],
+    "car": [
+     "автомоб",
+     "машин"
+    ],
+    "plane": [
+     "самолёт",
+     "самолет",
+     "авиац"
+    ],
+    "ab": [
+     "антибиот"
+    ],
+    "pc": [
+     "компьют"
+    ],
+    "net": [
+     "интернет"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:0252_linux_windows.fu_answer",
+   "follow_up": "Какой способ интереснее?",
+   "next": {
+    "vm": "node:deep.enc:0252_linux_windows.vm",
+    "live": "node:deep.enc:0252_linux_windows.live",
+    "wsl": "node:deep.enc:0252_linux_windows.wsl",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "vm": [
+     "виртуал",
+     "virtualbox",
+     "машин"
+    ],
+    "live": [
+     "флешк",
+     "live",
+     "лайв"
+    ],
+    "wsl": [
+     "wsl",
+     "внутри",
+     "windows"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:0247_docker.fu_answer",
+   "follow_up": "Рассказать, когда что выбирать?",
+   "next": {
+    "yes": "node:deep.enc:0247_docker.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0294.fu_answer",
+   "follow_up": "Ещё задачку?",
+   "next": {
+    "yes": "node:deep.enc:0294.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:new:space_mars.fu_answer",
+   "follow_up": "Как думаете, вы бы полетели?",
+   "next": {
+    "default": "node:deep.enc:new:space_mars.l3"
+   },
+   "expects": "free"
+  },
+  {
+   "node": "card.enc:new:space_universe_age.fu_answer",
+   "follow_up": "Грустно или величественно, как вам кажется?",
+   "next": {
+    "default": "node:deep.enc:new:space_universe_age.l3"
+   },
+   "expects": "free"
+  },
+  {
+   "node": "card.enc:new:book_sf.fu_answer",
+   "follow_up": "Рассказать о какой-то из них?",
+   "next": {
+    "m": "node:deep.enc:new:book_sf.m",
+    "p": "node:deep.enc:new:book_sf.p",
+    "h": "node:deep.enc:new:book_sf.h",
+    "default": "group:repair.choice_unclear"
+   },
+   "choices": {
+    "m": [
+     "марсиан",
+     "приключ"
+    ],
+    "p": [
+     "пикник",
+     "сталкер",
+     "стругацк",
+     "загадк"
+    ],
+    "h": [
+     "автостоп",
+     "галактик",
+     "смешн",
+     "смех"
+    ]
+   },
+   "expects": "choice"
+  },
+  {
+   "node": "card.enc:new:mus_rhythm.fu_answer",
+   "follow_up": "Посчитаем вместе: раз-два, раз-два, раз-два-три?",
+   "next": {
+    "yes": "node:deep.enc:new:mus_rhythm.l3",
+    "no": "group:interest.anything_else"
+   }
+  },
+  {
+   "node": "card.enc:0174.fu_answer",
+   "follow_up": "Понятно?",
+   "next": {
+    "yes": "node:deep.enc:0174.l3",
+    "no": "node:deep.enc:0174.simple"
+   }
+  },
+  {
+   "node": "card.enc:0317.fu_answer",
+   "follow_up": "Понятно?",
+   "next": {
+    "yes": "node:deep.enc:0317.l3",
+    "no": "node:deep.enc:0317.simple"
+   }
+  }
+ ]
+}
